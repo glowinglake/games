@@ -13,7 +13,7 @@ test('tile helpers identify map bounds and stable tile keys', () => {
     assert.equal(isInsideMap([3, 0], map), false);
 });
 
-test('reachable tiles use BFS range, map bounds, and occupied-tile blocking', () => {
+test('reachable tiles use BFS range, map bounds, and enemy blocking', () => {
     const map = makeMap(5, 5);
     const unit = makeUnit({ id: 'hero', position: [1, 1], stats: { hp: 20, mp: 5, attack: 7, defense: 2, move: 2 } });
     const blocker = makeUnit({ id: 'ally', position: [2, 1] });
@@ -24,6 +24,7 @@ test('reachable tiles use BFS range, map bounds, and occupied-tile blocking', ()
     assert.equal(hasTile(reachable, 1, 1), false);
     assert.equal(hasTile(reachable, 2, 1), false);
     assert.equal(hasTile(reachable, 1, 2), false);
+    assert.equal(hasTile(reachable, 3, 1), true);
     assert.equal(hasTile(reachable, 0, 1), true);
     assert.equal(hasTile(reachable, 1, 0), true);
     assert.equal(hasTile(reachable, 0, 0), true);

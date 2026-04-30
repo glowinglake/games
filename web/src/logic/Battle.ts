@@ -13,6 +13,11 @@ export class Battle {
                 .filter((candidate) => candidate.id !== unit.id)
                 .map((candidate) => tileKey(candidate.position)),
         );
+        const blocking = new Set(
+            units
+                .filter((candidate) => candidate.id !== unit.id && candidate.owner !== unit.owner)
+                .map((candidate) => tileKey(candidate.position)),
+        );
         const visited = new Set<string>([tileKey(unit.position)]);
         const queue: Array<{ tile: [number, number]; distance: number }> = [
             { tile: unit.position, distance: 0 },
@@ -24,7 +29,7 @@ export class Battle {
             if (!current) break;
 
             const [x, y] = current.tile;
-            if (current.distance > 0) {
+            if (current.distance > 0 && !occupied.has(tileKey(current.tile))) {
                 reachable.push(current.tile);
             }
 
@@ -41,7 +46,7 @@ export class Battle {
 
             neighbors.forEach((neighbor) => {
                 const key = tileKey(neighbor);
-                if (!isInsideMap(neighbor, map) || visited.has(key) || occupied.has(key)) {
+                if (!isInsideMap(neighbor, map) || visited.has(key) || blocking.has(key)) {
                     return;
                 }
                 visited.add(key);
