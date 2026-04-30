@@ -1,0 +1,15 @@
+
+[
+    {
+        "id": "chapter_1",
+        "name": "The Yellow Turban Rebellion",
+        "description": "The beginning of Cao Cao's journey.",
+        "campaigns": ["campaign_1_1", "campaign_1_2"]
+    },
+    {
+        "id": "chapter_2",
+        "name": "Rise of the Warlords",
+        "description": "The empire crumbles, warlords emerge.",
+        "campaigns": ["campaign_2_1", "campaign_2_2"]
+    }
+]

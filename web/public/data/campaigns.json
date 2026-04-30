@@ -1,0 +1,102 @@
+[
+    {
+        "id": "campaign_1_1",
+        "name": "Suppression of the Yellow Turbans",
+        "map_id": "campaign_01",
+        "dialogue_intro": "The Yellow Turbans rise in rebellion, threatening the Han Dynasty. Cao Cao must act!",
+        "dialogue_outro": "The Yellow Turbans are defeated, but the land remains in turmoil.",
+        "units": [
+            {
+                "template_id": "cao_cao",
+                "position": [
+                    0,
+                    0
+                ],
+                "owner": "player"
+            },
+            {
+                "template_id": "enemy_soldier",
+                "position": [
+                    9,
+                    9
+                ],
+                "owner": "enemy",
+                "instance_id": "enemy_1"
+            }
+        ],
+        "win_condition": {
+            "type": "defeat_all",
+            "target": "enemy"
+        },
+        "loss_condition": {
+            "type": "defeat_all",
+            "target": "player"
+        }
+    },
+    {
+        "id": "campaign_1_2",
+        "name": "Battle of Si Shui Gate",
+        "map_id": "campaign_02",
+        "dialogue_intro": "Dong Zhuo seizes power, and a coalition forms against him. The first major clash awaits.",
+        "dialogue_outro": "Si Shui Gate falls, but Dong Zhuo remains a formidable foe.",
+        "units": [
+            {
+                "template_id": "cao_cao",
+                "position": [
+                    1,
+                    1
+                ],
+                "owner": "player"
+            },
+            {
+                "template_id": "enemy_soldier",
+                "position": [
+                    5,
+                    5
+                ],
+                "owner": "enemy",
+                "instance_id": "enemy_boss"
+            }
+        ],
+        "win_condition": {
+            "type": "defeat_all",
+            "target": "enemy"
+        },
+        "loss_condition": {
+            "type": "defeat_all",
+            "target": "player"
+        }
+    },
+    {
+        "id": "campaign_2_1",
+        "name": "Battle of Hu Lao Gate",
+        "map_id": "campaign_03",
+        "dialogue_intro": "The coalition presses on, facing Lu Bu at Hu Lao Gate.",
+        "dialogue_outro": "Lu Bu is repelled, but the coalition begins to fracture.",
+        "units": [],
+        "win_condition": {
+            "type": "defeat_all",
+            "target": "enemy"
+        },
+        "loss_condition": {
+            "type": "defeat_all",
+            "target": "player"
+        }
+    },
+    {
+        "id": "campaign_2_2",
+        "name": "Pursuit of Dong Zhuo",
+        "map_id": "campaign_04",
+        "dialogue_intro": "Dong Zhuo retreats to Chang'an, pursued by Cao Cao's forces.",
+        "dialogue_outro": "Dong Zhuo is cornered, but his tyranny leaves a lasting scar.",
+        "units": [],
+        "win_condition": {
+            "type": "defeat_all",
+            "target": "enemy"
+        },
+        "loss_condition": {
+            "type": "defeat_all",
+            "target": "player"
+        }
+    }
+]
