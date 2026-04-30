@@ -2,204 +2,207 @@ import { Scene } from 'phaser';
 import { useGameStore } from '../store/useGameStore';
 import type { Unit } from '../types/Unit';
 
+interface UnitSprite {
+    container: Phaser.GameObjects.Container;
+    body: Phaser.GameObjects.Rectangle;
+    label: Phaser.GameObjects.Text;
+    tile: [number, number];
+}
+
 export class MapScene extends Scene {
     private tileSize = 50;
-    private unitSprites: Map<string, Phaser.GameObjects.Container> = new Map();
+    private unitSprites: Map<string, UnitSprite> = new Map();
     private mapLayer: Phaser.GameObjects.Container | null = null;
-    private movementHighlights: Phaser.GameObjects.Rectangle[] = [];
+    private highlights: Phaser.GameObjects.Rectangle[] = [];
     private unsubscribe: (() => void) | null = null;
+    private renderedMapId = '';
 
     constructor() {
         super('MapScene');
     }
 
     create() {
-        console.log('MapScene created');
-
-        // Create map layer
+        this.input.mouse?.disableContextMenu();
         this.mapLayer = this.add.container(0, 0);
 
-        // Initial render
-        this.renderMap();
-        this.renderUnits();
-
-        // Initial movement highlights (if any unit is already selected)
         const initialState = useGameStore.getState();
-        this.renderMovementHighlights(initialState.validMoves);
+        this.renderMap();
+        this.renderHighlights();
+        this.updateUnits([...initialState.playerUnits, ...initialState.enemyUnits]);
 
-        // Subscribe to store updates
         this.unsubscribe = useGameStore.subscribe((state) => {
-            // Efficiently update units instead of re-rendering everything
-            this.updateUnits(state.player_units, state.enemy_units);
+            if (state.currentMap.id !== this.renderedMapId) {
+                this.renderMap();
+            }
+            this.renderHighlights();
+            this.updateUnits([...state.playerUnits, ...state.enemyUnits]);
         });
 
-        // Input handling
         this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
-            const x = Math.floor(pointer.worldX / this.tileSize);
-            const y = Math.floor(pointer.worldY / this.tileSize);
-
-            // Dispatch to store
             const store = useGameStore.getState();
+            if (store.mode !== 'grid') return;
 
-            // Check if clicked on a unit
-            const clickedUnit = [...store.player_units, ...store.enemy_units].find(u => u.position[0] === x && u.position[1] === y);
+            if (pointer.rightButtonDown()) {
+                store.cancelAction();
+                return;
+            }
+
+            const tile = this.pointerToTile(pointer);
+            if (!tile) return;
+
+            const [x, y] = tile;
+            const clickedUnit = [...store.playerUnits, ...store.enemyUnits].find(
+                (unit) => unit.position[0] === x && unit.position[1] === y,
+            );
+            const selectedUnit = store.playerUnits.find((unit) => unit.id === store.selectedUnitId);
+
+            if (selectedUnit?.actionState === 'attack_pending') {
+                store.confirmAttackAt(x, y);
+                return;
+            }
 
             if (clickedUnit) {
-                if (store.selectedUnitId && store.selectedUnitId !== clickedUnit.id) {
-                    // Attack logic if enemy
-                    if (clickedUnit.owner === 'enemy') {
-                        store.attackUnit(store.selectedUnitId, clickedUnit.id);
-                        this.renderMovementHighlights([]); // Clear highlights after attack
-                    } else {
-                        store.selectUnit(clickedUnit.id);
-                        // Render highlights immediately after selection
-                        const newState = useGameStore.getState();
-                        this.renderMovementHighlights(newState.validMoves);
-                    }
-                } else {
-                    store.selectUnit(clickedUnit.id);
-                    // Render highlights immediately after selection
-                    const newState = useGameStore.getState();
-                    this.renderMovementHighlights(newState.validMoves);
-                }
-            } else {
-                // Move logic
-                if (store.selectedUnitId && store.validMoves.some(m => m[0] === x && m[1] === y)) {
-                    store.moveUnit(store.selectedUnitId, x, y);
-                    this.renderMovementHighlights([]); // Clear highlights after move
-                } else {
-                    store.selectUnit(''); // Deselect
-                    this.renderMovementHighlights([]); // Clear highlights on deselect
-                }
+                store.selectUnit(clickedUnit.id);
+                return;
             }
+
+            if (store.selectedUnitId) {
+                store.moveSelectedUnit(x, y);
+            }
+        });
+
+        this.input.on('pointermove', (pointer: Phaser.Input.Pointer) => {
+            const store = useGameStore.getState();
+            if (store.mode !== 'grid') return;
+
+            const tile = this.pointerToTile(pointer);
+            if (!tile) {
+                store.clearHover();
+                return;
+            }
+
+            store.handleHoverTile(tile[0], tile[1]);
+        });
+
+        this.input.on('pointerout', () => {
+            useGameStore.getState().clearHover();
         });
     }
 
-    renderMap() {
-        // Placeholder map rendering (10x10 grid)
-        const width = 15;
-        const height = 10;
+    private pointerToTile(pointer: Phaser.Input.Pointer): [number, number] | null {
+        const map = useGameStore.getState().currentMap;
+        const x = Math.floor(pointer.worldX / this.tileSize);
+        const y = Math.floor(pointer.worldY / this.tileSize);
+        if (x < 0 || x >= map.width || y < 0 || y >= map.height) {
+            return null;
+        }
+        return [x, y];
+    }
 
-        for (let y = 0; y < height; y++) {
-            for (let x = 0; x < width; x++) {
+    private renderMap() {
+        const map = useGameStore.getState().currentMap;
+        this.renderedMapId = map.id;
+        this.mapLayer?.removeAll(true);
+
+        for (let y = 0; y < map.height; y += 1) {
+            for (let x = 0; x < map.width; x += 1) {
                 const rect = this.add.rectangle(
                     x * this.tileSize + this.tileSize / 2,
                     y * this.tileSize + this.tileSize / 2,
                     this.tileSize - 2,
                     this.tileSize - 2,
-                    0x333333
+                    0x2f3432,
                 );
-                rect.setStrokeStyle(1, 0x666666);
+                rect.setStrokeStyle(1, 0x59615e);
                 this.mapLayer?.add(rect);
             }
         }
     }
 
-    renderUnits() {
-        const state = useGameStore.getState();
-        [...state.player_units, ...state.enemy_units].forEach(unit => {
-            this.createUnitSprite(unit);
-        });
-    }
-
-    createUnitSprite(unit: Unit) {
-        const x = unit.position[0] * this.tileSize + this.tileSize / 2;
-        const y = unit.position[1] * this.tileSize + this.tileSize / 2;
-
-        const container = this.add.container(x, y);
-
-        // Unit body
-        const color = unit.owner === 'player' ? 0x0000ff : 0xff0000;
-        const rect = this.add.rectangle(0, 0, 40, 40, color);
-
-        // Add gray overlay if unit has acted
-        if (unit.has_acted) {
-            const overlay = this.add.rectangle(0, 0, 40, 40, 0x000000, 0.5);
-            container.add(overlay);
-        }
-
-        // Unit text
-        const text = this.add.text(0, 0, unit.name.substring(0, 2), {
-            fontSize: '16px',
-            color: '#ffffff'
-        }).setOrigin(0.5);
-
-        container.add([rect, text]);
-        this.unitSprites.set(unit.id, container);
-    }
-
-    updateUnits(playerUnits: Unit[], enemyUnits: Unit[]) {
-        const allUnits = [...playerUnits, ...enemyUnits];
-
-        // Update positions
-        allUnits.forEach(unit => {
+    private updateUnits(units: Unit[]) {
+        units.forEach((unit) => {
             const sprite = this.unitSprites.get(unit.id);
-            if (sprite) {
-                const targetX = unit.position[0] * this.tileSize + this.tileSize / 2;
-                const targetY = unit.position[1] * this.tileSize + this.tileSize / 2;
-
-                // Check if unit actually moved
-                const hasMoved = sprite.x !== targetX || sprite.y !== targetY;
-
-                // Tween to new position
-                this.tweens.add({
-                    targets: sprite,
-                    x: targetX,
-                    y: targetY,
-                    duration: 300, // 300ms animation
-                    onComplete: () => {
-                        // After movement animation completes, show action menu if this was a player move
-                        if (hasMoved && unit.owner === 'player') {
-                            const store = useGameStore.getState();
-                            // Only show menu if this unit is selected and hasn't acted yet
-                            if (store.selectedUnitId === unit.id && !unit.has_acted) {
-                                useGameStore.setState({ showingActionMenu: true });
-                            }
-                        }
-                    }
-                });
-            } else {
-                // Create if new
-                this.createUnitSprite(unit);
+            if (!sprite) {
+                this.unitSprites.set(unit.id, this.createUnitSprite(unit));
+                return;
             }
+
+            const targetX = unit.position[0] * this.tileSize + this.tileSize / 2;
+            const targetY = unit.position[1] * this.tileSize + this.tileSize / 2;
+            if (sprite.tile[0] !== unit.position[0] || sprite.tile[1] !== unit.position[1]) {
+                this.tweens.killTweensOf(sprite.container);
+                sprite.container.setPosition(targetX, targetY);
+                sprite.tile = [unit.position[0], unit.position[1]];
+            }
+            this.styleUnitSprite(sprite, unit);
         });
 
-        // Remove dead units
         this.unitSprites.forEach((sprite, id) => {
-            if (!allUnits.find(u => u.id === id)) {
-                sprite.destroy();
+            if (!units.some((unit) => unit.id === id)) {
+                sprite.container.destroy();
                 this.unitSprites.delete(id);
             }
         });
     }
 
-    renderMovementHighlights(validMoves: [number, number][]) {
-        console.log('Rendering movement highlights:', validMoves.length, 'tiles');
+    private createUnitSprite(unit: Unit): UnitSprite {
+        const x = unit.position[0] * this.tileSize + this.tileSize / 2;
+        const y = unit.position[1] * this.tileSize + this.tileSize / 2;
+        const container = this.add.container(x, y);
+        container.setDepth(20);
 
-        // Clear existing highlights
-        this.movementHighlights.forEach(rect => rect.destroy());
-        this.movementHighlights = [];
+        const body = this.add.rectangle(0, 0, 40, 40, 0xffffff);
+        const label = this.add.text(0, 0, unit.name.substring(0, 2), {
+            fontSize: '16px',
+            color: '#ffffff',
+            fontStyle: 'bold',
+        }).setOrigin(0.5);
 
-        // Render new highlights
-        validMoves.forEach(([x, y]) => {
+        container.add([body, label]);
+        const sprite = { container, body, label, tile: [unit.position[0], unit.position[1]] as [number, number] };
+        this.styleUnitSprite(sprite, unit);
+        return sprite;
+    }
+
+    private styleUnitSprite(sprite: UnitSprite, unit: Unit) {
+        const baseColor = unit.owner === 'player' ? 0x1459ff : 0xf03a21;
+        const actedColor = unit.owner === 'player' ? 0x4d6d8f : 0x874238;
+        const selectedColor = 0xf1c84b;
+        const fillColor = unit.actionState === 'selected' || unit.actionState === 'moved_pending' || unit.actionState === 'attack_pending'
+            ? selectedColor
+            : unit.actionState === 'done'
+                ? actedColor
+                : baseColor;
+
+        sprite.body.setFillStyle(fillColor);
+        sprite.body.setStrokeStyle(unit.actionState === 'done' ? 1 : 2, 0xf4f7fb);
+        sprite.label.setText(unit.name.substring(0, 2));
+    }
+
+    private renderHighlights() {
+        const state = useGameStore.getState();
+        this.highlights.forEach((highlight) => highlight.destroy());
+        this.highlights = [];
+
+        const drawTile = (tile: [number, number], color: number, alpha: number) => {
             const rect = this.add.rectangle(
-                x * this.tileSize + this.tileSize / 2,
-                y * this.tileSize + this.tileSize / 2,
+                tile[0] * this.tileSize + this.tileSize / 2,
+                tile[1] * this.tileSize + this.tileSize / 2,
                 this.tileSize - 2,
                 this.tileSize - 2,
-                0x87CEEB, // Light blue color
-                0.5 // 50% opacity
+                color,
+                alpha,
             );
-            rect.setDepth(10); // Render above map tiles but below units
-            this.movementHighlights.push(rect);
-        });
+            rect.setDepth(10);
+            this.highlights.push(rect);
+        };
+
+        state.reachableTiles.forEach((tile) => drawTile(tile, 0x86c5da, 0.5));
+        state.attackPreviewTiles.forEach((tile) => drawTile(tile, 0xc24135, 0.35));
+        state.attackableTiles.forEach((tile) => drawTile(tile, 0xff3c2e, 0.65));
     }
 
     destroy() {
-        if (this.unsubscribe) {
-            this.unsubscribe();
-        }
-        // Scene.destroy() is not a standard method to override like this for cleanup
-        // usually we listen to the shutdown event, but for now just cleaning up the sub is enough
+        this.unsubscribe?.();
     }
 }

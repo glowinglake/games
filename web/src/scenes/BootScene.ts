@@ -10,7 +10,6 @@ export class BootScene extends Scene {
     }
 
     create() {
-        console.log('Phaser BootScene created');
-        this.add.text(10, 10, 'Phaser Initialized', { color: '#00ff00', fontSize: '32px' });
+        this.scene.start('MapScene');
     }
 }

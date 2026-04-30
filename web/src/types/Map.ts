@@ -1,7 +1,7 @@
 export interface Tile {
-    terrain_type: string;
-    movement_cost: number;
-    defense_bonus: number;
+    terrainType: string;
+    movementCost: number;
+    defenseBonus: number;
 }
 
 export interface MapData {
@@ -9,5 +9,4 @@ export interface MapData {
     width: number;
     height: number;
     tiles: Tile[][];
-    initial_units: any[]; // Using any[] for now, mirroring Python's List[Dict[str, Any]]
 }

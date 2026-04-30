@@ -1,32 +1,46 @@
-import type { MapData } from './Map';
-import type { General, Unit } from './Unit';
 import type { GameEvent } from './Event';
+import type { MapData } from './Map';
+import type { Unit } from './Unit';
 
-export interface Campaign {
-    id: string;
-    name: string;
-    map_id: string;
-    dialogue_intro: string;
-    dialogue_outro: string;
-    units: any[];
-    win_condition: { type: string; target: string };
-    loss_condition: { type: string; target: string };
+export type GameMode = 'menu' | 'play' | 'save' | 'grid';
+export type TurnPhase = 'player' | 'enemy';
+export type UnitCommand = 'attack' | 'cast' | 'stay' | 'cancel';
+
+export interface GridConfig {
+    map: MapData;
+    maxTurns: number;
+    playerUnits: Unit[];
+    enemyUnits: Unit[];
 }
 
 export interface Chapter {
     id: string;
-    name: string;
+    title: string;
     description: string;
-    campaigns: string[]; // List of campaign IDs
+    grid: GridConfig;
+    events: GameEvent[];
+    defaultNextChapterId?: string;
 }
 
-export interface GameState {
-    current_map: MapData;
-    player_units: General[];
-    enemy_units: Unit[];
-    turn: number;
-    alignment: number;
-    events: GameEvent[];
-    current_chapter_id: string;
-    current_campaign_id: string;
+export interface ContextMenuState {
+    visible: boolean;
+    tile: [number, number] | null;
+    canAttack: boolean;
+}
+
+export interface SaveSlot {
+    name: string;
+    savedAt: string;
+}
+
+export interface SerializableGameState {
+    currentChapterId: string;
+    visitedChapters: string[];
+    unlockedChapters: string[];
+    coins: number;
+    playerUnits: Unit[];
+    enemyUnits: Unit[];
+    turnPhase: TurnPhase;
+    gridCurrentTurn: number;
+    message: string;
 }

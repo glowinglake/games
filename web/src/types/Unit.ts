@@ -1,21 +1,32 @@
+export type UnitOwner = 'player' | 'enemy';
+
+export type UnitActionState =
+    | 'not_yet'
+    | 'selected'
+    | 'moved_pending'
+    | 'attack_pending'
+    | 'done';
+
 export interface UnitStats {
-    [key: string]: number;
+    hp: number;
+    mp: number;
+    attack: number;
+    defense: number;
+    move: number;
+    spirit?: number;
 }
 
 export interface Unit {
     id: string;
     name: string;
-    class_type: string;
+    classType: string;
     stats: UnitStats;
     level: number;
     exp: number;
     equipment: string[];
-    position: [number, number]; // Tuple [x, y]
-    owner: 'player' | 'enemy';
-    has_acted?: boolean;
-}
-
-export interface General extends Unit {
-    loyalty: number;
-    skills: string[];
+    position: [number, number];
+    owner: UnitOwner;
+    actionState: UnitActionState;
+    loyalty?: number;
+    skills?: string[];
 }

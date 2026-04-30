@@ -1,13 +1,17 @@
-export interface EventTrigger {
-    [key: string]: any;
-}
+export type EventTriggerPoint = 'onStart' | 'onVictory';
 
-export interface EventAction {
-    [key: string]: any;
-}
+export type EventAction =
+    | { type: 'addCoins'; amount: number }
+    | { type: 'unlockChapter'; chapterId: string }
+    | { type: 'jumpToChapter'; chapterId: string }
+    | { type: 'skipNextChapter' };
 
 export interface GameEvent {
     id: string;
-    trigger: EventTrigger;
+    triggerPoint: EventTriggerPoint;
+    dialogue?: Array<{
+        speaker: string;
+        text: string;
+    }>;
     actions: EventAction[];
 }
