@@ -40,6 +40,7 @@ export interface AttackAnimation {
     defenderId: string;
     from: [number, number];
     to: [number, number];
+    delayMs?: number;
 }
 
 export type BattleResult = 'victory' | 'defeat';

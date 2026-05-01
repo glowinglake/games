@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, test } from 'vitest';
 import { GameUI } from '../src/components/GameUI';
@@ -60,6 +60,20 @@ test('selecting a unit highlights reachable tiles', async () => {
   assert.match(screen.getByRole('button', { name: 'Tile 5, 3' }).className, /tile-reachable/);
 });
 
+test('selecting an enemy during player turn highlights its reachable tiles', async () => {
+  resetToGrid();
+  const user = userEvent.setup();
+  render(<GameUI />);
+
+  await user.click(screen.getByRole('button', { name: 'Tile 6, 6' }));
+
+  assert.equal(screen.getByRole('heading', { name: 'Selected Unit' }).textContent, 'Selected Unit');
+  assert.match(screen.getByRole('button', { name: 'Tile 6, 3' }).className, /tile-reachable/);
+
+  fireEvent.contextMenu(screen.getByRole('button', { name: 'Tile 6, 6' }));
+  assert.equal(screen.queryByRole('heading', { name: 'Selected Unit' }), null);
+});
+
 test('moving opens the action menu and cancel restores the unit immediately', async () => {
   resetToGrid();
   const user = userEvent.setup();
@@ -87,9 +101,11 @@ test('right-click cancel restores a pending move', async () => {
   await user.click(screen.getByRole('button', { name: 'Tile 5, 3' }));
   fireEvent.contextMenu(screen.getByRole('button', { name: 'Tile 5, 3' }));
 
-  const xiahou = screen.getByTestId('unit-hero2');
-  assert.equal(xiahou.style.left, '155px');
-  assert.equal(xiahou.style.top, '105px');
+  await waitFor(() => {
+    const xiahou = screen.getByTestId('unit-hero2');
+    assert.equal(xiahou.style.left, '155px');
+    assert.equal(xiahou.style.top, '105px');
+  });
 });
 
 test('victory dialog blocks grid actions until confirmation advances the chapter', async () => {

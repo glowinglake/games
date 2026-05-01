@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { startGrid, winDemoChapter } from './support/battleDriver';
 
+test.setTimeout(90_000);
+
 test('boots, initializes Phaser canvas, and completes victory without console errors', async ({ page }) => {
   const runtimeErrors: string[] = [];
   page.on('console', (message) => {

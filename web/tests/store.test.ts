@@ -93,6 +93,25 @@ test('selecting a player unit computes reachable tiles and marks only that unit 
     assert.equal(hasTile(state.reachableTiles, 2, 2), false);
 });
 
+test('selecting an enemy during player turn inspects its reachable tiles', () => {
+    resetToGrid();
+
+    getState().selectUnit('enemy1');
+    const state = getState();
+
+    assert.equal(state.selectedUnitId, 'enemy1');
+    assert.equal(enemy('enemy1').actionState, 'selected');
+    assert.equal(hasTile(state.reachableTiles, 6, 3), true);
+    assert.equal(hasTile(state.reachableTiles, 2, 2), false);
+    assert.equal(state.contextMenu.visible, false);
+    assert.match(state.message, /Inspecting enemy Rebel/);
+
+    getState().cancelAction();
+    assert.equal(getState().selectedUnitId, null);
+    assert.equal(enemy('enemy1').actionState, 'not_yet');
+    assert.deepEqual(getState().reachableTiles, []);
+});
+
 test('moving a selected unit updates its position immediately and opens the action menu', () => {
     resetToGrid();
 
@@ -232,6 +251,7 @@ test('enemy action moves toward a player and attacks when adjacent after movemen
     assert.equal(player('hero1').stats.hp, 15);
     assert.deepEqual(getState().movementAnimation?.path, [[0, 3], [0, 2], [0, 1]]);
     assert.deepEqual(getState().attackAnimation?.to, [0, 0]);
+    assert.equal(getState().attackAnimation?.delayMs, 285);
 });
 
 test('enemy action defeats all player units when possible', () => {
@@ -403,8 +423,10 @@ test('invalid selection and movement intents clear or preserve state safely', ()
     resetToGrid();
 
     getState().selectUnit('enemy1');
-    assert.equal(getState().selectedUnitId, null);
-    assert.match(getState().message, /No valid unit selected/);
+    assert.equal(getState().selectedUnitId, 'enemy1');
+    assert.match(getState().message, /Inspecting enemy/);
+
+    getState().cancelAction();
 
     getState().selectUnit('hero2');
     getState().moveSelectedUnit(7, 7);

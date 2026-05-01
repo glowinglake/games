@@ -108,8 +108,8 @@ export class BattleDriver {
 
   async expectUnitPosition(unitId: string, x: number, y: number) {
     const { left, top } = this.positionCss(x, y);
-    await expect(this.unit(unitId)).toHaveCSS('left', left);
-    await expect(this.unit(unitId)).toHaveCSS('top', top);
+    await expect(this.unit(unitId)).toHaveCSS('left', left, { timeout: 15_000 });
+    await expect(this.unit(unitId)).toHaveCSS('top', top, { timeout: 15_000 });
   }
 
   async expectTileClass(x: number, y: number, className: string) {

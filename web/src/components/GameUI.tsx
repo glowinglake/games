@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { useGameStore } from '../store/useGameStore';
 import type { AttackAnimation, MovementAnimation } from '../types/Game';
 import type { Unit } from '../types/Unit';
@@ -8,6 +8,9 @@ const formatSavedAt = (isoDate: string): string => new Date(isoDate).toLocaleStr
 const TILE_SIZE = 50;
 const UNIT_INSET = 5;
 const STEP_MS = 95;
+const DEATH_FLASH_MS = 820;
+
+type RenderedUnit = Unit & { isDying?: boolean };
 
 const UnitPanel = ({ title, unit }: { title: string; unit: Unit }) => (
     <section className="panel unit-panel">
@@ -40,11 +43,13 @@ const UnitPiece = ({
     selectedUnitId,
     movementAnimation,
     attackAnimation,
+    isDying = false,
 }: {
-    unit: Unit;
+    unit: RenderedUnit;
     selectedUnitId: string | null;
     movementAnimation: MovementAnimation | null;
     attackAnimation: AttackAnimation | null;
+    isDying?: boolean;
 }) => {
     const [animatedTile, setAnimatedTile] = useState<{ movementId: number; tile: [number, number] }>({
         movementId: 0,
@@ -70,6 +75,9 @@ const UnitPiece = ({
     const visualUnit: Unit = { ...unit, position: visualTile };
     const isAttacker = attackAnimation?.attackerId === unit.id;
     const isDefender = attackAnimation?.defenderId === unit.id;
+    const attackDelayStyle = (isAttacker || isDefender) && attackAnimation?.delayMs
+        ? ({ '--attack-delay-ms': `${attackAnimation.delayMs}ms` } as CSSProperties)
+        : {};
 
     return (
         <div
@@ -78,9 +86,10 @@ const UnitPiece = ({
                 activeMovement ? 'unit-moving' : '',
                 isAttacker ? 'unit-attacking' : '',
                 isDefender ? 'unit-hit' : '',
+                isDying ? 'unit-dying' : '',
             ].filter(Boolean).join(' ')}
             data-testid={`unit-${unit.id}`}
-            style={unitPieceStyle(visualUnit, TILE_SIZE, UNIT_INSET)}
+            style={{ ...unitPieceStyle(visualUnit, TILE_SIZE, UNIT_INSET), ...attackDelayStyle }}
         >
             <UnitBars unit={unit} />
             <span>{unit.name.substring(0, 2)}</span>
@@ -129,6 +138,7 @@ export const GameUI = () => {
     const clearHover = useGameStore((state) => state.clearHover);
 
     const [saveName, setSaveName] = useState('autosave');
+    const [renderedUnits, setRenderedUnits] = useState<RenderedUnit[]>([]);
 
     useEffect(() => {
         refreshSaveSlots();
@@ -149,6 +159,42 @@ export const GameUI = () => {
         const y = Math.floor(index / currentMap.width);
         return [x, y] as [number, number];
     });
+
+    useEffect(() => {
+        const timer = window.setTimeout(() => {
+            if (mode !== 'grid') {
+                setRenderedUnits(allUnits);
+                return;
+            }
+
+            setRenderedUnits((previousUnits) => {
+                const currentIds = new Set(allUnits.map((unit) => unit.id));
+                const currentUnits = allUnits.map((unit) => ({ ...unit, isDying: false }));
+                const newlyDefeatedUnits = previousUnits
+                    .filter((unit) => !currentIds.has(unit.id) && !unit.isDying)
+                    .map((unit) => ({
+                        ...unit,
+                        stats: { ...unit.stats, hp: 0 },
+                        actionState: 'done' as const,
+                        isDying: true,
+                    }));
+
+                return [...currentUnits, ...newlyDefeatedUnits];
+            });
+        }, 0);
+
+        return () => window.clearTimeout(timer);
+    }, [allUnits, mode]);
+
+    useEffect(() => {
+        if (!renderedUnits.some((unit) => unit.isDying)) return undefined;
+
+        const timer = window.setTimeout(() => {
+            setRenderedUnits((units) => units.filter((unit) => !unit.isDying));
+        }, DEATH_FLASH_MS);
+
+        return () => window.clearTimeout(timer);
+    }, [renderedUnits]);
 
     const handleTileClick = (x: number, y: number) => {
         const clickedUnit = allUnits.find((unit) => unit.position[0] === x && unit.position[1] === y);
@@ -296,13 +342,14 @@ export const GameUI = () => {
                             height: `${currentMap.height * 50}px`,
                         }}
                     >
-                        {allUnits.map((unit) => (
+                        {renderedUnits.map((unit) => (
                             <UnitPiece
                                 key={unit.id}
                                 unit={unit}
                                 selectedUnitId={selectedUnitId}
                                 movementAnimation={movementAnimation}
                                 attackAnimation={attackAnimation}
+                                isDying={unit.isDying}
                             />
                         ))}
                         {attackAnimation && (
@@ -312,6 +359,7 @@ export const GameUI = () => {
                                 style={{
                                     left: `${attackAnimation.to[0] * TILE_SIZE + TILE_SIZE / 2}px`,
                                     top: `${attackAnimation.to[1] * TILE_SIZE + TILE_SIZE / 2}px`,
+                                    animationDelay: `${attackAnimation.delayMs ?? 0}ms`,
                                 }}
                             />
                         )}

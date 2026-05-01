@@ -49,14 +49,19 @@ test.describe('long movement and action regressions', () => {
     await battle.expectMinimumInputs();
   });
 
-  // Verifies enemy units cannot be selected during the player phase and that a valid player selection still works afterward.
-  test('long flow: enemy selection is rejected and player selection recovers', async ({ page }) => {
+  // Verifies enemy units can be inspected during player phase and right-click clears the inspection selection.
+  test('long flow: enemy selection inspects reachable tiles and right-click clears it', async ({ page }) => {
     const battle = new BattleDriver(page);
     await battle.startLongGrid();
 
     await battle.clickTile(6, 6);
-    await battle.expectHudMessage('No valid unit selected.');
+    await battle.expectHudMessage('Inspecting enemy Rebel.');
+    await expect(page.getByRole('heading', { name: 'Selected Unit' })).toBeVisible();
+    await expect(page.locator('.unit-panel').filter({ hasText: 'Selected Unit' })).toContainText('Rebel');
+    await battle.expectTileClass(6, 3, 'tile-reachable');
+    await battle.rightClickTile(6, 6);
     await expect(page.getByRole('heading', { name: 'Selected Unit' })).toBeHidden();
+
     await battle.clickTile(2, 2);
     await battle.expectHudMessage('Selected unit Cao Cao.');
     await expect(page.getByRole('heading', { name: 'Selected Unit' })).toBeVisible();

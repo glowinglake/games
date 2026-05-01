@@ -37,7 +37,8 @@ test.describe('long combat and outcome regressions', () => {
     await battle.lureEnemyToCao();
     await battle.caoAttacksRebelAfterLure();
     await battle.xiahouFinishesRebelAfterCaoAttack();
-    await expect(battle.unit('enemy1')).toHaveCount(0);
+    await expect(battle.unit('enemy1')).toHaveClass(/unit-dying/);
+    await expect(battle.unit('enemy1')).toHaveCount(0, { timeout: 2_000 });
     await expect(page.getByRole('dialog', { name: 'Victory' })).toContainText('Victory in Prologue!');
     await battle.expectMinimumInputs();
   });

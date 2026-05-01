@@ -20,6 +20,7 @@ import type { MapData } from '../types/Map';
 import type { Unit } from '../types/Unit';
 
 const DEFAULT_CHAPTER_ID = 'demo-1';
+const ENEMY_ATTACK_DELAY_PER_PATH_TILE_MS = 95;
 
 interface GameStore {
     mode: GameMode;
@@ -230,6 +231,7 @@ const resolveEnemyPhase = (state: GameStore): Partial<GameStore> => {
         if (!actingEnemy) continue;
 
         let target = adjacentTarget(actingEnemy, playerUnits, state.currentMap);
+        let attackDelayMs = 0;
         if (!target) {
             const move = chooseEnemyMove(actingEnemy, playerUnits, enemyUnits, state.currentMap);
             if (!isSameTile(move.destination, actingEnemy.position)) {
@@ -245,6 +247,7 @@ const resolveEnemyPhase = (state: GameStore): Partial<GameStore> => {
                     unitId: actingEnemy.id,
                     path: move.path,
                 };
+                attackDelayMs = move.path.length * ENEMY_ATTACK_DELAY_PER_PATH_TILE_MS;
                 messages.push(`${actingEnemy.name} advanced.`);
             }
         }
@@ -263,6 +266,7 @@ const resolveEnemyPhase = (state: GameStore): Partial<GameStore> => {
                 defenderId: target.id,
                 from: actingEnemy.position,
                 to: target.position,
+                delayMs: attackDelayMs,
             };
             messages.push(
                 damagedTarget
@@ -318,7 +322,6 @@ const restorePendingSelection = (
 
     const restoredUnit: Unit = {
         ...cloneUnit(state.selectedUnitSnapshot),
-        actionState: 'not_yet',
     };
     const restoreUnit = (unit: Unit) => (unit.id === restoredUnit.id ? restoredUnit : unit);
 
@@ -639,6 +642,10 @@ export const useGameStore = create<GameStore>((set, get) => ({
 
         const unit = allUnits(state).find((candidate) => candidate.id === id);
         if (unit && unit.id === state.selectedUnitId && unit.actionState === 'selected') {
+            if (unit.owner !== state.turnPhase) {
+                set({ message: `Inspecting enemy ${unit.name}.` });
+                return;
+            }
             const attackableTiles = Battle.attackableTiles(unit, allUnits(state), state.currentMap);
             set({
                 [activeUnitsKey(state.turnPhase)]: setSelectedUnit(state[activeUnitsKey(state.turnPhase)], unit.id, (selected) => ({
@@ -660,6 +667,28 @@ export const useGameStore = create<GameStore>((set, get) => ({
                     canAttack: attackableTiles.length > 0,
                 },
                 message: `Showing actions for ${unit.name}.`,
+            } satisfies Partial<GameStore>);
+            return;
+        }
+
+        if (state.turnPhase === 'player' && unit?.owner === 'enemy') {
+            const clearedUnits = clearTransientSelection(state);
+            const reachableTiles = Battle.calculateReachableTiles(unit, state.currentMap, allUnits(state));
+            set({
+                playerUnits: clearedUnits.playerUnits,
+                enemyUnits: setSelectedUnit(clearedUnits.enemyUnits, unit.id, (selected) => ({
+                    ...selected,
+                    actionState: 'selected',
+                })),
+                selectedUnitId: unit.id,
+                selectedUnitSnapshot: cloneUnit(unit),
+                reachableTiles,
+                attackableTiles: [],
+                attackPreviewTiles: [],
+                contextMenu: emptyContextMenu(),
+                movementAnimation: null,
+                attackAnimation: null,
+                message: `Inspecting enemy ${unit.name}.`,
             } satisfies Partial<GameStore>);
             return;
         }

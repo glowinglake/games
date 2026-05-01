@@ -5,6 +5,7 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: true,
   retries: 0,
+  workers: 4,
   reporter: [['list']],
   snapshotPathTemplate: '{testDir}/__screenshots__/{arg}{ext}',
   use: {
