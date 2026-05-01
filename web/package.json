@@ -10,7 +10,7 @@
     "test": "npm run test:unit && npm run test:component && npm run test:e2e",
     "test:unit": "vitest run --config vitest.unit.config.ts",
     "test:component": "vitest run --config vitest.component.config.ts",
-    "test:e2e": "playwright test",
+    "test:e2e": "playwright test --workers=8",
     "test:coverage": "vitest run --config vitest.unit.config.ts --coverage",
     "preview": "vite preview"
   },
