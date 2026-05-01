@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { beforeEach, test } from 'node:test';
+import { beforeEach, test } from 'vitest';
 import { listSaveSlots, loadSaveSlot, saveToSlot } from '../src/logic/saves';
 import { baseSaveState, installMockWindow } from './helpers';
 

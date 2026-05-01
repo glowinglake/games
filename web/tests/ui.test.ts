@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { beforeEach, test } from 'node:test';
+import { beforeEach, test } from 'vitest';
 import { maxHpFor, maxMpFor, statPercent, tileClassName, unitClassName, unitPieceStyle } from '../src/components/gameBoardPresentation';
 import { useGameStore } from '../src/store/useGameStore';
 import { installMockWindow, makeUnit } from './helpers';
@@ -70,4 +70,21 @@ test('grid UI marks the selected unit tile distinctly', () => {
     });
 
     assert.match(className, /tile-selected-unit/);
+});
+
+test('presentation helpers cover neutral, enemy, attack, and stat clamp branches', () => {
+    const enemyUnit = makeUnit({ id: 'enemy', owner: 'enemy', actionState: 'not_yet' });
+
+    assert.equal(unitClassName(enemyUnit, null), 'unit-piece unit-enemy');
+    assert.equal(tileClassName(1, 1, {
+        reachableTiles: [],
+        attackPreviewTiles: [[1, 1]],
+        attackableTiles: [[1, 1]],
+    }), 'tile-button tile-attack-preview tile-attackable');
+
+    assert.equal(maxHpFor(makeUnit({ stats: { hp: 25, maxHp: 20, mp: 1, maxMp: 1, attack: 1, defense: 1, move: 1 } })), 25);
+    assert.equal(maxHpFor(makeUnit({ stats: { hp: 9, mp: 1, attack: 1, defense: 1, move: 1 } })), 9);
+    assert.equal(maxMpFor(makeUnit({ stats: { hp: 9, maxHp: 9, mp: 4, attack: 1, defense: 1, move: 1 } })), 4);
+    assert.equal(statPercent(-3, 10), 0);
+    assert.equal(statPercent(15, 10), 100);
 });

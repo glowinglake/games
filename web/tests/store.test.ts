@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { beforeEach, test } from 'node:test';
+import { beforeEach, test } from 'vitest';
 import { useGameStore } from '../src/store/useGameStore';
 import { hasTile, installMockWindow, makeUnit } from './helpers';
 
@@ -126,6 +126,18 @@ test('cancel restores the pre-move snapshot and clears pending state', () => {
     assert.equal(getState().movementAnimation, null);
 });
 
+test('cancel action command uses the same pending move restore path', () => {
+    resetToGrid();
+
+    getState().selectUnit('hero2');
+    getState().moveSelectedUnit(5, 3);
+    getState().chooseAction('cancel');
+
+    assert.deepEqual(player('hero2').position, [3, 2]);
+    assert.equal(getState().selectedUnitId, null);
+    assert.equal(getState().contextMenu.visible, false);
+});
+
 test('exitGrid also restores an unconfirmed pending move', () => {
     resetToGrid();
 
@@ -174,6 +186,21 @@ test('endTurn resolves enemy phase and increments the grid turn', () => {
     assert.equal(getState().turnPhase, 'player');
     assert.equal(getState().gridCurrentTurn, 2);
     assert.match(getState().message, /Enemy phase/);
+});
+
+test('legacy enemy turn branch returns control to the player', () => {
+    resetToGrid();
+    useGameStore.setState({
+        turnPhase: 'enemy',
+        gridCurrentTurn: 4,
+        playerUnits: getState().playerUnits.map((unit) => ({ ...unit, actionState: 'done' })),
+    });
+
+    getState().endTurn();
+
+    assert.equal(getState().turnPhase, 'player');
+    assert.equal(getState().gridCurrentTurn, 5);
+    assert.equal(getState().playerUnits.every((unit) => unit.actionState === 'not_yet'), true);
 });
 
 test('enemy action moves toward a player and attacks when adjacent after movement', () => {
@@ -360,4 +387,107 @@ test('saveGame and loadSave round-trip named browser slots', () => {
     assert.equal(getState().mode, 'play');
     assert.equal(getState().coins, 123);
     assert.equal(getState().message, 'Before save.');
+});
+
+test('store save and load actions report blank or missing slots', () => {
+    getState().startNewGame();
+
+    getState().saveGame('   ');
+    assert.match(getState().message, /Enter a save name/);
+
+    getState().loadSave('missing-slot');
+    assert.match(getState().message, /Could not load save/);
+});
+
+test('invalid selection and movement intents clear or preserve state safely', () => {
+    resetToGrid();
+
+    getState().selectUnit('enemy1');
+    assert.equal(getState().selectedUnitId, null);
+    assert.match(getState().message, /No valid unit selected/);
+
+    getState().selectUnit('hero2');
+    getState().moveSelectedUnit(7, 7);
+    assert.equal(getState().selectedUnitId, 'hero2');
+    assert.deepEqual(player('hero2').position, [3, 2]);
+    assert.match(getState().message, /Invalid move/);
+
+    useGameStore.setState({ turnPhase: 'enemy', selectedUnitId: null, reachableTiles: [] });
+    getState().selectUnit('hero1');
+    assert.match(getState().message, /Player Turn/);
+});
+
+test('unit actions report disabled attack, cast placeholder, and invalid targets', () => {
+    resetToGrid();
+    openActionMenuForHero();
+
+    getState().chooseAction('cast');
+    assert.match(getState().message, /not implemented/);
+
+    getState().chooseAction('attack');
+    assert.match(getState().message, /disabled/);
+
+    configureAdjacentBattle(15);
+    openActionMenuForHero();
+    getState().chooseAction('attack');
+    getState().confirmAttackAt(0, 0);
+    assert.match(getState().message, /Invalid attack target/);
+});
+
+test('attack confirmation requires choosing Attack first', () => {
+    configureAdjacentBattle(15);
+    openActionMenuForHero();
+
+    getState().confirmAttackAt(4, 2);
+
+    assert.match(getState().message, /Choose Attack/);
+    assert.equal(enemy('enemy1').stats.hp, 15);
+});
+
+test('battle outcome blocks grid intents until confirmation', () => {
+    resetToGrid();
+    useGameStore.setState({
+        battleOutcome: {
+            result: 'victory',
+            chapterId: 'demo-1',
+            title: 'Victory',
+            message: 'Victory in Prologue!',
+            nextChapterId: 'demo-2',
+            nextChapterTitle: 'Chapter 2',
+        },
+        message: 'Victory in Prologue!',
+    });
+
+    getState().selectUnit('hero2');
+    getState().handleHoverTile(3, 2);
+    getState().endTurn();
+    getState().exitGrid();
+
+    assert.equal(getState().mode, 'grid');
+    assert.equal(getState().selectedUnitId, null);
+    assert.equal(getState().hoveredTile, null);
+    assert.equal(getState().gridCurrentTurn, 1);
+});
+
+test('outcome confirmation is a no-op without an active outcome', () => {
+    resetToGrid();
+
+    getState().confirmBattleOutcome();
+
+    assert.equal(getState().mode, 'grid');
+    assert.equal(getState().currentChapterId, 'demo-1');
+});
+
+test('hover clearing is safe when no tile is hovered', () => {
+    resetToGrid();
+
+    getState().clearHover();
+    assert.equal(getState().hoveredTile, null);
+
+    getState().handleHoverTile(1, 1);
+    getState().handleHoverTile(1, 1);
+    assert.deepEqual(getState().hoveredTile, [1, 1]);
+
+    getState().clearHover();
+    assert.equal(getState().hoveredTile, null);
 });

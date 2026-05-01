@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import test from 'node:test';
+import { test } from 'vitest';
 import { Battle, isInsideMap, tileKey } from '../src/logic/Battle';
 import { hasTile, makeMap, makeUnit } from './helpers';
 

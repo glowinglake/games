@@ -1,0 +1,142 @@
+import assert from 'node:assert/strict';
+import { fireEvent, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { beforeEach, test } from 'vitest';
+import { GameUI } from '../src/components/GameUI';
+import { useGameStore } from '../src/store/useGameStore';
+
+const resetToMenu = () => {
+  window.localStorage.clear();
+  useGameStore.getState().startNewGame();
+  useGameStore.setState({
+    mode: 'menu',
+    message: 'Choose a save or start a new game.',
+    saveSlots: [],
+    selectedUnitId: null,
+    selectedUnitSnapshot: null,
+    reachableTiles: [],
+    attackableTiles: [],
+    attackPreviewTiles: [],
+    hoveredTile: null,
+    contextMenu: { visible: false, tile: null, canAttack: false },
+    movementAnimation: null,
+    attackAnimation: null,
+    battleOutcome: null,
+  });
+};
+
+const resetToGrid = () => {
+  window.localStorage.clear();
+  useGameStore.getState().startNewGame();
+  useGameStore.getState().enterGrid();
+};
+
+beforeEach(() => {
+  resetToMenu();
+});
+
+test('main menu starts a new game and enters the tactical grid', async () => {
+  const user = userEvent.setup();
+  render(<GameUI />);
+
+  assert.equal(screen.getByRole('heading', { name: 'War Chess' }).textContent, 'War Chess');
+
+  await user.click(screen.getByRole('button', { name: 'New Game' }));
+  assert.equal(screen.getByRole('heading', { name: 'Prologue' }).textContent, 'Prologue');
+
+  await user.click(screen.getByRole('button', { name: 'Enter Grid' }));
+  assert.equal(screen.getAllByRole('button', { name: /^Tile / }).length, 64);
+  assert.ok(screen.getByLabelText('Xiahou HP 24 of 24'));
+  assert.ok(screen.getByLabelText('Xiahou MP 8 of 8'));
+});
+
+test('selecting a unit highlights reachable tiles', async () => {
+  resetToGrid();
+  const user = userEvent.setup();
+  render(<GameUI />);
+
+  await user.click(screen.getByRole('button', { name: 'Tile 3, 2' }));
+
+  assert.match(screen.getByRole('button', { name: 'Tile 5, 3' }).className, /tile-reachable/);
+});
+
+test('moving opens the action menu and cancel restores the unit immediately', async () => {
+  resetToGrid();
+  const user = userEvent.setup();
+  render(<GameUI />);
+
+  await user.click(screen.getByRole('button', { name: 'Tile 3, 2' }));
+  await user.click(screen.getByRole('button', { name: 'Tile 5, 3' }));
+
+  assert.ok(screen.getByRole('button', { name: 'Stay' }));
+  assert.ok(screen.getByRole('button', { name: 'Cancel' }));
+
+  await user.click(screen.getByRole('button', { name: 'Cancel' }));
+  const xiahou = screen.getByTestId('unit-hero2');
+  assert.equal(xiahou.style.left, '155px');
+  assert.equal(xiahou.style.top, '105px');
+  assert.equal(screen.queryByRole('button', { name: 'Stay' }), null);
+});
+
+test('right-click cancel restores a pending move', async () => {
+  resetToGrid();
+  const user = userEvent.setup();
+  render(<GameUI />);
+
+  await user.click(screen.getByRole('button', { name: 'Tile 3, 2' }));
+  await user.click(screen.getByRole('button', { name: 'Tile 5, 3' }));
+  fireEvent.contextMenu(screen.getByRole('button', { name: 'Tile 5, 3' }));
+
+  const xiahou = screen.getByTestId('unit-hero2');
+  assert.equal(xiahou.style.left, '155px');
+  assert.equal(xiahou.style.top, '105px');
+});
+
+test('victory dialog blocks grid actions until confirmation advances the chapter', async () => {
+  resetToGrid();
+  useGameStore.setState({
+    enemyUnits: [],
+    battleOutcome: {
+      result: 'victory',
+      chapterId: 'demo-1',
+      title: 'Victory',
+      message: 'Victory in Prologue!',
+      nextChapterId: 'demo-2',
+      nextChapterTitle: 'Chapter 2',
+    },
+    message: 'Victory in Prologue!',
+  });
+  const user = userEvent.setup();
+  render(<GameUI />);
+
+  assert.ok(screen.getByRole('dialog', { name: 'Victory' }));
+  await user.click(screen.getByRole('button', { name: 'Tile 2, 2' }));
+  assert.equal(useGameStore.getState().selectedUnitId, null);
+
+  await user.click(screen.getByRole('button', { name: 'Continue to Chapter 2' }));
+  assert.equal(screen.getByRole('heading', { name: 'Chapter 2' }).textContent, 'Chapter 2');
+});
+
+test('defeat dialog waits for confirmation before returning to chapter status', async () => {
+  resetToGrid();
+  useGameStore.setState({
+    playerUnits: [],
+    battleOutcome: {
+      result: 'defeat',
+      chapterId: 'demo-1',
+      title: 'Defeat',
+      message: 'Defeat in Prologue. All player units were defeated.',
+      nextChapterId: 'demo-1',
+      nextChapterTitle: 'Prologue',
+    },
+    message: 'Defeat in Prologue. All player units were defeated.',
+  });
+  const user = userEvent.setup();
+  render(<GameUI />);
+
+  assert.ok(screen.getByRole('dialog', { name: 'Defeat' }));
+  await user.click(screen.getByRole('button', { name: 'Return to Prologue' }));
+
+  assert.equal(screen.getByRole('heading', { name: 'Prologue' }).textContent, 'Prologue');
+  assert.equal(useGameStore.getState().mode, 'play');
+});
