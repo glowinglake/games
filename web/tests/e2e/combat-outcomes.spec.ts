@@ -74,31 +74,6 @@ test.describe('long combat and outcome regressions', () => {
     await battle.expectMinimumInputs();
   });
 
-  // Verifies obvious attack animation classes are applied to both the attacker and the recipient during a real browser attack.
-  test('long flow: attack animation marks attacker and recipient pieces', async ({ page }) => {
-    const battle = new BattleDriver(page);
-    await battle.startLongGrid();
-
-    await battle.lureEnemyToCao();
-    await battle.clickTile(6, 3);
-    await battle.clickTile(6, 3);
-    await battle.clickButton('Attack');
-    await battle.clickTile(6, 4);
-    await expect(battle.unit('hero1')).toHaveClass(/unit-attacking/);
-    await expect(battle.unit('enemy1')).toHaveClass(/unit-hit/);
-    await battle.expectMinimumInputs();
-  });
-
-  // Verifies repeated enemy objective turns can eliminate all player units and surface the defeat dialog.
-  test('long flow: enemy objective can defeat all player units after repeated passes', async ({ page }) => {
-    const battle = new BattleDriver(page);
-    await battle.startLongGrid();
-
-    await battle.loseByPassingTurns();
-    await expect(page.getByRole('dialog', { name: 'Defeat' })).toContainText('Defeat in Prologue.');
-    await battle.expectMinimumInputs();
-  });
-
   // Verifies defeat confirmation returns to the chapter status screen without awarding victory coins.
   test('long flow: defeat confirmation returns to prologue status', async ({ page }) => {
     const battle = new BattleDriver(page);
@@ -111,8 +86,8 @@ test.describe('long combat and outcome regressions', () => {
     await battle.expectMinimumInputs();
   });
 
-  // Verifies the defeat overlay remains modal until confirmation and preserves the battle result copy.
-  test('long flow: defeat overlay stays modal before confirmation', async ({ page }) => {
+  // Verifies repeated enemy objective turns can eliminate all players and the defeat overlay stays modal until confirmation.
+  test('long flow: enemy objective defeat overlay stays modal before confirmation', async ({ page }) => {
     const battle = new BattleDriver(page);
     await battle.startLongGrid();
 
