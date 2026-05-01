@@ -5,9 +5,12 @@ import { listSaveSlots, loadSaveSlot, saveToSlot } from '../logic/saves';
 import { cloneUnit } from '../logic/units';
 import type { EventAction } from '../types/Event';
 import type {
+    AttackAnimation,
+    BattleOutcome,
     Chapter,
     ContextMenuState,
     GameMode,
+    MovementAnimation,
     SaveSlot,
     SerializableGameState,
     TurnPhase,
@@ -38,6 +41,10 @@ interface GameStore {
     attackPreviewTiles: [number, number][];
     hoveredTile: [number, number] | null;
     contextMenu: ContextMenuState;
+    animationId: number;
+    movementAnimation: MovementAnimation | null;
+    attackAnimation: AttackAnimation | null;
+    battleOutcome: BattleOutcome | null;
     message: string;
     saveSlots: SaveSlot[];
 
@@ -53,6 +60,7 @@ interface GameStore {
     confirmAttackAt: (x: number, y: number) => void;
     cancelAction: () => void;
     endTurn: () => void;
+    confirmBattleOutcome: () => void;
     handleHoverTile: (x: number, y: number) => void;
     clearHover: () => void;
 }
@@ -155,6 +163,152 @@ const hasPendingAction = (state: Pick<GameStore, 'selectedUnitId' | 'contextMenu
         unit.actionState === 'attack_pending',
     );
 
+const manhattanDistance = (from: [number, number], to: [number, number]): number =>
+    Math.abs(from[0] - to[0]) + Math.abs(from[1] - to[1]);
+
+const isSameTile = (first: [number, number], second: [number, number]): boolean =>
+    first[0] === second[0] && first[1] === second[1];
+
+const adjacentTarget = (attacker: Unit, targets: Unit[], map: MapData): Unit | undefined => {
+    const adjacentKeys = new Set(
+        Battle.adjacentTiles(attacker)
+            .filter((tile) =>
+                tile[0] >= 0 &&
+                tile[0] < map.width &&
+                tile[1] >= 0 &&
+                tile[1] < map.height,
+            )
+            .map(tileKey),
+    );
+
+    return targets
+        .filter((target) => adjacentKeys.has(tileKey(target.position)))
+        .sort((a, b) => a.stats.hp - b.stats.hp)[0];
+};
+
+const chooseEnemyMove = (
+    enemy: Unit,
+    playerUnits: Unit[],
+    enemyUnits: Unit[],
+    map: MapData,
+): { destination: [number, number]; path: [number, number][] } => {
+    const units = [...playerUnits, ...enemyUnits];
+    const candidates = [enemy.position, ...Battle.calculateReachableTiles(enemy, map, units)];
+    const ranked = candidates
+        .map((destination) => {
+            const path = isSameTile(destination, enemy.position)
+                ? [enemy.position]
+                : Battle.findMovementPath(enemy, destination, map, units);
+            if (!path) return null;
+
+            return {
+                destination,
+                path,
+                distance: Math.min(...playerUnits.map((player) => manhattanDistance(destination, player.position))),
+            };
+        })
+        .filter((candidate): candidate is { destination: [number, number]; path: [number, number][]; distance: number } =>
+            Boolean(candidate),
+        )
+        .sort((a, b) => a.distance - b.distance || a.path.length - b.path.length);
+
+    return ranked[0] ?? { destination: enemy.position, path: [enemy.position] };
+};
+
+const resolveEnemyPhase = (state: GameStore): Partial<GameStore> => {
+    let playerUnits = state.playerUnits.map(cloneUnit);
+    let enemyUnits = resetUnitsForPhase(state.enemyUnits, 'enemy').map(cloneUnit);
+    let animationId = state.animationId;
+    let movementAnimation: MovementAnimation | null = null;
+    let attackAnimation: AttackAnimation | null = null;
+    const messages: string[] = [];
+
+    for (const enemy of enemyUnits) {
+        if (playerUnits.length === 0) break;
+
+        let actingEnemy = enemyUnits.find((unit) => unit.id === enemy.id);
+        if (!actingEnemy) continue;
+
+        let target = adjacentTarget(actingEnemy, playerUnits, state.currentMap);
+        if (!target) {
+            const move = chooseEnemyMove(actingEnemy, playerUnits, enemyUnits, state.currentMap);
+            if (!isSameTile(move.destination, actingEnemy.position)) {
+                actingEnemy = {
+                    ...actingEnemy,
+                    position: move.destination,
+                    actionState: 'moved_pending',
+                };
+                enemyUnits = enemyUnits.map((unit) => (unit.id === actingEnemy?.id ? actingEnemy as Unit : unit));
+                animationId += 1;
+                movementAnimation = {
+                    id: animationId,
+                    unitId: actingEnemy.id,
+                    path: move.path,
+                };
+                messages.push(`${actingEnemy.name} advanced.`);
+            }
+        }
+
+        if (!actingEnemy) continue;
+        target = adjacentTarget(actingEnemy, playerUnits, state.currentMap);
+        if (target) {
+            const damagedTarget = Battle.applySimpleDamage(target, actingEnemy);
+            playerUnits = damagedTarget
+                ? playerUnits.map((unit) => (unit.id === target.id ? damagedTarget : unit))
+                : playerUnits.filter((unit) => unit.id !== target.id);
+            animationId += 1;
+            attackAnimation = {
+                id: animationId,
+                attackerId: actingEnemy.id,
+                defenderId: target.id,
+                from: actingEnemy.position,
+                to: target.position,
+            };
+            messages.push(
+                damagedTarget
+                    ? `${actingEnemy.name} attacked ${target.name}.`
+                    : `${actingEnemy.name} defeated ${target.name}.`,
+            );
+        }
+
+        enemyUnits = enemyUnits.map((unit) =>
+            unit.id === actingEnemy?.id
+                ? { ...unit, actionState: 'done' }
+                : unit,
+        );
+    }
+
+    const playersDefeated = playerUnits.length === 0;
+    const nextTurn = state.gridCurrentTurn + 1;
+    const outcome = playersDefeated
+        ? createDefeatOutcome({ ...state, playerUnits, enemyUnits } as GameStore)
+        : null;
+
+    return {
+        mode: 'grid',
+        playerUnits: resetUnitsForPhase(playerUnits, 'player'),
+        enemyUnits,
+        turnPhase: 'player',
+        gridCurrentTurn: nextTurn,
+        selectedUnitId: null,
+        selectedUnitSnapshot: null,
+        reachableTiles: [],
+        attackableTiles: [],
+        attackPreviewTiles: [],
+        hoveredTile: null,
+        contextMenu: emptyContextMenu(),
+        animationId,
+        movementAnimation,
+        attackAnimation,
+        battleOutcome: outcome,
+        message: outcome
+            ? outcome.message
+            : messages.length > 0
+                ? `Enemy phase: ${messages.join(' ')} New Player Turn (Turn ${nextTurn}).`
+                : `Enemy phase ended. New Player Turn (Turn ${nextTurn}).`,
+    };
+};
+
 const restorePendingSelection = (
     state: Pick<GameStore, 'selectedUnitSnapshot' | 'playerUnits' | 'enemyUnits'>,
 ): Pick<GameStore, 'playerUnits' | 'enemyUnits'> => {
@@ -174,17 +328,10 @@ const restorePendingSelection = (
     };
 };
 
-const completeVictoryIfNeeded = (state: GameStore): Partial<GameStore> | null => {
-    if (state.enemyUnits.some((unit) => unit.stats.hp > 0)) {
-        return null;
-    }
-
+const previewVictoryProgression = (state: Pick<GameStore, 'coins' | 'unlockedChapters' | 'currentChapterId'>) => {
     const chapter = getChapterById(state.currentChapterId);
     if (!chapter) {
-        return {
-            mode: 'play',
-            message: 'Victory, but the current chapter could not be found.',
-        };
+        return null;
     }
 
     const victoryEvents = chapter.events.filter((event) => event.triggerPoint === 'onVictory');
@@ -201,7 +348,86 @@ const completeVictoryIfNeeded = (state: GameStore): Partial<GameStore> | null =>
     const nextChapterId = chapterChanged
         ? eventResult.currentChapterId
         : chapter.defaultNextChapterId ?? state.currentChapterId;
-    const nextChapter = getChapterById(nextChapterId) ?? chapter;
+
+    return {
+        chapter,
+        eventResult,
+        nextChapter: getChapterById(nextChapterId) ?? chapter,
+    };
+};
+
+const createVictoryOutcome = (state: GameStore): BattleOutcome => {
+    const progression = previewVictoryProgression(state);
+    if (!progression) {
+        return {
+            result: 'victory',
+            chapterId: state.currentChapterId,
+            title: 'Victory',
+            message: 'Victory, but the current chapter could not be found.',
+            nextChapterId: state.currentChapterId,
+            nextChapterTitle: state.currentChapterId,
+        };
+    }
+
+    return {
+        result: 'victory',
+        chapterId: progression.chapter.id,
+        title: 'Victory',
+        message: `Victory in ${progression.chapter.title}!`,
+        nextChapterId: progression.nextChapter.id,
+        nextChapterTitle: progression.nextChapter.title,
+    };
+};
+
+const createDefeatOutcome = (state: GameStore): BattleOutcome => {
+    const chapter = getChapterById(state.currentChapterId);
+    const chapterTitle = chapter?.title ?? state.currentChapterId;
+
+    return {
+        result: 'defeat',
+        chapterId: state.currentChapterId,
+        title: 'Defeat',
+        message: `Defeat in ${chapterTitle}. All player units were defeated.`,
+        nextChapterId: state.currentChapterId,
+        nextChapterTitle: chapterTitle,
+    };
+};
+
+const createBattleOutcomeIfNeeded = (state: GameStore): BattleOutcome | null => {
+    if (state.enemyUnits.every((unit) => unit.stats.hp <= 0) || state.enemyUnits.length === 0) {
+        return createVictoryOutcome(state);
+    }
+
+    if (state.playerUnits.every((unit) => unit.stats.hp <= 0) || state.playerUnits.length === 0) {
+        return createDefeatOutcome(state);
+    }
+
+    return null;
+};
+
+const battleOutcomeUpdate = (outcome: BattleOutcome): Partial<GameStore> => ({
+    battleOutcome: outcome,
+    selectedUnitId: null,
+    selectedUnitSnapshot: null,
+    reachableTiles: [],
+    attackableTiles: [],
+    attackPreviewTiles: [],
+    hoveredTile: null,
+    contextMenu: emptyContextMenu(),
+    message: outcome.message,
+});
+
+const completeVictory = (state: GameStore): Partial<GameStore> => {
+    const progression = previewVictoryProgression(state);
+    if (!progression) {
+        return {
+            mode: 'play',
+            battleOutcome: null,
+            message: 'Victory, but the current chapter could not be found.',
+        };
+    }
+
+    const { chapter, eventResult, nextChapter } = progression;
 
     return {
         ...hydrateChapterState(nextChapter.id),
@@ -222,7 +448,33 @@ const completeVictoryIfNeeded = (state: GameStore): Partial<GameStore> | null =>
         attackPreviewTiles: [],
         hoveredTile: null,
         contextMenu: emptyContextMenu(),
-        message: `Victory in ${chapter.title}!`,
+        movementAnimation: null,
+        attackAnimation: null,
+        battleOutcome: null,
+        message: `Victory in ${chapter.title}! Continuing to ${nextChapter.title}.`,
+    };
+};
+
+const completeDefeat = (state: GameStore): Partial<GameStore> => {
+    const chapterId = state.battleOutcome?.chapterId ?? state.currentChapterId;
+    const chapter = getChapterById(chapterId) ?? initialChapter;
+
+    return {
+        ...hydrateChapterState(chapter.id),
+        mode: 'play',
+        turnPhase: 'player',
+        gridCurrentTurn: 1,
+        selectedUnitId: null,
+        selectedUnitSnapshot: null,
+        reachableTiles: [],
+        attackableTiles: [],
+        attackPreviewTiles: [],
+        hoveredTile: null,
+        contextMenu: emptyContextMenu(),
+        movementAnimation: null,
+        attackAnimation: null,
+        battleOutcome: null,
+        message: `Defeat in ${chapter.title}. Regroup before trying again.`,
     };
 };
 
@@ -242,6 +494,10 @@ export const useGameStore = create<GameStore>((set, get) => ({
     attackPreviewTiles: [],
     hoveredTile: null,
     contextMenu: emptyContextMenu(),
+    animationId: 0,
+    movementAnimation: null,
+    attackAnimation: null,
+    battleOutcome: null,
     message: 'Choose a save or start a new game.',
     saveSlots: listSaveSlots(),
 
@@ -272,6 +528,10 @@ export const useGameStore = create<GameStore>((set, get) => ({
             attackPreviewTiles: [],
             hoveredTile: null,
             contextMenu: emptyContextMenu(),
+            animationId: 0,
+            movementAnimation: null,
+            attackAnimation: null,
+            battleOutcome: null,
             message: `Chapter started: ${getChapterById(eventResult.currentChapterId)?.title ?? 'Unknown'}`,
         });
     },
@@ -301,6 +561,10 @@ export const useGameStore = create<GameStore>((set, get) => ({
             attackPreviewTiles: [],
             hoveredTile: null,
             contextMenu: emptyContextMenu(),
+            animationId: 0,
+            movementAnimation: null,
+            attackAnimation: null,
+            battleOutcome: null,
             message: saved.message || `Loaded save "${slotName}".`,
             saveSlots: listSaveSlots(),
         });
@@ -337,12 +601,17 @@ export const useGameStore = create<GameStore>((set, get) => ({
             attackPreviewTiles: [],
             hoveredTile: null,
             contextMenu: emptyContextMenu(),
+            movementAnimation: null,
+            attackAnimation: null,
+            battleOutcome: null,
             message: `Entered grid mode for ${getChapterById(state.currentChapterId)?.title ?? state.currentChapterId}.`,
         }));
     },
 
     exitGrid: () => {
         const state = get();
+        if (state.battleOutcome) return;
+
         set({
             ...restorePendingSelection(state),
             mode: 'play',
@@ -353,13 +622,16 @@ export const useGameStore = create<GameStore>((set, get) => ({
             attackPreviewTiles: [],
             hoveredTile: null,
             contextMenu: emptyContextMenu(),
+            movementAnimation: null,
+            attackAnimation: null,
+            battleOutcome: null,
             message: 'Returned to chapter status.',
         });
     },
 
     selectUnit: (id) => {
         const state = get();
-        if (state.mode !== 'grid' || state.contextMenu.visible) return;
+        if (state.mode !== 'grid' || state.contextMenu.visible || state.battleOutcome) return;
         if (state.turnPhase !== 'player') {
             set({ message: 'Units can only be selected during Player Turn.' });
             return;
@@ -427,7 +699,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
 
     moveSelectedUnit: (x, y) => {
         const state = get();
-        if (!state.selectedUnitId || state.turnPhase !== 'player') return;
+        if (!state.selectedUnitId || state.turnPhase !== 'player' || state.battleOutcome) return;
 
         const destination: [number, number] = [x, y];
         if (!isTileInList(destination, state.reachableTiles)) {
@@ -447,6 +719,12 @@ export const useGameStore = create<GameStore>((set, get) => ({
             position: destination,
             actionState: 'moved_pending',
         };
+        const path = Battle.findMovementPath(selectedUnit, destination, state.currentMap, allUnits(state));
+        if (!path) {
+            set({ message: 'No valid movement path found.' });
+            return;
+        }
+        const animationId = state.animationId + 1;
         const previewUnits = [
             ...state.playerUnits.map((unit) => (unit.id === movedUnit.id ? movedUnit : unit)),
             ...state.enemyUnits,
@@ -469,13 +747,20 @@ export const useGameStore = create<GameStore>((set, get) => ({
                 tile: destination,
                 canAttack: attackableTiles.length > 0,
             },
+            animationId,
+            movementAnimation: {
+                id: animationId,
+                unitId: movedUnit.id,
+                path,
+            },
+            attackAnimation: null,
             message: `${movedUnit.name} moved to (${x}, ${y}).`,
         });
     },
 
     chooseAction: (action) => {
         const state = get();
-        if (!state.selectedUnitId) return;
+        if (!state.selectedUnitId || state.battleOutcome) return;
 
         if (action === 'cancel') {
             get().cancelAction();
@@ -524,6 +809,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
 
     confirmAttackAt: (x, y) => {
         const state = get();
+        if (state.battleOutcome) return;
         if (!state.selectedUnitId || !isTileInList([x, y], state.attackableTiles)) {
             set({ message: 'Invalid attack target.' });
             return;
@@ -536,6 +822,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
             set({ message: 'Choose Attack before selecting a target.' });
             return;
         }
+        const animationId = state.animationId + 1;
 
         const damagedDefender = Battle.applySimpleDamage(defender, attacker);
         const nextEnemies = damagedDefender
@@ -570,16 +857,24 @@ export const useGameStore = create<GameStore>((set, get) => ({
             attackPreviewTiles: [],
             hoveredTile: null,
             contextMenu: emptyContextMenu(),
+            animationId,
+            attackAnimation: {
+                id: animationId,
+                attackerId: attacker.id,
+                defenderId: defender.id,
+                from: attacker.position,
+                to: defender.position,
+            },
             message,
         };
 
-        const victoryUpdate = completeVictoryIfNeeded({ ...state, ...baseUpdate } as GameStore);
-        set(victoryUpdate ? { ...baseUpdate, ...victoryUpdate } : baseUpdate);
+        const outcome = createBattleOutcomeIfNeeded({ ...state, ...baseUpdate } as GameStore);
+        set(outcome ? { ...baseUpdate, ...battleOutcomeUpdate(outcome) } : baseUpdate);
     },
 
     cancelAction: () => {
         const state = get();
-        if (!state.selectedUnitId) return;
+        if (!state.selectedUnitId || state.battleOutcome) return;
 
         set({
             ...restorePendingSelection(state),
@@ -590,31 +885,22 @@ export const useGameStore = create<GameStore>((set, get) => ({
             attackPreviewTiles: [],
             hoveredTile: null,
             contextMenu: emptyContextMenu(),
+            movementAnimation: null,
+            attackAnimation: null,
             message: 'Action cancelled.',
         });
     },
 
     endTurn: () => {
         const state = get();
-        if (state.mode !== 'grid') return;
+        if (state.mode !== 'grid' || state.battleOutcome) return;
         if (hasPendingAction(state)) {
             set({ message: 'Finish or cancel the current action before ending the turn.' });
             return;
         }
 
         if (state.turnPhase === 'player') {
-            set({
-                turnPhase: 'enemy',
-                enemyUnits: resetUnitsForPhase(state.enemyUnits, 'enemy'),
-                selectedUnitId: null,
-                selectedUnitSnapshot: null,
-                reachableTiles: [],
-                attackableTiles: [],
-                attackPreviewTiles: [],
-                hoveredTile: null,
-                contextMenu: emptyContextMenu(),
-                message: 'Switched to Enemy Turn.',
-            });
+            set(resolveEnemyPhase(state));
             return;
         }
 
@@ -629,12 +915,22 @@ export const useGameStore = create<GameStore>((set, get) => ({
             attackPreviewTiles: [],
             hoveredTile: null,
             contextMenu: emptyContextMenu(),
+            movementAnimation: null,
+            attackAnimation: null,
             message: `New Player Turn (Turn ${state.gridCurrentTurn + 1}).`,
         });
     },
 
+    confirmBattleOutcome: () => {
+        const state = get();
+        if (!state.battleOutcome) return;
+
+        set(state.battleOutcome.result === 'victory' ? completeVictory(state) : completeDefeat(state));
+    },
+
     handleHoverTile: (x, y) => {
         const state = get();
+        if (state.battleOutcome) return;
         if (state.hoveredTile?.[0] === x && state.hoveredTile[1] === y) {
             return;
         }

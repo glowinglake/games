@@ -24,6 +24,8 @@ export class MapScene extends Scene {
     create() {
         this.input.mouse?.disableContextMenu();
         this.mapLayer = this.add.container(0, 0);
+        this.events.once('shutdown', this.cleanup, this);
+        this.events.once('destroy', this.cleanup, this);
 
         const initialState = useGameStore.getState();
         this.renderMap();
@@ -31,6 +33,7 @@ export class MapScene extends Scene {
         this.updateUnits([...initialState.playerUnits, ...initialState.enemyUnits]);
 
         this.unsubscribe = useGameStore.subscribe((state) => {
+            if (!this.canRender()) return;
             if (state.currentMap.id !== this.renderedMapId) {
                 this.renderMap();
             }
@@ -99,7 +102,12 @@ export class MapScene extends Scene {
         return [x, y];
     }
 
+    private canRender() {
+        return Boolean(this.sys?.displayList && this.add);
+    }
+
     private renderMap() {
+        if (!this.canRender()) return;
         const map = useGameStore.getState().currentMap;
         this.renderedMapId = map.id;
         this.mapLayer?.removeAll(true);
@@ -120,6 +128,7 @@ export class MapScene extends Scene {
     }
 
     private updateUnits(units: Unit[]) {
+        if (!this.canRender()) return;
         units.forEach((unit) => {
             const sprite = this.unitSprites.get(unit.id);
             if (!sprite) {
@@ -180,6 +189,7 @@ export class MapScene extends Scene {
     }
 
     private renderHighlights() {
+        if (!this.canRender()) return;
         const state = useGameStore.getState();
         this.highlights.forEach((highlight) => highlight.destroy());
         this.highlights = [];
@@ -202,7 +212,13 @@ export class MapScene extends Scene {
         state.attackableTiles.forEach((tile) => drawTile(tile, 0xff3c2e, 0.65));
     }
 
-    destroy() {
+    private cleanup() {
         this.unsubscribe?.();
+        this.unsubscribe = null;
+        this.highlights.forEach((highlight) => highlight.destroy());
+        this.highlights = [];
+        this.unitSprites.forEach((sprite) => sprite.container.destroy());
+        this.unitSprites.clear();
+        this.mapLayer = null;
     }
 }

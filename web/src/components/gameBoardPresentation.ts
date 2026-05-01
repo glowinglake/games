@@ -32,3 +32,10 @@ export const unitPieceStyle = (unit: Unit, tileSize = 50, inset = 5) => ({
     left: `${unit.position[0] * tileSize + inset}px`,
     top: `${unit.position[1] * tileSize + inset}px`,
 });
+
+export const maxHpFor = (unit: Unit): number => Math.max(unit.stats.maxHp ?? unit.stats.hp, unit.stats.hp, 0);
+
+export const maxMpFor = (unit: Unit): number => Math.max(unit.stats.maxMp ?? unit.stats.mp, unit.stats.mp, 0);
+
+export const statPercent = (current: number, max: number): number =>
+    Math.max(0, Math.min(100, (current / Math.max(max, 1)) * 100));

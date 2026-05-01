@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
-import { tileClassName, unitPieceStyle } from '../src/components/gameBoardPresentation';
+import { maxHpFor, maxMpFor, statPercent, tileClassName, unitClassName, unitPieceStyle } from '../src/components/gameBoardPresentation';
 import { useGameStore } from '../src/store/useGameStore';
-import { installMockWindow } from './helpers';
+import { installMockWindow, makeUnit } from './helpers';
 
 const getState = () => useGameStore.getState();
 
@@ -36,6 +36,26 @@ test('grid UI renders unit pieces at pending move coordinates before action conf
         left: '255px',
         top: '155px',
     });
+});
+
+test('unit presentation helpers expose HP and MP max values for bars and panels', () => {
+    const unit = makeUnit({
+        stats: { hp: 7, maxHp: 20, mp: 3, maxMp: 10, attack: 7, defense: 2, move: 3 },
+    });
+
+    assert.equal(maxHpFor(unit), 20);
+    assert.equal(maxMpFor(unit), 10);
+    assert.equal(statPercent(unit.stats.hp, maxHpFor(unit)), 35);
+    assert.equal(statPercent(unit.stats.mp, maxMpFor(unit)), 30);
+    assert.equal(maxMpFor(makeUnit({ stats: { hp: 7, maxHp: 20, mp: 0, maxMp: 0, attack: 7, defense: 2, move: 3 } })), 0);
+});
+
+test('unit class names include attack and ownership-neutral state hooks', () => {
+    const unit = makeUnit({ id: 'hero2', actionState: 'done' });
+
+    assert.match(unitClassName(unit, 'hero2'), /unit-player/);
+    assert.match(unitClassName(unit, 'hero2'), /unit-done/);
+    assert.match(unitClassName(unit, 'hero2'), /unit-active/);
 });
 
 test('grid UI marks the selected unit tile distinctly', () => {

@@ -31,6 +31,23 @@ test('reachable tiles use BFS range, map bounds, and enemy blocking', () => {
     assert.equal(reachable.every(([x, y]) => isInsideMap([x, y], map)), true);
 });
 
+test('movement paths pass through allies but do not allow landing on occupied tiles', () => {
+    const map = makeMap(5, 5);
+    const unit = makeUnit({ id: 'hero', position: [1, 1], stats: { hp: 20, mp: 5, attack: 7, defense: 2, move: 2 } });
+    const ally = makeUnit({ id: 'ally', position: [2, 1] });
+    const enemy = makeUnit({ id: 'enemy', owner: 'enemy', position: [1, 2] });
+
+    const path = Battle.findMovementPath(unit, [3, 1], map, [unit, ally, enemy]);
+
+    assert.deepEqual(path, [[1, 1], [2, 1], [3, 1]]);
+    assert.equal(Battle.findMovementPath(unit, [2, 1], map, [unit, ally, enemy]), null);
+    assert.equal(path?.every((tile, index) => {
+        if (index === 0) return true;
+        const previous = path[index - 1];
+        return Math.abs(tile[0] - previous[0]) + Math.abs(tile[1] - previous[1]) === 1;
+    }), true);
+});
+
 test('attackable tiles only include adjacent enemies inside the map', () => {
     const map = makeMap(4, 4);
     const hero = makeUnit({ id: 'hero', position: [1, 1] });

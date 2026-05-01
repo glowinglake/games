@@ -42,7 +42,9 @@ const isUnit = (value: unknown): value is Unit => {
         typeof value.name === 'string' &&
         typeof value.classType === 'string' &&
         typeof value.stats.hp === 'number' &&
+        (value.stats.maxHp === undefined || typeof value.stats.maxHp === 'number') &&
         typeof value.stats.mp === 'number' &&
+        (value.stats.maxMp === undefined || typeof value.stats.maxMp === 'number') &&
         typeof value.stats.attack === 'number' &&
         typeof value.stats.defense === 'number' &&
         typeof value.stats.move === 'number' &&

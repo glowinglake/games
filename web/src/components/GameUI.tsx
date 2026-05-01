@@ -1,9 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useGameStore } from '../store/useGameStore';
+import type { AttackAnimation, MovementAnimation } from '../types/Game';
 import type { Unit } from '../types/Unit';
-import { tileClassName, unitClassName, unitPieceStyle } from './gameBoardPresentation';
+import { maxHpFor, maxMpFor, statPercent, tileClassName, unitClassName, unitPieceStyle } from './gameBoardPresentation';
 
 const formatSavedAt = (isoDate: string): string => new Date(isoDate).toLocaleString();
+const TILE_SIZE = 50;
+const UNIT_INSET = 5;
+const STEP_MS = 95;
 
 const UnitPanel = ({ title, unit }: { title: string; unit: Unit }) => (
     <section className="panel unit-panel">
@@ -11,14 +15,78 @@ const UnitPanel = ({ title, unit }: { title: string; unit: Unit }) => (
         <strong>{unit.name}</strong>
         <dl>
             <div><dt>Class</dt><dd>{unit.classType}</dd></div>
-            <div><dt>HP</dt><dd>{unit.stats.hp}</dd></div>
-            <div><dt>MP</dt><dd>{unit.stats.mp}</dd></div>
+            <div><dt>HP</dt><dd>{unit.stats.hp}/{maxHpFor(unit)}</dd></div>
+            <div><dt>MP</dt><dd>{unit.stats.mp}/{maxMpFor(unit)}</dd></div>
             <div><dt>Attack</dt><dd>{unit.stats.attack}</dd></div>
             <div><dt>Defense</dt><dd>{unit.stats.defense}</dd></div>
             <div><dt>Move</dt><dd>{unit.stats.move}</dd></div>
         </dl>
     </section>
 );
+
+const UnitBars = ({ unit }: { unit: Unit }) => (
+    <div className="unit-bars">
+        <div className="unit-bar unit-hp-bar" aria-label={`${unit.name} HP ${unit.stats.hp} of ${maxHpFor(unit)}`}>
+            <span style={{ width: `${statPercent(unit.stats.hp, maxHpFor(unit))}%` }} />
+        </div>
+        <div className="unit-bar unit-mp-bar" aria-label={`${unit.name} MP ${unit.stats.mp} of ${maxMpFor(unit)}`}>
+            <span style={{ width: `${statPercent(unit.stats.mp, maxMpFor(unit))}%` }} />
+        </div>
+    </div>
+);
+
+const UnitPiece = ({
+    unit,
+    selectedUnitId,
+    movementAnimation,
+    attackAnimation,
+}: {
+    unit: Unit;
+    selectedUnitId: string | null;
+    movementAnimation: MovementAnimation | null;
+    attackAnimation: AttackAnimation | null;
+}) => {
+    const [animatedTile, setAnimatedTile] = useState<{ movementId: number; tile: [number, number] }>({
+        movementId: 0,
+        tile: unit.position,
+    });
+    const activeMovement = movementAnimation?.unitId === unit.id ? movementAnimation : null;
+    const activeMovementId = activeMovement?.id;
+
+    useEffect(() => {
+        if (!activeMovement || activeMovement.path.length === 0) return undefined;
+
+        const timers = activeMovement.path.map((tile, index) =>
+            window.setTimeout(() => setAnimatedTile({ movementId: activeMovement.id, tile }), index * STEP_MS),
+        );
+        return () => timers.forEach(window.clearTimeout);
+    }, [activeMovement, activeMovementId]);
+
+    const visualTile = activeMovement
+        ? animatedTile.movementId === activeMovement.id
+            ? animatedTile.tile
+            : activeMovement.path[0] ?? unit.position
+        : unit.position;
+    const visualUnit: Unit = { ...unit, position: visualTile };
+    const isAttacker = attackAnimation?.attackerId === unit.id;
+    const isDefender = attackAnimation?.defenderId === unit.id;
+
+    return (
+        <div
+            className={[
+                unitClassName(unit, selectedUnitId),
+                activeMovement ? 'unit-moving' : '',
+                isAttacker ? 'unit-attacking' : '',
+                isDefender ? 'unit-hit' : '',
+            ].filter(Boolean).join(' ')}
+            data-testid={`unit-${unit.id}`}
+            style={unitPieceStyle(visualUnit, TILE_SIZE, UNIT_INSET)}
+        >
+            <UnitBars unit={unit} />
+            <span>{unit.name.substring(0, 2)}</span>
+        </div>
+    );
+};
 
 export const GameUI = () => {
     const mode = useGameStore((state) => state.mode);
@@ -39,6 +107,9 @@ export const GameUI = () => {
     const gridCurrentTurn = useGameStore((state) => state.gridCurrentTurn);
     const gridMaxTurns = useGameStore((state) => state.gridMaxTurns);
     const contextMenu = useGameStore((state) => state.contextMenu);
+    const movementAnimation = useGameStore((state) => state.movementAnimation);
+    const attackAnimation = useGameStore((state) => state.attackAnimation);
+    const battleOutcome = useGameStore((state) => state.battleOutcome);
     const message = useGameStore((state) => state.message);
     const saveSlots = useGameStore((state) => state.saveSlots);
     const startNewGame = useGameStore((state) => state.startNewGame);
@@ -53,6 +124,7 @@ export const GameUI = () => {
     const chooseAction = useGameStore((state) => state.chooseAction);
     const confirmAttackAt = useGameStore((state) => state.confirmAttackAt);
     const cancelAction = useGameStore((state) => state.cancelAction);
+    const confirmBattleOutcome = useGameStore((state) => state.confirmBattleOutcome);
     const handleHoverTile = useGameStore((state) => state.handleHoverTile);
     const clearHover = useGameStore((state) => state.clearHover);
 
@@ -69,6 +141,9 @@ export const GameUI = () => {
         ? allUnits.find((unit) => unit.position[0] === hoveredTile[0] && unit.position[1] === hoveredTile[1])
         : undefined;
     const allPlayerUnitsDone = playerUnits.length > 0 && playerUnits.every((unit) => unit.actionState === 'done');
+    const outcomeConfirmLabel = battleOutcome?.result === 'victory'
+        ? `Continue to ${battleOutcome.nextChapterTitle}`
+        : `Return to ${battleOutcome?.nextChapterTitle ?? 'Chapter Status'}`;
     const gridTiles = Array.from({ length: currentMap.width * currentMap.height }, (_, index) => {
         const x = index % currentMap.width;
         const y = Math.floor(index / currentMap.width);
@@ -222,15 +297,24 @@ export const GameUI = () => {
                         }}
                     >
                         {allUnits.map((unit) => (
-                            <div
+                            <UnitPiece
                                 key={unit.id}
-                                className={unitClassName(unit, selectedUnitId)}
-                                data-testid={`unit-${unit.id}`}
-                                style={unitPieceStyle(unit)}
-                            >
-                                <span>{unit.name.substring(0, 2)}</span>
-                            </div>
+                                unit={unit}
+                                selectedUnitId={selectedUnitId}
+                                movementAnimation={movementAnimation}
+                                attackAnimation={attackAnimation}
+                            />
                         ))}
+                        {attackAnimation && (
+                            <div
+                                key={attackAnimation.id}
+                                className="attack-effect"
+                                style={{
+                                    left: `${attackAnimation.to[0] * TILE_SIZE + TILE_SIZE / 2}px`,
+                                    top: `${attackAnimation.to[1] * TILE_SIZE + TILE_SIZE / 2}px`,
+                                }}
+                            />
+                        )}
                     </div>
 
                     <header className="hud">
@@ -276,6 +360,25 @@ export const GameUI = () => {
                             <button type="button" onClick={() => chooseAction('cancel')}>
                                 Cancel
                             </button>
+                        </div>
+                    )}
+
+                    {battleOutcome && (
+                        <div className="battle-outcome-overlay" role="dialog" aria-modal="true" aria-labelledby="battle-outcome-title">
+                            <section className={`panel battle-outcome-banner battle-outcome-${battleOutcome.result}`}>
+                                <p className="eyebrow">Battle Result</p>
+                                <h1 id="battle-outcome-title">{battleOutcome.title}</h1>
+                                <p className="message">{battleOutcome.message}</p>
+                                <dl>
+                                    <div><dt>Chapter</dt><dd>{currentChapter?.title ?? battleOutcome.chapterId}</dd></div>
+                                    <div><dt>Next</dt><dd>{battleOutcome.nextChapterTitle}</dd></div>
+                                </dl>
+                                <div className="button-row">
+                                    <button type="button" onClick={confirmBattleOutcome}>
+                                        {outcomeConfirmLabel}
+                                    </button>
+                                </div>
+                            </section>
                         </div>
                     )}
                 </>

@@ -28,6 +28,31 @@ export interface ContextMenuState {
     canAttack: boolean;
 }
 
+export interface MovementAnimation {
+    id: number;
+    unitId: string;
+    path: [number, number][];
+}
+
+export interface AttackAnimation {
+    id: number;
+    attackerId: string;
+    defenderId: string;
+    from: [number, number];
+    to: [number, number];
+}
+
+export type BattleResult = 'victory' | 'defeat';
+
+export interface BattleOutcome {
+    result: BattleResult;
+    chapterId: string;
+    title: string;
+    message: string;
+    nextChapterId: string;
+    nextChapterTitle: string;
+}
+
 export interface SaveSlot {
     name: string;
     savedAt: string;

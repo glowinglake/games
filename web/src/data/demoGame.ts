@@ -14,6 +14,11 @@ const makeTiles = (width: number, height: number): Tile[][] =>
 
 const createUnit = (unit: Omit<Unit, 'actionState'>): Unit => ({
     ...unit,
+    stats: {
+        ...unit.stats,
+        maxHp: unit.stats.maxHp ?? unit.stats.hp,
+        maxMp: unit.stats.maxMp ?? unit.stats.mp,
+    },
     actionState: 'not_yet',
 });
 

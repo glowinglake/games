@@ -60,7 +60,7 @@ export const makeUnit = (overrides: Partial<Unit> = {}): Unit => ({
     id: 'unit',
     name: 'Unit',
     classType: 'Infantry',
-    stats: { hp: 20, mp: 5, attack: 7, defense: 2, move: 3, spirit: 1 },
+    stats: { hp: 20, maxHp: 20, mp: 5, maxMp: 5, attack: 7, defense: 2, move: 3, spirit: 1 },
     level: 1,
     exp: 0,
     equipment: [],

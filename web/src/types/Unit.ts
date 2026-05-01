@@ -9,7 +9,9 @@ export type UnitActionState =
 
 export interface UnitStats {
     hp: number;
+    maxHp?: number;
     mp: number;
+    maxMp?: number;
     attack: number;
     defense: number;
     move: number;

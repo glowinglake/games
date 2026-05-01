@@ -7,7 +7,7 @@ export const isInsideMap = ([x, y]: [number, number], map: MapData): boolean =>
     x >= 0 && x < map.width && y >= 0 && y < map.height;
 
 export class Battle {
-    static calculateReachableTiles(unit: Unit, map: MapData, units: Unit[]): [number, number][] {
+    private static movementSearch(unit: Unit, map: MapData, units: Unit[]) {
         const occupied = new Set(
             units
                 .filter((candidate) => candidate.id !== unit.id)
@@ -22,17 +22,14 @@ export class Battle {
         const queue: Array<{ tile: [number, number]; distance: number }> = [
             { tile: unit.position, distance: 0 },
         ];
-        const reachable: [number, number][] = [];
+        const previous = new Map<string, string | null>([[tileKey(unit.position), null]]);
+        const tiles = new Map<string, [number, number]>([[tileKey(unit.position), unit.position]]);
 
         while (queue.length > 0) {
             const current = queue.shift();
             if (!current) break;
 
             const [x, y] = current.tile;
-            if (current.distance > 0 && !occupied.has(tileKey(current.tile))) {
-                reachable.push(current.tile);
-            }
-
             if (current.distance >= unit.stats.move) {
                 continue;
             }
@@ -50,11 +47,42 @@ export class Battle {
                     return;
                 }
                 visited.add(key);
+                previous.set(key, tileKey(current.tile));
+                tiles.set(key, neighbor);
                 queue.push({ tile: neighbor, distance: current.distance + 1 });
             });
         }
 
-        return reachable;
+        return { occupied, previous, tiles };
+    }
+
+    static calculateReachableTiles(unit: Unit, map: MapData, units: Unit[]): [number, number][] {
+        const { occupied, tiles } = this.movementSearch(unit, map, units);
+        return [...tiles.entries()]
+            .filter(([key]) => key !== tileKey(unit.position) && !occupied.has(key))
+            .map(([, tile]) => tile);
+    }
+
+    static findMovementPath(
+        unit: Unit,
+        destination: [number, number],
+        map: MapData,
+        units: Unit[],
+    ): [number, number][] | null {
+        const destinationKey = tileKey(destination);
+        const { occupied, previous, tiles } = this.movementSearch(unit, map, units);
+        if (occupied.has(destinationKey) || !previous.has(destinationKey)) return null;
+
+        const path: [number, number][] = [];
+        let currentKey: string | null = destinationKey;
+        while (currentKey) {
+            const tile = tiles.get(currentKey);
+            if (!tile) return null;
+            path.unshift(tile);
+            currentKey = previous.get(currentKey) ?? null;
+        }
+
+        return path;
     }
 
     static adjacentTiles(unit: Unit): [number, number][] {
