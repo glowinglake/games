@@ -11,6 +11,92 @@ export const startGrid = async (page: Page) => {
   await expect(page.getByRole('button', { name: 'Tile 7, 7' })).toBeVisible();
 };
 
+export const loadImmediateDefeatGrid = async (page: Page) => {
+  await page.goto('/');
+  await page.evaluate(() => {
+    const unit = (overrides: Record<string, unknown>) => ({
+      id: 'unit',
+      name: 'Unit',
+      classType: 'Infantry',
+      stats: { hp: 5, maxHp: 5, mp: 0, maxMp: 0, attack: 1, defense: 1, move: 1, spirit: 1 },
+      level: 1,
+      exp: 0,
+      equipment: [],
+      position: [0, 0],
+      owner: 'player',
+      actionState: 'not_yet',
+      ...overrides,
+    });
+    localStorage.setItem('ccz-save:defeat-fixture', JSON.stringify({
+      savedAt: '2026-01-01T00:00:00.000Z',
+      state: {
+        currentChapterId: 'demo-1',
+        visitedChapters: [],
+        unlockedChapters: ['demo-1'],
+        coins: 0,
+        playerUnits: [unit({ id: 'hero1', name: 'Cao Cao', position: [0, 0] })],
+        enemyUnits: [unit({
+          id: 'enemy1',
+          name: 'Rebel',
+          owner: 'enemy',
+          stats: { hp: 15, maxHp: 15, mp: 0, maxMp: 0, attack: 5, defense: 1, move: 1, spirit: 1 },
+          position: [0, 1],
+        })],
+        turnPhase: 'player',
+        gridCurrentTurn: 1,
+        message: 'Loaded defeat fixture.',
+      },
+    }));
+  });
+  await page.reload();
+  await page.getByRole('button', { name: /defeat-fixture/ }).click();
+  await page.getByRole('button', { name: 'Enter Grid' }).click();
+  await expect(page.getByRole('button', { name: 'Tile 7, 7' })).toBeVisible();
+};
+
+export const loadCounterFixtureGrid = async (page: Page) => {
+  await page.goto('/');
+  await page.evaluate(() => {
+    const unit = (overrides: Record<string, unknown>) => ({
+      id: 'unit',
+      name: 'Unit',
+      classType: 'Infantry',
+      stats: { hp: 30, maxHp: 30, mp: 0, maxMp: 0, attack: 10, defense: 1, move: 5, spirit: 1 },
+      level: 1,
+      exp: 0,
+      equipment: [],
+      position: [3, 2],
+      owner: 'player',
+      actionState: 'not_yet',
+      ...overrides,
+    });
+    localStorage.setItem('ccz-save:counter-fixture', JSON.stringify({
+      savedAt: '2026-01-01T00:00:00.000Z',
+      state: {
+        currentChapterId: 'demo-1',
+        visitedChapters: [],
+        unlockedChapters: ['demo-1'],
+        coins: 0,
+        playerUnits: [unit({ id: 'hero1', name: 'Cao Cao' })],
+        enemyUnits: [unit({
+          id: 'enemy1',
+          name: 'Rebel',
+          owner: 'enemy',
+          stats: { hp: 15, maxHp: 15, mp: 0, maxMp: 0, attack: 5, defense: 1, move: 2, spirit: 1 },
+          position: [4, 2],
+        })],
+        turnPhase: 'player',
+        gridCurrentTurn: 1,
+        message: 'Loaded counter fixture.',
+      },
+    }));
+  });
+  await page.reload();
+  await page.getByRole('button', { name: /counter-fixture/ }).click();
+  await page.getByRole('button', { name: 'Enter Grid' }).click();
+  await expect(page.getByRole('button', { name: 'Tile 7, 7' })).toBeVisible();
+};
+
 export const winDemoChapter = async (page: Page) => {
   await clickTile(page, 2, 2);
   await clickTile(page, 6, 3);
@@ -21,14 +107,11 @@ export const winDemoChapter = async (page: Page) => {
   await page.getByRole('button', { name: 'Stay' }).click();
 
   await page.getByRole('button', { name: 'End Turn' }).click();
+  await expect(page.getByLabel('Cao Cao HP 25 of 30')).toBeVisible();
+  await expect(page.getByLabel('Rebel HP 8 of 15')).toBeVisible();
 
   await clickTile(page, 6, 3);
   await clickTile(page, 6, 3);
-  await page.getByRole('button', { name: 'Attack' }).click();
-  await clickTile(page, 6, 4);
-
-  await clickTile(page, 5, 3);
-  await clickTile(page, 5, 4);
   await page.getByRole('button', { name: 'Attack' }).click();
   await clickTile(page, 6, 4);
 
@@ -162,6 +245,7 @@ export class BattleDriver {
     await this.moveUnitAndStay([3, 2], [5, 3], 'hero2');
     await this.clickButton('End Turn');
     await expect(this.page.getByLabel('Cao Cao HP 25 of 30')).toBeVisible();
+    await expect(this.page.getByLabel('Rebel HP 8 of 15')).toBeVisible();
     await this.expectUnitPosition('enemy1', 6, 4);
     await this.expectHudPanel('Turn 2/10');
   }
@@ -171,8 +255,7 @@ export class BattleDriver {
     await this.clickTile(6, 3);
     await this.clickButton('Attack');
     await this.clickTile(6, 4);
-    await expect(this.page.getByLabel('Cao Cao HP 20 of 30')).toBeVisible();
-    await expect(this.page.getByLabel('Rebel HP 5 of 15')).toBeVisible();
+    await expect(this.page.getByRole('dialog', { name: 'Victory' })).toBeVisible();
   }
 
   async xiahouFinishesRebelAfterCaoAttack(options: { waitForVictory?: boolean } = {}) {
@@ -190,7 +273,6 @@ export class BattleDriver {
   async winChapterOne() {
     await this.lureEnemyToCao();
     await this.caoAttacksRebelAfterLure();
-    await this.xiahouFinishesRebelAfterCaoAttack();
   }
 
   async continueToChapterTwoStatus() {
@@ -206,14 +288,8 @@ export class BattleDriver {
   }
 
   async loseByPassingTurns() {
-    await this.lureEnemyToCao();
-
-    for (let turn = 0; turn < 14; turn += 1) {
-      const defeatDialog = this.page.getByRole('dialog', { name: 'Defeat' });
-      if (await defeatDialog.isVisible()) return;
-      await this.clickButton('End Turn');
-    }
-
+    await loadImmediateDefeatGrid(this.page);
+    await this.clickButton('End Turn');
     await expect(this.page.getByRole('dialog', { name: 'Defeat' })).toBeVisible();
   }
 }

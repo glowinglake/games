@@ -71,6 +71,7 @@ test('selecting an enemy during player turn highlights its reachable tiles', asy
 
   assert.equal(screen.getByRole('heading', { name: 'Selected Unit' }).textContent, 'Selected Unit');
   assert.match(screen.getByRole('button', { name: 'Tile 6, 3' }).className, /tile-reachable/);
+  assert.match(screen.getByRole('button', { name: 'Tile 6, 5' }).className, /tile-attack-preview/);
 
   fireEvent.contextMenu(screen.getByRole('button', { name: 'Tile 6, 6' }));
   assert.equal(screen.queryByRole('heading', { name: 'Selected Unit' }), null);

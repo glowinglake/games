@@ -6,6 +6,8 @@ export const tileKey = ([x, y]: [number, number]): string => `${x},${y}`;
 export const isInsideMap = ([x, y]: [number, number], map: MapData): boolean =>
     x >= 0 && x < map.width && y >= 0 && y < map.height;
 
+const COUNTERATTACK_DAMAGE_RATIO = 0.7;
+
 export class Battle {
     private static movementSearch(unit: Unit, map: MapData, units: Unit[]) {
         const occupied = new Set(
@@ -103,8 +105,12 @@ export class Battle {
         });
     }
 
-    static applySimpleDamage(defender: Unit, attacker: Unit): Unit | null {
-        const hp = defender.stats.hp - attacker.stats.attack;
+    static counterattackDamage(attacker: Unit): number {
+        return Math.max(1, Math.floor(attacker.stats.attack * COUNTERATTACK_DAMAGE_RATIO));
+    }
+
+    static applyDamage(defender: Unit, damage: number): Unit | null {
+        const hp = defender.stats.hp - Math.max(0, damage);
         if (hp <= 0) return null;
         return {
             ...defender,
@@ -113,5 +119,9 @@ export class Battle {
                 hp,
             },
         };
+    }
+
+    static applySimpleDamage(defender: Unit, attacker: Unit): Unit | null {
+        return this.applyDamage(defender, attacker.stats.attack);
     }
 }

@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { cloneChapterUnits, DEMO_CHAPTERS, getChapterById } from '../data/demoGame';
-import { Battle, tileKey } from '../logic/Battle';
+import { Battle, isInsideMap, tileKey } from '../logic/Battle';
 import { listSaveSlots, loadSaveSlot, saveToSlot } from '../logic/saves';
 import { cloneUnit } from '../logic/units';
 import type { EventAction } from '../types/Event';
@@ -21,6 +21,7 @@ import type { Unit } from '../types/Unit';
 
 const DEFAULT_CHAPTER_ID = 'demo-1';
 const ENEMY_ATTACK_DELAY_PER_PATH_TILE_MS = 95;
+const PLAYER_ATTACK_RESOLVE_MS = 560;
 
 interface GameStore {
     mode: GameMode;
@@ -45,6 +46,7 @@ interface GameStore {
     animationId: number;
     movementAnimation: MovementAnimation | null;
     attackAnimation: AttackAnimation | null;
+    isResolvingAction: boolean;
     battleOutcome: BattleOutcome | null;
     message: string;
     saveSlots: SaveSlot[];
@@ -187,6 +189,10 @@ const adjacentTarget = (attacker: Unit, targets: Unit[], map: MapData): Unit | u
         .sort((a, b) => a.stats.hp - b.stats.hp)[0];
 };
 
+const canCounterattack = (defender: Unit, attacker: Unit, map: MapData): boolean =>
+    Battle.attackableTiles(defender, [defender, attacker], map)
+        .some((tile) => isSameTile(tile, attacker.position));
+
 const chooseEnemyMove = (
     enemy: Unit,
     playerUnits: Unit[],
@@ -216,82 +222,15 @@ const chooseEnemyMove = (
     return ranked[0] ?? { destination: enemy.position, path: [enemy.position] };
 };
 
-const resolveEnemyPhase = (state: GameStore): Partial<GameStore> => {
-    let playerUnits = state.playerUnits.map(cloneUnit);
-    let enemyUnits = resetUnitsForPhase(state.enemyUnits, 'enemy').map(cloneUnit);
-    let animationId = state.animationId;
-    let movementAnimation: MovementAnimation | null = null;
-    let attackAnimation: AttackAnimation | null = null;
-    const messages: string[] = [];
+type StoreSet = (partial: Partial<GameStore> | ((state: GameStore) => Partial<GameStore>)) => void;
+type StoreGet = () => GameStore;
 
-    for (const enemy of enemyUnits) {
-        if (playerUnits.length === 0) break;
-
-        let actingEnemy = enemyUnits.find((unit) => unit.id === enemy.id);
-        if (!actingEnemy) continue;
-
-        let target = adjacentTarget(actingEnemy, playerUnits, state.currentMap);
-        let attackDelayMs = 0;
-        if (!target) {
-            const move = chooseEnemyMove(actingEnemy, playerUnits, enemyUnits, state.currentMap);
-            if (!isSameTile(move.destination, actingEnemy.position)) {
-                actingEnemy = {
-                    ...actingEnemy,
-                    position: move.destination,
-                    actionState: 'moved_pending',
-                };
-                enemyUnits = enemyUnits.map((unit) => (unit.id === actingEnemy?.id ? actingEnemy as Unit : unit));
-                animationId += 1;
-                movementAnimation = {
-                    id: animationId,
-                    unitId: actingEnemy.id,
-                    path: move.path,
-                };
-                attackDelayMs = move.path.length * ENEMY_ATTACK_DELAY_PER_PATH_TILE_MS;
-                messages.push(`${actingEnemy.name} advanced.`);
-            }
-        }
-
-        if (!actingEnemy) continue;
-        target = adjacentTarget(actingEnemy, playerUnits, state.currentMap);
-        if (target) {
-            const damagedTarget = Battle.applySimpleDamage(target, actingEnemy);
-            playerUnits = damagedTarget
-                ? playerUnits.map((unit) => (unit.id === target.id ? damagedTarget : unit))
-                : playerUnits.filter((unit) => unit.id !== target.id);
-            animationId += 1;
-            attackAnimation = {
-                id: animationId,
-                attackerId: actingEnemy.id,
-                defenderId: target.id,
-                from: actingEnemy.position,
-                to: target.position,
-                delayMs: attackDelayMs,
-            };
-            messages.push(
-                damagedTarget
-                    ? `${actingEnemy.name} attacked ${target.name}.`
-                    : `${actingEnemy.name} defeated ${target.name}.`,
-            );
-        }
-
-        enemyUnits = enemyUnits.map((unit) =>
-            unit.id === actingEnemy?.id
-                ? { ...unit, actionState: 'done' }
-                : unit,
-        );
-    }
-
-    const playersDefeated = playerUnits.length === 0;
-    const nextTurn = state.gridCurrentTurn + 1;
-    const outcome = playersDefeated
-        ? createDefeatOutcome({ ...state, playerUnits, enemyUnits } as GameStore)
-        : null;
-
-    return {
+const finishEnemyPhase = (set: StoreSet, get: StoreGet, messages: string[], nextTurn: number) => {
+    const state = get();
+    const outcome = createBattleOutcomeIfNeeded(state);
+    set({
         mode: 'grid',
-        playerUnits: resetUnitsForPhase(playerUnits, 'player'),
-        enemyUnits,
+        playerUnits: resetUnitsForPhase(state.playerUnits, 'player'),
         turnPhase: 'player',
         gridCurrentTurn: nextTurn,
         selectedUnitId: null,
@@ -301,16 +240,215 @@ const resolveEnemyPhase = (state: GameStore): Partial<GameStore> => {
         attackPreviewTiles: [],
         hoveredTile: null,
         contextMenu: emptyContextMenu(),
-        animationId,
-        movementAnimation,
-        attackAnimation,
+        isResolvingAction: false,
         battleOutcome: outcome,
         message: outcome
             ? outcome.message
             : messages.length > 0
                 ? `Enemy phase: ${messages.join(' ')} New Player Turn (Turn ${nextTurn}).`
                 : `Enemy phase ended. New Player Turn (Turn ${nextTurn}).`,
-    };
+    });
+};
+
+const resolveEnemyPhaseAttack = (
+    set: StoreSet,
+    get: StoreGet,
+    enemyIds: string[],
+    enemyIndex: number,
+    messages: string[],
+    nextTurn: number,
+) => {
+    const state = get();
+    const attacker = state.enemyUnits.find((unit) => unit.id === enemyIds[enemyIndex]);
+    if (!attacker || state.playerUnits.length === 0) {
+        runEnemyPhaseStep(set, get, enemyIds, enemyIndex + 1, messages, nextTurn);
+        return;
+    }
+
+    const defender = adjacentTarget(attacker, state.playerUnits, state.currentMap);
+    if (!defender) {
+        set({
+            enemyUnits: state.enemyUnits.map((unit) => (unit.id === attacker.id ? { ...unit, actionState: 'done' } : unit)),
+        });
+        runEnemyPhaseStep(set, get, enemyIds, enemyIndex + 1, messages, nextTurn);
+        return;
+    }
+
+    const primaryAnimationId = state.animationId + 1;
+    set({
+        animationId: primaryAnimationId,
+        attackAnimation: {
+            id: primaryAnimationId,
+            attackerId: attacker.id,
+            defenderId: defender.id,
+            from: attacker.position,
+            to: defender.position,
+        },
+        message: `Enemy phase: ${attacker.name} attacks ${defender.name}.`,
+    });
+
+    globalThis.setTimeout(() => {
+        const current = get();
+        if (!current.isResolvingAction || current.animationId !== primaryAnimationId) return;
+
+        const currentAttacker = current.enemyUnits.find((unit) => unit.id === attacker.id);
+        const currentDefender = current.playerUnits.find((unit) => unit.id === defender.id);
+        if (!currentAttacker || !currentDefender) {
+            finishEnemyPhase(set, get, messages, nextTurn);
+            return;
+        }
+
+        const damagedDefender = Battle.applySimpleDamage(currentDefender, currentAttacker);
+        const nextPlayers = damagedDefender
+            ? current.playerUnits.map((unit) => (unit.id === currentDefender.id ? damagedDefender : unit))
+            : current.playerUnits.filter((unit) => unit.id !== currentDefender.id);
+        const primaryMessage = damagedDefender
+            ? `${currentAttacker.name} attacked ${currentDefender.name}.`
+            : `${currentAttacker.name} defeated ${currentDefender.name}.`;
+        const shouldCounter = Boolean(
+            damagedDefender && canCounterattack(damagedDefender, currentAttacker, current.currentMap),
+        );
+
+        set({ playerUnits: nextPlayers });
+
+        if (!damagedDefender || !shouldCounter) {
+            messages.push(primaryMessage);
+            set({
+                enemyUnits: current.enemyUnits.map((unit) =>
+                    unit.id === currentAttacker.id ? { ...unit, actionState: 'done' } : unit,
+                ),
+                message: `Enemy phase: ${messages.join(' ')}`,
+            });
+            runEnemyPhaseStep(set, get, enemyIds, enemyIndex + 1, messages, nextTurn);
+            return;
+        }
+
+        const counterAnimationId = current.animationId + 1;
+        set({
+            animationId: counterAnimationId,
+            attackAnimation: {
+                id: counterAnimationId,
+                attackerId: damagedDefender.id,
+                defenderId: currentAttacker.id,
+                from: damagedDefender.position,
+                to: currentAttacker.position,
+            },
+            message: `Enemy phase: ${primaryMessage} ${damagedDefender.name} counterattacks.`,
+        });
+
+        globalThis.setTimeout(() => {
+            const counterState = get();
+            if (!counterState.isResolvingAction || counterState.animationId !== counterAnimationId) return;
+
+            const counterAttacker = counterState.playerUnits.find((unit) => unit.id === damagedDefender.id);
+            const counterDefender = counterState.enemyUnits.find((unit) => unit.id === currentAttacker.id);
+            if (!counterAttacker || !counterDefender) {
+                finishEnemyPhase(set, get, messages, nextTurn);
+                return;
+            }
+
+            const counterDamage = Battle.counterattackDamage(counterAttacker);
+            const damagedEnemy = Battle.applyDamage(counterDefender, counterDamage);
+            const nextEnemies = damagedEnemy
+                ? counterState.enemyUnits.map((unit) =>
+                    unit.id === counterDefender.id ? { ...damagedEnemy, actionState: 'done' as const } : unit,
+                )
+                : counterState.enemyUnits.filter((unit) => unit.id !== counterDefender.id);
+            messages.push(
+                damagedEnemy
+                    ? `${primaryMessage} ${counterAttacker.name} counterattacked.`
+                    : `${primaryMessage} ${counterAttacker.name} counterattacked and defeated ${counterDefender.name}.`,
+            );
+
+            set({
+                enemyUnits: nextEnemies,
+                message: `Enemy phase: ${messages.join(' ')}`,
+            });
+            runEnemyPhaseStep(set, get, enemyIds, enemyIndex + 1, messages, nextTurn);
+        }, PLAYER_ATTACK_RESOLVE_MS);
+    }, PLAYER_ATTACK_RESOLVE_MS);
+};
+
+function runEnemyPhaseStep(
+    set: StoreSet,
+    get: StoreGet,
+    enemyIds: string[],
+    enemyIndex: number,
+    messages: string[],
+    nextTurn: number,
+) {
+    const state = get();
+    if (!state.isResolvingAction || state.battleOutcome || enemyIndex >= enemyIds.length || state.playerUnits.length === 0) {
+        finishEnemyPhase(set, get, messages, nextTurn);
+        return;
+    }
+
+    let actingEnemy = state.enemyUnits.find((unit) => unit.id === enemyIds[enemyIndex]);
+    if (!actingEnemy) {
+        runEnemyPhaseStep(set, get, enemyIds, enemyIndex + 1, messages, nextTurn);
+        return;
+    }
+
+    let target = adjacentTarget(actingEnemy, state.playerUnits, state.currentMap);
+    let actionDelayMs = 0;
+    if (!target) {
+        const move = chooseEnemyMove(actingEnemy, state.playerUnits, state.enemyUnits, state.currentMap);
+        if (!isSameTile(move.destination, actingEnemy.position)) {
+            actingEnemy = {
+                ...actingEnemy,
+                position: move.destination,
+                actionState: 'moved_pending',
+            };
+            const movementAnimationId = state.animationId + 1;
+            set({
+                enemyUnits: state.enemyUnits.map((unit) => (unit.id === actingEnemy?.id ? actingEnemy as Unit : unit)),
+                animationId: movementAnimationId,
+                movementAnimation: {
+                    id: movementAnimationId,
+                    unitId: actingEnemy.id,
+                    path: move.path,
+                },
+                attackAnimation: null,
+                message: `Enemy phase: ${actingEnemy.name} advanced.`,
+            });
+            messages.push(`${actingEnemy.name} advanced.`);
+            actionDelayMs = move.path.length * ENEMY_ATTACK_DELAY_PER_PATH_TILE_MS;
+        }
+    }
+
+    target = adjacentTarget(actingEnemy, get().playerUnits, get().currentMap);
+    if (!target) {
+        set({
+            enemyUnits: get().enemyUnits.map((unit) => (unit.id === actingEnemy?.id ? { ...unit, actionState: 'done' } : unit)),
+        });
+        globalThis.setTimeout(() => runEnemyPhaseStep(set, get, enemyIds, enemyIndex + 1, messages, nextTurn), actionDelayMs);
+        return;
+    }
+
+    globalThis.setTimeout(() => {
+        resolveEnemyPhaseAttack(set, get, enemyIds, enemyIndex, messages, nextTurn);
+    }, actionDelayMs);
+}
+
+const startEnemyPhase = (set: StoreSet, get: StoreGet, state: GameStore) => {
+    const enemyUnits = resetUnitsForPhase(state.enemyUnits, 'enemy').map(cloneUnit);
+    const nextTurn = state.gridCurrentTurn + 1;
+    const enemyIds = enemyUnits.map((unit) => unit.id);
+
+    set({
+        turnPhase: 'enemy',
+        enemyUnits,
+        selectedUnitId: null,
+        selectedUnitSnapshot: null,
+        reachableTiles: [],
+        attackableTiles: [],
+        attackPreviewTiles: [],
+        hoveredTile: null,
+        contextMenu: emptyContextMenu(),
+        isResolvingAction: true,
+        message: 'Enemy phase begins.',
+    });
+    runEnemyPhaseStep(set, get, enemyIds, 0, [], nextTurn);
 };
 
 const restorePendingSelection = (
@@ -453,6 +591,7 @@ const completeVictory = (state: GameStore): Partial<GameStore> => {
         contextMenu: emptyContextMenu(),
         movementAnimation: null,
         attackAnimation: null,
+        isResolvingAction: false,
         battleOutcome: null,
         message: `Victory in ${chapter.title}! Continuing to ${nextChapter.title}.`,
     };
@@ -476,6 +615,7 @@ const completeDefeat = (state: GameStore): Partial<GameStore> => {
         contextMenu: emptyContextMenu(),
         movementAnimation: null,
         attackAnimation: null,
+        isResolvingAction: false,
         battleOutcome: null,
         message: `Defeat in ${chapter.title}. Regroup before trying again.`,
     };
@@ -500,6 +640,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
     animationId: 0,
     movementAnimation: null,
     attackAnimation: null,
+    isResolvingAction: false,
     battleOutcome: null,
     message: 'Choose a save or start a new game.',
     saveSlots: listSaveSlots(),
@@ -534,6 +675,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
             animationId: 0,
             movementAnimation: null,
             attackAnimation: null,
+            isResolvingAction: false,
             battleOutcome: null,
             message: `Chapter started: ${getChapterById(eventResult.currentChapterId)?.title ?? 'Unknown'}`,
         });
@@ -567,6 +709,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
             animationId: 0,
             movementAnimation: null,
             attackAnimation: null,
+            isResolvingAction: false,
             battleOutcome: null,
             message: saved.message || `Loaded save "${slotName}".`,
             saveSlots: listSaveSlots(),
@@ -606,6 +749,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
             contextMenu: emptyContextMenu(),
             movementAnimation: null,
             attackAnimation: null,
+            isResolvingAction: false,
             battleOutcome: null,
             message: `Entered grid mode for ${getChapterById(state.currentChapterId)?.title ?? state.currentChapterId}.`,
         }));
@@ -627,6 +771,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
             contextMenu: emptyContextMenu(),
             movementAnimation: null,
             attackAnimation: null,
+            isResolvingAction: false,
             battleOutcome: null,
             message: 'Returned to chapter status.',
         });
@@ -634,7 +779,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
 
     selectUnit: (id) => {
         const state = get();
-        if (state.mode !== 'grid' || state.contextMenu.visible || state.battleOutcome) return;
+        if (state.mode !== 'grid' || state.contextMenu.visible || state.battleOutcome || state.isResolvingAction) return;
         if (state.turnPhase !== 'player') {
             set({ message: 'Units can only be selected during Player Turn.' });
             return;
@@ -674,6 +819,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
         if (state.turnPhase === 'player' && unit?.owner === 'enemy') {
             const clearedUnits = clearTransientSelection(state);
             const reachableTiles = Battle.calculateReachableTiles(unit, state.currentMap, allUnits(state));
+            const attackPreviewTiles = Battle.adjacentTiles(unit).filter((tile) => isInsideMap(tile, state.currentMap));
             set({
                 playerUnits: clearedUnits.playerUnits,
                 enemyUnits: setSelectedUnit(clearedUnits.enemyUnits, unit.id, (selected) => ({
@@ -684,7 +830,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
                 selectedUnitSnapshot: cloneUnit(unit),
                 reachableTiles,
                 attackableTiles: [],
-                attackPreviewTiles: [],
+                attackPreviewTiles,
                 contextMenu: emptyContextMenu(),
                 movementAnimation: null,
                 attackAnimation: null,
@@ -728,7 +874,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
 
     moveSelectedUnit: (x, y) => {
         const state = get();
-        if (!state.selectedUnitId || state.turnPhase !== 'player' || state.battleOutcome) return;
+        if (!state.selectedUnitId || state.turnPhase !== 'player' || state.battleOutcome || state.isResolvingAction) return;
 
         const destination: [number, number] = [x, y];
         if (!isTileInList(destination, state.reachableTiles)) {
@@ -789,7 +935,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
 
     chooseAction: (action) => {
         const state = get();
-        if (!state.selectedUnitId || state.battleOutcome) return;
+        if (!state.selectedUnitId || state.battleOutcome || state.isResolvingAction) return;
 
         if (action === 'cancel') {
             get().cancelAction();
@@ -838,7 +984,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
 
     confirmAttackAt: (x, y) => {
         const state = get();
-        if (state.battleOutcome) return;
+        if (state.battleOutcome || state.isResolvingAction) return;
         if (!state.selectedUnitId || !isTileInList([x, y], state.attackableTiles)) {
             set({ message: 'Invalid attack target.' });
             return;
@@ -851,34 +997,14 @@ export const useGameStore = create<GameStore>((set, get) => ({
             set({ message: 'Choose Attack before selecting a target.' });
             return;
         }
-        const animationId = state.animationId + 1;
-
-        const damagedDefender = Battle.applySimpleDamage(defender, attacker);
-        const nextEnemies = damagedDefender
-            ? state.enemyUnits.map((unit) => (unit.id === defender.id ? damagedDefender : unit))
-            : state.enemyUnits.filter((unit) => unit.id !== defender.id);
-        let nextPlayers = setSelectedUnit(state.playerUnits, attacker.id, (unit) => ({
+        const primaryAnimationId = state.animationId + 1;
+        const nextPlayers = setSelectedUnit(state.playerUnits, attacker.id, (unit) => ({
             ...unit,
             actionState: 'done',
         }));
-        let message = `${attacker.name} attacked ${defender.name}.`;
 
-        if (damagedDefender) {
-            const currentAttacker = nextPlayers.find((unit) => unit.id === attacker.id);
-            if (currentAttacker) {
-                const damagedAttacker = Battle.applySimpleDamage(currentAttacker, damagedDefender);
-                nextPlayers = damagedAttacker
-                    ? nextPlayers.map((unit) => (unit.id === currentAttacker.id ? damagedAttacker : unit))
-                    : nextPlayers.filter((unit) => unit.id !== currentAttacker.id);
-                message += ` ${defender.name} counterattacked.`;
-            }
-        } else {
-            message += ` ${defender.name} is defeated.`;
-        }
-
-        const baseUpdate: Partial<GameStore> = {
+        set({
             playerUnits: nextPlayers,
-            enemyUnits: nextEnemies,
             selectedUnitId: null,
             selectedUnitSnapshot: null,
             reachableTiles: [],
@@ -886,24 +1012,98 @@ export const useGameStore = create<GameStore>((set, get) => ({
             attackPreviewTiles: [],
             hoveredTile: null,
             contextMenu: emptyContextMenu(),
-            animationId,
+            animationId: primaryAnimationId,
             attackAnimation: {
-                id: animationId,
+                id: primaryAnimationId,
                 attackerId: attacker.id,
                 defenderId: defender.id,
                 from: attacker.position,
                 to: defender.position,
             },
-            message,
-        };
+            isResolvingAction: true,
+            message: `${attacker.name} attacks ${defender.name}.`,
+        });
 
-        const outcome = createBattleOutcomeIfNeeded({ ...state, ...baseUpdate } as GameStore);
-        set(outcome ? { ...baseUpdate, ...battleOutcomeUpdate(outcome) } : baseUpdate);
+        globalThis.setTimeout(() => {
+            const current = get();
+            if (!current.isResolvingAction || current.animationId !== primaryAnimationId) return;
+
+            const currentAttacker = current.playerUnits.find((unit) => unit.id === attacker.id);
+            const currentDefender = current.enemyUnits.find((unit) => unit.id === defender.id);
+            if (!currentAttacker || !currentDefender) {
+                set({ isResolvingAction: false });
+                return;
+            }
+
+            const damagedDefender = Battle.applySimpleDamage(currentDefender, currentAttacker);
+            const nextEnemies = damagedDefender
+                ? current.enemyUnits.map((unit) => (unit.id === currentDefender.id ? damagedDefender : unit))
+                : current.enemyUnits.filter((unit) => unit.id !== currentDefender.id);
+            const primaryMessage = damagedDefender
+                ? `${currentAttacker.name} attacked ${currentDefender.name}.`
+                : `${currentAttacker.name} attacked ${currentDefender.name}. ${currentDefender.name} is defeated.`;
+            const shouldCounter = Boolean(
+                damagedDefender && canCounterattack(damagedDefender, currentAttacker, current.currentMap),
+            );
+
+            if (!damagedDefender || !shouldCounter) {
+                const resolvedUpdate: Partial<GameStore> = {
+                    enemyUnits: nextEnemies,
+                    isResolvingAction: false,
+                    message: primaryMessage,
+                };
+                const outcome = createBattleOutcomeIfNeeded({ ...current, ...resolvedUpdate } as GameStore);
+                set(outcome ? { ...resolvedUpdate, ...battleOutcomeUpdate(outcome), isResolvingAction: false } : resolvedUpdate);
+                return;
+            }
+
+            const counterAnimationId = current.animationId + 1;
+            set({
+                enemyUnits: nextEnemies,
+                animationId: counterAnimationId,
+                attackAnimation: {
+                    id: counterAnimationId,
+                    attackerId: damagedDefender.id,
+                    defenderId: currentAttacker.id,
+                    from: damagedDefender.position,
+                    to: currentAttacker.position,
+                },
+                message: `${primaryMessage} ${damagedDefender.name} counterattacks.`,
+            });
+
+            globalThis.setTimeout(() => {
+                const counterState = get();
+                if (!counterState.isResolvingAction || counterState.animationId !== counterAnimationId) return;
+
+                const counterDefender = counterState.playerUnits.find((unit) => unit.id === currentAttacker.id);
+                const counterAttacker = counterState.enemyUnits.find((unit) => unit.id === damagedDefender.id);
+                if (!counterDefender || !counterAttacker) {
+                    set({ isResolvingAction: false });
+                    return;
+                }
+
+                const counterDamage = Battle.counterattackDamage(counterAttacker);
+                const damagedAttacker = Battle.applyDamage(counterDefender, counterDamage);
+                const finalPlayers = damagedAttacker
+                    ? counterState.playerUnits.map((unit) => (unit.id === counterDefender.id ? damagedAttacker : unit))
+                    : counterState.playerUnits.filter((unit) => unit.id !== counterDefender.id);
+                const counterMessage = damagedAttacker
+                    ? `${currentAttacker.name} attacked ${currentDefender.name}. ${counterAttacker.name} counterattacked.`
+                    : `${currentAttacker.name} attacked ${currentDefender.name}. ${counterAttacker.name} counterattacked and defeated ${counterDefender.name}.`;
+                const counterUpdate: Partial<GameStore> = {
+                    playerUnits: finalPlayers,
+                    isResolvingAction: false,
+                    message: counterMessage,
+                };
+                const outcome = createBattleOutcomeIfNeeded({ ...counterState, ...counterUpdate } as GameStore);
+                set(outcome ? { ...counterUpdate, ...battleOutcomeUpdate(outcome), isResolvingAction: false } : counterUpdate);
+            }, PLAYER_ATTACK_RESOLVE_MS);
+        }, PLAYER_ATTACK_RESOLVE_MS);
     },
 
     cancelAction: () => {
         const state = get();
-        if (!state.selectedUnitId || state.battleOutcome) return;
+        if (!state.selectedUnitId || state.battleOutcome || state.isResolvingAction) return;
 
         set({
             ...restorePendingSelection(state),
@@ -916,20 +1116,21 @@ export const useGameStore = create<GameStore>((set, get) => ({
             contextMenu: emptyContextMenu(),
             movementAnimation: null,
             attackAnimation: null,
+            isResolvingAction: false,
             message: 'Action cancelled.',
         });
     },
 
     endTurn: () => {
         const state = get();
-        if (state.mode !== 'grid' || state.battleOutcome) return;
+        if (state.mode !== 'grid' || state.battleOutcome || state.isResolvingAction) return;
         if (hasPendingAction(state)) {
             set({ message: 'Finish or cancel the current action before ending the turn.' });
             return;
         }
 
         if (state.turnPhase === 'player') {
-            set(resolveEnemyPhase(state));
+            startEnemyPhase(set, get, state);
             return;
         }
 
@@ -946,6 +1147,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
             contextMenu: emptyContextMenu(),
             movementAnimation: null,
             attackAnimation: null,
+            isResolvingAction: false,
             message: `New Player Turn (Turn ${state.gridCurrentTurn + 1}).`,
         });
     },

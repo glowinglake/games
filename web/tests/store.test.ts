@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { beforeEach, test } from 'vitest';
+import { beforeEach, test, vi } from 'vitest';
 import { useGameStore } from '../src/store/useGameStore';
 import { hasTile, installMockWindow, makeUnit } from './helpers';
 
@@ -103,6 +103,8 @@ test('selecting an enemy during player turn inspects its reachable tiles', () =>
     assert.equal(enemy('enemy1').actionState, 'selected');
     assert.equal(hasTile(state.reachableTiles, 6, 3), true);
     assert.equal(hasTile(state.reachableTiles, 2, 2), false);
+    assert.equal(hasTile(state.attackPreviewTiles, 6, 5), true);
+    assert.deepEqual(state.attackableTiles, []);
     assert.equal(state.contextMenu.visible, false);
     assert.match(state.message, /Inspecting enemy Rebel/);
 
@@ -110,6 +112,7 @@ test('selecting an enemy during player turn inspects its reachable tiles', () =>
     assert.equal(getState().selectedUnitId, null);
     assert.equal(enemy('enemy1').actionState, 'not_yet');
     assert.deepEqual(getState().reachableTiles, []);
+    assert.deepEqual(getState().attackPreviewTiles, []);
 });
 
 test('moving a selected unit updates its position immediately and opens the action menu', () => {
@@ -181,30 +184,42 @@ test('stay confirms a pending move and marks the acting unit done', () => {
     assert.equal(getState().selectedUnitId, null);
 });
 
-test('endTurn is blocked until the current pending action is resolved', () => {
-    resetToGrid();
+test('endTurn is blocked until the current pending action is resolved', async () => {
+    vi.useFakeTimers();
+    try {
+        resetToGrid();
 
-    getState().selectUnit('hero2');
-    getState().moveSelectedUnit(5, 3);
-    getState().endTurn();
+        getState().selectUnit('hero2');
+        getState().moveSelectedUnit(5, 3);
+        getState().endTurn();
 
-    assert.equal(getState().turnPhase, 'player');
-    assert.deepEqual(player('hero2').position, [5, 3]);
-    assert.match(getState().message, /Finish or cancel/);
+        assert.equal(getState().turnPhase, 'player');
+        assert.deepEqual(player('hero2').position, [5, 3]);
+        assert.match(getState().message, /Finish or cancel/);
 
-    getState().cancelAction();
-    getState().endTurn();
-    assert.equal(getState().turnPhase, 'player');
-    assert.equal(getState().gridCurrentTurn, 2);
+        getState().cancelAction();
+        getState().endTurn();
+        await vi.runAllTimersAsync();
+        assert.equal(getState().turnPhase, 'player');
+        assert.equal(getState().gridCurrentTurn, 2);
+    } finally {
+        vi.useRealTimers();
+    }
 });
 
-test('endTurn resolves enemy phase and increments the grid turn', () => {
-    resetToGrid();
+test('endTurn resolves enemy phase and increments the grid turn', async () => {
+    vi.useFakeTimers();
+    try {
+        resetToGrid();
 
-    getState().endTurn();
-    assert.equal(getState().turnPhase, 'player');
-    assert.equal(getState().gridCurrentTurn, 2);
-    assert.match(getState().message, /Enemy phase/);
+        getState().endTurn();
+        await vi.runAllTimersAsync();
+        assert.equal(getState().turnPhase, 'player');
+        assert.equal(getState().gridCurrentTurn, 2);
+        assert.match(getState().message, /Enemy phase/);
+    } finally {
+        vi.useRealTimers();
+    }
 });
 
 test('legacy enemy turn branch returns control to the player', () => {
@@ -222,151 +237,248 @@ test('legacy enemy turn branch returns control to the player', () => {
     assert.equal(getState().playerUnits.every((unit) => unit.actionState === 'not_yet'), true);
 });
 
-test('enemy action moves toward a player and attacks when adjacent after movement', () => {
-    resetToGrid();
-    useGameStore.setState({
-        playerUnits: [
-            makeUnit({
-                id: 'hero1',
-                name: 'Cao Cao',
-                stats: { hp: 20, maxHp: 20, mp: 10, maxMp: 10, attack: 10, defense: 2, move: 5 },
-                position: [0, 0],
-            }),
-        ],
-        enemyUnits: [
-            makeUnit({
-                id: 'enemy1',
-                name: 'Rebel',
-                owner: 'enemy',
-                stats: { hp: 15, maxHp: 15, mp: 0, maxMp: 0, attack: 5, defense: 2, move: 2 },
-                position: [0, 3],
-            }),
-        ],
-    });
+test('enemy action moves, attacks, then receives a reduced player counterattack', async () => {
+    vi.useFakeTimers();
+    try {
+        resetToGrid();
+        useGameStore.setState({
+            playerUnits: [
+                makeUnit({
+                    id: 'hero1',
+                    name: 'Cao Cao',
+                    stats: { hp: 20, maxHp: 20, mp: 10, maxMp: 10, attack: 10, defense: 2, move: 5 },
+                    position: [0, 0],
+                }),
+            ],
+            enemyUnits: [
+                makeUnit({
+                    id: 'enemy1',
+                    name: 'Rebel',
+                    owner: 'enemy',
+                    stats: { hp: 15, maxHp: 15, mp: 0, maxMp: 0, attack: 5, defense: 2, move: 2 },
+                    position: [0, 3],
+                }),
+            ],
+        });
 
-    getState().endTurn();
+        getState().endTurn();
 
-    assert.equal(getState().turnPhase, 'player');
-    assert.deepEqual(enemy('enemy1').position, [0, 1]);
-    assert.equal(player('hero1').stats.hp, 15);
-    assert.deepEqual(getState().movementAnimation?.path, [[0, 3], [0, 2], [0, 1]]);
-    assert.deepEqual(getState().attackAnimation?.to, [0, 0]);
-    assert.equal(getState().attackAnimation?.delayMs, 285);
+        assert.equal(getState().turnPhase, 'enemy');
+        assert.deepEqual(enemy('enemy1').position, [0, 1]);
+        assert.deepEqual(getState().movementAnimation?.path, [[0, 3], [0, 2], [0, 1]]);
+
+        await vi.advanceTimersByTimeAsync(285);
+        assert.deepEqual(getState().attackAnimation?.to, [0, 0]);
+        assert.equal(player('hero1').stats.hp, 20);
+
+        await vi.advanceTimersByTimeAsync(560);
+        assert.equal(player('hero1').stats.hp, 15);
+        assert.equal(getState().attackAnimation?.attackerId, 'hero1');
+        assert.deepEqual(getState().attackAnimation?.to, [0, 1]);
+
+        await vi.advanceTimersByTimeAsync(560);
+        assert.equal(getState().turnPhase, 'player');
+        assert.equal(getState().gridCurrentTurn, 2);
+        assert.equal(enemy('enemy1').stats.hp, 8);
+        assert.match(getState().message, /Cao Cao counterattacked/);
+    } finally {
+        vi.useRealTimers();
+    }
 });
 
-test('enemy action defeats all player units when possible', () => {
-    resetToGrid();
-    useGameStore.setState({
-        playerUnits: [
-            makeUnit({
-                id: 'hero1',
-                name: 'Cao Cao',
-                stats: { hp: 5, maxHp: 20, mp: 10, maxMp: 10, attack: 10, defense: 2, move: 5 },
-                position: [0, 0],
-            }),
-        ],
-        enemyUnits: [
-            makeUnit({
-                id: 'enemy1',
-                name: 'Rebel',
-                owner: 'enemy',
-                stats: { hp: 15, maxHp: 15, mp: 0, maxMp: 0, attack: 5, defense: 2, move: 2 },
-                position: [0, 1],
-            }),
-        ],
-    });
+test('enemy action defeats all player units when possible', async () => {
+    vi.useFakeTimers();
+    try {
+        resetToGrid();
+        useGameStore.setState({
+            playerUnits: [
+                makeUnit({
+                    id: 'hero1',
+                    name: 'Cao Cao',
+                    stats: { hp: 5, maxHp: 20, mp: 10, maxMp: 10, attack: 10, defense: 2, move: 5 },
+                    position: [0, 0],
+                }),
+            ],
+            enemyUnits: [
+                makeUnit({
+                    id: 'enemy1',
+                    name: 'Rebel',
+                    owner: 'enemy',
+                    stats: { hp: 15, maxHp: 15, mp: 0, maxMp: 0, attack: 5, defense: 2, move: 2 },
+                    position: [0, 1],
+                }),
+            ],
+        });
 
-    getState().endTurn();
+        getState().endTurn();
+        await vi.runAllTimersAsync();
 
-    assert.equal(getState().mode, 'grid');
-    assert.equal(getState().battleOutcome?.result, 'defeat');
-    assert.equal(getState().playerUnits.length, 0);
-    assert.match(getState().message, /Defeat/);
+        assert.equal(getState().mode, 'grid');
+        assert.equal(getState().battleOutcome?.result, 'defeat');
+        assert.equal(getState().playerUnits.length, 0);
+        assert.match(getState().message, /Defeat/);
 
-    getState().confirmBattleOutcome();
-    assert.equal(getState().mode, 'play');
-    assert.equal(getState().currentChapterId, 'demo-1');
-    assert.equal(getState().playerUnits.length, 2);
+        getState().confirmBattleOutcome();
+        assert.equal(getState().mode, 'play');
+        assert.equal(getState().currentChapterId, 'demo-1');
+        assert.equal(getState().playerUnits.length, 2);
+    } finally {
+        vi.useRealTimers();
+    }
 });
 
-test('attack damages the defender and counterattack damages the attacker', () => {
-    configureAdjacentBattle(15);
+test('attack resolves defender damage before a reduced counterattack damages the attacker', async () => {
+    vi.useFakeTimers();
+    try {
+        configureAdjacentBattle(15);
 
-    openActionMenuForHero();
-    assert.deepEqual(getState().attackableTiles, [[4, 2]]);
-    getState().chooseAction('attack');
-    getState().confirmAttackAt(4, 2);
+        openActionMenuForHero();
+        assert.deepEqual(getState().attackableTiles, [[4, 2]]);
+        getState().chooseAction('attack');
+        getState().confirmAttackAt(4, 2);
 
-    assert.equal(enemy('enemy1').stats.hp, 5);
-    assert.equal(player('hero1').stats.hp, 25);
-    assert.equal(player('hero1').actionState, 'done');
-    assert.deepEqual(getState().attackAnimation?.to, [4, 2]);
-    assert.equal(getState().mode, 'grid');
+        assert.equal(enemy('enemy1').stats.hp, 15);
+        assert.equal(player('hero1').stats.hp, 30);
+        assert.equal(getState().isResolvingAction, true);
+        assert.deepEqual(getState().attackAnimation?.to, [4, 2]);
+
+        await vi.runOnlyPendingTimersAsync();
+        assert.equal(enemy('enemy1').stats.hp, 5);
+        assert.equal(player('hero1').stats.hp, 30);
+        assert.equal(getState().attackAnimation?.attackerId, 'enemy1');
+        assert.deepEqual(getState().attackAnimation?.to, [3, 2]);
+
+        await vi.runOnlyPendingTimersAsync();
+        assert.equal(enemy('enemy1').stats.hp, 5);
+        assert.equal(player('hero1').stats.hp, 27);
+        assert.equal(player('hero1').actionState, 'done');
+        assert.equal(getState().isResolvingAction, false);
+        assert.match(getState().message, /Rebel counterattacked/);
+        assert.equal(getState().mode, 'grid');
+    } finally {
+        vi.useRealTimers();
+    }
 });
 
-test('defeating the last enemy triggers victory rewards and chapter progression', () => {
-    configureAdjacentBattle(10);
+test('surviving defender does not counterattack when the attacker is outside its range', async () => {
+    vi.useFakeTimers();
+    try {
+        configureAdjacentBattle(15);
+        useGameStore.setState({
+            playerUnits: [
+                makeUnit({
+                    id: 'hero1',
+                    name: 'Cao Cao',
+                    stats: { hp: 30, maxHp: 30, mp: 10, maxMp: 10, attack: 10, defense: 2, move: 5 },
+                    position: [3, 2],
+                    actionState: 'attack_pending',
+                }),
+            ],
+            enemyUnits: [
+                makeUnit({
+                    id: 'enemy1',
+                    name: 'Rebel',
+                    owner: 'enemy',
+                    stats: { hp: 15, maxHp: 15, mp: 0, maxMp: 0, attack: 5, defense: 2, move: 2 },
+                    position: [4, 4],
+                }),
+            ],
+            selectedUnitId: 'hero1',
+            attackableTiles: [[4, 4]],
+        });
 
-    openActionMenuForHero();
-    getState().chooseAction('attack');
-    getState().confirmAttackAt(4, 2);
+        getState().confirmAttackAt(4, 4);
+        await vi.runOnlyPendingTimersAsync();
 
-    const state = getState();
-    assert.equal(state.mode, 'grid');
-    assert.equal(state.currentChapterId, 'demo-1');
-    assert.equal(state.battleOutcome?.result, 'victory');
-    assert.equal(state.battleOutcome?.nextChapterId, 'demo-2');
-    assert.equal(state.coins, 0);
-
-    getState().confirmBattleOutcome();
-    const confirmedState = getState();
-    assert.equal(confirmedState.mode, 'play');
-    assert.equal(confirmedState.battleOutcome, null);
-    assert.equal(confirmedState.currentChapterId, 'demo-2');
-    assert.equal(confirmedState.coins, 50);
-    assert.equal(confirmedState.visitedChapters.includes('demo-1'), true);
-    assert.equal(confirmedState.unlockedChapters.includes('demo-2'), true);
-    assert.equal(confirmedState.gridCurrentTurn, 1);
-    assert.equal(confirmedState.enemyUnits[0]?.name, 'Gate Guard');
+        assert.equal(enemy('enemy1').stats.hp, 5);
+        assert.equal(player('hero1').stats.hp, 30);
+        assert.equal(getState().isResolvingAction, false);
+        assert.doesNotMatch(getState().message, /counterattacked/);
+    } finally {
+        vi.useRealTimers();
+    }
 });
 
-test('counterattack defeat also waits for outcome confirmation', () => {
-    resetToGrid();
-    useGameStore.setState({
-        playerUnits: [
-            makeUnit({
-                id: 'hero1',
-                name: 'Cao Cao',
-                stats: { hp: 5, maxHp: 20, mp: 10, maxMp: 10, attack: 1, defense: 2, move: 5 },
-                position: [3, 2],
-            }),
-        ],
-        enemyUnits: [
-            makeUnit({
-                id: 'enemy1',
-                name: 'Rebel',
-                owner: 'enemy',
-                stats: { hp: 15, maxHp: 15, mp: 0, maxMp: 0, attack: 5, defense: 2, move: 2 },
-                position: [4, 2],
-            }),
-        ],
-    });
+test('defeating the last enemy triggers victory rewards and chapter progression', async () => {
+    vi.useFakeTimers();
+    try {
+        configureAdjacentBattle(10);
 
-    openActionMenuForHero();
-    getState().chooseAction('attack');
-    getState().confirmAttackAt(4, 2);
+        openActionMenuForHero();
+        getState().chooseAction('attack');
+        getState().confirmAttackAt(4, 2);
 
-    assert.equal(getState().mode, 'grid');
-    assert.equal(getState().battleOutcome?.result, 'defeat');
-    assert.equal(getState().playerUnits.length, 0);
+        assert.equal(getState().battleOutcome, null);
+        await vi.runOnlyPendingTimersAsync();
 
-    getState().selectUnit('enemy1');
-    assert.equal(getState().selectedUnitId, null);
+        const state = getState();
+        assert.equal(state.mode, 'grid');
+        assert.equal(state.currentChapterId, 'demo-1');
+        assert.equal(state.battleOutcome?.result, 'victory');
+        assert.equal(state.battleOutcome?.nextChapterId, 'demo-2');
+        assert.equal(state.coins, 0);
 
-    getState().confirmBattleOutcome();
-    assert.equal(getState().mode, 'play');
-    assert.equal(getState().currentChapterId, 'demo-1');
-    assert.equal(getState().playerUnits.length, 2);
+        getState().confirmBattleOutcome();
+        const confirmedState = getState();
+        assert.equal(confirmedState.mode, 'play');
+        assert.equal(confirmedState.battleOutcome, null);
+        assert.equal(confirmedState.currentChapterId, 'demo-2');
+        assert.equal(confirmedState.coins, 50);
+        assert.equal(confirmedState.visitedChapters.includes('demo-1'), true);
+        assert.equal(confirmedState.unlockedChapters.includes('demo-2'), true);
+        assert.equal(confirmedState.gridCurrentTurn, 1);
+        assert.equal(confirmedState.enemyUnits[0]?.name, 'Gate Guard');
+    } finally {
+        vi.useRealTimers();
+    }
+});
+
+test('counterattack defeat also waits for outcome confirmation', async () => {
+    vi.useFakeTimers();
+    try {
+        resetToGrid();
+        useGameStore.setState({
+            playerUnits: [
+                makeUnit({
+                    id: 'hero1',
+                    name: 'Cao Cao',
+                    stats: { hp: 3, maxHp: 20, mp: 10, maxMp: 10, attack: 1, defense: 2, move: 5 },
+                    position: [3, 2],
+                }),
+            ],
+            enemyUnits: [
+                makeUnit({
+                    id: 'enemy1',
+                    name: 'Rebel',
+                    owner: 'enemy',
+                    stats: { hp: 15, maxHp: 15, mp: 0, maxMp: 0, attack: 5, defense: 2, move: 2 },
+                    position: [4, 2],
+                }),
+            ],
+        });
+
+        openActionMenuForHero();
+        getState().chooseAction('attack');
+        getState().confirmAttackAt(4, 2);
+
+        await vi.runOnlyPendingTimersAsync();
+        assert.equal(getState().battleOutcome, null);
+        await vi.runOnlyPendingTimersAsync();
+
+        assert.equal(getState().mode, 'grid');
+        assert.equal(getState().battleOutcome?.result, 'defeat');
+        assert.equal(getState().playerUnits.length, 0);
+
+        getState().selectUnit('enemy1');
+        assert.equal(getState().selectedUnitId, null);
+
+        getState().confirmBattleOutcome();
+        assert.equal(getState().mode, 'play');
+        assert.equal(getState().currentChapterId, 'demo-1');
+        assert.equal(getState().playerUnits.length, 2);
+    } finally {
+        vi.useRealTimers();
+    }
 });
 
 test('all player units are only done when every player unit has completed an action', () => {

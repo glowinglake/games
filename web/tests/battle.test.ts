@@ -71,3 +71,9 @@ test('simple damage subtracts attack and removes defeated units without mutating
     const defeated = Battle.applySimpleDamage(defender, makeUnit({ stats: { hp: 30, mp: 0, attack: 10, defense: 2, move: 2 } }));
     assert.equal(defeated, null);
 });
+
+test('counterattack damage is seventy percent of attack rounded down with a minimum of one', () => {
+    assert.equal(Battle.counterattackDamage(makeUnit({ stats: { hp: 10, mp: 0, attack: 10, defense: 2, move: 2 } })), 7);
+    assert.equal(Battle.counterattackDamage(makeUnit({ stats: { hp: 10, mp: 0, attack: 5, defense: 2, move: 2 } })), 3);
+    assert.equal(Battle.counterattackDamage(makeUnit({ stats: { hp: 10, mp: 0, attack: 1, defense: 2, move: 2 } })), 1);
+});

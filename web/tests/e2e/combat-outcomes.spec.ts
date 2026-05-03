@@ -1,47 +1,69 @@
 import { expect, test } from '@playwright/test';
-import { BattleDriver } from './support/battleDriver';
+import { BattleDriver, loadCounterFixtureGrid } from './support/battleDriver';
 
 test.describe('long combat and outcome regressions', () => {
   test.describe.configure({ timeout: 90_000 });
 
-  // Verifies the enemy AI advances toward a lured player unit and applies damage during automatic enemy resolution.
-  test('long flow: enemy phase moves Rebel adjacent and damages Cao Cao', async ({ page }) => {
+  // Verifies the enemy AI advances, attacks, and receives the player's symmetric counterattack.
+  test('long flow: enemy phase moves Rebel adjacent and Cao Cao counterattacks', async ({ page }) => {
     const battle = new BattleDriver(page);
     await battle.startLongGrid();
 
     await battle.lureEnemyToCao();
     await battle.expectHudMessage(/Enemy phase:/);
     await expect(page.getByLabel('Cao Cao HP 25 of 30')).toBeVisible();
-    await expect(page.getByLabel('Rebel HP 15 of 15')).toBeVisible();
+    await expect(page.getByLabel('Rebel HP 8 of 15')).toBeVisible();
+    await battle.expectHudMessage(/Cao Cao counterattacked/);
     await battle.expectMinimumInputs();
   });
 
-  // Verifies adjacent player attack uses simple damage and defender counterattack updates both HP bars.
-  test('long flow: Cao Cao attack triggers Rebel counterattack and HP bar updates', async ({ page }) => {
+  // Verifies adjacent player attack can finish an enemy already damaged by a player counterattack.
+  test('long flow: Cao Cao finishing attack removes Rebel and opens victory banner', async ({ page }) => {
     const battle = new BattleDriver(page);
     await battle.startLongGrid();
 
     await battle.lureEnemyToCao();
-    await battle.caoAttacksRebelAfterLure();
-    await battle.expectHudMessage(/Cao Cao attacked Rebel\. Rebel counterattacked\./);
-    await expect(battle.unit('hero1')).toHaveClass(/unit-attacking/);
-    await expect(battle.unit('enemy1')).toHaveClass(/unit-hit/);
-    await battle.expectMinimumInputs();
-  });
+    await battle.clickTile(6, 3);
+    await battle.clickTile(6, 3);
+    await battle.clickButton('Attack');
+    await battle.clickTile(6, 4);
 
-  // Verifies a second adjacent attack removes the defeated enemy and opens the victory confirmation banner.
-  test('long flow: Xiahou finishing attack removes Rebel and opens victory banner', async ({ page }) => {
-    const battle = new BattleDriver(page);
-    await battle.startLongGrid();
-
-    await battle.lureEnemyToCao();
-    await battle.caoAttacksRebelAfterLure();
-    await battle.xiahouFinishesRebelAfterCaoAttack({ waitForVictory: false });
     await expect(battle.unit('enemy1')).toHaveClass(/unit-dying/);
     await expect(page.getByRole('dialog', { name: 'Victory' })).toBeHidden();
     await expect(battle.unit('enemy1')).toHaveCount(0, { timeout: 2_000 });
     await expect(page.getByRole('dialog', { name: 'Victory' })).toContainText('Victory in Prologue!');
     await battle.expectMinimumInputs();
+  });
+
+  // Verifies enemy-phase counterattack resolution is sequenced: player damage appears before reduced counter damage.
+  test('long flow: player counterattack waits for HP update and uses reduced damage', async ({ page }) => {
+    const battle = new BattleDriver(page);
+    await battle.startLongGrid();
+
+    await battle.moveUnitAndStay([2, 2], [6, 3], 'hero1');
+    await battle.moveUnitAndStay([3, 2], [5, 3], 'hero2');
+    await battle.clickButton('End Turn');
+    await expect(page.getByLabel('Cao Cao HP 25 of 30')).toBeVisible();
+    await expect(page.getByLabel('Rebel HP 15 of 15')).toBeVisible();
+    await expect(page.getByLabel('Rebel HP 8 of 15')).toBeVisible();
+    await battle.expectHudMessage(/Rebel attacked Cao Cao\. Cao Cao counterattacked\./);
+    await battle.expectMinimumInputs();
+  });
+
+  // Verifies a player-initiated counterattack still waits for the defender HP update before reduced counter damage.
+  test('long flow: enemy counterattack waits for defender HP update and uses reduced damage', async ({ page }) => {
+    const battle = new BattleDriver(page);
+    await loadCounterFixtureGrid(page);
+
+    await battle.clickTile(3, 2);
+    await battle.clickTile(3, 2);
+    await battle.clickButton('Attack');
+    await battle.clickTile(4, 2);
+
+    await expect(page.getByLabel('Rebel HP 5 of 15')).toBeVisible();
+    await expect(page.getByLabel('Cao Cao HP 30 of 30')).toBeVisible();
+    await expect(page.getByLabel('Cao Cao HP 27 of 30')).toBeVisible();
+    await battle.expectHudMessage(/Cao Cao attacked Rebel\. Rebel counterattacked\./);
   });
 
   // Verifies selecting an enemy target while an adjacent action menu is open does not bypass the required Attack command.
@@ -54,7 +76,7 @@ test.describe('long combat and outcome regressions', () => {
     await battle.clickTile(6, 3);
     await battle.clickTile(6, 4);
     await expect(page.getByRole('button', { name: 'Attack' })).toBeVisible();
-    await expect(page.getByLabel('Rebel HP 15 of 15')).toBeVisible();
+    await expect(page.getByLabel('Rebel HP 8 of 15')).toBeVisible();
     await expect(page.getByLabel('Cao Cao HP 25 of 30')).toBeVisible();
     await battle.clickButton('Cancel');
     await battle.expectMinimumInputs();
@@ -114,7 +136,7 @@ test.describe('long combat and outcome regressions', () => {
     await battle.rightClickTile(6, 3);
     await battle.expectHudMessage('Action cancelled.');
     await expect(page.getByLabel('Cao Cao HP 25 of 30')).toBeVisible();
-    await expect(page.getByLabel('Rebel HP 15 of 15')).toBeVisible();
+    await expect(page.getByLabel('Rebel HP 8 of 15')).toBeVisible();
     await battle.expectMinimumInputs();
   });
 
