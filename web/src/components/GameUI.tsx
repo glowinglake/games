@@ -3,6 +3,7 @@ import { useGameStore } from '../store/useGameStore';
 import type { AttackAnimation, MovementAnimation } from '../types/Game';
 import type { Unit } from '../types/Unit';
 import { maxHpFor, maxMpFor, statPercent, tileClassName, unitClassName, unitPieceStyle } from './gameBoardPresentation';
+import { defaultFacingFor, facingFromPath, facingToward, unitVisualStyle } from './unitVisuals';
 
 const formatSavedAt = (isoDate: string): string => new Date(isoDate).toLocaleString();
 const TILE_SIZE = 50;
@@ -37,6 +38,12 @@ const UnitBars = ({ unit }: { unit: Unit }) => (
         </div>
     </div>
 );
+
+const isSameTile = (first: [number, number], second: [number, number]) =>
+    first[0] === second[0] && first[1] === second[1];
+
+const finalMovementTile = (movement: MovementAnimation): [number, number] | null =>
+    movement.path[movement.path.length - 1] ?? null;
 
 const UnitPiece = ({
     unit,
@@ -73,8 +80,19 @@ const UnitPiece = ({
             : activeMovement.path[0] ?? unit.position
         : unit.position;
     const visualUnit: Unit = { ...unit, position: visualTile };
+    const movementFacing = activeMovement
+        ? facingFromPath(activeMovement.path, visualTile, defaultFacingFor(unit))
+        : defaultFacingFor(unit);
     const isAttacker = attackAnimation?.attackerId === unit.id;
     const isDefender = attackAnimation?.defenderId === unit.id;
+    const activeMovementFinalTile = activeMovement ? finalMovementTile(activeMovement) : null;
+    const actionTargetTile = isAttacker ? attackAnimation?.to : null;
+    const shouldFaceActionTarget = Boolean(actionTargetTile) && (
+        !activeMovementFinalTile || isSameTile(visualTile, activeMovementFinalTile)
+    );
+    const unitFacing = shouldFaceActionTarget && actionTargetTile
+        ? facingToward(visualTile, actionTargetTile, movementFacing)
+        : movementFacing;
     const attackDelayStyle = (isAttacker || isDefender) && attackAnimation?.delayMs
         ? ({ '--attack-delay-ms': `${attackAnimation.delayMs}ms` } as CSSProperties)
         : {};
@@ -89,10 +107,11 @@ const UnitPiece = ({
                 isDying ? 'unit-dying' : '',
             ].filter(Boolean).join(' ')}
             data-testid={`unit-${unit.id}`}
-            style={{ ...unitPieceStyle(visualUnit, TILE_SIZE, UNIT_INSET), ...attackDelayStyle }}
+            style={{ ...unitPieceStyle(visualUnit, TILE_SIZE, UNIT_INSET), ...unitVisualStyle(unit, unitFacing), ...attackDelayStyle }}
         >
             <UnitBars unit={unit} />
-            <span>{unit.name.substring(0, 2)}</span>
+            <div className="unit-sprite" aria-hidden="true" />
+            <span className="unit-nameplate">{unit.name.substring(0, 2)}</span>
         </div>
     );
 };

@@ -108,6 +108,27 @@ test('right-click cancel restores a pending move', async () => {
   });
 });
 
+test('attacker sprite faces the target during an action animation', async () => {
+  resetToGrid();
+  useGameStore.setState({
+    attackAnimation: {
+      id: 99,
+      attackerId: 'hero1',
+      defenderId: 'enemy1',
+      from: [2, 2],
+      to: [3, 2],
+    },
+  });
+  render(<GameUI />);
+
+  await waitFor(() => {
+    assert.equal(
+      screen.getByTestId('unit-hero1').style.getPropertyValue('--unit-sprite-image'),
+      'url("/assets/units/generated-sanguo/cao-cao/right.png")',
+    );
+  });
+});
+
 test('victory dialog blocks grid actions until confirmation advances the chapter', async () => {
   resetToGrid();
   useGameStore.setState({

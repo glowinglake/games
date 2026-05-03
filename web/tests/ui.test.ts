@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { beforeEach, test } from 'vitest';
 import { maxHpFor, maxMpFor, statPercent, tileClassName, unitClassName, unitPieceStyle } from '../src/components/gameBoardPresentation';
+import { defaultFacingFor, facingFromPath, facingToward, unitSpritePath, unitVisualStyle } from '../src/components/unitVisuals';
 import { useGameStore } from '../src/store/useGameStore';
 import { installMockWindow, makeUnit } from './helpers';
 
@@ -87,4 +88,42 @@ test('presentation helpers cover neutral, enemy, attack, and stat clamp branches
     assert.equal(maxMpFor(makeUnit({ stats: { hp: 9, maxHp: 9, mp: 4, attack: 1, defense: 1, move: 1 } })), 4);
     assert.equal(statPercent(-3, 10), 0);
     assert.equal(statPercent(15, 10), 100);
+});
+
+test('unit visuals resolve generated Sanguo sprite paths by unit name and facing', () => {
+    const caoCao = makeUnit({ name: 'Cao Cao' });
+    const xiahou = makeUnit({ name: 'Xiahou' });
+
+    assert.equal(unitSpritePath(caoCao, 'down'), '/assets/units/generated-sanguo/cao-cao/down.png');
+    assert.equal(unitSpritePath(xiahou, 'left'), '/assets/units/generated-sanguo/xiahou-dun/left.png');
+    assert.deepEqual(unitVisualStyle(caoCao, 'right'), {
+        '--unit-sprite-image': 'url("/assets/units/generated-sanguo/cao-cao/right.png")',
+    });
+});
+
+test('unit visuals use enemy fallback and stable default facings', () => {
+    const rebel = makeUnit({ name: 'Rebel', owner: 'enemy', classType: 'Infantry' });
+    const cavalry = makeUnit({ name: 'Gate Guard', owner: 'enemy', classType: 'Cavalry' });
+
+    assert.equal(defaultFacingFor(makeUnit({ owner: 'player' })), 'down');
+    assert.equal(defaultFacingFor(rebel), 'left');
+    assert.equal(unitSpritePath(rebel), '/assets/units/generated-sanguo/zhang-liao/left.png');
+    assert.equal(unitSpritePath(cavalry), '/assets/units/generated-sanguo/lu-bu/left.png');
+});
+
+test('unit visuals derive movement facing from the active path', () => {
+    const path: [number, number][] = [[2, 2], [3, 2], [3, 1]];
+
+    assert.equal(facingFromPath(path, [2, 2], 'down'), 'right');
+    assert.equal(facingFromPath(path, [3, 2], 'down'), 'up');
+    assert.equal(facingFromPath(path, [3, 1], 'down'), 'up');
+    assert.equal(facingFromPath([[2, 2]], [2, 2], 'left'), 'left');
+});
+
+test('unit visuals derive action facing toward a target tile', () => {
+    assert.equal(facingToward([2, 2], [3, 2], 'down'), 'right');
+    assert.equal(facingToward([2, 2], [1, 2], 'down'), 'left');
+    assert.equal(facingToward([2, 2], [2, 1], 'down'), 'up');
+    assert.equal(facingToward([2, 2], [2, 3], 'up'), 'down');
+    assert.equal(facingToward([2, 2], [2, 2], 'left'), 'left');
 });
