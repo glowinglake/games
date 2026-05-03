@@ -28,14 +28,9 @@ const UnitPanel = ({ title, unit }: { title: string; unit: Unit }) => (
     </section>
 );
 
-const UnitBars = ({ unit }: { unit: Unit }) => (
-    <div className="unit-bars">
-        <div className="unit-bar unit-hp-bar" aria-label={`${unit.name} HP ${unit.stats.hp} of ${maxHpFor(unit)}`}>
-            <span style={{ width: `${statPercent(unit.stats.hp, maxHpFor(unit))}%` }} />
-        </div>
-        <div className="unit-bar unit-mp-bar" aria-label={`${unit.name} MP ${unit.stats.mp} of ${maxMpFor(unit)}`}>
-            <span style={{ width: `${statPercent(unit.stats.mp, maxMpFor(unit))}%` }} />
-        </div>
+const UnitHpBar = ({ unit }: { unit: Unit }) => (
+    <div className="unit-hp-bar" aria-label={`${unit.name} HP ${unit.stats.hp} of ${maxHpFor(unit)}`}>
+        <div className="unit-hp-bar-current" style={{ width: `${statPercent(unit.stats.hp, maxHpFor(unit))}%` }} />
     </div>
 );
 
@@ -109,7 +104,7 @@ const UnitPiece = ({
             data-testid={`unit-${unit.id}`}
             style={{ ...unitPieceStyle(visualUnit, TILE_SIZE, UNIT_INSET), ...unitVisualStyle(unit, unitFacing), ...attackDelayStyle }}
         >
-            <UnitBars unit={unit} />
+            <UnitHpBar unit={unit} />
             <div className="unit-sprite" aria-hidden="true" />
             <span className="unit-nameplate">{unit.name.substring(0, 2)}</span>
         </div>

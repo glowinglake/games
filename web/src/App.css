@@ -307,34 +307,22 @@ label {
   border: 0;
 }
 
-.unit-bars {
+.unit-hp-bar {
   position: absolute;
-  left: -2px;
-  right: -2px;
-  top: -11px;
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 3;
-  display: grid;
-  gap: 1px;
-}
-
-.unit-bar {
-  height: 4px;
+  height: 5px;
   overflow: hidden;
-  border: 1px solid rgba(10, 15, 13, 0.8);
-  background: rgba(7, 10, 9, 0.72);
+  background: rgba(7, 10, 9, 0.78);
 }
 
-.unit-bar span {
+.unit-hp-bar-current {
   display: block;
   height: 100%;
-}
-
-.unit-hp-bar span {
   background: #4ade80;
-}
-
-.unit-mp-bar span {
-  background: #60a5fa;
+  box-shadow: 0 0 5px rgba(74, 222, 128, 0.7);
 }
 
 .unit-player {

@@ -46,8 +46,10 @@ test('main menu starts a new game and enters the tactical grid', async () => {
 
   await user.click(screen.getByRole('button', { name: 'Enter Grid' }));
   assert.equal(screen.getAllByRole('button', { name: /^Tile / }).length, 64);
-  assert.ok(screen.getByLabelText('Xiahou HP 24 of 24'));
-  assert.ok(screen.getByLabelText('Xiahou MP 8 of 8'));
+  const xiahouHpBar = screen.getByLabelText('Xiahou HP 24 of 24');
+  assert.ok(xiahouHpBar);
+  assert.equal(xiahouHpBar.querySelector('.unit-hp-bar-current')?.getAttribute('style'), 'width: 100%;');
+  assert.equal(screen.queryByLabelText('Xiahou MP 8 of 8'), null);
 });
 
 test('selecting a unit highlights reachable tiles', async () => {
