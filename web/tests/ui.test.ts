@@ -101,6 +101,14 @@ test('unit visuals resolve generated Sanguo sprite paths by unit name and facing
     });
 });
 
+test('unit visuals scale Gate Guard taller than generic enemy infantry', () => {
+    assert.deepEqual(unitVisualStyle(makeUnit({ name: 'Gate Guard', owner: 'enemy', classType: 'Infantry' }), 'left'), {
+        '--unit-sprite-image': 'url("/assets/units/generated-sanguo/zhang-liao/left.png")',
+        '--unit-sprite-scale': '1.55',
+        '--unit-sprite-stretch-y': '1.35',
+    });
+});
+
 test('unit visuals use enemy fallback and stable default facings', () => {
     const rebel = makeUnit({ name: 'Rebel', owner: 'enemy', classType: 'Infantry' });
     const cavalry = makeUnit({ name: 'Gate Guard', owner: 'enemy', classType: 'Cavalry' });

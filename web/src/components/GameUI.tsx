@@ -425,8 +425,8 @@ export const GameUI = () => {
                         <div
                             className="action-menu"
                             style={{
-                                left: `${contextMenu.tile[0] * 50 + 56}px`,
-                                top: `${contextMenu.tile[1] * 50 + 8}px`,
+                                left: `${contextMenu.tile[0] * TILE_SIZE + 56}px`,
+                                top: `calc(var(--grid-top-offset) + ${contextMenu.tile[1] * TILE_SIZE + 8}px)`,
                             }}
                         >
                             <button type="button" disabled={!contextMenu.canAttack} onClick={() => chooseAction('attack')}>

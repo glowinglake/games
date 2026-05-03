@@ -63,4 +63,10 @@ export const unitSpritePath = (unit: Unit, facing = defaultFacingFor(unit)): str
 
 export const unitVisualStyle = (unit: Unit, facing = defaultFacingFor(unit)): CSSProperties => ({
     '--unit-sprite-image': `url("${unitSpritePath(unit, facing)}")`,
+    ...(unit.name.toLowerCase() === 'gate guard'
+        ? {
+            '--unit-sprite-scale': '1.55',
+            '--unit-sprite-stretch-y': '1.35',
+        }
+        : {}),
 }) as CSSProperties;

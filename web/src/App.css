@@ -8,6 +8,7 @@
   position: relative;
   width: 100vw;
   min-height: 100vh;
+  --grid-top-offset: 110px;
   overflow: hidden;
   background: #0a0f0d;
   color: #f5f7f4;
@@ -206,7 +207,7 @@ label {
 
 .grid-hit-layer {
   position: absolute;
-  top: 0;
+  top: var(--grid-top-offset);
   left: 0;
   z-index: 2;
   display: grid;
@@ -255,7 +256,7 @@ label {
 
 .unit-piece-layer {
   position: absolute;
-  top: 0;
+  top: var(--grid-top-offset);
   left: 0;
   z-index: 3;
   pointer-events: none;
@@ -290,6 +291,7 @@ label {
   background-position: center bottom;
   background-size: contain;
   background-repeat: no-repeat;
+  transform-origin: center bottom;
   animation: unit-idle-breathe 1500ms ease-in-out infinite;
 }
 
@@ -417,11 +419,11 @@ label {
 
 @keyframes unit-idle-breathe {
   0%, 100% {
-    transform: translateY(0) scale(1);
+    transform: translateY(0) scale(var(--unit-sprite-scale, 1)) scaleY(var(--unit-sprite-stretch-y, 1));
   }
 
   50% {
-    transform: translateY(-1px) scale(1.03);
+    transform: translateY(-1px) scale(1.03) scale(var(--unit-sprite-scale, 1)) scaleY(var(--unit-sprite-stretch-y, 1));
   }
 }
 
@@ -616,6 +618,10 @@ dd {
 }
 
 @media (max-width: 760px) {
+  .app {
+    --grid-top-offset: 250px;
+  }
+
   .hud {
     grid-template-columns: 1fr;
   }
