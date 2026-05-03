@@ -175,11 +175,15 @@ export class BattleDriver {
     await expect(this.page.getByLabel('Rebel HP 5 of 15')).toBeVisible();
   }
 
-  async xiahouFinishesRebelAfterCaoAttack() {
+  async xiahouFinishesRebelAfterCaoAttack(options: { waitForVictory?: boolean } = {}) {
+    const { waitForVictory = true } = options;
+
     await this.clickTile(5, 3);
     await this.clickTile(5, 4);
     await this.clickButton('Attack');
     await this.clickTile(6, 4);
+    if (!waitForVictory) return;
+
     await expect(this.page.getByRole('dialog', { name: 'Victory' })).toBeVisible();
   }
 

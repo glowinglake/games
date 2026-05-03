@@ -158,6 +158,7 @@ export const GameUI = () => {
 
     const [saveName, setSaveName] = useState('autosave');
     const [renderedUnits, setRenderedUnits] = useState<RenderedUnit[]>([]);
+    const [revealedBattleOutcomeAttack, setRevealedBattleOutcomeAttack] = useState<AttackAnimation | null>(null);
 
     useEffect(() => {
         refreshSaveSlots();
@@ -173,6 +174,9 @@ export const GameUI = () => {
     const outcomeConfirmLabel = battleOutcome?.result === 'victory'
         ? `Continue to ${battleOutcome.nextChapterTitle}`
         : `Return to ${battleOutcome?.nextChapterTitle ?? 'Chapter Status'}`;
+    const shouldShowBattleOutcome = Boolean(
+        battleOutcome && (!attackAnimation || revealedBattleOutcomeAttack === attackAnimation),
+    );
     const gridTiles = Array.from({ length: currentMap.width * currentMap.height }, (_, index) => {
         const x = index % currentMap.width;
         const y = Math.floor(index / currentMap.width);
@@ -214,6 +218,16 @@ export const GameUI = () => {
 
         return () => window.clearTimeout(timer);
     }, [renderedUnits]);
+
+    useEffect(() => {
+        if (!battleOutcome || !attackAnimation) return undefined;
+
+        const timer = window.setTimeout(() => {
+            setRevealedBattleOutcomeAttack(attackAnimation);
+        }, (attackAnimation.delayMs ?? 0) + DEATH_FLASH_MS);
+
+        return () => window.clearTimeout(timer);
+    }, [attackAnimation, battleOutcome]);
 
     const handleTileClick = (x: number, y: number) => {
         const clickedUnit = allUnits.find((unit) => unit.position[0] === x && unit.position[1] === y);
@@ -430,7 +444,7 @@ export const GameUI = () => {
                         </div>
                     )}
 
-                    {battleOutcome && (
+                    {battleOutcome && shouldShowBattleOutcome && (
                         <div className="battle-outcome-overlay" role="dialog" aria-modal="true" aria-labelledby="battle-outcome-title">
                             <section className={`panel battle-outcome-banner battle-outcome-${battleOutcome.result}`}>
                                 <p className="eyebrow">Battle Result</p>

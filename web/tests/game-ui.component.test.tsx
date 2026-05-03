@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, test } from 'vitest';
+import { beforeEach, test, vi } from 'vitest';
 import { GameUI } from '../src/components/GameUI';
 import { useGameStore } from '../src/store/useGameStore';
 
@@ -152,6 +152,48 @@ test('victory dialog blocks grid actions until confirmation advances the chapter
 
   await user.click(screen.getByRole('button', { name: 'Continue to Chapter 2' }));
   assert.equal(screen.getByRole('heading', { name: 'Chapter 2' }).textContent, 'Chapter 2');
+});
+
+test('victory dialog waits for final attack presentation before showing', async () => {
+  vi.useFakeTimers();
+  try {
+    resetToGrid();
+    useGameStore.setState({
+      enemyUnits: [],
+      attackAnimation: {
+        id: 42,
+        attackerId: 'hero1',
+        defenderId: 'enemy1',
+        from: [2, 2],
+        to: [4, 2],
+        delayMs: 120,
+      },
+      battleOutcome: {
+        result: 'victory',
+        chapterId: 'demo-1',
+        title: 'Victory',
+        message: 'Victory in Prologue!',
+        nextChapterId: 'demo-2',
+        nextChapterTitle: 'Chapter 2',
+      },
+      message: 'Victory in Prologue!',
+    });
+    render(<GameUI />);
+
+    assert.equal(screen.queryByRole('dialog', { name: 'Victory' }), null);
+
+    await act(async () => {
+      vi.advanceTimersByTime(939);
+    });
+    assert.equal(screen.queryByRole('dialog', { name: 'Victory' }), null);
+
+    await act(async () => {
+      vi.advanceTimersByTime(1);
+    });
+    assert.ok(screen.getByRole('dialog', { name: 'Victory' }));
+  } finally {
+    vi.useRealTimers();
+  }
 });
 
 test('defeat dialog waits for confirmation before returning to chapter status', async () => {
