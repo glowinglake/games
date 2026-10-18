@@ -284,6 +284,13 @@ export interface ItemDef {
     cure?: StatusId[];
     cureAll?: boolean;
   };
+  /** 果子: permanently raises a base stat (original: +2). */
+  fruit?: {
+    stat: 'str' | 'int' | 'lead' | 'agi' | 'luck';
+    amount: number;
+  };
+  /** 经验果: EXP granted on use. */
+  expBoost?: number;
   price?: number;
   treasure?: boolean;
   desc: string;

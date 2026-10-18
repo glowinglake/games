@@ -7,6 +7,7 @@ interface InterludeScreenProps {
   result: CampaignResult;
   stageName: string;
   onDeploy: () => void;
+  onArmory: () => void;
   onTitle: () => void;
 }
 
@@ -15,6 +16,7 @@ export function InterludeScreen({
   result,
   stageName,
   onDeploy,
+  onArmory,
   onTitle,
 }: InterludeScreenProps) {
   const nextStage = campaign.state.stageId ? campaign.stage : undefined;
@@ -93,6 +95,9 @@ export function InterludeScreen({
             <>
               <button className="menu-button primary" onClick={onDeploy}>
                 出战下一关
+              </button>
+              <button className="menu-button" onClick={onArmory}>
+                整备
               </button>
               <button className="menu-button" onClick={onTitle}>
                 返回标题

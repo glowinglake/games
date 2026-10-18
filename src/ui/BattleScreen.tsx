@@ -22,6 +22,8 @@ import {
 } from '../core/unit';
 import { DialogueBox } from './DialogueBox';
 
+const AI_STEP_DELAY_MS = 680;
+
 const WEATHER_LABEL: Record<string, string> = {
   sunny: '晴',
   cloudy: '阴',
@@ -83,6 +85,9 @@ export function BattleScreen({
   const [message, setMessage] = useState('');
   const [showTactics, setShowTactics] = useState(false);
   const [showItems, setShowItems] = useState(false);
+  const [aiPhaseLabel, setAiPhaseLabel] = useState<string | null>(null);
+  const aiTimerRef = useRef<number | undefined>(undefined);
+  const aiRunningRef = useRef(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rendererRef = useRef<BattleRenderer | null>(null);
   const clickHandlerRef = useRef<(cell: Cell, button: number) => void>(() => {});
@@ -130,6 +135,12 @@ export function BattleScreen({
       delete globalWindow.__campaign;
     };
   }, [battle, campaign]);
+
+  useEffect(() => {
+    return () => {
+      if (aiTimerRef.current !== undefined) window.clearTimeout(aiTimerRef.current);
+    };
+  }, []);
 
   // Renderer lifecycle.
   useEffect(() => {
@@ -258,6 +269,14 @@ export function BattleScreen({
       battle.clearDialogue();
     }
     bump();
+    // Resume the stepped AI phase once mid-battle dialogue is closed.
+    if (
+      aiRunningRef.current &&
+      !battle.currentDialogueLine &&
+      (battle.phase === 'ally' || battle.phase === 'enemy')
+    ) {
+      scheduleAiStep();
+    }
   }
 
   function startTactic(tactic: TacticDef): void {
@@ -294,12 +313,54 @@ export function BattleScreen({
     bump();
   }
 
+  function stopAiLoop(): void {
+    aiRunningRef.current = false;
+    setAiPhaseLabel(null);
+    if (aiTimerRef.current !== undefined) {
+      window.clearTimeout(aiTimerRef.current);
+      aiTimerRef.current = undefined;
+    }
+  }
+
+  function scheduleAiStep(): void {
+    if (aiTimerRef.current !== undefined) {
+      window.clearTimeout(aiTimerRef.current);
+    }
+    aiTimerRef.current = window.setTimeout(() => {
+      aiTimerRef.current = undefined;
+      if (!aiRunningRef.current) return;
+      const current = battleRef.current;
+      // Pause while a dialogue window is open; resume after it closes.
+      if (current.currentDialogueLine) return;
+      const more = current.stepAi();
+      bump();
+      if (
+        current.outcome ||
+        current.phase === 'player' ||
+        current.phase === 'victory' ||
+        current.phase === 'defeat'
+      ) {
+        stopAiLoop();
+        return;
+      }
+      setAiPhaseLabel(current.phase === 'ally' ? '友军行动中…' : '敌军行动中…');
+      if (more) scheduleAiStep();
+      else stopAiLoop();
+    }, AI_STEP_DELAY_MS);
+  }
+
   function endTurn(): void {
     if (battle.phase !== 'player') return;
     cancel();
     setSelectedUid(undefined);
     battle.endPlayerTurn();
     bump();
+    const nextPhase: string = battle.phase;
+    if (nextPhase === 'ally' || nextPhase === 'enemy') {
+      aiRunningRef.current = true;
+      setAiPhaseLabel(nextPhase === 'ally' ? '友军行动中…' : '敌军行动中…');
+      scheduleAiStep();
+    }
   }
 
   function saveGame(): void {
@@ -327,6 +388,7 @@ export function BattleScreen({
         <div className="topbar-stats">
           <span>第 {battle.turn} 回合</span>
           <span>天气 {WEATHER_LABEL[battle.weather]}</span>
+          {aiPhaseLabel && <span className="ai-phase">{aiPhaseLabel}</span>}
           <span>金 {campaign.state.gold}</span>
           <span>野心 {campaign.state.ambition}</span>
           <div className="ambition-bar" title="野心值：≤15 蓝线 / 16-84 金线 / ≥85 红线">

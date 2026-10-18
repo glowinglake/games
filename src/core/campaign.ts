@@ -1,5 +1,21 @@
-import { materializeUnit, recomputeVitals } from './unit';
+import {
+  canPromote,
+  gainExp,
+  materializeUnit,
+  promoteUnit,
+  recomputeVitals,
+} from './unit';
 import { Battle } from './battle';
+import { ITEMS_BY_ID } from '../data';
+import {
+  canEquip,
+  equipmentSlotFor,
+  itemPrice,
+  sellPrice,
+  shopCatalog,
+  type ActionResult,
+  type EquipSlot,
+} from './armory';
 import type { CampaignState, SaveSlot, StageDef, Unit } from './types';
 import { getStage } from '../data/stages';
 
@@ -168,6 +184,147 @@ export class Campaign {
     this.state.stageIndex += 1;
     this.save();
     return { levelUps, recruits, loot, gold, nextStage };
+  }
+
+
+  // -------------------------------------------------------------------------
+  // Armory / shop / promotion / fruit
+  // -------------------------------------------------------------------------
+
+  private unitByDefId(defId: string): Unit | undefined {
+    return this.roster.find((unit) => unit.defId === defId);
+  }
+
+  buyItem(itemId: string): ActionResult {
+    const item = ITEMS_BY_ID[itemId];
+    if (!item) return { ok: false, message: '未知物品。' };
+    if (!shopCatalog(this.state.stageIndex).includes(itemId)) {
+      return { ok: false, message: '商店不出售该物品。' };
+    }
+    const price = itemPrice(item);
+    if (this.state.gold < price) {
+      return { ok: false, message: `金钱不足（需要 ${price} 金）。` };
+    }
+    this.state.gold -= price;
+    this.state.inventory[itemId] = (this.state.inventory[itemId] ?? 0) + 1;
+    this.save();
+    return { ok: true, message: `购入「${item.name}」，花费 ${price} 金。` };
+  }
+
+  sellItem(itemId: string): ActionResult {
+    const item = ITEMS_BY_ID[itemId];
+    if (!item) return { ok: false, message: '未知物品。' };
+    if (item.treasure) return { ok: false, message: '宝物不可出售。' };
+    if ((this.state.inventory[itemId] ?? 0) <= 0) {
+      return { ok: false, message: '没有可出售的该物品。' };
+    }
+    const price = sellPrice(item);
+    this.state.inventory[itemId] -= 1;
+    if (this.state.inventory[itemId] <= 0) delete this.state.inventory[itemId];
+    this.state.gold += price;
+    this.save();
+    return { ok: true, message: `卖出「${item.name}」，获得 ${price} 金。` };
+  }
+
+  equipItem(unitDefId: string, itemId: string): ActionResult {
+    const unit = this.unitByDefId(unitDefId);
+    if (!unit) return { ok: false, message: '没有该武将。' };
+    const item = ITEMS_BY_ID[itemId];
+    if (!item) return { ok: false, message: '未知物品。' };
+    const slot = equipmentSlotFor(item);
+    if (!slot) return { ok: false, message: '该物品无法装备。' };
+    if ((this.state.inventory[itemId] ?? 0) <= 0) {
+      return { ok: false, message: '仓库中没有该装备。' };
+    }
+    if (!canEquip(unit, item)) {
+      return { ok: false, message: `${unit.name} 的兵种无法使用该武器。` };
+    }
+
+    const previous = unit.equip[slot];
+    if (previous) {
+      this.state.inventory[previous.itemId] =
+        (this.state.inventory[previous.itemId] ?? 0) + 1;
+    }
+    this.state.inventory[itemId] -= 1;
+    if (this.state.inventory[itemId] <= 0) delete this.state.inventory[itemId];
+    unit.equip[slot] = { itemId, level: 1, exp: 0 };
+    recomputeVitals(unit, { keepRatio: true });
+    this.save();
+    return { ok: true, message: `${unit.name} 装备了「${item.name}」。` };
+  }
+
+  unequipItem(unitDefId: string, slot: EquipSlot): ActionResult {
+    const unit = this.unitByDefId(unitDefId);
+    if (!unit) return { ok: false, message: '没有该武将。' };
+    const current = unit.equip[slot];
+    if (!current) return { ok: false, message: '该槽位没有装备。' };
+    this.state.inventory[current.itemId] =
+      (this.state.inventory[current.itemId] ?? 0) + 1;
+    unit.equip[slot] = undefined;
+    recomputeVitals(unit, { keepRatio: true });
+    this.save();
+    return { ok: true, message: `卸下了「${ITEMS_BY_ID[current.itemId]?.name ?? current.itemId}」。` };
+  }
+
+  /** Use a 果子 / 经验果 on a roster unit. */
+  useStatFruit(unitDefId: string, itemId: string): ActionResult {
+    const unit = this.unitByDefId(unitDefId);
+    if (!unit) return { ok: false, message: '没有该武将。' };
+    const item = ITEMS_BY_ID[itemId];
+    if (!item) return { ok: false, message: '未知物品。' };
+    if (!item.fruit && !item.expBoost) {
+      return { ok: false, message: '该物品不是成长道具。' };
+    }
+    if ((this.state.inventory[itemId] ?? 0) <= 0) {
+      return { ok: false, message: '仓库中没有该果子。' };
+    }
+
+    this.state.inventory[itemId] -= 1;
+    if (this.state.inventory[itemId] <= 0) delete this.state.inventory[itemId];
+
+    if (item.fruit) {
+      unit.stats[item.fruit.stat] += item.fruit.amount;
+      recomputeVitals(unit, { keepRatio: true });
+      this.save();
+      const labels: Record<string, string> = {
+        str: '武力',
+        int: '智力',
+        lead: '统率',
+        agi: '敏捷',
+        luck: '运气',
+      };
+      return {
+        ok: true,
+        message: `${unit.name} 的${labels[item.fruit.stat]} +${item.fruit.amount}。`,
+      };
+    }
+
+    if (item.expBoost) {
+      gainExp(unit, item.expBoost);
+      unit.hp = unit.maxHp;
+      unit.mp = unit.maxMp;
+      this.save();
+      return { ok: true, message: `${unit.name} 获得 ${item.expBoost} 经验。` };
+    }
+    return { ok: true, message: '使用成功。' };
+  }
+
+  promoteWithSeal(unitDefId: string): ActionResult {
+    const unit = this.unitByDefId(unitDefId);
+    if (!unit) return { ok: false, message: '没有该武将。' };
+    if (!canPromote(unit)) {
+      return { ok: false, message: '等级不足，或已到达最终兵种。' };
+    }
+    if ((this.state.inventory['yin-shou'] ?? 0) <= 0) {
+      return { ok: false, message: '没有印绶。' };
+    }
+    this.state.inventory['yin-shou'] -= 1;
+    if (this.state.inventory['yin-shou'] <= 0) delete this.state.inventory['yin-shou'];
+    const ok = promoteUnit(unit);
+    this.save();
+    return ok
+      ? { ok: true, message: `${unit.name} 晋升成功。` }
+      : { ok: false, message: '转职失败。' };
   }
 
   save(): void {

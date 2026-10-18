@@ -66,12 +66,38 @@ describe('combat', () => {
 });
 
 describe('turn flow', () => {
-  it('ending the player turn runs enemy+ally AI and starts a new round', () => {
+  it('ending the player turn runs the AI phases one unit at a time and starts a new round', () => {
     const { battle } = freshBattle(7);
     for (const unit of battle.unitsOf('cao')) battle.wait(unit);
     const turnBefore = battle.turn;
     battle.endPlayerTurn();
+    expect(['ally', 'enemy']).toContain(battle.phase);
+    let guard = 0;
+    while (battle.phase === 'ally' || battle.phase === 'enemy') {
+      battle.stepAi();
+      guard += 1;
+      expect(guard).toBeLessThan(60);
+    }
     expect(battle.outcome !== null || battle.turn === turnBefore + 1).toBe(true);
+  });
+
+  it('allied NPCs take their turns before enemies', () => {
+    const { battle } = freshBattle(7);
+    for (const unit of battle.unitsOf('cao')) battle.wait(unit);
+    battle.endPlayerTurn();
+    expect(battle.phase).toBe('ally');
+
+    const first = battle.stepAi();
+    expect(first).toBe(true);
+    expect(battle.phase).toBe('ally');
+
+    let guard = 0;
+    while (battle.phase === 'ally' && !battle.outcome) {
+      battle.stepAi();
+      guard += 1;
+      expect(guard).toBeLessThan(10);
+    }
+    expect(['enemy', 'player', 'victory', 'defeat']).toContain(battle.phase);
   });
 
   it('defeating both bosses wins the stage', () => {

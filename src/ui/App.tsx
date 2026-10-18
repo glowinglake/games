@@ -3,6 +3,7 @@ import type { Battle } from '../core/battle';
 import type { CampaignResult } from '../core/campaign';
 import { Campaign } from '../core/campaign';
 import type { DialogueLine } from '../core/types';
+import { ArmoryScreen } from './ArmoryScreen';
 import { BattleScreen } from './BattleScreen';
 import { DeployScreen } from './DeployScreen';
 import { DialogueBox } from './DialogueBox';
@@ -12,7 +13,14 @@ import { InterludeScreen } from './InterludeScreen';
 import { TitleScreen } from './TitleScreen';
 import '../styles/game.css';
 
-type Screen = 'title' | 'prologue' | 'deploy' | 'battle' | 'interlude' | 'end';
+type Screen =
+  | 'title'
+  | 'prologue'
+  | 'deploy'
+  | 'battle'
+  | 'interlude'
+  | 'armory'
+  | 'end';
 
 const PROLOGUE: DialogueLine[] = [
   {
@@ -77,6 +85,15 @@ export function App() {
   const [interlude, setInterlude] = useState<InterludeData | null>(null);
   const [endData, setEndData] = useState<EndData | null>(null);
   const [helpOpen, setHelpOpen] = useState(false);
+
+  function openArmory(): void {
+    setScreen('armory');
+  }
+
+  function closeArmory(): void {
+    if (campaign?.state.stageId) setScreen('deploy');
+    else setScreen('title');
+  }
 
   function startNewGame(): void {
     const fresh = Campaign.newGame();
@@ -164,6 +181,7 @@ export function App() {
         <DeployScreen
           campaign={campaign}
           onStart={startBattle}
+          onArmory={openArmory}
           onTitle={() => setScreen('title')}
           onHelp={() => setHelpOpen(true)}
         />
@@ -187,7 +205,16 @@ export function App() {
           result={interlude.result}
           stageName={interlude.stageName}
           onDeploy={() => setScreen('deploy')}
+          onArmory={openArmory}
           onTitle={() => setScreen('title')}
+        />
+      )}
+
+      {screen === 'armory' && campaign && (
+        <ArmoryScreen
+          campaign={campaign}
+          onExit={closeArmory}
+          onHelp={() => setHelpOpen(true)}
         />
       )}
 

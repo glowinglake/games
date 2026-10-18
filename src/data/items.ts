@@ -993,6 +993,7 @@ export const ITEMS: ItemDef[] = [
     name: '武力果',
     kind: 'consumable',
     maxLevel: 1,
+    fruit: { stat: 'str', amount: 2 },
     desc: '武力 +2（影响攻击力）。主要来源：卖出 Lv3 枪类、投石车类装备。',
   },
   {
@@ -1000,6 +1001,7 @@ export const ITEMS: ItemDef[] = [
     name: '智力果',
     kind: 'consumable',
     maxLevel: 1,
+    fruit: { stat: 'int', amount: 2 },
     desc: '智力 +2（影响精神力）。主要来源：卖出 Lv3 扇类、宝剑类装备。',
   },
   {
@@ -1007,6 +1009,7 @@ export const ITEMS: ItemDef[] = [
     name: '统率果',
     kind: 'consumable',
     maxLevel: 1,
+    fruit: { stat: 'lead', amount: 2 },
     desc: '统率 +2（影响防御力）。主要来源：卖出 Lv3 铠甲类装备。亦作「统率力果」。',
   },
   {
@@ -1014,6 +1017,7 @@ export const ITEMS: ItemDef[] = [
     name: '敏捷果',
     kind: 'consumable',
     maxLevel: 1,
+    fruit: { stat: 'agi', amount: 2 },
     desc: '敏捷 +2（影响爆发力）。主要来源：卖出 Lv3 布衣/衣服类装备，全书最稀缺。',
   },
   {
@@ -1021,6 +1025,7 @@ export const ITEMS: ItemDef[] = [
     name: '好运果',
     kind: 'consumable',
     maxLevel: 1,
+    fruit: { stat: 'luck', amount: 2 },
     desc: '运气 +2（影响士气）。主要来源：卖出 Lv3 弓类、棍类装备。',
   },
   {
@@ -1029,6 +1034,7 @@ export const ITEMS: ItemDef[] = [
     kind: 'consumable',
     maxLevel: 1,
     consume: { hp: 9999, mp: 9999 },
+    expBoost: 100,
     desc: '提升 EXP/等级，并完全回复 HP/MP。主要来源：卖出 Lv3 剑类装备。',
   },
 ];

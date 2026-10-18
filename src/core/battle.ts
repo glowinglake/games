@@ -3,7 +3,7 @@
  * AI phases, stage events, victory/defeat.
  */
 import { CLASSES_BY_ID, ITEMS_BY_ID, TERRAIN_BY_CHAR, TACTICS_BY_ID } from '../data';
-import { runAiSide } from './ai';
+import { aiTakeTurn } from './ai';
 import {
   applyDamage,
   canTargetCell,
@@ -101,6 +101,9 @@ export class Battle {
   outcome: BattleOutcome | null = null;
   private readonly eventHistory: BattleEvent[] = [];
   private readonly firedEvents = new Set<string>();
+  /** AI units still waiting to act this phase (allies first, then enemies). */
+  private aiQueue: Unit[] = [];
+  private aiFaction: 'ally' | 'enemy' | null = null;
 
   constructor(options: BattleOptions) {
     this.stage = options.stage;
@@ -379,17 +382,86 @@ export class Battle {
     return unit.level >= 30 && unit.promotions < 2;
   }
 
+  /** Begin the AI phases: allied NPCs act first, then enemies, one unit at a time. */
   endPlayerTurn(): void {
     if (this.phase !== 'player') return;
     if (this.checkOutcome()) return;
-    this.phase = 'enemy';
     this.emit({ type: 'turnEnd' });
-    runAiSide(this, 'enemy');
-    if (this.outcome) return;
-    this.phase = 'ally';
-    runAiSide(this, 'ally');
-    if (this.outcome) return;
-    this.startNewRound();
+    this.beginAiPhase();
+  }
+
+  get aiUnitsPending(): boolean {
+    return this.aiQueue.length > 0 || this.aiFaction !== null;
+  }
+
+  private beginAiPhase(): void {
+    const allies = this.unitsOf('ally');
+    const enemies = this.unitsOf('enemy');
+    this.aiQueue = [];
+    if (allies.length) {
+      this.aiFaction = 'ally';
+      this.phase = 'ally';
+      this.aiQueue = [...allies];
+    } else if (enemies.length) {
+      this.aiFaction = 'enemy';
+      this.phase = 'enemy';
+      this.aiQueue = [...enemies];
+    } else {
+      this.aiFaction = null;
+      this.startNewRound();
+    }
+  }
+
+  /**
+   * Execute exactly one AI unit's turn. Returns true while the AI phase continues
+   * (i.e. the caller should schedule another step). Allied units go first.
+   */
+  stepAi(): boolean {
+    if (this.phase !== 'ally' && this.phase !== 'enemy') return false;
+    if (this.outcome) return false;
+
+    if (!this.aiQueue.length) {
+      if (this.aiFaction === 'ally') {
+        const enemies = this.unitsOf('enemy');
+        if (enemies.length) {
+          this.aiFaction = 'enemy';
+          this.phase = 'enemy';
+          this.aiQueue = [...enemies];
+          return true;
+        }
+      }
+      this.aiFaction = null;
+      this.startNewRound();
+      return false;
+    }
+
+    const unit = this.aiQueue.shift()!;
+    const matchesFaction =
+      (this.phase === 'ally' && unit.faction === 'ally') ||
+      (this.phase === 'enemy' && unit.faction === 'enemy');
+    if (unit.hp > 0 && matchesFaction) {
+      aiTakeTurn(this, unit);
+    }
+    if (this.outcome) {
+      this.aiQueue = [];
+      this.aiFaction = null;
+      return false;
+    }
+    if (!this.aiQueue.length && this.aiFaction === 'enemy') {
+      this.aiFaction = null;
+      this.startNewRound();
+      return false;
+    }
+    return true;
+  }
+
+  /** Run the whole AI phase immediately (tests / auto-battle). */
+  runAllAi(): void {
+    let guard = 0;
+    while (this.stepAi()) {
+      guard += 1;
+      if (guard > 1000) break;
+    }
   }
 
   private startNewRound(): void {

@@ -87,7 +87,7 @@ function tacticScore(battle: Battle, unit: Unit, tactic: TacticDef, target: Unit
   return score;
 }
 
-function aiTakeTurn(battle: Battle, unit: Unit): void {
+export function aiTakeTurn(battle: Battle, unit: Unit): void {
   if (!canAct(unit)) {
     battle.wait(unit);
     return;

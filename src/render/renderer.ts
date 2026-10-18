@@ -333,7 +333,7 @@ export class BattleRenderer {
       this.tweens.set(unit.uid, {
         points,
         start: now + delay,
-        duration: Math.max(200, Math.min(950, path.length * 140)),
+        duration: Math.max(180, Math.min(680, path.length * 110)),
         to: { x: unit.pos.x, y: unit.pos.y },
         facing: this.facingFromPoints(points),
       });

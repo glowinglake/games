@@ -32,11 +32,12 @@ function victoryText(stage: StageDef): string {
 interface DeployScreenProps {
   campaign: Campaign;
   onStart: (unitIds: string[]) => void;
+  onArmory: () => void;
   onTitle: () => void;
   onHelp: () => void;
 }
 
-export function DeployScreen({ campaign, onStart, onTitle, onHelp }: DeployScreenProps) {
+export function DeployScreen({ campaign, onStart, onArmory, onTitle, onHelp }: DeployScreenProps) {
   const stage = campaign.stage;
   const slots = stage.deploy.length;
   const [selected, setSelected] = useState<string[]>(() => campaign.defaultDeployment(stage));
@@ -79,6 +80,7 @@ export function DeployScreen({ campaign, onStart, onTitle, onHelp }: DeployScree
           <span>野心 {campaign.state.ambition}</span>
         </div>
         <div className="topbar-actions">
+          <button onClick={onArmory}>整备</button>
           <button onClick={onHelp}>说明</button>
           <button onClick={onTitle}>返回标题</button>
         </div>
