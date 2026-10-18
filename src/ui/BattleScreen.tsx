@@ -566,7 +566,7 @@ export function BattleScreen({
             <h2>{victory ? '战斗胜利' : '战斗失败'}</h2>
             {victory ? (
               <>
-                <p>颍川黄巾已破。</p>
+                <p>{battle.stage.name} · 敌军已被击破。</p>
                 <p className="muted">
                   战利品：
                   {battle.outcome?.loot.length
