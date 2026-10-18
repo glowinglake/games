@@ -24,10 +24,9 @@ function context(grid: ReturnType<typeof buildGrid>, occupied: Set<string>): Wal
   return {
     grid,
     maxMove: 4,
+    // Occupied tiles (allies) may be passed through, but not stopped on.
     canEnter: (cell) =>
-      inBounds(cell) &&
-      !grid.cells[cell.y][cell.x].blocked &&
-      !occupied.has(`${cell.x},${cell.y}`),
+      inBounds(cell) && !grid.cells[cell.y][cell.x].blocked,
     canEnd: (cell) => inBounds(cell) && !occupied.has(`${cell.x},${cell.y}`),
     moveCost: (cell) => grid.cells[cell.y][cell.x].moveCost,
   };
@@ -39,8 +38,8 @@ describe('pathfinding', () => {
     const reachable = computeReachable(context(grid, new Set()), { x: 0, y: 0 });
     // (1,1) is forest: entering it costs 2, so it is reachable.
     expect(reachable.has('1,1')).toBe(true);
-    // (2,1) is forest; the cheapest route is a diagonal step from (1,0): 1+2 = 3.
-    expect(reachable.get('2,1')?.cost).toBe(3);
+    // Orthogonal movement only: (0,0)->(1,0)->(2,0)->(2,1) = 1+1+2 = 4.
+    expect(reachable.get('2,1')?.cost).toBe(4);
     // (4,4) is 8 steps away -> out of range.
     expect(reachable.has('4,4')).toBe(false);
   });

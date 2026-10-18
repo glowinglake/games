@@ -1,4 +1,4 @@
-import { cellKey, neighbors8, type Grid } from './grid';
+import { cellKey, neighbors4, type Grid } from './grid';
 import type { Cell } from './types';
 
 export interface WalkContext {
@@ -70,7 +70,8 @@ class MinHeap<T> {
 }
 
 /**
- * Dijkstra over 8-directional movement. The start tile is included at cost 0 so
+ * Dijkstra over 4-directional movement (up/down/left/right only — units never cut
+ * diagonally). The start tile is included at cost 0 so
  * the UI can render "stay put". Path arrays exclude the start tile.
  */
 export function computeReachable(ctx: WalkContext, start: Cell): Map<string, Reach> {
@@ -86,7 +87,7 @@ export function computeReachable(ctx: WalkContext, start: Cell): Map<string, Rea
     const known = best.get(currentKey);
     if (!known || known.cost < current.cost) continue;
 
-    for (const next of neighbors8(current.cell)) {
+    for (const next of neighbors4(current.cell)) {
       if (!ctx.canEnter(next)) continue;
       const cost = current.cost + ctx.moveCost(next);
       if (cost > ctx.maxMove) continue;

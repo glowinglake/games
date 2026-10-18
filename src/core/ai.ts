@@ -1,6 +1,6 @@
 /**
- * Simple but competent AI: healers heal, attackers search all reachable tiles for
- * the best (move, attack) pair, ranged units try to stay out of melee, guards hold.
+ * AI planner. Returns a plan (optional move + one action) instead of executing it,
+ * so the battle can animate the move first and only then apply the action.
  */
 import type { Battle } from './battle';
 import { canTargetFrom, previewAttack } from './combat';
@@ -8,6 +8,17 @@ import { chebyshev } from './grid';
 import { tacticCost } from './tactics';
 import type { Cell, TacticDef, Unit } from './types';
 import { canAct, classOf, unitTactics } from './unit';
+
+export type AiAction =
+  | { kind: 'attack'; targetUid: string }
+  | { kind: 'tactic'; tacticId: string; target: Cell }
+  | { kind: 'wait' };
+
+export interface AiPlan {
+  /** When set, the unit first moves there (and the action runs after the animation). */
+  moveTo?: Cell;
+  action: AiAction;
+}
 
 function hostilesFor(battle: Battle, unit: Unit): Unit[] {
   return battle.activeUnits.filter((other) => {
@@ -23,45 +34,39 @@ function alliesOf(battle: Battle, unit: Unit): Unit[] {
   );
 }
 
-export function runAiSide(battle: Battle, faction: Unit['faction']): void {
-  const actors = battle.units.filter(
-    (unit) => unit.hp > 0 && unit.faction === faction,
-  );
-  for (const unit of actors) {
-    if (battle.phase === 'victory' || battle.phase === 'defeat') return;
-    if (unit.hp <= 0) continue;
-    aiTakeTurn(battle, unit);
-  }
-}
-
-function tryHeal(battle: Battle, unit: Unit): boolean {
+function planHeal(battle: Battle, unit: Unit): AiPlan | null {
   const healTactics = unitTactics(unit).filter(
     (tactic) => tactic.effect.kind === 'heal' && unit.mp >= tacticCost(unit, tactic),
   );
-  if (!healTactics.length) return false;
+  if (!healTactics.length) return null;
 
   const wounded = alliesOf(battle, unit)
     .filter((ally) => ally.hp / ally.maxHp < 0.75)
     .sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp);
-  if (!wounded.length) return false;
+  if (!wounded.length) return null;
 
   for (const tactic of healTactics) {
+    const cells = battle.tacticCells(unit, tactic);
     for (const ally of wounded) {
-      if (battle.castTactic(unit, tactic.id, ally.pos)) return true;
+      if (cells.some((cell) => cell.x === ally.pos.x && cell.y === ally.pos.y)) {
+        return {
+          action: { kind: 'tactic', tacticId: tactic.id, target: { ...ally.pos } },
+        };
+      }
     }
   }
-  return false;
+  return null;
 }
 
-interface Plan {
+interface ScoredPlan {
   cell: Cell;
   kind: 'attack' | 'tactic';
-  target?: Unit;
+  target: Unit;
   tactic?: TacticDef;
   score: number;
 }
 
-function planScore(battle: Battle, unit: Unit, cell: Cell, target: Unit): number {
+function attackScore(battle: Battle, unit: Unit, cell: Cell, target: Unit): number {
   const original = unit.pos;
   unit.pos = cell;
   const preview = previewAttack(unit, target, {
@@ -79,7 +84,7 @@ function planScore(battle: Battle, unit: Unit, cell: Cell, target: Unit): number
   return score;
 }
 
-function tacticScore(battle: Battle, unit: Unit, tactic: TacticDef, target: Unit): number {
+function tacticScore(tactic: TacticDef, target: Unit): number {
   const power = tactic.effect.power ?? 0.7;
   let score = 55 * power + (1 - target.hp / target.maxHp) * 45;
   if (tactic.effect.status) score += 18;
@@ -87,21 +92,20 @@ function tacticScore(battle: Battle, unit: Unit, tactic: TacticDef, target: Unit
   return score;
 }
 
-export function aiTakeTurn(battle: Battle, unit: Unit): void {
-  if (!canAct(unit)) {
-    battle.wait(unit);
-    return;
-  }
-  if (tryHeal(battle, unit)) return;
+/** Decide what this unit wants to do this turn. Pure: does not mutate battle state. */
+export function planAiTurn(battle: Battle, unit: Unit): AiPlan {
+  if (!canAct(unit)) return { action: { kind: 'wait' } };
+
+  const heal = planHeal(battle, unit);
+  if (heal) return heal;
 
   const hostiles = hostilesFor(battle, unit);
-  if (!hostiles.length) {
-    battle.wait(unit);
-    return;
-  }
+  if (!hostiles.length) return { action: { kind: 'wait' } };
 
+  const cls = classOf(unit);
+  const ranged = cls.range.min >= 2;
   const reachable = battle.reachable(unit);
-  const plans: Plan[] = [];
+  const scored: ScoredPlan[] = [];
   const attackTactics = unitTactics(unit).filter(
     (tactic) =>
       tactic.effect.kind === 'damage' && unit.mp >= tacticCost(unit, tactic),
@@ -110,11 +114,11 @@ export function aiTakeTurn(battle: Battle, unit: Unit): void {
   for (const reach of reachable.values()) {
     for (const target of hostiles) {
       if (canTargetFrom(unit, reach.cell, target)) {
-        plans.push({
+        scored.push({
           cell: reach.cell,
           kind: 'attack',
           target,
-          score: planScore(battle, unit, reach.cell, target),
+          score: attackScore(battle, unit, reach.cell, target),
         });
       }
     }
@@ -122,73 +126,92 @@ export function aiTakeTurn(battle: Battle, unit: Unit): void {
 
   // Tactics are only evaluated from the current tile (cheap and predictable).
   for (const tactic of attackTactics) {
+    const cells = battle.tacticCells(unit, tactic);
     for (const target of hostiles) {
-      const canCast = (() => {
-        const original = unit.pos;
-        unit.pos = unit.pos;
-        const cells = battle.tacticCells(unit, tactic);
-        unit.pos = original;
-        return cells.some((cell) => cell.x === target.pos.x && cell.y === target.pos.y);
-      })();
-      if (canCast) {
-        plans.push({
+      if (cells.some((cell) => cell.x === target.pos.x && cell.y === target.pos.y)) {
+        scored.push({
           cell: unit.pos,
           kind: 'tactic',
           target,
           tactic,
-          score: tacticScore(battle, unit, tactic, target) + 10,
+          score: tacticScore(tactic, target) + 10,
         });
       }
     }
   }
 
-  plans.sort((a, b) => b.score - a.score);
-  const best = plans[0];
-
-  const cls = classOf(unit);
-  const ranged = cls.range.min >= 2;
-
+  scored.sort((a, b) => b.score - a.score);
+  const best = scored[0];
   if (best && best.score > 0) {
-    if (best.cell.x !== unit.pos.x || best.cell.y !== unit.pos.y) {
-      battle.moveUnit(unit, best.cell);
+    const moveTo =
+      best.cell.x === unit.pos.x && best.cell.y === unit.pos.y
+        ? undefined
+        : { ...best.cell };
+    if (best.kind === 'attack') {
+      return { moveTo, action: { kind: 'attack', targetUid: best.target.uid } };
     }
-    if (best.kind === 'attack' && best.target) {
-      battle.attack(unit, best.target);
-    } else if (best.kind === 'tactic' && best.tactic && best.target) {
-      battle.castTactic(unit, best.tactic.id, best.target.pos);
+    if (best.tactic) {
+      return {
+        moveTo,
+        action: {
+          kind: 'tactic',
+          tacticId: best.tactic.id,
+          target: { ...best.target.pos },
+        },
+      };
     }
-    if (!unit.acted) battle.wait(unit);
-    return;
   }
 
   // No attack available: advance toward the closest hostile (aggressive / boss),
   // ranged units try to keep a 2-tile cushion, guards hold position.
-  const nearest = hostiles.sort(
+  const nearest = [...hostiles].sort(
     (a, b) => chebyshev(unit.pos, a.pos) - chebyshev(unit.pos, b.pos),
   )[0];
 
   if (unit.ai === 'guard' && chebyshev(unit.pos, nearest.pos) > 8) {
-    battle.wait(unit);
-    return;
+    return { action: { kind: 'wait' } };
   }
 
   let bestCell: Cell | null = null;
-  let bestDistance = chebyshev(unit.pos, nearest.pos);
+  let bestDistanceScore = Infinity;
   for (const reach of reachable.values()) {
     const distance = chebyshev(reach.cell, nearest.pos);
     const desired = ranged ? Math.max(2, cls.range.min) : 1;
     const distanceScore = Math.abs(distance - desired);
-    if (
-      distanceScore < Math.abs(bestDistance - desired) ||
-      (distanceScore === Math.abs(bestDistance - desired) &&
-        reach.cost < (bestCell ? Infinity : Infinity))
-    ) {
-      bestDistance = distance;
+    if (distanceScore < bestDistanceScore) {
+      bestDistanceScore = distanceScore;
       bestCell = reach.cell;
     }
   }
-  if (bestCell && (bestCell.x !== unit.pos.x || bestCell.y !== unit.pos.y)) {
-    battle.moveUnit(unit, bestCell);
+
+  const moveTo =
+    bestCell && (bestCell.x !== unit.pos.x || bestCell.y !== unit.pos.y)
+      ? { ...bestCell }
+      : undefined;
+  return { moveTo, action: { kind: 'wait' } };
+}
+
+/** Synchronous helper (tests / auto-battle). Prefer planAiTurn + stepped execution. */
+export function aiTakeTurn(battle: Battle, unit: Unit): void {
+  const plan = planAiTurn(battle, unit);
+  if (plan.moveTo) battle.moveUnit(unit, plan.moveTo);
+  const action = plan.action;
+  if (action.kind === 'attack') {
+    const target = battle.units.find((entry) => entry.uid === action.targetUid);
+    if (target && target.hp > 0) battle.attack(unit, target);
+  } else if (action.kind === 'tactic') {
+    battle.castTactic(unit, action.tacticId, action.target);
   }
-  battle.wait(unit);
+  if (!unit.acted) battle.wait(unit);
+}
+
+export function runAiSide(battle: Battle, faction: Unit['faction']): void {
+  const actors = battle.units.filter(
+    (unit) => unit.hp > 0 && unit.faction === faction,
+  );
+  for (const unit of actors) {
+    if (battle.phase === 'victory' || battle.phase === 'defeat') return;
+    if (unit.hp <= 0) continue;
+    aiTakeTurn(battle, unit);
+  }
 }

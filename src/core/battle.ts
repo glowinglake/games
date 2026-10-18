@@ -3,7 +3,7 @@
  * AI phases, stage events, victory/defeat.
  */
 import { CLASSES_BY_ID, ITEMS_BY_ID, TERRAIN_BY_CHAR, TACTICS_BY_ID } from '../data';
-import { aiTakeTurn } from './ai';
+import { planAiTurn, type AiAction } from './ai';
 import {
   applyDamage,
   canTargetCell,
@@ -104,6 +104,8 @@ export class Battle {
   /** AI units still waiting to act this phase (allies first, then enemies). */
   private aiQueue: Unit[] = [];
   private aiFaction: 'ally' | 'enemy' | null = null;
+  /** A move already animated; its action waits for the next AI step (after the animation). */
+  private pendingAi: { unit: Unit; action: AiAction } | null = null;
 
   constructor(options: BattleOptions) {
     this.stage = options.stage;
@@ -420,6 +422,15 @@ export class Battle {
     if (this.phase !== 'ally' && this.phase !== 'enemy') return false;
     if (this.outcome) return false;
 
+    // 1) Finish the action of a unit that already spent its step moving.
+    if (this.pendingAi) {
+      const { unit, action } = this.pendingAi;
+      this.pendingAi = null;
+      this.executeAiAction(unit, action);
+      return this.finishAiUnit();
+    }
+
+    // 2) Switch from the ally phase to the enemy phase when the ally queue is empty.
     if (!this.aiQueue.length) {
       if (this.aiFaction === 'ally') {
         const enemies = this.unitsOf('enemy');
@@ -435,19 +446,71 @@ export class Battle {
       return false;
     }
 
-    const unit = this.aiQueue.shift()!;
-    const matchesFaction =
-      (this.phase === 'ally' && unit.faction === 'ally') ||
-      (this.phase === 'enemy' && unit.faction === 'enemy');
-    if (unit.hp > 0 && matchesFaction) {
-      aiTakeTurn(this, unit);
+    // 3) Pick the next living unit of the active faction.
+    let unit: Unit | undefined;
+    while (this.aiQueue.length) {
+      const candidate = this.aiQueue.shift()!;
+      const matchesFaction =
+        (this.phase === 'ally' && candidate.faction === 'ally') ||
+        (this.phase === 'enemy' && candidate.faction === 'enemy');
+      if (candidate.hp > 0 && matchesFaction) {
+        unit = candidate;
+        break;
+      }
     }
+    if (!unit) return this.finishAiUnit();
+
+    // 4) Plan. If the plan starts with a move, spend this step moving only; the
+    //    action is executed on the next step (after the movement animation).
+    const plan = planAiTurn(this, unit);
+    if (plan.moveTo) {
+      const moved = this.moveUnit(unit, plan.moveTo);
+      this.pendingAi = {
+        unit,
+        action: plan.action ?? { kind: 'wait' },
+      };
+      if (!moved) {
+        this.pendingAi = null;
+        this.wait(unit);
+        return this.finishAiUnit();
+      }
+      return true;
+    }
+
+    this.executeAiAction(unit, plan.action ?? { kind: 'wait' });
+    return this.finishAiUnit();
+  }
+
+  private executeAiAction(unit: Unit, action: AiAction): void {
+    if (unit.hp <= 0 || unit.acted) return;
+    if (action.kind === 'attack') {
+      const target = this.units.find(
+        (entry) => entry.uid === action.targetUid && entry.hp > 0,
+      );
+      if (target) this.attack(unit, target);
+    } else if (action.kind === 'tactic') {
+      this.castTactic(unit, action.tacticId, action.target);
+    }
+    if (!unit.acted) this.wait(unit);
+  }
+
+  private finishAiUnit(): boolean {
     if (this.outcome) {
       this.aiQueue = [];
       this.aiFaction = null;
+      this.pendingAi = null;
       return false;
     }
-    if (!this.aiQueue.length && this.aiFaction === 'enemy') {
+    if (!this.aiQueue.length) {
+      if (this.aiFaction === 'ally') {
+        const enemies = this.unitsOf('enemy');
+        if (enemies.length) {
+          this.aiFaction = 'enemy';
+          this.phase = 'enemy';
+          this.aiQueue = [...enemies];
+          return true;
+        }
+      }
       this.aiFaction = null;
       this.startNewRound();
       return false;

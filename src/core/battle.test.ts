@@ -130,3 +130,59 @@ describe('promotion', () => {
     expect(dun.promotions).toBe(1);
   });
 });
+
+
+describe('orthogonal movement and action sequencing', () => {
+  it('every movement step is horizontal or vertical (no diagonal shortcuts)', () => {
+    const { battle } = freshBattle();
+    const cao = battle.unitsOf('cao').find((unit) => unit.defId === 'cao-cao')!;
+    const reachable = battle.reachable(cao);
+    // A diagonal tile is reachable but costs two orthogonal steps.
+    expect(reachable.get('3,10')?.cost).toBe(2);
+    for (const reach of reachable.values()) {
+      let previous = { ...cao.pos };
+      for (const step of reach.path) {
+        const distance = Math.abs(step.x - previous.x) + Math.abs(step.y - previous.y);
+        expect(distance).toBe(1);
+        previous = step;
+      }
+    }
+  });
+
+  it('AI moves first and applies its action only on the next AI step', () => {
+    const { battle } = freshBattle(3);
+    // Isolate a single enemy; allies act first so remove them for this test.
+    for (const ally of battle.unitsOf('ally')) ally.hp = 0;
+    for (const enemy of battle.unitsOf('enemy')) {
+      if (enemy.defId !== 'huangjin-soldier') enemy.hp = 0;
+    }
+    const enemy = battle.unitsOf('enemy')[0];
+    const cao = battle.playerCommander!;
+    enemy.pos = { x: cao.pos.x, y: cao.pos.y - 2 };
+    enemy.acted = false;
+    const originalPos = { ...enemy.pos };
+    const hpBefore = cao.hp;
+
+    // The bosses are removed above, so switch the victory check for this test only.
+    const originalVictory = battle.stage.victory;
+    battle.stage.victory = { kind: 'defeatAll' };
+    try {
+      battle.endPlayerTurn();
+      expect(battle.phase).toBe('enemy');
+
+      const firstStep = battle.stepAi();
+      expect(firstStep).toBe(true);
+      expect(enemy.pos).not.toEqual(originalPos);
+      expect(enemy.acted).toBe(false);
+      expect(cao.hp).toBe(hpBefore);
+
+      battle.stepAi();
+      expect(enemy.acted).toBe(true);
+      expect(
+        cao.hp < hpBefore || battle.log.some((line) => line.includes('黄巾兵 攻击')),
+      ).toBe(true);
+    } finally {
+      battle.stage.victory = originalVictory;
+    }
+  });
+});

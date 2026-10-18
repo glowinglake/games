@@ -55,6 +55,15 @@ export function manhattan(a: Cell, b: Cell): number {
   return Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
 }
 
+export function neighbors4(cell: Cell): Cell[] {
+  return [
+    { x: cell.x + 1, y: cell.y },
+    { x: cell.x - 1, y: cell.y },
+    { x: cell.x, y: cell.y + 1 },
+    { x: cell.x, y: cell.y - 1 },
+  ];
+}
+
 export function neighbors8(cell: Cell): Cell[] {
   const result: Cell[] = [];
   for (let dy = -1; dy <= 1; dy++) {

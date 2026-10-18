@@ -147,6 +147,11 @@ export class BattleRenderer {
     this.view = view;
   }
 
+  /** True while any unit is still moving; used to sequence actions after movement. */
+  hasActiveMotions(): boolean {
+    return this.tweens.size > 0;
+  }
+
   destroy(): void {
     this.disposed = true;
     cancelAnimationFrame(this.raf);

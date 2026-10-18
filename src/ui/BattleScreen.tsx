@@ -86,8 +86,10 @@ export function BattleScreen({
   const [showTactics, setShowTactics] = useState(false);
   const [showItems, setShowItems] = useState(false);
   const [aiPhaseLabel, setAiPhaseLabel] = useState<string | null>(null);
+  const [moving, setMoving] = useState(false);
   const aiTimerRef = useRef<number | undefined>(undefined);
   const aiRunningRef = useRef(false);
+  const moveTimerRef = useRef<number | undefined>(undefined);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rendererRef = useRef<BattleRenderer | null>(null);
   const clickHandlerRef = useRef<(cell: Cell, button: number) => void>(() => {});
@@ -139,6 +141,7 @@ export function BattleScreen({
   useEffect(() => {
     return () => {
       if (aiTimerRef.current !== undefined) window.clearTimeout(aiTimerRef.current);
+      if (moveTimerRef.current !== undefined) window.clearTimeout(moveTimerRef.current);
     };
   }, []);
 
@@ -176,6 +179,26 @@ export function BattleScreen({
     });
   });
 
+  function waitForMoveAnimation(): void {
+    if (moveTimerRef.current !== undefined) {
+      window.clearTimeout(moveTimerRef.current);
+    }
+    const startedAt = performance.now();
+    const check = () => {
+      const elapsed = performance.now() - startedAt;
+      const animating = rendererRef.current?.hasActiveMotions() ?? false;
+      if ((animating || elapsed < 260) && elapsed < 1800) {
+        moveTimerRef.current = window.setTimeout(check, 90);
+        return;
+      }
+      moveTimerRef.current = undefined;
+      setMoving(false);
+      setMessage('');
+      bump();
+    };
+    moveTimerRef.current = window.setTimeout(check, 90);
+  }
+
   function selectUnit(unit: Unit): void {
     setSelectedUid(unit.uid);
     setShowTactics(false);
@@ -203,6 +226,7 @@ export function BattleScreen({
       return;
     }
     if (dialogueActive) return;
+    if (moving) return;
     if (battle.phase !== 'player') return;
 
     if (mode === 'move' && selected) {
@@ -214,8 +238,10 @@ export function BattleScreen({
       }
       if (battle.moveUnit(selected, cell)) {
         setMode('idle');
-        setMessage('');
+        setMessage('移动中…');
+        setMoving(true);
         bump();
+        waitForMoveAnimation();
         return;
       }
       const clicked = battle.unitAt(cell);
@@ -322,7 +348,7 @@ export function BattleScreen({
     }
   }
 
-  function scheduleAiStep(): void {
+  function scheduleAiStep(delay = AI_STEP_DELAY_MS): void {
     if (aiTimerRef.current !== undefined) {
       window.clearTimeout(aiTimerRef.current);
     }
@@ -332,6 +358,11 @@ export function BattleScreen({
       const current = battleRef.current;
       // Pause while a dialogue window is open; resume after it closes.
       if (current.currentDialogueLine) return;
+      // Never apply the next action while a unit is still walking.
+      if (rendererRef.current?.hasActiveMotions()) {
+        scheduleAiStep(90);
+        return;
+      }
       const more = current.stepAi();
       bump();
       if (
@@ -504,7 +535,10 @@ export function BattleScreen({
                   </div>
                 )}
 
-                {selected.faction === 'cao' && battle.phase === 'player' && !selected.acted && (
+                {selected.faction === 'cao' &&
+                  battle.phase === 'player' &&
+                  !selected.acted &&
+                  !moving && (
                   <div className="action-menu">
                     <button
                       disabled={selected.moved}
