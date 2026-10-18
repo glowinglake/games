@@ -63,10 +63,15 @@ import {
   unitTactics,
 } from './unit';
 
+export interface BattleDeployment {
+  unit: Unit;
+  cell: Cell;
+}
+
 export interface BattleOptions {
   stage: StageDef;
-  /** Player units (materialised by the campaign). Positions come from stage.deploy. */
-  playerUnits: Unit[];
+  /** Player units with their assigned deployment slot. */
+  deployments: BattleDeployment[];
   seed?: number;
   ambition?: number;
 }
@@ -105,16 +110,13 @@ export class Battle {
     this.ambition = options.ambition ?? 50;
 
     // Player deployment.
-    for (const deploy of options.stage.deploy) {
-      const template = options.playerUnits.find(
-        (unit) => unit.defId === deploy.unitId,
-      );
-      if (!template) continue;
-      template.pos = { ...deploy.cell };
-      template.faction = 'cao';
-      template.acted = false;
-      template.moved = false;
-      this.units.push(template);
+    for (const deployment of options.deployments) {
+      const unit = deployment.unit;
+      unit.pos = { ...deployment.cell };
+      unit.faction = 'cao';
+      unit.acted = false;
+      unit.moved = false;
+      this.units.push(unit);
     }
 
     // Enemies.
@@ -140,6 +142,11 @@ export class Battle {
           pos: spawn.cell,
         }),
       );
+    }
+
+    // Story intro plays before the in-battle event dialogue.
+    if (options.stage.intro?.length) {
+      this.pendingDialogue.push(...options.stage.intro);
     }
 
     this.pushLog(`第 ${this.turn} 回合开始。`);
@@ -261,6 +268,7 @@ export class Battle {
     if (!reach) return false;
     unit.pos = { x: target.x, y: target.y };
     unit.moved = true;
+    unit.lastPath = reach.path.map((step) => ({ x: step.x, y: step.y }));
     this.emit({ type: 'move', unitUid: unit.uid });
     return true;
   }

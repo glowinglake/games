@@ -9,6 +9,7 @@ export interface CampaignResult {
   levelUps: Array<{ name: string; level: number }>;
   recruits: string[];
   loot: string[];
+  gold: number;
   nextStage?: string;
 }
 
@@ -65,16 +66,37 @@ export class Campaign {
     return 'gold';
   }
 
-  startBattle(seed?: number): Battle {
-    const stage = this.stage;
-    const deployed = this.roster.filter((unit) =>
-      stage.deploy.some((position) => position.unitId === unit.defId),
-    );
-    if (!deployed.length) {
-      throw new Error(`No roster unit can deploy for stage ${stage.id}`);
+  /** Default deployment: suggested stage units first, then roster order, up to slot count. */
+  defaultDeployment(stage: StageDef = this.stage): string[] {
+    const slots = stage.deploy.length;
+    const result: string[] = [];
+    for (const slot of stage.deploy) {
+      if (!slot.unitId) continue;
+      if (result.length >= slots) break;
+      if (this.roster.some((unit) => unit.defId === slot.unitId) && !result.includes(slot.unitId)) {
+        result.push(slot.unitId);
+      }
     }
-    // Restore deployed units to full health for a fresh attempt.
-    for (const unit of deployed) {
+    for (const unit of this.roster) {
+      if (result.length >= slots) break;
+      if (!result.includes(unit.defId)) result.push(unit.defId);
+    }
+    return result.slice(0, slots);
+  }
+
+  startBattle(selectedUnitIds?: string[], seed?: number): Battle {
+    const stage = this.stage;
+    const slots = stage.deploy;
+    const ids = selectedUnitIds?.length ? selectedUnitIds : this.defaultDeployment(stage);
+    const chosen = ids
+      .map((id) => this.roster.find((unit) => unit.defId === id))
+      .filter((unit): unit is Unit => !!unit)
+      .slice(0, slots.length);
+    if (!chosen.length) {
+      throw new Error(`No roster unit selected for stage ${stage.id}`);
+    }
+    const deployments = chosen.map((unit, index) => {
+      // Restore deployed units to full health for a fresh attempt.
       recomputeVitals(unit);
       unit.hp = unit.maxHp;
       unit.mp = unit.maxMp;
@@ -82,14 +104,24 @@ export class Campaign {
       unit.buffs = [];
       unit.acted = false;
       unit.moved = false;
-      unit.exp = unit.exp;
-    }
+      return { unit, cell: { ...slots[index].cell } };
+    });
     return new Battle({
       stage,
-      playerUnits: deployed,
+      deployments,
       seed,
       ambition: this.state.ambition,
     });
+  }
+
+  /** Resolve the next stage id, honouring branch flags. */
+  resolveNextStage(stage: StageDef = this.stage): string | undefined {
+    if (stage.branch) {
+      return this.state.flags.includes(stage.branch.flag)
+        ? stage.branch.ifSet
+        : stage.branch.ifUnset;
+    }
+    return stage.next;
   }
 
   finishBattle(battle: Battle): CampaignResult {
@@ -115,6 +147,8 @@ export class Campaign {
     for (const item of loot) {
       this.state.inventory[item] = (this.state.inventory[item] ?? 0) + 1;
     }
+    const gold = battle.stage.rewardGold ?? 0;
+    this.state.gold += gold;
 
     const recruits: string[] = [];
     for (const defId of battle.stage.recruits ?? []) {
@@ -129,16 +163,11 @@ export class Campaign {
       recruits.push(defId);
     }
 
-    const nextStage = battle.stage.next;
-    if (nextStage) {
-      this.state.stageId = nextStage;
-      this.state.stageIndex += 1;
-    } else {
-      this.state.stageId = undefined;
-      this.state.stageIndex += 1;
-    }
+    const nextStage = this.resolveNextStage(battle.stage);
+    this.state.stageId = nextStage;
+    this.state.stageIndex += 1;
     this.save();
-    return { levelUps, recruits, loot, nextStage };
+    return { levelUps, recruits, loot, gold, nextStage };
   }
 
   save(): void {

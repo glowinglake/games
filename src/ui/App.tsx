@@ -1,16 +1,18 @@
 import { useState } from 'react';
+import type { Battle } from '../core/battle';
 import type { CampaignResult } from '../core/campaign';
 import { Campaign } from '../core/campaign';
-import type { Battle } from '../core/battle';
 import type { DialogueLine } from '../core/types';
 import { BattleScreen } from './BattleScreen';
+import { DeployScreen } from './DeployScreen';
 import { DialogueBox } from './DialogueBox';
 import { EndScreen } from './EndScreen';
 import { HelpModal } from './HelpModal';
+import { InterludeScreen } from './InterludeScreen';
 import { TitleScreen } from './TitleScreen';
 import '../styles/game.css';
 
-type Screen = 'title' | 'prologue' | 'battle' | 'end';
+type Screen = 'title' | 'prologue' | 'deploy' | 'battle' | 'interlude' | 'end';
 
 const PROLOGUE: DialogueLine[] = [
   {
@@ -45,6 +47,12 @@ const PROLOGUE: DialogueLine[] = [
 export interface EndData {
   result: CampaignResult;
   ambition: number;
+  stageName: string;
+}
+
+interface InterludeData {
+  result: CampaignResult;
+  stageName: string;
 }
 
 const DEBUG_MODE =
@@ -54,13 +62,19 @@ const DEBUG_MODE =
 
 export function App() {
   const [screen, setScreen] = useState<Screen>(
-    DEBUG_MODE === 'battle' ? 'battle' : 'title',
+    DEBUG_MODE === 'battle'
+      ? 'battle'
+      : DEBUG_MODE === 'deploy'
+        ? 'deploy'
+        : 'title',
   );
   const [campaign, setCampaign] = useState<Campaign | null>(() =>
-    DEBUG_MODE === 'battle' ? Campaign.newGame() : null,
+    DEBUG_MODE ? Campaign.newGame() : null,
   );
   const [prologueIndex, setPrologueIndex] = useState(0);
   const [battleKey, setBattleKey] = useState(0);
+  const [deployIds, setDeployIds] = useState<string[] | undefined>(undefined);
+  const [interlude, setInterlude] = useState<InterludeData | null>(null);
   const [endData, setEndData] = useState<EndData | null>(null);
   const [helpOpen, setHelpOpen] = useState(false);
 
@@ -68,6 +82,8 @@ export function App() {
     const fresh = Campaign.newGame();
     setCampaign(fresh);
     setPrologueIndex(0);
+    setDeployIds(undefined);
+    setInterlude(null);
     setEndData(null);
     setScreen('prologue');
   }
@@ -76,9 +92,11 @@ export function App() {
     const loaded = Campaign.load();
     if (!loaded) return;
     setCampaign(loaded);
+    setDeployIds(undefined);
+    setInterlude(null);
     setEndData(null);
     setBattleKey((key) => key + 1);
-    setScreen(loaded.state.stageId ? 'battle' : 'end');
+    setScreen(loaded.state.stageId ? 'deploy' : 'end');
   }
 
   function advancePrologue(choiceIndex?: number): void {
@@ -88,21 +106,36 @@ export function App() {
       if (delta && campaign) campaign.applyAmbition(delta);
     }
     if (prologueIndex + 1 >= PROLOGUE.length) {
-      setBattleKey((key) => key + 1);
-      setScreen('battle');
+      setScreen('deploy');
     } else {
       setPrologueIndex((index) => index + 1);
     }
   }
 
-  function handleVictory(result: CampaignResult, _battle: Battle): void {
+  function startBattle(unitIds: string[]): void {
+    setDeployIds(unitIds);
+    setBattleKey((key) => key + 1);
+    setScreen('battle');
+  }
+
+  function handleVictory(result: CampaignResult, battle: Battle): void {
     if (!campaign) return;
-    setEndData({ result, ambition: campaign.state.ambition });
-    setScreen('end');
+    if (result.nextStage) {
+      setInterlude({ result, stageName: battle.stage.name });
+      setScreen('interlude');
+    } else {
+      setEndData({
+        result,
+        ambition: campaign.state.ambition,
+        stageName: battle.stage.name,
+      });
+      setScreen('end');
+    }
   }
 
   function handleRetry(): void {
     setBattleKey((key) => key + 1);
+    setScreen('battle');
   }
 
   return (
@@ -123,21 +156,38 @@ export function App() {
             <h1>乱世之奸雄</h1>
             <p>建安风骨，始于颍川。</p>
           </div>
-          <DialogueBox
-            line={PROLOGUE[prologueIndex]}
-            onAdvance={advancePrologue}
-          />
+          <DialogueBox line={PROLOGUE[prologueIndex]} onAdvance={advancePrologue} />
         </div>
+      )}
+
+      {screen === 'deploy' && campaign && (
+        <DeployScreen
+          campaign={campaign}
+          onStart={startBattle}
+          onTitle={() => setScreen('title')}
+          onHelp={() => setHelpOpen(true)}
+        />
       )}
 
       {screen === 'battle' && campaign && (
         <BattleScreen
           key={battleKey}
           campaign={campaign}
+          deployIds={deployIds}
           onVictory={handleVictory}
           onRetry={handleRetry}
           onTitle={() => setScreen('title')}
           onHelp={() => setHelpOpen(true)}
+        />
+      )}
+
+      {screen === 'interlude' && campaign && interlude && (
+        <InterludeScreen
+          campaign={campaign}
+          result={interlude.result}
+          stageName={interlude.stageName}
+          onDeploy={() => setScreen('deploy')}
+          onTitle={() => setScreen('title')}
         />
       )}
 

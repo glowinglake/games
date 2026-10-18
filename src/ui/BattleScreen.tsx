@@ -57,6 +57,7 @@ const STAT_ROWS: Array<{
 
 interface BattleScreenProps {
   campaign: Campaign;
+  deployIds?: string[];
   onVictory: (result: CampaignResult, battle: Battle) => void;
   onRetry: () => void;
   onTitle: () => void;
@@ -65,12 +66,13 @@ interface BattleScreenProps {
 
 export function BattleScreen({
   campaign,
+  deployIds,
   onVictory,
   onRetry,
   onTitle,
   onHelp,
 }: BattleScreenProps) {
-  const [battle] = useState<Battle>(() => campaign.startBattle());
+  const [battle] = useState<Battle>(() => campaign.startBattle(deployIds));
   const battleRef = useRef(battle);
   battleRef.current = battle;
   const [, setVersion] = useState(0);
@@ -163,6 +165,21 @@ export function BattleScreen({
     });
   });
 
+  function selectUnit(unit: Unit): void {
+    setSelectedUid(unit.uid);
+    setShowTactics(false);
+    setShowItems(false);
+    setPendingTacticId(undefined);
+    const canMove = battle.canActivate(unit) && !unit.moved;
+    if (canMove) {
+      setMode('move');
+      setMessage('点击蓝色格子移动；或选择攻击 / 策略 / 待机');
+    } else {
+      setMode('idle');
+      setMessage('');
+    }
+  }
+
   function cancel(): void {
     setMode('idle');
     setPendingTacticId(undefined);
@@ -178,10 +195,21 @@ export function BattleScreen({
     if (battle.phase !== 'player') return;
 
     if (mode === 'move' && selected) {
+      const isSelfTile = selected.pos.x === cell.x && selected.pos.y === cell.y;
+      if (isSelfTile) {
+        setMode('idle');
+        setMessage('');
+        return;
+      }
       if (battle.moveUnit(selected, cell)) {
         setMode('idle');
         setMessage('');
         bump();
+        return;
+      }
+      const clicked = battle.unitAt(cell);
+      if (clicked) {
+        selectUnit(clicked);
       }
       return;
     }
@@ -210,11 +238,7 @@ export function BattleScreen({
 
     const clicked = battle.unitAt(cell);
     if (clicked) {
-      setSelectedUid(clicked.uid);
-      setMode('idle');
-      setShowTactics(false);
-      setShowItems(false);
-      setMessage('');
+      selectUnit(clicked);
     } else {
       setSelectedUid(undefined);
       cancel();
@@ -303,6 +327,7 @@ export function BattleScreen({
         <div className="topbar-stats">
           <span>第 {battle.turn} 回合</span>
           <span>天气 {WEATHER_LABEL[battle.weather]}</span>
+          <span>金 {campaign.state.gold}</span>
           <span>野心 {campaign.state.ambition}</span>
           <div className="ambition-bar" title="野心值：≤15 蓝线 / 16-84 金线 / ≥85 红线">
             <div
@@ -456,6 +481,7 @@ export function BattleScreen({
                     <button
                       onClick={() => {
                         battle.wait(selected);
+                        cancel();
                         bump();
                       }}
                     >

@@ -78,6 +78,19 @@ export class BattleRenderer {
   private lastMp = new Map<string, number>();
   private lastPos = new Map<string, Cell>();
   private facing = new Map<string, 'down' | 'up' | 'left' | 'right'>();
+  /** Smooth display position in tile coordinates (float). */
+  private displayPos = new Map<string, { x: number; y: number }>();
+  private tweens = new Map<
+    string,
+    {
+      points: Array<{ x: number; y: number }>;
+      start: number;
+      duration: number;
+      to: { x: number; y: number };
+      facing: 'down' | 'up' | 'left' | 'right';
+    }
+  >();
+  private batchDelay = 0;
   private hovered: Cell | null = null;
   private lastTurn = 0;
   private turnBannerAt = 0;
@@ -108,6 +121,7 @@ export class BattleRenderer {
       this.lastMp.set(unit.uid, unit.mp);
       this.lastPos.set(unit.uid, { ...unit.pos });
       this.facing.set(unit.uid, 'down');
+      this.displayPos.set(unit.uid, { x: unit.pos.x, y: unit.pos.y });
       void this.ensureSprite(unit);
     }
     this.lastTurn = this.battle.turn;
@@ -124,6 +138,8 @@ export class BattleRenderer {
     this.lastMp.clear();
     this.lastPos.clear();
     this.facing.clear();
+    this.displayPos.clear();
+    this.tweens.clear();
     this.bootstrap();
   }
 
@@ -231,6 +247,7 @@ export class BattleRenderer {
   };
 
   private updateFx(): void {
+    this.updateMotion(this.time);
     for (const unit of this.battle.units) {
       const previousHp = this.lastHp.get(unit.uid);
       if (previousHp !== undefined && unit.hp !== previousHp && unit.hp > 0 && previousHp > 0) {
@@ -269,13 +286,100 @@ export class BattleRenderer {
   }
 
   private spawnPopup(unit: Unit, text: string, color: string): void {
+    const pos = this.displayPos.get(unit.uid) ?? unit.pos;
     this.popups.push({
       text,
       color,
-      x: unit.pos.x * TILE + TILE / 2,
-      y: unit.pos.y * TILE - 6,
+      x: pos.x * TILE + TILE / 2,
+      y: pos.y * TILE - 6,
       born: this.time,
     });
+  }
+
+  // -------------------------------------------------------------------------
+  // Movement animation
+  // -------------------------------------------------------------------------
+
+  private updateMotion(now: number): void {
+    this.batchDelay = 0;
+    for (const unit of this.battle.units) {
+      if (unit.hp <= 0) {
+        this.tweens.delete(unit.uid);
+        this.displayPos.delete(unit.uid);
+        continue;
+      }
+      if (!this.displayPos.has(unit.uid)) {
+        this.displayPos.set(unit.uid, { x: unit.pos.x, y: unit.pos.y });
+      }
+      if (this.tweens.has(unit.uid)) continue;
+      const current = this.displayPos.get(unit.uid)!;
+      const dx = unit.pos.x - current.x;
+      const dy = unit.pos.y - current.y;
+      if (Math.abs(dx) < 0.001 && Math.abs(dy) < 0.001) continue;
+
+      const path =
+        unit.lastPath && unit.lastPath.length
+          ? unit.lastPath.map((cell) => ({ x: cell.x, y: cell.y }))
+          : [{ x: unit.pos.x, y: unit.pos.y }];
+      unit.lastPath = undefined;
+      const points = [{ ...current }, ...path];
+      const last = points[points.length - 1];
+      if (last.x !== unit.pos.x || last.y !== unit.pos.y) {
+        points.push({ x: unit.pos.x, y: unit.pos.y });
+      }
+
+      const delay = Math.min(this.batchDelay, 420);
+      this.batchDelay += 80;
+      this.tweens.set(unit.uid, {
+        points,
+        start: now + delay,
+        duration: Math.max(200, Math.min(950, path.length * 140)),
+        to: { x: unit.pos.x, y: unit.pos.y },
+        facing: this.facingFromPoints(points),
+      });
+    }
+
+    for (const [uid, tween] of [...this.tweens]) {
+      if (now < tween.start) continue;
+      const progress = Math.min(1, (now - tween.start) / tween.duration);
+      const eased =
+        progress < 0.5
+          ? 2 * progress * progress
+          : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+      const point = this.interpolatePoints(tween.points, eased);
+      this.displayPos.set(uid, point);
+      this.facing.set(uid, tween.facing);
+      if (progress >= 1) {
+        this.displayPos.set(uid, { ...tween.to });
+        this.tweens.delete(uid);
+      }
+    }
+  }
+
+  private facingFromPoints(
+    points: Array<{ x: number; y: number }>,
+  ): 'down' | 'up' | 'left' | 'right' {
+    if (points.length < 2) return 'down';
+    const a = points[points.length - 2];
+    const b = points[points.length - 1];
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    if (Math.abs(dx) >= Math.abs(dy)) return dx >= 0 ? 'right' : 'left';
+    return dy >= 0 ? 'down' : 'up';
+  }
+
+  private interpolatePoints(
+    points: Array<{ x: number; y: number }>,
+    t: number,
+  ): { x: number; y: number } {
+    const segments = points.length - 1;
+    if (segments <= 0) return { ...points[0] };
+    const value = Math.max(0, Math.min(segments, t * segments));
+    const index = Math.min(segments - 1, Math.floor(value));
+    const local = value - index;
+    const a = points[index];
+    const b = points[index + 1];
+    return { x: a.x + (b.x - a.x) * local, y: a.y + (b.y - a.y) * local };
   }
 
   // -------------------------------------------------------------------------
@@ -392,11 +496,16 @@ export class BattleRenderer {
     const ctx = this.ctx;
     const units = [...this.battle.units]
       .filter((unit) => unit.hp > 0)
-      .sort((a, b) => a.pos.y - b.pos.y || a.pos.x - b.pos.x);
+      .sort((a, b) => {
+        const pa = this.displayPos.get(a.uid) ?? a.pos;
+        const pb = this.displayPos.get(b.uid) ?? b.pos;
+        return pa.y - pb.y || pa.x - pb.x;
+      });
 
     for (const unit of units) {
-      const px = unit.pos.x * TILE;
-      const py = unit.pos.y * TILE;
+      const pos = this.displayPos.get(unit.uid) ?? unit.pos;
+      const px = pos.x * TILE;
+      const py = pos.y * TILE;
       const shake = this.shakes.get(unit.uid);
       const shaking = shake && this.time - shake.born < 180;
       const offsetX = shaking ? Math.sin(this.time / 20) * 3 : 0;
@@ -415,14 +524,18 @@ export class BattleRenderer {
       }
       ctx.globalAlpha = 1;
 
-      // faction ring
-      ctx.strokeStyle =
-        unit.faction === 'cao' ? '#7fb2f0' : unit.faction === 'ally' ? '#8fd08f' : '#e0b85a';
-      ctx.lineWidth = 1;
+      // faction base ring: player solid blue, ally dashed green, enemy gold
+      const ringColor =
+        unit.faction === 'cao' ? '#7fc4ff' : unit.faction === 'ally' ? '#5fd39a' : '#e0b85a';
+      ctx.strokeStyle = ringColor;
+      ctx.lineWidth = unit.faction === 'cao' ? 2 : 1.5;
+      ctx.setLineDash(unit.faction === 'ally' ? [3, 2] : []);
       ctx.beginPath();
       ctx.ellipse(px + TILE / 2, py + TILE - 3, 11, 4, 0, 0, Math.PI * 2);
       ctx.stroke();
+      ctx.setLineDash([]);
 
+      this.drawFactionBadge(unit, px, py);
       this.drawBars(unit, px, py);
       this.drawStatuses(unit, px, py);
 
@@ -439,6 +552,32 @@ export class BattleRenderer {
         ctx.fill();
       }
     }
+  }
+
+  private drawFactionBadge(unit: Unit, px: number, py: number): void {
+    const ctx = this.ctx;
+    const config =
+      unit.faction === 'cao'
+        ? { bg: '#2d5f9e', text: '我', border: '#b6dcff' }
+        : unit.faction === 'ally'
+          ? { bg: '#2f6b45', text: '友', border: '#b0f2cb' }
+          : { bg: '#7a4a22', text: '敌', border: '#f0c88a' };
+    const bx = px + TILE - 13;
+    const by = py - 19;
+    ctx.fillStyle = 'rgba(0,0,0,0.55)';
+    ctx.fillRect(bx - 1, by - 1, 14, 13);
+    ctx.fillStyle = config.bg;
+    ctx.fillRect(bx, by, 12, 11);
+    ctx.strokeStyle = config.border;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(bx + 0.5, by + 0.5, 11, 10);
+    ctx.font = 'bold 8px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(config.text, bx + 6, by + 6);
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
   }
 
   private drawFallbackUnit(unit: Unit, x: number, y: number): void {
@@ -474,7 +613,8 @@ export class BattleRenderer {
     const barX = px + (TILE - width) / 2;
     ctx.fillStyle = 'rgba(0,0,0,0.65)';
     ctx.fillRect(barX - 1, py - 5, width + 2, 7);
-    ctx.fillStyle = unit.faction === 'enemy' ? '#d05a4a' : '#5aa85a';
+    ctx.fillStyle =
+      unit.faction === 'enemy' ? '#d05a4a' : unit.faction === 'ally' ? '#3fc0a0' : '#5fd06f';
     ctx.fillRect(barX, py - 4, Math.round(width * hpRatio), 3);
     if (unit.faction === 'cao' && unit.maxMp > 0) {
       ctx.fillStyle = '#4a7fd0';

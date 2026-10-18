@@ -143,6 +143,7 @@ export const STAGE_01: StageDef = {
     },
   ],
   recruits: ['xiahou-yuan', 'cao-ren', 'cao-hong', 'yue-jin', 'li-dian'],
+  rewardGold: 200,
   outro: [
     {
       speaker: '夏侯惇',
@@ -169,5 +170,5 @@ export const STAGE_01: StageDef = {
       text: '夏侯渊、曹仁、曹洪、乐进、李典加入。获得「太平清领道」。',
     },
   ],
-  next: undefined,
+  next: 'sishui',
 };

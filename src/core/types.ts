@@ -377,14 +377,18 @@ export interface StageDef {
   map: string[];
   legend: Record<string, string>;
   weather?: Weather;
-  /** Player-deployed units (campaign roster subset). */
-  deploy: Array<{ unitId: string; cell: Cell }>;
+  /** Deployment slots. `unitId` is only a suggested default; the campaign picks the actual units. */
+  deploy: Array<{ unitId?: string; cell: Cell }>;
   enemies: StageSpawn[];
   allies?: StageSpawn[];
   turnLimit?: number;
   intro: DialogueScript;
   victory: VictoryCondition;
   defeat: DefeatCondition;
+  /** Gold awarded on victory. */
+  rewardGold?: number;
+  /** Conditional next stage: flag set -> ifSet, otherwise ifUnset. */
+  branch?: { flag: string; ifSet: string; ifUnset: string };
   events?: StageEvent[];
   loot?: string[];
   /** Unit ids that join the roster after this battle. */
@@ -442,6 +446,8 @@ export interface Unit {
   spriteKey: string;
   levelUpPending?: boolean;
   moved?: boolean;
+  /** Last movement path, consumed by the renderer for smooth animation. */
+  lastPath?: Cell[];
 }
 
 export interface CombatResult {

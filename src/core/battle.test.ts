@@ -5,7 +5,7 @@ import { promoteUnit, unitTactics } from './unit';
 
 function freshBattle(seed = 42): { campaign: Campaign; battle: ReturnType<Campaign['startBattle']> } {
   const campaign = Campaign.newGame();
-  return { campaign, battle: campaign.startBattle(seed) };
+  return { campaign, battle: campaign.startBattle(undefined, seed) };
 }
 
 describe('battle setup', () => {

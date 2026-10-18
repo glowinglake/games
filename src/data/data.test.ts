@@ -95,19 +95,54 @@ describe('content data integrity', () => {
           expect(TERRAIN_BY_CHAR[char], `terrain for ${char}`).toBeTruthy();
         }
       }
+      const seenCells = new Set<string>();
+      const checkCell = (cell: { x: number; y: number }, label: string) => {
+        expect(cell.x, `${stage.id} ${label} x`).toBeGreaterThanOrEqual(0);
+        expect(cell.y, `${stage.id} ${label} y`).toBeGreaterThanOrEqual(0);
+        expect(cell.x, `${stage.id} ${label} x`).toBeLessThan(width);
+        expect(cell.y, `${stage.id} ${label} y`).toBeLessThan(stage.map.length);
+        const char = stage.map[cell.y][cell.x];
+        const terrain = TERRAIN_BY_CHAR[char];
+        expect(terrain, `${stage.id} ${label} terrain`).toBeTruthy();
+        expect(terrain.blocked, `${stage.id} ${label} blocked`).not.toBe(true);
+        const key = `${cell.x},${cell.y}`;
+        expect(seenCells.has(key), `${stage.id} ${label} overlaps another spawn at ${key}`).toBe(
+          false,
+        );
+        seenCells.add(key);
+      };
+
       for (const deploy of stage.deploy) {
-        expect(UNITS_BY_ID[deploy.unitId], `deploy ${deploy.unitId}`).toBeTruthy();
+        if (deploy.unitId) {
+          expect(UNITS_BY_ID[deploy.unitId], `deploy ${deploy.unitId}`).toBeTruthy();
+        }
+        checkCell(deploy.cell, 'deploy');
       }
       for (const spawn of [...stage.enemies, ...(stage.allies ?? [])]) {
         expect(UNITS_BY_ID[spawn.unitId], `spawn ${spawn.unitId}`).toBeTruthy();
+        checkCell(spawn.cell, `spawn ${spawn.unitId}`);
       }
       for (const event of stage.events ?? []) {
         for (const spawn of event.spawn ?? []) {
           expect(UNITS_BY_ID[spawn.unitId], `event spawn ${spawn.unitId}`).toBeTruthy();
+          checkCell(spawn.cell, `event spawn ${spawn.unitId}`);
         }
         for (const item of event.loot ?? []) {
           expect(ITEMS_BY_ID[item], `event loot ${item}`).toBeTruthy();
         }
+      }
+
+      // Boss victory targets must actually exist in the stage's enemy roster.
+      const targetIds =
+        stage.victory.kind === 'defeatBosses' || stage.victory.kind === 'defeatUnit'
+          ? stage.victory.unitIds ?? []
+          : [];
+      const enemyIds = new Set([
+        ...stage.enemies.map((spawn) => spawn.unitId),
+        ...(stage.events ?? []).flatMap((event) => (event.spawn ?? []).map((spawn) => spawn.unitId)),
+      ]);
+      for (const targetId of targetIds) {
+        expect(enemyIds.has(targetId), `${stage.id} victory target ${targetId} spawns`).toBe(true);
       }
     }
   });
