@@ -21,6 +21,10 @@ TypeScript + React + Canvas 2D，战术引擎与数据、渲染完全分离，�
 |---|---|
 | ![interlude](docs/screenshots/interlude.png) | ![armory](docs/screenshots/armory.png) |
 
+| 友军/敌军逐单位行动 |
+|---|
+| ![ai](docs/screenshots/ai-phase.png) |
+
 ---
 
 ## 快速开始
