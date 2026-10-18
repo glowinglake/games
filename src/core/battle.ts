@@ -1,0 +1,613 @@
+/**
+ * Battle state machine: deployment, turn phases, movement, attacks, tactics,
+ * AI phases, stage events, victory/defeat.
+ */
+import { CLASSES_BY_ID, ITEMS_BY_ID, TERRAIN_BY_CHAR, TACTICS_BY_ID } from '../data';
+import { runAiSide } from './ai';
+import {
+  applyDamage,
+  canTargetCell,
+  grantEquipmentExp,
+  previewAttack,
+  resolveAttack,
+  type CombatContext,
+} from './combat';
+import {
+  expForHit,
+  expForKill,
+} from './formulas';
+import {
+  attackRangeCells,
+  buildGrid,
+  cellKey,
+  chebyshev,
+  inBounds,
+  ring,
+  type Grid,
+} from './grid';
+import { computeReachable, type Reach, type WalkContext } from './pathfinding';
+import { Rng } from './rng';
+import { resolveTactic, tacticCost, validTacticCells, canCastAt } from './tactics';
+import { moveCostFor } from './terrain';
+import type {
+  BattleEvent,
+  BattleStatus,
+  Cell,
+  CombatPreview,
+  CombatResult,
+  DialogueLine,
+  StageDef,
+  StageEvent,
+  StatusId,
+  TacticDef,
+  TerrainDef,
+  Unit,
+  Weather,
+} from './types';
+import {
+  abilities,
+  addStatus,
+  canAct,
+  classOf,
+  clearStatuses,
+  familyOf,
+  gainExp,
+  healUnit,
+  isAlive,
+  itemOf,
+  materializeUnit,
+  moveRangeOf,
+  nextUid,
+  recomputeVitals,
+  unitEffects,
+  unitTactics,
+} from './unit';
+
+export interface BattleOptions {
+  stage: StageDef;
+  /** Player units (materialised by the campaign). Positions come from stage.deploy. */
+  playerUnits: Unit[];
+  seed?: number;
+  ambition?: number;
+}
+
+export interface BattleOutcome {
+  kind: 'victory' | 'defeat';
+  turns: number;
+  loot: string[];
+  reason?: string;
+}
+
+export class Battle {
+  readonly stage: StageDef;
+  readonly grid: Grid;
+  readonly rng: Rng;
+  readonly units: Unit[] = [];
+  readonly loot: string[] = [];
+  readonly log: string[] = [];
+  readonly ambition: number;
+
+  turn = 1;
+  phase: BattleStatus = 'player';
+  weather: Weather;
+  version = 0;
+  pendingDialogue: DialogueLine[] = [];
+  dialogueIndex = 0;
+  outcome: BattleOutcome | null = null;
+  private readonly eventHistory: BattleEvent[] = [];
+  private readonly firedEvents = new Set<string>();
+
+  constructor(options: BattleOptions) {
+    this.stage = options.stage;
+    this.grid = buildGrid(options.stage, TERRAIN_BY_CHAR);
+    this.rng = new Rng(options.seed ?? 0x51a0c0de);
+    this.weather = options.stage.weather ?? 'sunny';
+    this.ambition = options.ambition ?? 50;
+
+    // Player deployment.
+    for (const deploy of options.stage.deploy) {
+      const template = options.playerUnits.find(
+        (unit) => unit.defId === deploy.unitId,
+      );
+      if (!template) continue;
+      template.pos = { ...deploy.cell };
+      template.faction = 'cao';
+      template.acted = false;
+      template.moved = false;
+      this.units.push(template);
+    }
+
+    // Enemies.
+    for (const spawn of options.stage.enemies) {
+      const level = spawn.level;
+      this.units.push(
+        materializeUnit(spawn.unitId, {
+          level,
+          faction: 'enemy',
+          ai: spawn.ai,
+          pos: spawn.cell,
+        }),
+      );
+    }
+
+    // Allied NPCs.
+    for (const spawn of options.stage.allies ?? []) {
+      this.units.push(
+        materializeUnit(spawn.unitId, {
+          level: spawn.level,
+          faction: 'ally',
+          ai: spawn.ai ?? 'ally',
+          pos: spawn.cell,
+        }),
+      );
+    }
+
+    this.pushLog(`第 ${this.turn} 回合开始。`);
+    this.triggerEvent('battleStart');
+  }
+
+  // -------------------------------------------------------------------------
+  // Queries
+  // -------------------------------------------------------------------------
+
+  get activeUnits(): Unit[] {
+    return this.units.filter((unit) => unit.hp > 0);
+  }
+
+  unitsOf(faction: Unit['faction']): Unit[] {
+    return this.activeUnits.filter((unit) => unit.faction === faction);
+  }
+
+  unitAt(cell: Cell): Unit | undefined {
+    return this.units.find(
+      (unit) => unit.hp > 0 && unit.pos.x === cell.x && unit.pos.y === cell.y,
+    );
+  }
+
+  terrainAt(cell: Cell): TerrainDef {
+    return this.grid.cells[cell.y]?.[cell.x] ?? this.grid.cells[0][0];
+  }
+
+  get playerCommander(): Unit | undefined {
+    return this.units.find(
+      (unit) => unit.faction === 'cao' && unit.commander && unit.hp > 0,
+    );
+  }
+
+  get combatContext(): CombatContext {
+    return { rng: this.rng, terrainAt: (cell) => this.terrainAt(cell) };
+  }
+
+  moveContext(unit: Unit): WalkContext {
+    const effects = unitEffects(unit);
+    return {
+      grid: this.grid,
+      maxMove: moveRangeOf(unit),
+      canEnter: (cell) => {
+        if (!inBounds(this.grid, cell)) return false;
+        const terrain = this.terrainAt(cell);
+        if (terrain.blocked) return false;
+        const occupant = this.unitAt(cell);
+        if (!occupant) return true;
+        if (occupant.uid === unit.uid) return true;
+        if (effects.ignoreBlocking) return true;
+        return occupant.faction === unit.faction || occupant.faction === 'cao'
+          ? true
+          : false;
+      },
+      canEnd: (cell) => {
+        if (!inBounds(this.grid, cell)) return false;
+        const terrain = this.terrainAt(cell);
+        if (terrain.blocked) return false;
+        const occupant = this.unitAt(cell);
+        return !occupant || occupant.uid === unit.uid;
+      },
+      moveCost: (cell) => moveCostFor(this.terrainAt(cell), familyOf(unit)),
+    };
+  }
+
+  reachable(unit: Unit): Map<string, Reach> {
+    if (unit.moved) return new Map();
+    return computeReachable(this.moveContext(unit), unit.pos);
+  }
+
+  canActivate(unit: Unit): boolean {
+    return (
+      this.phase === 'player' &&
+      unit.faction === 'cao' &&
+      unit.hp > 0 &&
+      !unit.acted &&
+      canAct(unit)
+    );
+  }
+
+  attackTargets(unit: Unit): Unit[] {
+    return this.activeUnits.filter(
+      (other) =>
+        other.faction !== unit.faction &&
+        (other.faction === 'enemy' || unit.faction === 'enemy'
+          ? true
+          : false) &&
+        canTargetCell(unit, other),
+    );
+  }
+
+  tacticsAvailable(unit: Unit): TacticDef[] {
+    return unitTactics(unit);
+  }
+
+  tacticCells(unit: Unit, tactic: TacticDef): Cell[] {
+    return validTacticCells(unit, tactic, {
+      units: this.units,
+      grid: this.grid,
+      terrainAt: (cell) => this.terrainAt(cell),
+      weather: this.weather,
+      rng: this.rng,
+    });
+  }
+
+  preview(attacker: Unit, defender: Unit): CombatPreview {
+    return previewAttack(attacker, defender, this.combatContext);
+  }
+
+  // -------------------------------------------------------------------------
+  // Player / AI actions
+  // -------------------------------------------------------------------------
+
+  moveUnit(unit: Unit, target: Cell): boolean {
+    if (unit.hp <= 0 || unit.moved) return false;
+    const reachable = this.reachable(unit);
+    const reach = reachable.get(cellKey(target));
+    if (!reach) return false;
+    unit.pos = { x: target.x, y: target.y };
+    unit.moved = true;
+    this.emit({ type: 'move', unitUid: unit.uid });
+    return true;
+  }
+
+  attack(attacker: Unit, defender: Unit): CombatResult | null {
+    if (attacker.hp <= 0 || defender.hp <= 0) return null;
+    if (attacker.acted) return null;
+    if (!canTargetCell(attacker, defender)) return null;
+
+    const result = resolveAttack(attacker, defender, this.combatContext);
+    attacker.acted = true;
+    grantEquipmentExp(attacker, defender, result.hit);
+
+    const attackerExp = result.defenderDead
+      ? expForKill(attacker.level, defender.level)
+      : expForHit(attacker.level, defender.level);
+    gainExp(attacker, attackerExp);
+
+    if (result.counter) {
+      gainExp(defender, expForHit(defender.level, attacker.level));
+    }
+
+    this.pushLog(
+      `${attacker.name} 攻击 ${defender.name}：` +
+        (result.hit ? `${result.damage} 伤害` : '未命中') +
+        (result.crit ? '（会心）' : '') +
+        (result.combo ? '（连击）' : '') +
+        (result.counter ? `，遭反击 ${result.counterDamage}` : ''),
+    );
+
+    this.emit({ type: 'attack', unitUid: attacker.uid, targetUid: defender.uid, data: result });
+    this.processDeaths();
+    this.checkOutcome();
+    return result;
+  }
+
+  castTactic(caster: Unit, tacticId: string, target: Cell): boolean {
+    if (caster.hp <= 0 || caster.acted) return false;
+    const tactic = TACTICS_BY_ID[tacticId];
+    if (!tactic) return false;
+    if (!unitTactics(caster).some((entry) => entry.id === tacticId)) return false;
+
+    const context = {
+      units: this.units,
+      grid: this.grid,
+      terrainAt: (cell: Cell) => this.terrainAt(cell),
+      weather: this.weather,
+      rng: this.rng,
+    };
+    if (!canCastAt(caster, tactic, target, context)) return false;
+
+    const outcome = resolveTactic(caster, tactic, target, context);
+    caster.acted = true;
+    gainExp(caster, 4);
+    if (outcome.weatherSet) this.weather = outcome.weatherSet;
+
+    const totalDamage = outcome.results.reduce(
+      (sum, entry) => sum + (entry.damage ?? 0),
+      0,
+    );
+    const totalHeal = outcome.results.reduce(
+      (sum, entry) => sum + (entry.heal ?? 0),
+      0,
+    );
+    this.pushLog(
+      `${caster.name} 使用「${tactic.name}」` +
+        (totalDamage ? `，造成 ${totalDamage} 伤害` : '') +
+        (totalHeal ? `，回复 ${totalHeal}` : ''),
+    );
+    this.emit({
+      type: 'tactic',
+      unitUid: caster.uid,
+      data: outcome,
+    });
+    this.processDeaths();
+    this.checkOutcome();
+    return true;
+  }
+
+  useConsumable(unit: Unit, itemId: string): boolean {
+    if (unit.hp <= 0 || unit.acted) return false;
+    const item = ITEMS_BY_ID[itemId];
+    if (!item?.consume) return false;
+    if (item.consume.hp) healUnit(unit, item.consume.hp);
+    if (item.consume.mp) {
+      unit.mp = Math.min(unit.maxMp, unit.mp + item.consume.mp);
+    }
+    if (item.consume.cureAll) clearStatuses(unit);
+    if (item.consume.cure) {
+      for (const status of item.consume.cure) {
+        unit.statuses = unit.statuses.filter((entry) => entry !== status);
+      }
+    }
+    unit.acted = true;
+    this.emit({ type: 'unitActed', unitUid: unit.uid });
+    return true;
+  }
+
+  wait(unit: Unit): void {
+    unit.acted = true;
+    this.emit({ type: 'unitActed', unitUid: unit.uid });
+  }
+
+  canPromote(unit: Unit): boolean {
+    const cls = classOf(unit);
+    if (cls.tier >= 3) return false;
+    if (cls.tier === 1) return unit.level >= 15 && unit.promotions < 1;
+    return unit.level >= 30 && unit.promotions < 2;
+  }
+
+  endPlayerTurn(): void {
+    if (this.phase !== 'player') return;
+    if (this.checkOutcome()) return;
+    this.phase = 'enemy';
+    this.emit({ type: 'turnEnd' });
+    runAiSide(this, 'enemy');
+    if (this.outcome) return;
+    this.phase = 'ally';
+    runAiSide(this, 'ally');
+    if (this.outcome) return;
+    this.startNewRound();
+  }
+
+  private startNewRound(): void {
+    this.turn += 1;
+    this.phase = 'player';
+    this.tickRoundStart();
+    for (const unit of this.activeUnits) {
+      unit.acted = false;
+      unit.moved = false;
+    }
+    this.triggerEvent('turnStart');
+    this.pushLog(`第 ${this.turn} 回合开始。`);
+    this.emit({ type: 'turnStart' });
+    this.checkOutcome();
+  }
+
+  private tickRoundStart(): void {
+    for (const unit of this.activeUnits) {
+      if (unit.statuses.includes('poison')) {
+        const damage = Math.max(1, Math.floor(unit.maxHp * 0.08));
+        applyDamage(unit, damage);
+        this.pushLog(`${unit.name} 中毒，损失 ${damage} HP。`);
+      }
+      unit.buffs = unit.buffs
+        .map((buff) => ({ ...buff, turns: buff.turns - 1 }))
+        .filter((buff) => buff.turns > 0);
+
+      const terrain = this.terrainAt(unit.pos);
+      if (terrain.healHp) healUnit(unit, terrain.healHp);
+      if (terrain.healMp) unit.mp = Math.min(unit.maxMp, unit.mp + terrain.healMp);
+      if (unitEffects(unit).cleansePerTurn) clearStatuses(unit);
+      if (unitEffects(unit).healHpPerTurn) {
+        healUnit(unit, Math.floor(unit.maxHp * (unitEffects(unit).healHpPerTurn ?? 0)));
+      }
+      if (unitEffects(unit).healMpPerTurn) {
+        unit.mp = Math.min(
+          unit.maxMp,
+          unit.mp + (unitEffects(unit).healMpPerTurn ?? 0),
+        );
+      }
+    }
+    this.processDeaths();
+  }
+
+  // -------------------------------------------------------------------------
+  // Events, deaths, outcome
+  // -------------------------------------------------------------------------
+
+  private processDeaths(): void {
+    for (const unit of this.units) {
+      if (unit.hp > 0) continue;
+      if (this.firedEvents.has(`death:${unit.uid}`)) continue;
+      this.firedEvents.add(`death:${unit.uid}`);
+      this.pushLog(`${unit.name} 撤退。`);
+      this.emit({ type: 'died', unitUid: unit.uid });
+      this.triggerEvent('unitDeath', { unitId: unit.defId, unit });
+    }
+  }
+
+  private triggerEvent(
+    kind: StageEvent['trigger']['kind'],
+    data: { unitId?: string; unit?: Unit } = {},
+  ): void {
+    for (const event of this.stage.events ?? []) {
+      if (event.trigger.kind !== kind) continue;
+      if (this.firedEvents.has(event.id)) continue;
+      if (kind === 'turnStart' && event.trigger.turn !== this.turn) continue;
+      if (
+        (kind === 'unitDeath') &&
+        event.trigger.unitId &&
+        event.trigger.unitId !== data.unitId
+      ) {
+        continue;
+      }
+      this.firedEvents.add(event.id);
+      if (event.dialogue?.length) {
+        this.pendingDialogue.push(...event.dialogue);
+        this.emit({ type: 'dialogue' });
+      }
+      for (const spawn of event.spawn ?? []) {
+        this.units.push(
+          materializeUnit(spawn.unitId, {
+            level: spawn.level,
+            faction: 'enemy',
+            ai: spawn.ai,
+            pos: spawn.cell,
+          }),
+        );
+      }
+      if (event.loot?.length) this.loot.push(...event.loot);
+    }
+  }
+
+  checkOutcome(): boolean {
+    if (this.phase === 'victory' || this.phase === 'defeat') return true;
+
+    const commander = this.playerCommander;
+    if (!commander) {
+      this.finish('defeat', '曹操撤退');
+      return true;
+    }
+
+    const condition = this.stage.victory;
+    const enemies = this.unitsOf('enemy');
+    let won = false;
+    switch (condition.kind) {
+      case 'defeatAll':
+        won = enemies.length === 0;
+        break;
+      case 'defeatBosses':
+        won = (condition.unitIds ?? []).every((defId) =>
+          this.units.every((unit) => unit.defId !== defId || unit.hp <= 0),
+        );
+        break;
+      case 'defeatUnit':
+        won = (condition.unitIds ?? []).some((defId) =>
+          this.units.every((unit) => unit.defId !== defId || unit.hp <= 0),
+        );
+        break;
+      case 'surviveTurns':
+        won = this.turn > (condition.turns ?? 999);
+        break;
+      default:
+        break;
+    }
+
+    if (won) {
+      for (const item of this.stage.loot ?? []) this.loot.push(item);
+      this.finish('victory');
+      return true;
+    }
+
+    if (this.stage.defeat.kind === 'turnLimit' && this.turn > (this.stage.defeat.turns ?? 999)) {
+      this.finish('defeat', '超过回合限制');
+      return true;
+    }
+    return false;
+  }
+
+  private finish(kind: 'victory' | 'defeat', reason?: string): void {
+    this.phase = kind;
+    this.outcome = { kind, turns: this.turn, loot: [...this.loot], reason };
+    this.pushLog(kind === 'victory' ? '战斗胜利！' : `战斗失败：${reason ?? ''}`);
+    this.emit({ type: kind });
+    if (this.stage.outro?.length) {
+      this.pendingDialogue.push(...this.stage.outro);
+      this.emit({ type: 'dialogue' });
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // Dialogue queue (driven by the React overlay)
+  // -------------------------------------------------------------------------
+
+  get currentDialogueLine(): DialogueLine | undefined {
+    return this.pendingDialogue[this.dialogueIndex];
+  }
+
+  advanceDialogue(choiceIndex?: number): void {
+    const line = this.currentDialogueLine;
+    if (line?.choice && choiceIndex !== undefined) {
+      // Ambition deltas are surfaced to the campaign by the UI.
+    }
+    this.dialogueIndex += 1;
+    this.emit({ type: 'dialogue' });
+  }
+
+  clearDialogue(): void {
+    if (this.dialogueIndex >= this.pendingDialogue.length) {
+      this.pendingDialogue = [];
+      this.dialogueIndex = 0;
+    }
+    this.emit({ type: 'dialogue' });
+  }
+
+  // -------------------------------------------------------------------------
+  // Misc helpers used by AI
+  // -------------------------------------------------------------------------
+
+  nearestEnemy(unit: Unit): Unit | undefined {
+    const hostiles = this.units.filter(
+      (other) =>
+        other.hp > 0 &&
+        other.faction !== unit.faction &&
+        (unit.faction === 'enemy' ? other.faction !== 'enemy' : other.faction === 'enemy'),
+    );
+    return hostiles.sort(
+      (a, b) =>
+        chebyshev(unit.pos, a.pos) - chebyshev(unit.pos, b.pos) ||
+        a.hp - b.hp,
+    )[0];
+  }
+
+  enemiesWithin(unit: Unit, range: number): Unit[] {
+    return this.units.filter(
+      (other) =>
+        other.hp > 0 &&
+        other.faction !== unit.faction &&
+        (unit.faction === 'enemy' ? other.faction !== 'enemy' : other.faction === 'enemy') &&
+        chebyshev(unit.pos, other.pos) <= range,
+    );
+  }
+
+  cellsInRange(center: Cell, radius: number): Cell[] {
+    return ring(this.grid, center, 0, radius);
+  }
+
+  attackPattern(unit: Unit): Cell[] {
+    const cls = classOf(unit);
+    return attackRangeCells(
+      this.grid,
+      unit.pos,
+      cls.range.min,
+      cls.range.max + (unitEffects(unit).rangeBonus ?? 0),
+      cls.directions,
+    );
+  }
+
+  emit(event: BattleEvent): void {
+    this.eventHistory.push(event);
+    this.version += 1;
+  }
+
+  pushLog(message: string): void {
+    this.log.push(message);
+    if (this.log.length > 200) this.log.shift();
+    this.emit({ type: 'log', message });
+  }
+}

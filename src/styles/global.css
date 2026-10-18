@@ -1,0 +1,46 @@
+:root {
+  color-scheme: dark;
+  --ink: #e8dcc0;
+  --ink-dim: #b9a98a;
+  --panel: #1b1712;
+  --panel-2: #241e17;
+  --border: #6f5a3a;
+  --accent: #d4a94c;
+  --red: #c0453b;
+  --blue: #3f6fb5;
+  --green: #4f8a4f;
+  font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: #0d0b09;
+  color: var(--ink);
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #2a2118 0%, #0d0b09 60%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.015) 0 1px, transparent 1px 3px);
+}
+
+button {
+  font: inherit;
+  color: var(--ink);
+  background: linear-gradient(#3a2f22, #241e17);
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+  cursor: pointer;
+  letter-spacing: 0.08em;
+}
+button:hover:not(:disabled) { border-color: var(--accent); color: #fff3cf; }
+button:disabled { opacity: 0.4; cursor: default; }
+
+.pixel-canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
