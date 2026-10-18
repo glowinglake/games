@@ -186,3 +186,48 @@ describe('orthogonal movement and action sequencing', () => {
     }
   });
 });
+
+
+describe('tile occupancy invariants', () => {
+  it('nudges a spawn to a free neighbour when its tile is occupied', () => {
+    const { battle } = freshBattle();
+    const occupied = battle.unitsOf('cao')[0];
+    const target = { x: 10, y: 10 };
+    occupied.pos = { ...target };
+    const spawned = battle.spawnUnit('huangjin-soldier', target);
+    expect(spawned.pos).not.toEqual(target);
+    expect(battle.unitAt(target)?.uid).toBe(occupied.uid);
+    battle.assertUniquePositions();
+  });
+
+  it('refuses to move onto a tile occupied by another unit', () => {
+    const { battle } = freshBattle();
+    const [first, second] = battle.unitsOf('cao');
+    second.pos = { x: first.pos.x + 1, y: first.pos.y };
+    first.moved = false;
+    first.acted = false;
+    first.lastPath = undefined;
+    expect(battle.moveUnit(first, { ...second.pos })).toBe(false);
+    battle.assertUniquePositions();
+  });
+
+  it('keeps unique positions across simulated AI rounds', () => {
+    const { battle } = freshBattle(11);
+    for (let round = 0; round < 10; round += 1) {
+      if (battle.outcome) break;
+      for (const unit of battle.unitsOf('cao')) {
+        if (!unit.acted) battle.wait(unit);
+      }
+      battle.endPlayerTurn();
+      let phase: string = battle.phase;
+      let guard = 0;
+      while ((phase === 'ally' || phase === 'enemy') && !battle.outcome && guard < 300) {
+        battle.stepAi();
+        guard += 1;
+        battle.assertUniquePositions();
+        phase = battle.phase;
+      }
+      if (battle.outcome) break;
+    }
+  });
+});

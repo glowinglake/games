@@ -8,6 +8,12 @@ interface TitleScreenProps {
 export function TitleScreen({ hasSave, onStart, onContinue, onHelp }: TitleScreenProps) {
   return (
     <div className="title-screen">
+      <img
+        className="title-bg"
+        src={`${import.meta.env.BASE_URL}assets/preview-battlefield.png`}
+        alt=""
+        aria-hidden="true"
+      />
       <div className="title-ink" aria-hidden="true" />
       <div className="title-content">
         <p className="title-kicker">SANGOKUSHI SŌSŌDEN · REMAKE</p>

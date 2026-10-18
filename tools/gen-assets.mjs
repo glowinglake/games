@@ -1,21 +1,17 @@
 #!/usr/bin/env node
 /**
  * gen-assets.mjs — procedural pixel-art generator for the Legend of Cao Cao remake.
+ * ART 2.0: 64×64 tiles (variants + water animation frames), 64×80 units with a
+ * 2-frame idle, labelled contact sheet and a battlefield preview.
  *
  * Pure Node.js (>= 20, tested on Node 24). No external dependencies:
- *   - PNG encoder is hand-written below (RGBA8, filter 0, zlib deflate, CRC32 chunks).
- *   - All randomness comes from a seeded mulberry32 PRNG keyed from stable strings,
+ *   - PNG encoder is hand-written (RGBA8, filter 0 rows, zlib deflate, CRC32 chunks).
+ *   - All randomness comes from seeded mulberry32 PRNGs keyed from stable strings,
  *     so the output is byte-for-byte deterministic and re-running is idempotent.
  *
- * Outputs (see docs/DATA-CONTRACT.md §2):
- *   public/assets/tiles/<terrainId>.png                14 files, 32x32 RGBA
- *   public/assets/units/<faction>-<family>/<dir>.png  252 files, 32x48 RGBA
- *   public/assets/units/contact-sheet.png               1 review sheet (2x sprites + labels)
- *   public/assets/ASSETS.md, tools/README.md            generated documentation
- *
  * Usage:
- *   node tools/gen-assets.mjs           generate / overwrite all assets
- *   node tools/gen-assets.mjs --check   verify existing files are up to date (exit 1 on drift)
+ *   node tools/gen-assets.mjs           generate / overwrite all assets + docs
+ *   node tools/gen-assets.mjs --check   verify files on disk are up to date (exit 1 on drift)
  */
 import { deflateSync } from 'node:zlib';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -50,21 +46,17 @@ function mulberry32(seed) {
   };
 }
 
-/** Tiny RNG wrapper with the helpers the generators use. */
 class Rng {
   constructor(key) {
     this.key = key;
     this.next = mulberry32(hashString(key));
   }
-  /** float in [0, 1) */
   float() {
     return this.next();
   }
-  /** int in [min, max] inclusive */
   int(min, max) {
     return min + Math.floor(this.next() * (max - min + 1));
   }
-  /** true with probability p */
   chance(p) {
     return this.next() < p;
   }
@@ -73,29 +65,39 @@ class Rng {
   }
 }
 
+/** Order-independent 2D hash in [0,1) — used for fine per-pixel dither. */
+function hash2(x, y, seed) {
+  let h = seed ^ Math.imul(x | 0, 374761393) ^ Math.imul(y | 0, 668265263);
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+}
+
 // ---------------------------------------------------------------------------
 // Colours & raster canvas
 // ---------------------------------------------------------------------------
 
 const colorCache = new Map();
 
-/** Parse '#rrggbb' into a cached [r,g,b,a] tuple. */
 function col(hex) {
   let c = colorCache.get(hex);
   if (!c) {
     if (!/^#[0-9a-fA-F]{6}$/.test(hex)) throw new Error(`bad colour: ${hex}`);
-    c = [
-      parseInt(hex.slice(1, 3), 16),
-      parseInt(hex.slice(3, 5), 16),
-      parseInt(hex.slice(5, 7), 16),
-      255,
-    ];
+    c = [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16), 255];
     colorCache.set(hex, c);
   }
   return c;
 }
 
-/** An RGBA8 pixel canvas with the drawing primitives the generators need. */
+/** Blend two colours; t=0 -> a, t=1 -> b. */
+function mix(a, b, t) {
+  return [
+    Math.round(a[0] + (b[0] - a[0]) * t),
+    Math.round(a[1] + (b[1] - a[1]) * t),
+    Math.round(a[2] + (b[2] - a[2]) * t),
+    255,
+  ];
+}
+
 class Canvas {
   constructor(w, h) {
     this.w = w;
@@ -119,26 +121,20 @@ class Canvas {
     return this.data[(y * this.w + x) * 4 + 3];
   }
 
-  /** Filled rect; x,y is the top-left corner. */
   rect(x, y, w, h, color) {
-    for (let j = 0; j < h; j++) {
-      for (let i = 0; i < w; i++) this.set(x + i, y + j, color);
-    }
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) this.set(x + i, y + j, color);
   }
 
-  /** Horizontal run y=const, from x0 to x1 inclusive. */
   hline(y, x0, x1, color) {
     if (x1 < x0) [x0, x1] = [x1, x0];
     for (let x = x0; x <= x1; x++) this.set(x, y, color);
   }
 
-  /** Vertical run x=const, from y0 to y1 inclusive. */
   vline(x, y0, y1, color) {
     if (y1 < y0) [y0, y1] = [y1, y0];
     for (let y = y0; y <= y1; y++) this.set(x, y, color);
   }
 
-  /** Filled axis-aligned ellipse. */
   ellipse(cx, cy, rx, ry, color) {
     for (let dy = -Math.ceil(ry); dy <= Math.ceil(ry); dy++) {
       const t = 1 - (dy * dy) / (ry * ry);
@@ -150,7 +146,6 @@ class Canvas {
     }
   }
 
-  /** Bresenham line with a square brush of the given thickness. */
   line(x0, y0, x1, y1, color, thick = 1) {
     let x = Math.round(x0);
     let y = Math.round(y0);
@@ -178,7 +173,6 @@ class Canvas {
     }
   }
 
-  /** Scanline-filled polygon from [[x,y], ...]. */
   poly(points, color) {
     if (points.length < 3) return;
     const ys = points.map((p) => p[1]);
@@ -203,33 +197,79 @@ class Canvas {
     }
   }
 
-  /** 1px dark outline around every opaque region (8-neighbour dilation into empty pixels). */
-  outline(color) {
+  /** Blend the current pixel toward `color` by `amount` (0..1). */
+  blend(x, y, color, amount) {
+    x = Math.round(x);
+    y = Math.round(y);
+    if (x < 0 || y < 0 || x >= this.w || y >= this.h) return;
+    const i = (y * this.w + x) * 4;
+    if (this.data[i + 3] === 0) return;
+    this.data[i] = Math.round(this.data[i] + (color[0] - this.data[i]) * amount);
+    this.data[i + 1] = Math.round(this.data[i + 1] + (color[1] - this.data[i + 1]) * amount);
+    this.data[i + 2] = Math.round(this.data[i + 2] + (color[2] - this.data[i + 2]) * amount);
+  }
+
+  /** Soft elliptical tint over existing pixels (shadows / AO). */
+  shadeEllipse(cx, cy, rx, ry, color, amount) {
+    for (let dy = -Math.ceil(ry); dy <= Math.ceil(ry); dy++) {
+      const t = 1 - (dy * dy) / (ry * ry);
+      if (t < 0) continue;
+      const dx = rx * Math.sqrt(t);
+      for (let x = Math.ceil(cx - dx); x <= Math.floor(cx + dx); x++) {
+        this.blend(x, cy + dy, color, amount);
+      }
+    }
+  }
+
+  /** 1..N px dark outline around every opaque region (8-neighbour dilation). */
+  outline(color, thickness = 1) {
     const { w, h, data } = this;
+    const opaque = new Uint8Array(w * h);
+    for (let i = 0; i < w * h; i++) opaque[i] = data[i * 4 + 3] > 0 ? 1 : 0;
+    for (let layer = 0; layer < thickness; layer++) {
+      const add = [];
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          if (opaque[y * w + x]) continue;
+          let hit = false;
+          for (let dy = -1; dy <= 1 && !hit; dy++) {
+            for (let dx = -1; dx <= 1; dx++) {
+              if (!dx && !dy) continue;
+              const nx = x + dx;
+              const ny = y + dy;
+              if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+              if (opaque[ny * w + nx]) {
+                hit = true;
+                break;
+              }
+            }
+          }
+          if (hit) add.push(y * w + x);
+        }
+      }
+      for (const i of add) {
+        this.set(i % w, Math.floor(i / w), color);
+        opaque[i] = 1;
+      }
+    }
+  }
+
+  /** Rim light on silhouette pixels whose top/left neighbour is transparent. */
+  rimLight(color, strength = 0.35) {
+    const { w, h } = this;
     const add = [];
     for (let y = 0; y < h; y++) {
       for (let x = 0; x < w; x++) {
-        if (data[(y * w + x) * 4 + 3] !== 0) continue;
-        let hit = false;
-        for (let dy = -1; dy <= 1 && !hit; dy++) {
-          for (let dx = -1; dx <= 1; dx++) {
-            if (!dx && !dy) continue;
-            const nx = x + dx;
-            const ny = y + dy;
-            if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
-            if (data[(ny * w + nx) * 4 + 3] !== 0) {
-              hit = true;
-              break;
-            }
-          }
-        }
-        if (hit) add.push(y * w + x);
+        if (this.alphaAt(x, y) === 0) continue;
+        const up = this.alphaAt(x, y - 1) === 0;
+        const left = this.alphaAt(x - 1, y) === 0;
+        const upLeft = this.alphaAt(x - 1, y - 1) === 0;
+        if (up || left || upLeft) add.push([x, y, up && left ? strength * 1.25 : strength]);
       }
     }
-    for (const i of add) this.set(i % w, Math.floor(i / w), color);
+    for (const [x, y, a] of add) this.blend(x, y, color, a);
   }
 
-  /** Exact horizontal mirror (used so left/right profiles are true mirrors). */
   mirrorX() {
     const out = new Canvas(this.w, this.h);
     for (let y = 0; y < this.h; y++) {
@@ -245,7 +285,6 @@ class Canvas {
     return out;
   }
 
-  /** Nearest-neighbour upscale. */
   scale(factor) {
     const out = new Canvas(this.w * factor, this.h * factor);
     for (let y = 0; y < out.h; y++) {
@@ -261,7 +300,6 @@ class Canvas {
     return out;
   }
 
-  /** Alpha compositing blit (source over destination). */
   blit(src, dx, dy) {
     for (let y = 0; y < src.h; y++) {
       for (let x = 0; x < src.w; x++) {
@@ -281,7 +319,6 @@ class Canvas {
     }
   }
 
-  /** Set of opaque pixel colours as 'r,g,b' strings (QA stat). */
   colorSet() {
     const out = new Set();
     for (let i = 0; i < this.data.length; i += 4) {
@@ -291,12 +328,8 @@ class Canvas {
     return out;
   }
 
-  /** Bounding box of opaque pixels, or null when empty. */
   bbox() {
-    let minX = this.w;
-    let minY = this.h;
-    let maxX = -1;
-    let maxY = -1;
+    let minX = this.w, minY = this.h, maxX = -1, maxY = -1;
     for (let y = 0; y < this.h; y++) {
       for (let x = 0; x < this.w; x++) {
         if (this.data[(y * this.w + x) * 4 + 3] === 0) continue;
@@ -341,28 +374,24 @@ function pngChunk(type, data) {
 
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 
-/** Encode a Canvas as a valid PNG (bit depth 8, colour type 6 = RGBA, filter 0). */
 function encodePng(canvas) {
   const w = canvas.w;
   const h = canvas.h;
   const ihdr = Buffer.alloc(13);
   ihdr.writeUInt32BE(w, 0);
   ihdr.writeUInt32BE(h, 4);
-  ihdr[8] = 8; // bit depth
-  ihdr[9] = 6; // RGBA
-  ihdr[10] = 0; // deflate
-  ihdr[11] = 0; // adaptive filtering
-  ihdr[12] = 0; // no interlace
-
+  ihdr[8] = 8;
+  ihdr[9] = 6;
+  ihdr[10] = 0;
+  ihdr[11] = 0;
+  ihdr[12] = 0;
   const stride = w * 4;
   const filtered = Buffer.alloc((stride + 1) * h);
   for (let y = 0; y < h; y++) {
-    filtered[y * (stride + 1)] = 0; // filter type None
-    const row = Buffer.from(canvas.data.buffer, canvas.data.byteOffset + y * stride, stride);
-    row.copy(filtered, y * (stride + 1) + 1);
+    filtered[y * (stride + 1)] = 0;
+    Buffer.from(canvas.data.buffer, canvas.data.byteOffset + y * stride, stride).copy(filtered, y * (stride + 1) + 1);
   }
   const idat = deflateSync(filtered, { level: 9 });
-
   return Buffer.concat([
     PNG_SIGNATURE,
     pngChunk('IHDR', ihdr),
@@ -371,565 +400,1552 @@ function encodePng(canvas) {
   ]);
 }
 
-/** Parse width/height out of an in-memory PNG buffer (verification only). */
 function readPngSize(buf) {
   if (buf.length < 33 || !buf.subarray(0, 8).equals(PNG_SIGNATURE)) return null;
   if (buf.toString('latin1', 12, 16) !== 'IHDR') return null;
   return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
 }
 
-// ---------------------------------------------------------------------------
-// Terrain tiles — 32x32, top-down, 24-colour shared palette
-// ---------------------------------------------------------------------------
-
 /**
- * Contract: "16–24 colour palette". This shared terrain palette is exactly
- * 24 colours and every tile is drawn from it only.
+ * Median-cut colour quantizer. Tiles are quantized to at most `maxColors`
+ * colours so each tile family stays inside the 24–40 colour art budget; the
+ * rich draw pass is free to use intermediate blends while composing.
  */
-const TL = {
-  soilDark: col('#4a3720'),
-  soil: col('#6b5232'),
-  soilLight: col('#8a6f45'),
-  sand: col('#c2b184'),
-  grassDark: col('#2f5429'),
-  grass: col('#3f7238'),
-  grassLight: col('#5a8a45'),
-  grassHi: col('#7fae5c'),
-  rockDark: col('#45454e'),
-  rock: col('#6a6a74'),
-  rockLight: col('#94949e'),
-  waterDark: col('#1d3c62'),
-  water: col('#2e5c8c'),
-  waterLight: col('#5a8fbf'),
-  waterHi: col('#a6cbe4'),
-  woodDark: col('#3f2814'),
-  wood: col('#6e4720'),
-  woodLight: col('#9a6b33'),
-  stoneDark: col('#4a4a50'),
-  stone: col('#70707a'),
-  stoneLight: col('#9c9ca6'),
-  gold: col('#d8b13a'),
-  red: col('#a83a2a'),
-  white: col('#e6e2d6'),
-};
-
-function wset(c, x, y, color) {
-  c.set(((x % c.w) + c.w) % c.w, ((y % c.h) + c.h) % c.h, color);
+function quantizeCanvas(c, maxColors = 36) {
+  const counts = new Map();
+  for (let i = 0; i < c.data.length; i += 4) {
+    if (c.data[i + 3] === 0) continue;
+    const key = (c.data[i] << 16) | (c.data[i + 1] << 8) | c.data[i + 2];
+    const e = counts.get(key);
+    if (e) e.count++;
+    else counts.set(key, { r: c.data[i], g: c.data[i + 1], b: c.data[i + 2], count: 1 });
+  }
+  const colors = [...counts.values()];
+  if (colors.length <= maxColors) return c;
+  let boxes = [colors];
+  while (boxes.length < maxColors) {
+    let best = -1;
+    let bestScore = 0;
+    for (let i = 0; i < boxes.length; i++) {
+      const box = boxes[i];
+      if (box.length < 2) continue;
+      let minR = 255, maxR = 0, minG = 255, maxG = 0, minB = 255, maxB = 0, total = 0;
+      for (const p of box) {
+        minR = Math.min(minR, p.r); maxR = Math.max(maxR, p.r);
+        minG = Math.min(minG, p.g); maxG = Math.max(maxG, p.g);
+        minB = Math.min(minB, p.b); maxB = Math.max(maxB, p.b);
+        total += p.count;
+      }
+      const range = Math.max(maxR - minR, maxG - minG, maxB - minB);
+      const score = range * total;
+      if (score > bestScore) {
+        bestScore = score;
+        best = i;
+      }
+    }
+    if (best < 0) break;
+    const box = boxes[best];
+    let minR = 255, maxR = 0, minG = 255, maxG = 0, minB = 255, maxB = 0;
+    for (const p of box) {
+      minR = Math.min(minR, p.r); maxR = Math.max(maxR, p.r);
+      minG = Math.min(minG, p.g); maxG = Math.max(maxG, p.g);
+      minB = Math.min(minB, p.b); maxB = Math.max(maxB, p.b);
+    }
+    const ch = maxR - minR >= maxG - minG && maxR - minR >= maxB - minB ? 'r' : maxG - minG >= maxB - minB ? 'g' : 'b';
+    box.sort((a, b) => a[ch] - b[ch]);
+    const total = box.reduce((n, p) => n + p.count, 0);
+    let acc = 0;
+    let split = 1;
+    for (let i = 0; i < box.length - 1; i++) {
+      acc += box[i].count;
+      if (acc >= total / 2) {
+        split = i + 1;
+        break;
+      }
+    }
+    split = Math.max(1, Math.min(box.length - 1, split));
+    boxes.splice(best, 1, box.slice(0, split), box.slice(split));
+  }
+  // one representative colour per box, keyed back to every source colour.
+  // Boxes can average to the same colour; nudge duplicates slightly so the
+  // resulting palette stays rich (≥24 colours) instead of collapsing.
+  const map = new Map();
+  const palette = [];
+  const used = new Set();
+  for (const box of boxes) {
+    let r = 0, g = 0, b = 0, total = 0;
+    for (const p of box) {
+      r += p.r * p.count; g += p.g * p.count; b += p.b * p.count; total += p.count;
+    }
+    let avg = [Math.round(r / total), Math.round(g / total), Math.round(b / total), 255];
+    let key = (avg[0] << 16) | (avg[1] << 8) | avg[2];
+    let tries = 0;
+    while (used.has(key) && tries < 40) {
+      tries++;
+      const d = ((tries % 3) - 1) * 2;
+      const e = ((Math.floor(tries / 3) % 3) - 1) * 2;
+      const f = ((Math.floor(tries / 9) % 3) - 1) * 2;
+      avg = [
+        Math.max(0, Math.min(255, avg[0] + d)),
+        Math.max(0, Math.min(255, avg[1] + e)),
+        Math.max(0, Math.min(255, avg[2] + f)),
+        255,
+      ];
+      key = (avg[0] << 16) | (avg[1] << 8) | avg[2];
+    }
+    used.add(key);
+    palette.push(avg);
+    for (const p of box) map.set((p.r << 16) | (p.g << 8) | p.b, avg);
+  }
+  for (let i = 0; i < c.data.length; i += 4) {
+    if (c.data[i + 3] === 0) continue;
+    const q = map.get((c.data[i] << 16) | (c.data[i + 1] << 8) | c.data[i + 2]);
+    if (q) {
+      c.data[i] = q[0]; c.data[i + 1] = q[1]; c.data[i + 2] = q[2];
+    }
+  }
+  return c;
 }
 
+// ---------------------------------------------------------------------------
+// Rich shared palette (tiles). Per-tile unique colour counts are checked and
+// reported by the generator (target: 24–40 per tile family).
+// ---------------------------------------------------------------------------
+
+const TC = {
+  shadow: col('#141018'),
+  ink: col('#1a1620'),
+  white: col('#f2eee2'),
+  offwhite: col('#d6d0c2'),
+  lightblue: col('#cfe8ff'),
+  soil0: col('#2b1e11'),
+  soil1: col('#3d2b19'),
+  soil2: col('#523a22'),
+  soil3: col('#694c2d'),
+  soil4: col('#83643c'),
+  soil5: col('#a18152'),
+  soil6: col('#c0a374'),
+  grass0: col('#1a3117'),
+  grass1: col('#223f1c'),
+  grass2: col('#2d5224'),
+  grass3: col('#39662d'),
+  grass4: col('#467b36'),
+  grass5: col('#579440'),
+  grass6: col('#6fae54'),
+  grass7: col('#8ec76c'),
+  grass8: col('#b0da8e'),
+  leaf0: col('#112412'),
+  leaf1: col('#18301a'),
+  leaf2: col('#213e21'),
+  leaf3: col('#2b5129'),
+  leaf4: col('#386532'),
+  leaf5: col('#487a3c'),
+  leaf6: col('#5f954c'),
+  leaf7: col('#7cb262'),
+  leaf8: col('#9ccb7c'),
+  rock0: col('#1e1e24'),
+  rock1: col('#2b2b33'),
+  rock2: col('#3a3a45'),
+  rock3: col('#4c4c59'),
+  rock4: col('#61616f'),
+  rock5: col('#797987'),
+  rock6: col('#9595a2'),
+  rock7: col('#b4b4be'),
+  rock8: col('#d2d2d8'),
+  water0: col('#081728'),
+  water1: col('#0d233b'),
+  water2: col('#143552'),
+  water3: col('#1c476c'),
+  water4: col('#265d88'),
+  water5: col('#3476a4'),
+  water6: col('#4b92bc'),
+  water7: col('#6fb2d4'),
+  water8: col('#9ed2e7'),
+  water9: col('#cdecf5'),
+  water10: col('#edfafa'),
+  stone0: col('#211f24'),
+  stone1: col('#302e35'),
+  stone2: col('#433f4a'),
+  stone3: col('#58535f'),
+  stone4: col('#6f6975'),
+  stone5: col('#89828c'),
+  stone6: col('#a49da4'),
+  stone7: col('#c2bbc0'),
+  wood0: col('#1a0f07'),
+  wood1: col('#2c1b0c'),
+  wood2: col('#412813'),
+  wood3: col('#58371b'),
+  wood4: col('#704826'),
+  wood5: col('#8b5d32'),
+  wood6: col('#a87842'),
+  wood7: col('#c79858'),
+  wood8: col('#e0b878'),
+  sand0: col('#3a2c1b'),
+  sand1: col('#534027'),
+  sand2: col('#6e5533'),
+  sand3: col('#896d42'),
+  sand4: col('#a68958'),
+  sand5: col('#c3a875'),
+  sand6: col('#ddc79a'),
+  sand7: col('#efdfbb'),
+  gold0: col('#5c3d0d'),
+  gold1: col('#82571a'),
+  gold2: col('#a97825'),
+  gold3: col('#c99c35'),
+  gold4: col('#e6c15a'),
+  gold5: col('#f8df8e'),
+  gold6: col('#fff3c4'),
+  red0: col('#3e0d0a'),
+  red1: col('#5f150f'),
+  red2: col('#822218'),
+  red3: col('#a43524'),
+  red4: col('#c4523c'),
+  red5: col('#e07e62'),
+  red6: col('#f2ac92'),
+  canvas0: col('#5e5541'),
+  canvas1: col('#827658'),
+  canvas2: col('#a89a76'),
+  canvas3: col('#c9bb95'),
+  canvas4: col('#e2d6b2'),
+  canvas5: col('#f4ecd1'),
+  iron0: col('#23262c'),
+  iron1: col('#353a42'),
+  iron2: col('#4c525c'),
+  iron3: col('#666e7a'),
+  iron4: col('#858e9a'),
+  iron5: col('#a9b2bc'),
+  iron6: col('#cfd6dd'),
+  moss0: col('#2a361b'),
+  moss1: col('#405026'),
+  moss2: col('#5b6b32'),
+  gemBlue0: col('#193e5c'),
+  gemBlue1: col('#2a6d95'),
+  gemBlue2: col('#4b9dc4'),
+  gemBlue3: col('#9adcf2'),
+  gemRed0: col('#5c1a1c'),
+  gemRed1: col('#8f2b2e'),
+  gemRed2: col('#c14a48'),
+  gemRed3: col('#f18a7c'),
+  gemGreen0: col('#1c3d24'),
+  gemGreen1: col('#2f6b3a'),
+  gemGreen2: col('#58a05a'),
+  gemGreen3: col('#a6dfa0'),
+};
+
+// ---------------------------------------------------------------------------
+// Tile drawing helpers (all coordinates wrap at 64 for seamless edges)
+// ---------------------------------------------------------------------------
+
+const TS = 64;
+
+function wset(c, x, y, color) {
+  c.set(((x % TS) + TS) % TS, ((y % TS) + TS) % TS, color);
+}
 function wrect(c, x, y, w, h, color) {
   for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) wset(c, x + i, y + j, color);
 }
-
-function groundSpeckle(c, rng, colors, count) {
-  for (let i = 0; i < count; i++) {
-    const x = rng.int(0, c.w - 1);
-    const y = rng.int(0, c.h - 1);
-    wset(c, x, y, rng.pick(colors));
+function wdisc(c, cx, cy, r, color) {
+  for (let dy = -Math.ceil(r); dy <= Math.ceil(r); dy++) {
+    const t = 1 - (dy * dy) / (r * r);
+    if (t < 0) continue;
+    const dx = r * Math.sqrt(t);
+    for (let x = Math.ceil(cx - dx); x <= Math.floor(cx + dx); x++) wset(c, x, cy + dy, color);
+  }
+}
+function wline(c, x0, y0, x1, y1, color, thick = 1) {
+  let x = Math.round(x0);
+  let y = Math.round(y0);
+  const ex = Math.round(x1);
+  const ey = Math.round(y1);
+  const dx = Math.abs(ex - x);
+  const dy = -Math.abs(ey - y);
+  const sx = x < ex ? 1 : -1;
+  const sy = y < ey ? 1 : -1;
+  let err = dx + dy;
+  const off = thick > 1 ? Math.floor(thick / 2) : 0;
+  for (;;) {
+    if (thick === 1) wset(c, x, y, color);
+    else wrect(c, x - off, y - off, thick, thick, color);
+    if (x === ex && y === ey) break;
+    const e2 = 2 * err;
+    if (e2 >= dy) {
+      err += dy;
+      x += sx;
+    }
+    if (e2 <= dx) {
+      err += dx;
+      y += sy;
+    }
+  }
+}
+function wshade(c, cx, cy, rx, ry, color, amount) {
+  for (let dy = -Math.ceil(ry); dy <= Math.ceil(ry); dy++) {
+    const t = 1 - (dy * dy) / (ry * ry);
+    if (t < 0) continue;
+    const dx = rx * Math.sqrt(t);
+    for (let x = Math.ceil(cx - dx); x <= Math.floor(cx + dx); x++) {
+      c.blend((((x % TS) + TS) % TS), (((cy + dy) % TS) + TS) % TS, color, amount);
+    }
   }
 }
 
-function grassTuft(c, x, y, base, hi, dark) {
-  c.set(x, y, hi);
-  c.set(x, y - 1, base);
-  c.set(x - 1, y, base);
-  c.set(x + 1, y, dark);
-  c.set(x + 2, y, dark);
-  c.set(x - 1, y - 1, dark);
+function noiseField(rng, n) {
+  const a = new Float32Array(n * n);
+  for (let i = 0; i < a.length; i++) a[i] = rng.float();
+  return { n, a };
 }
 
-function pebble(c, x, y, light, dark) {
-  c.set(x, y, light);
-  c.set(x + 1, y, dark);
-  c.set(x, y + 1, dark);
+function sampleNoise(field, u, v) {
+  const n = field.n;
+  const fx = u * n;
+  const fy = v * n;
+  const x0 = Math.floor(fx) % n;
+  const y0 = Math.floor(fy) % n;
+  const x1 = (x0 + 1) % n;
+  const y1 = (y0 + 1) % n;
+  const tx = fx - Math.floor(fx);
+  const ty = fy - Math.floor(fy);
+  const sx = tx * tx * (3 - 2 * tx);
+  const sy = ty * ty * (3 - 2 * ty);
+  const a = field.a[y0 * n + x0];
+  const b = field.a[y0 * n + x1];
+  const c = field.a[y1 * n + x0];
+  const d = field.a[y1 * n + x1];
+  return (a * (1 - sx) + b * sx) * (1 - sy) + (c * (1 - sx) + d * sx) * sy;
 }
 
-function tilePlain(c, rng) {
-  c.rect(0, 0, 32, 32, TL.soil);
-  for (let i = 0; i < 46; i++) {
-    const x = rng.int(0, 31);
-    const y = rng.int(0, 31);
-    const t = rng.float();
-    wset(c, x, y, t < 0.42 ? TL.soilDark : t < 0.78 ? TL.soilLight : TL.grassDark);
-  }
-  for (let i = 0; i < 9; i++) {
-    const x = rng.int(1, 29);
-    const y = rng.int(1, 29);
-    wrect(c, x, y, 2, 2, TL.grassDark);
-    wset(c, x, y, TL.grass);
-  }
-  for (let i = 0; i < 8; i++) {
-    grassTuft(c, rng.int(2, 28), rng.int(3, 29), TL.grass, TL.grassHi, TL.grassDark);
-  }
-  for (let i = 0; i < 7; i++) pebble(c, rng.int(2, 28), rng.int(3, 28), TL.rockLight, TL.soilDark);
-  for (let i = 0; i < 5; i++) wset(c, rng.int(0, 31), rng.int(0, 31), TL.soilDark);
-}
-
-function tileGrass(c, rng) {
-  c.rect(0, 0, 32, 32, TL.grass);
-  for (let i = 0; i < 22; i++) {
-    const x = rng.int(0, 30);
-    const y = rng.int(0, 30);
-    const t = rng.float();
-    wrect(c, x, y, 2, 2, t < 0.5 ? TL.grassDark : TL.grassLight);
-  }
-  for (let i = 0; i < 70; i++) {
-    const x = rng.int(0, 31);
-    const y = rng.int(1, 31);
-    wset(c, x, y, rng.chance(0.55) ? TL.grassHi : TL.grassDark);
-    if (rng.chance(0.4)) wset(c, x, y - 1, TL.grassLight);
-  }
-  for (let i = 0; i < 7; i++) {
-    grassTuft(c, rng.int(2, 28), rng.int(3, 29), TL.grassLight, TL.grassHi, TL.grassDark);
-  }
-}
-
-function canopy(c, cx, cy, r, rng) {
-  c.ellipse(cx, cy + 1, r, r, TL.grassDark);
-  c.ellipse(cx, cy, r - 1, r - 1, TL.grass);
-  c.ellipse(cx - r * 0.28, cy - r * 0.3, r * 0.55, r * 0.45, TL.grassLight);
-  for (let i = 0; i < 10; i++) {
-    const ang = rng.float() * Math.PI * 2;
-    const rad = (0.25 + rng.float() * 0.6) * r;
-    wset(c, Math.round(cx + Math.cos(ang) * rad), Math.round(cy + Math.sin(ang) * rad),
-      rng.chance(0.5) ? TL.grassHi : TL.grassDark);
-  }
-  c.ellipse(cx + r * 0.25, cy + r * 0.35, r * 0.4, r * 0.3, TL.grassDark);
-}
-
-function tileForest(c, rng) {
-  c.rect(0, 0, 32, 32, TL.grassDark);
-  groundSpeckle(c, rng, [TL.grass, TL.grassDark, TL.soilDark], 24);
-  const clusters = [
-    [9, 10, 8],
-    [25, 8, 7],
-    [13, 25, 8],
-    [27, 26, 6],
-  ];
-  for (const [x, y, r] of clusters) canopy(c, x, y, r, rng);
-  for (let i = 0; i < 8; i++) {
-    wset(c, rng.int(0, 31), rng.int(0, 31), rng.chance(0.5) ? TL.soilDark : TL.grassHi);
-  }
-}
-
-function boulder(c, cx, cy, r, rng) {
-  const pts = [];
-  const sides = 8;
-  for (let i = 0; i < sides; i++) {
-    const ang = (i / sides) * Math.PI * 2 + rng.float() * 0.2;
-    const rad = r * (0.72 + rng.float() * 0.34);
-    pts.push([cx + Math.cos(ang) * rad, cy + Math.sin(ang) * rad]);
-  }
-  c.poly(pts, TL.rock);
-  c.poly(
-    [
-      [cx - r * 0.75, cy - r * 0.05],
-      [cx - r * 0.15, cy - r * 0.85],
-      [cx + r * 0.05, cy - r * 0.2],
-      [cx - r * 0.4, cy + r * 0.15],
-    ],
-    TL.rockLight,
-  );
-  c.poly(
-    [
-      [cx + r * 0.15, cy + r * 0.15],
-      [cx + r * 0.9, cy + r * 0.05],
-      [cx + r * 0.35, cy + r * 0.8],
-    ],
-    TL.rockDark,
-  );
-  c.line(cx - r * 0.4, cy - r * 0.1, cx + r * 0.15, cy + r * 0.45, TL.rockDark);
-  c.line(cx + r * 0.2, cy - r * 0.5, cx + r * 0.4, cy, TL.rockDark);
-}
-
-function tileMountain(c, rng) {
-  c.rect(0, 0, 32, 32, TL.rockDark);
-  groundSpeckle(c, rng, [TL.rockDark, TL.rock, TL.soilDark], 26);
-  boulder(c, 9, 13, 7, rng);
-  boulder(c, 23, 17, 7.5, rng);
-  boulder(c, 13, 27, 5.5, rng);
-  for (let i = 0; i < 6; i++) {
-    const x = rng.int(1, 30);
-    const y = rng.int(1, 30);
-    wset(c, x, y, TL.rockLight);
-    wset(c, x, y + 1, TL.rockDark);
-  }
-}
-
-function tileWasteland(c, rng) {
-  c.rect(0, 0, 32, 32, TL.sand);
-  for (let i = 0; i < 30; i++) {
-    const x = rng.int(0, 30);
-    const y = rng.int(0, 30);
-    wrect(c, x, y, 2, 2, rng.chance(0.55) ? TL.soilLight : TL.soil);
-  }
-  for (let k = 0; k < 4; k++) {
-    let x = rng.int(0, 8);
-    let y = rng.int(2, 18);
-    for (let s = 0; s < 12; s++) {
-      wset(c, x, y, TL.soilDark);
-      wset(c, x, y + 1, TL.soilDark);
-      if (s % 4 === 0) {
-        wset(c, x + 1, y, TL.soilDark);
-        wset(c, x + 2, y + 1, TL.soilDark);
+function texture(c, rng, ramp, { light = 0.1, jitter = 0.13, contrast = 1.35, seed = 0, edgeFade = 0, fine = false } = {}) {
+  const f1 = noiseField(rng, fine ? 8 : 4);
+  const f2 = noiseField(rng, fine ? 16 : 8);
+  const f3 = noiseField(rng, fine ? 32 : 16);
+  const sd = seed || rng.int(1, 0x7fffffff);
+  const vals = new Float32Array(TS * TS);
+  let sum = 0;
+  for (let y = 0; y < TS; y++) {
+    for (let x = 0; x < TS; x++) {
+      const u = x / TS;
+      const v = y / TS;
+      let n = 0.42 * sampleNoise(f1, u, v) + 0.34 * sampleNoise(f2, u, v) + 0.24 * sampleNoise(f3, u, v);
+      n = 0.5 + (n - 0.5) * (1 + (contrast - 1) * 0.5);
+      n += (hash2(x, y, sd) - 0.5) * jitter;
+      n += (0.5 - (u + v) * 0.5) * light * 0.18;
+      // Calm the outer band: base texture contrast fades toward the tile border so
+      // neighbouring field tiles blend instead of showing a checkerboard.
+      const edge = Math.min(x, y, TS - 1 - x, TS - 1 - y);
+      if (edgeFade) {
+        const fade = edgeFade + (1 - edgeFade) * Math.min(1, edge / 10);
+        n = 0.5 + (n - 0.5) * fade;
       }
-      x += rng.int(1, 3);
-      y += rng.int(-2, 2);
+      vals[y * TS + x] = n;
+      sum += n;
     }
   }
-  for (let i = 0; i < 8; i++) {
-    const x = rng.int(0, 31);
-    const y = rng.int(0, 31);
-    wset(c, x, y, TL.grassDark);
-    wset(c, x + 1, y, TL.grass);
+  // Normalize the per-tile mean so adjacent tiles of the same terrain keep the
+  // same overall value and do not read as a checkerboard.
+  const shift = sum / vals.length - 0.5;
+  for (let i = 0; i < vals.length; i++) {
+    const idx = Math.max(0, Math.min(ramp.length - 1, Math.floor((vals[i] - shift) * ramp.length)));
+    c.set(i % TS, Math.floor(i / TS), ramp[idx]);
   }
-  for (let i = 0; i < 5; i++) pebble(c, rng.int(1, 29), rng.int(1, 29), TL.rockLight, TL.soilDark);
-  for (let i = 0; i < 4; i++) wset(c, rng.int(0, 31), rng.int(0, 31), TL.soil);
 }
 
-function tileShallow(c, rng) {
-  c.rect(0, 0, 32, 32, TL.waterLight);
-  for (let y = 0; y < 32; y++) {
-    for (let x = 0; x < 32; x++) {
-      const t = Math.sin((x + y * 0.6) * 0.45) + rng.float() * 0.35;
-      if (t > 1.05) wset(c, x, y, TL.waterHi);
-      else if (t < 0.15) wset(c, x, y, TL.water);
-    }
-  }
-  c.ellipse(4, 28, 6, 4, TL.sand);
-  c.ellipse(28, 5, 5, 3, TL.sand);
-  for (let i = 0; i < 8; i++) {
-    const y = rng.int(0, 31);
-    const x = rng.int(0, 26);
-    c.hline(y, x, x + rng.int(2, 5), TL.waterHi);
-  }
-  for (const [x, y, r] of [[13, 17, 3], [23, 25, 2.5], [27, 15, 2]]) {
-    c.ellipse(x + 1, y + 1, r, r * 0.8, TL.waterDark);
-    c.ellipse(x, y, r, r * 0.8, TL.rock);
-    c.ellipse(x - 1, y - 1, r * 0.5, r * 0.4, TL.rockLight);
-  }
-  for (let i = 0; i < 12; i++) wset(c, rng.int(0, 31), rng.int(0, 31), TL.white);
+function groundShadow(c, cx, cy, rx, ry, amount = 0.28, offsetX = 2, offsetY = 3) {
+  wshade(c, cx + offsetX, cy + offsetY, rx, ry, TC.shadow, amount);
 }
 
-function tileRiver(c, rng) {
-  c.rect(0, 0, 32, 32, TL.water);
-  for (let y = 0; y < 32; y++) {
-    const band = Math.sin((y + 1) * 0.5) * 0.5 + 0.5;
-    for (let x = 0; x < 32; x++) {
-      const wave = Math.sin(x * 0.5 + y * 1.3);
-      if (wave > 0.75) wset(c, x, y, TL.waterLight);
-      else if (wave < -0.8) wset(c, x, y, TL.waterDark);
-      else if (band > 0.8 && rng.chance(0.08)) wset(c, x, y, TL.waterLight);
+function pebble(c, x, y, r = 1) {
+  wdisc(c, x, y, r + 0.8, TC.rock4);
+  wset(c, x - 1, y - 1, TC.rock6);
+  wset(c, x, y - 1, TC.rock5);
+  wset(c, x + 1, y + 1, TC.rock2);
+  wshade(c, x + 1, y + 2, r + 1.8, r * 1.2, TC.shadow, 0.22);
+}
+
+function grassTuft(c, x, y, scale = 1, dry = false) {
+  const base = dry ? TC.sand3 : TC.grass3;
+  const mid = dry ? TC.sand5 : TC.grass5;
+  const tip = dry ? TC.sand6 : TC.grass7;
+  wshade(c, x + 1, y + 1, 3.5 * scale, 1.6, TC.shadow, 0.18);
+  for (let i = -1; i <= 1; i++) {
+    const h = 3 + ((i + 2) % 2) + scale;
+    wline(c, x + i, y, x + i * 2, y - h, base);
+    wset(c, x + i * 2, y - h - 1, tip);
+    wset(c, x + i * 2, y - h, mid);
+  }
+}
+
+function flower(c, x, y, petals = TC.white, center = TC.gold4) {
+  wset(c, x, y, center);
+  wset(c, x - 1, y - 1, petals);
+  wset(c, x + 1, y - 1, petals);
+  wset(c, x - 1, y + 1, petals);
+  wset(c, x + 1, y + 1, petals);
+  wset(c, x, y - 2, petals);
+  wline(c, x, y + 1, x, y + 3, TC.grass2);
+}
+
+function scatterWrapped(c, rng, count, margin, fn) {
+  for (let i = 0; i < count; i++) {
+    const x = rng.int(0, TS - 1);
+    const y = rng.int(0, TS - 1);
+    fn(x, y);
+  }
+}
+
+/** Place details only inside the calm tile interior. */
+function scatterInterior(c, rng, count, margin, fn) {
+  for (let i = 0; i < count; i++) {
+    const x = rng.int(margin, TS - 1 - margin);
+    const y = rng.int(margin, TS - 1 - margin);
+    fn(x, y);
+  }
+}
+
+function tinyStone(c, x, y) {
+  wset(c, x, y, TC.rock4);
+  wset(c, x + 1, y, TC.rock3);
+  wset(c, x, y - 1, TC.rock5);
+  wset(c, x + 1, y + 1, TC.rock2);
+  c.blend(x + 1, y + 2, TC.shadow, 0.15);
+}
+function tinyBlade(c, x, y, h, base, tip) {
+  wline(c, x, y, x, y - h, base);
+  wset(c, x, y - h - 1, tip);
+  wset(c, x + 1, y, TC.grass1);
+}
+function tinyFlower(c, x, y) {
+  wset(c, x, y, TC.gold3);
+  wset(c, x - 1, y - 1, TC.white);
+  wset(c, x + 1, y - 1, TC.canvas4);
+  wset(c, x, y - 2, TC.white);
+}
+
+/** Wrap-aware ellipse/line/polygon/blend helpers (pattern defined on a torus). */
+function wEllipse(c, cx, cy, rx, ry, color) {
+  for (const dx of [-TS, 0, TS]) for (const dy of [-TS, 0, TS]) c.ellipse(cx + dx, cy + dy, rx, ry, color);
+}
+function wPoly(c, points, color) {
+  for (const dx of [-TS, 0, TS]) {
+    for (const dy of [-TS, 0, TS]) {
+      c.poly(points.map(([x, y]) => [x + dx, y + dy]), color);
     }
   }
-  for (let i = 0; i < 9; i++) {
-    const y = rng.int(0, 31);
-    const x = rng.int(0, 24);
-    c.hline(y, x, x + rng.int(3, 7), TL.waterHi);
-  }
-  for (let i = 0; i < 7; i++) wset(c, rng.int(0, 31), rng.int(0, 31), TL.white);
-  for (let i = 0; i < 5; i++) wset(c, rng.int(0, 31), rng.int(0, 31), TL.waterDark);
 }
+function wBlend(c, x, y, color, amount) {
+  for (const dx of [-TS, 0, TS]) for (const dy of [-TS, 0, TS]) c.blend(x + dx, y + dy, color, amount);
+}
+
+const TONE_WARM = col('#f5ead2');
+const TONE_COOL = col('#0d1622');
+
+/** Whole-tile tonal shift used for subtle land variants (~±4% brightness/hue). */
+function applyTone(c, amount) {
+  if (!amount) return;
+  const factor = 1 + amount;
+  const tint = amount > 0 ? TONE_WARM : TONE_COOL;
+  const tintAmt = Math.abs(amount) * 0.16;
+  for (let y = 0; y < TS; y++) {
+    for (let x = 0; x < TS; x++) {
+      const i = (y * TS + x) * 4;
+      c.data[i] = Math.max(0, Math.min(255, Math.round(c.data[i] * factor)));
+      c.data[i + 1] = Math.max(0, Math.min(255, Math.round(c.data[i + 1] * factor)));
+      c.data[i + 2] = Math.max(0, Math.min(255, Math.round(c.data[i + 2] * factor)));
+      c.blend(x, y, tint, tintAmt);
+    }
+  }
+}
+
+
+/** Blend the outer band toward the tile's own average colour so field tiles do
+ *  not present a flat/darker border stamp when repeated. */
+function harmonizeBorders(c, margin = 9, strength = 0.6) {
+  let r = 0, g = 0, b = 0, n = 0;
+  for (let y = margin; y < TS - margin; y++) {
+    for (let x = margin; x < TS - margin; x++) {
+      const i = (y * TS + x) * 4;
+      r += c.data[i]; g += c.data[i + 1]; b += c.data[i + 2]; n++;
+    }
+  }
+  const avg = [Math.round(r / n), Math.round(g / n), Math.round(b / n), 255];
+  for (let y = 0; y < TS; y++) {
+    for (let x = 0; x < TS; x++) {
+      const edge = Math.min(x, y, TS - 1 - x, TS - 1 - y);
+      if (edge >= margin) continue;
+      const t = (1 - edge / margin) * strength;
+      c.blend(x, y, avg, t);
+    }
+  }
+}
+
+const LAND_TONES = [0, 0.04, -0.04];
+
+// ---------------------------------------------------------------------------
+// Terrain tiles — 64×64, rich palette, top-left directional light, soft AO
+// ---------------------------------------------------------------------------
+
+function tilePlain(c, rng, variant = 0) {
+  // Flat earth with sparse 1px dither + a whisper of large-scale tone. This keeps
+  // large fields continuous instead of repeating a bush/cluster stamp.
+  const trng = new Rng(`tile|plain|base|${variant}`);
+  c.rect(0, 0, TS, TS, TC.soil4);
+  const dseed = 1234 + variant * 97;
+  for (let y = 0; y < TS; y++) {
+    for (let x = 0; x < TS; x++) {
+      const r = hash2(x, y, dseed);
+      let tone = TC.soil4;
+      if (r < 0.16) tone = TC.soil3;
+      else if (r < 0.3) tone = TC.soil5;
+      else if (r < 0.335) tone = TC.soil2;
+      else if (r < 0.352) tone = TC.soil6;
+      c.set(x, y, tone);
+    }
+  }
+  const broad = noiseField(trng, 3);
+  for (let y = 0; y < TS; y++) {
+    for (let x = 0; x < TS; x++) {
+      const n = sampleNoise(broad, x / TS, y / TS) - 0.5;
+      if (n > 0) c.blend(x, y, TC.soil5, n * 0.03);
+      else c.blend(x, y, TC.soil1, -n * 0.03);
+    }
+  }
+  // Per-variant seeded tiny details, scattered at varying positions.
+  const drng = new Rng(`tile|plain|detail|${variant}`);
+  for (let i = 0; i < 4; i++) tinyStone(c, drng.int(3, 60), drng.int(3, 60));
+  for (let i = 0; i < 5; i++) {
+    tinyBlade(
+      c,
+      drng.int(3, 60),
+      drng.int(4, 60),
+      drng.int(2, 4),
+      drng.chance(0.5) ? TC.grass3 : TC.grass4,
+      TC.grass6,
+    );
+  }
+  if (variant === 1) tinyFlower(c, drng.int(12, 51), drng.int(12, 51));
+  // rare 1px colour specks (also widen the palette naturally)
+  for (let i = 0; i < 9; i++) wset(c, drng.int(0, 63), drng.int(0, 63), drng.pick([TC.soil0, TC.soil2, TC.soil5, TC.soil6, TC.rock3]));
+  for (let i = 0; i < 4; i++) wset(c, drng.int(0, 63), drng.int(0, 63), drng.pick([TC.grass2, TC.grass4, TC.soil3]));
+}
+
+function tileGrass(c, rng, variant = 0) {
+  // Uniform grass-blade texture, no large clumps. Many tiny 1–2px blades are
+  // scattered with per-variant RNG so tiles vary as gentle grass texture.
+  const trng = new Rng(`tile|grass|base|${variant}`);
+  texture(c, trng, [TC.grass0, TC.grass1, TC.grass2, TC.grass3, TC.grass4, TC.grass5, TC.grass6, TC.grass7], {
+    light: 0,
+    jitter: 0.04,
+    edgeFade: 0,
+    fine: true,
+    contrast: 1.0,
+  });
+  const broad = noiseField(trng, 5);
+  for (let y = 0; y < TS; y++) {
+    for (let x = 0; x < TS; x++) {
+      const n = sampleNoise(broad, x / TS, y / TS) - 0.5;
+      if (n > 0) c.blend(x, y, TC.grass6, n * 0.07);
+      else c.blend(x, y, TC.grass1, -n * 0.06);
+    }
+  }
+  const drng = new Rng(`tile|grass|detail|${variant}`);
+  for (let i = 0; i < 72; i++) {
+    const x = drng.int(0, 63);
+    const y = drng.int(0, 63);
+    const h = drng.int(2, 4);
+    const base = drng.chance(0.5) ? TC.grass3 : TC.grass4;
+    const tip = drng.chance(0.5) ? TC.grass6 : TC.grass7;
+    tinyBlade(c, x, y, h, base, tip);
+  }
+  for (let i = 0; i < 5; i++) tinyStone(c, drng.int(6, 57), drng.int(6, 57));
+  for (let i = 0; i < 4; i++) {
+    wset(c, drng.int(0, 63), drng.int(0, 63), drng.chance(0.5) ? TC.grass8 : TC.grass0);
+  }
+  // No flower motifs: keep grass a continuous blade surface (rare flower-free).
+}
+
+function treeCanopy(c, rng, cx, cy, r) {
+  // Every primitive wraps at the tile border, so canopies that cross an edge
+  // reappear on the opposite side and adjacent forest tiles connect cleanly.
+  groundShadow(c, cx + 3, cy + 4, r + 4, r * 0.85 + 4, 0.4, 1, 1);
+  const lobes = [
+    [0, 0, r],
+    [-r * 0.45, -r * 0.4, r * 0.62],
+    [r * 0.42, -r * 0.32, r * 0.58],
+    [-r * 0.3, r * 0.42, r * 0.55],
+    [r * 0.35, r * 0.38, r * 0.5],
+  ];
+  for (const [dx, dy, rr] of lobes) wdisc(c, cx + dx, cy + dy, rr + 1, TC.leaf0);
+  for (const [dx, dy, rr] of lobes) wdisc(c, cx + dx, cy + dy, rr, TC.leaf2);
+  wdisc(c, cx - r * 0.16, cy - r * 0.18, r * 0.85, TC.leaf3);
+  wdisc(c, cx - r * 0.34, cy - r * 0.36, r * 0.55, TC.leaf4);
+  const clumps = Math.round(r * 5);
+  for (let i = 0; i < clumps; i++) {
+    const a = rng.float() * Math.PI * 2;
+    const rr = Math.sqrt(rng.float()) * r * 0.95;
+    const lx = Math.round(cx + Math.cos(a) * rr);
+    const ly = Math.round(cy + Math.sin(a) * rr * 0.9);
+    const lit = Math.cos(a) < -0.15 && Math.sin(a) < 0.15;
+    const col = lit
+      ? rng.pick([TC.leaf5, TC.leaf6, TC.leaf7])
+      : rng.pick([TC.leaf1, TC.leaf2, TC.leaf3]);
+    wset(c, lx, ly, col);
+    if (rng.chance(0.6)) wset(c, lx + 1, ly, rng.pick([TC.leaf2, TC.leaf4, TC.leaf6]));
+    if (rng.chance(0.5)) wset(c, lx, ly + 1, TC.leaf1);
+    if (rng.chance(0.25)) wset(c, lx - 1, ly - 1, TC.leaf0);
+  }
+  for (let i = 0; i < Math.round(r * 0.8); i++) {
+    const a = rng.float() * Math.PI * 2;
+    const rr = Math.sqrt(rng.float()) * r * 0.7;
+    wdisc(c, cx + Math.cos(a) * rr, cy + Math.sin(a) * rr * 0.9, 1.5, TC.leaf0);
+  }
+  for (let i = 0; i < Math.round(r * 1.1); i++) {
+    const a = rng.float() * Math.PI * 0.55;
+    const rr = rng.float() * r * 0.8;
+    wset(c, Math.round(cx - Math.cos(a) * rr), Math.round(cy - Math.sin(a) * rr), rng.chance(0.5) ? TC.leaf7 : TC.leaf6);
+  }
+  for (let i = 0; i < clumps; i++) {
+    const a = Math.PI * 0.95 + rng.float() * Math.PI * 0.55;
+    const rr = r * (0.92 + rng.float() * 0.12);
+    wBlend(c, Math.round(cx + Math.cos(a) * rr), Math.round(cy + Math.sin(a) * rr * 0.92), TC.leaf8, 0.45);
+  }
+  if (rng.chance(0.55)) {
+    const tx = Math.round(cx + r * 0.32);
+    const ty = Math.round(cy + r * 0.55);
+    wset(c, tx, ty, TC.wood2);
+    wset(c, tx, ty + 1, TC.wood1);
+    wset(c, tx + 1, ty + 1, TC.wood2);
+  }
+}
+
+function tileForest(c, rng, variant = 0) {
+  // Dense, continuous canopy rather than discrete tree stamps: a fine leaf-noise
+  // base with organic gaps, wrapped leaf clusters and undergrowth. Because every
+  // element wraps, forest fields join seamlessly over the whole 10x8 map.
+  texture(c, rng, [TC.leaf1, TC.leaf2, TC.leaf3, TC.leaf4, TC.leaf5], {
+    fine: true,
+    light: 0,
+    jitter: 0.14,
+    contrast: 1.2,
+    edgeFade: 0,
+  });
+  const gap = noiseField(rng, 8);
+  for (let y = 0; y < TS; y++) {
+    for (let x = 0; x < TS; x++) {
+      const g = sampleNoise(gap, x / TS, y / TS) + (hash2(x, y, 3) - 0.5) * 0.09;
+      if (g > 0.74) {
+        // shaded forest floor gap
+        const t = hash2(x, y, 11);
+        wset(c, x, y, t < 0.45 ? TC.soil2 : t < 0.8 ? TC.soil3 : TC.grass1);
+        if (t < 0.15) wset(c, x, y, TC.grass2);
+      } else if (g > 0.69) {
+        wset(c, x, y, TC.leaf0); // soft AO rim around gaps
+      }
+    }
+  }
+  // leaf clusters across the whole tile (including borders, via wrap)
+  for (let i = 0; i < 150; i++) {
+    const x = rng.int(0, TS - 1);
+    const y = rng.int(0, TS - 1);
+    const lit = rng.chance(0.35);
+    const base = rng.pick(lit ? [TC.leaf4, TC.leaf5, TC.leaf6] : [TC.leaf1, TC.leaf2, TC.leaf3]);
+    wset(c, x, y, base);
+    wset(c, x + 1, y, rng.pick([TC.leaf2, TC.leaf3, TC.leaf4]));
+    if (rng.chance(0.6)) wset(c, x, y + 1, TC.leaf1);
+    if (rng.chance(0.4)) wset(c, x + 1, y + 1, TC.leaf0);
+    if (lit && rng.chance(0.5)) {
+      wset(c, x, y - 1, rng.chance(0.5) ? TC.leaf6 : TC.leaf7);
+      if (rng.chance(0.3)) wset(c, x - 1, y - 1, TC.leaf8);
+    }
+  }
+  // deeper canopy shadows / gaps for volume
+  for (let i = 0; i < 10; i++) {
+    const x = rng.int(0, TS - 1);
+    const y = rng.int(0, TS - 1);
+    wdisc(c, x, y, rng.float() * 2.5 + 1, TC.leaf0);
+  }
+  // specular canopy dabs (kept sparse)
+  for (let i = 0; i < 24; i++) {
+    const x = rng.int(0, TS - 1);
+    const y = rng.int(0, TS - 1);
+    wset(c, x, y, rng.chance(0.5) ? TC.leaf7 : TC.leaf8);
+  }
+  // undergrowth, ferns and leaf litter in and around the gaps
+  scatterWrapped(c, rng, 12, 2, (x, y) => {
+    wset(c, x, y, TC.grass2);
+    wset(c, x, y - 1, TC.grass4);
+    wset(c, x + 1, y - 1, TC.grass3);
+    if (rng.chance(0.5)) wset(c, x - 1, y, TC.leaf5);
+  });
+  scatterWrapped(c, rng, 8, 2, (x, y) => {
+    wset(c, x, y, rng.pick([TC.soil3, TC.soil4, TC.leaf3]));
+    if (rng.chance(0.5)) wset(c, x + 1, y, TC.leaf4);
+  });
+  // small trunk hints in gaps
+  for (let i = 0; i < 3; i++) {
+    const x = rng.int(0, TS - 1);
+    const y = rng.int(0, TS - 1);
+    wset(c, x, y, TC.wood2);
+    wset(c, x, y + 1, TC.wood1);
+    wset(c, x + 1, y + 1, TC.wood3);
+  }
+  // palette-rich accents shared by all variants (mushrooms, berries, moss, gold leaves)
+  for (const [x, y] of [[30, 32], [38, 27]]) {
+    wset(c, x, y + 2, TC.canvas4);
+    wset(c, x, y + 1, TC.red3);
+    wset(c, x - 1, y + 1, TC.red4);
+    wset(c, x + 1, y + 1, TC.red2);
+    wset(c, x, y, TC.red6);
+  }
+  for (const [x, y] of [[33, 44]]) {
+    wset(c, x, y, TC.gemBlue1);
+    wset(c, x + 1, y, TC.gemBlue2);
+    wset(c, x, y - 1, TC.gemBlue3);
+  }
+  scatterWrapped(c, rng, 6, 2, (x, y) => {
+    wset(c, x, y, TC.moss1);
+    wset(c, x + 1, y, TC.moss2);
+    if (rng.chance(0.4)) wset(c, x, y + 1, TC.moss0);
+  });
+  scatterWrapped(c, rng, 6, 2, (x, y) => {
+    const col = rng.pick([TC.gold3, TC.sand4, TC.canvas3]);
+    wset(c, x, y, col);
+    if (rng.chance(0.5)) wset(c, x + 1, y, TC.gold2);
+  });
+  if (variant === 1) {
+    for (const [x, y] of [[30, 31], [34, 34]]) {
+      wset(c, x, y + 2, TC.canvas4);
+      wset(c, x, y + 1, TC.red3);
+      wset(c, x - 1, y + 1, TC.red4);
+      wset(c, x + 1, y + 1, TC.red2);
+      wset(c, x, y, TC.red6);
+    }
+  } else if (variant === 2) {
+    flower(c, 28, 36, TC.canvas4, TC.gold4);
+    flower(c, 42, 24, TC.white, TC.gold4);
+  }
+}
+
+function facetRock(c, rng, cx, cy, r) {
+  groundShadow(c, cx + 4, cy + 4, r * 1.15, r * 0.7, 0.42, 1, 1);
+  const w = r * 1.02;
+  const h = r * 1.08;
+  // jagged cliff outline
+  const pts = [
+    [cx - w * 0.95, cy + h * 0.55],
+    [cx - w * 0.8, cy - h * 0.05],
+    [cx - w * 0.42, cy - h * 0.72],
+    [cx - w * 0.05, cy - h * 0.95],
+    [cx + w * 0.42, cy - h * 0.8],
+    [cx + w * 0.78, cy - h * 0.28],
+    [cx + w * 0.92, cy + h * 0.32],
+    [cx + w * 0.55, cy + h * 0.72],
+    [cx - w * 0.15, cy + h * 0.82],
+    [cx - w * 0.6, cy + h * 0.72],
+  ];
+  wPoly(c, pts, TC.rock3);
+  const litRock = mix(TC.rock5, TC.sand4, 0.22);
+  const warmTop = mix(TC.rock5, TC.sand4, 0.3);
+  // lit top-left face (warm sunlight from the top-left)
+  wPoly(
+    c,
+    [
+      [cx - w * 0.8, cy - h * 0.05],
+      [cx - w * 0.42, cy - h * 0.72],
+      [cx - w * 0.05, cy - h * 0.95],
+      [cx + w * 0.18, cy - h * 0.34],
+      [cx - w * 0.12, cy + h * 0.02],
+      [cx - w * 0.5, cy + h * 0.25],
+    ],
+    litRock,
+  );
+  // small warm top facet; large pale facets read as snow/ice
+  wPoly(
+    c,
+    [
+      [cx - w * 0.36, cy - h * 0.7],
+      [cx - w * 0.1, cy - h * 0.86],
+      [cx + w * 0.02, cy - h * 0.72],
+      [cx - w * 0.22, cy - h * 0.62],
+    ],
+    warmTop,
+  );
+  wline(c, cx - w * 0.72, cy - h * 0.12, cx - w * 0.02, cy - h * 0.18, TC.rock4, 1);
+  wline(c, cx - w * 0.6, cy + h * 0.12, cx + w * 0.08, cy + h * 0.04, TC.rock2, 1);
+  wline(c, cx - w * 0.42, cy + h * 0.4, cx + w * 0.18, cy + h * 0.3, TC.rock2, 1);
+  // shadow face on the right / bottom
+  wPoly(
+    c,
+    [
+      [cx + w * 0.18, cy - h * 0.34],
+      [cx + w * 0.78, cy - h * 0.28],
+      [cx + w * 0.92, cy + h * 0.32],
+      [cx + w * 0.55, cy + h * 0.72],
+      [cx + w * 0.12, cy + h * 0.38],
+    ],
+    TC.rock1,
+  );
+  wPoly(
+    c,
+    [
+      [cx - w * 0.15, cy + h * 0.82],
+      [cx - w * 0.6, cy + h * 0.72],
+      [cx - w * 0.95, cy + h * 0.55],
+      [cx - w * 0.35, cy + h * 0.45],
+    ],
+    TC.rock0,
+  );
+  // rock strata / cracks
+  wline(c, cx - w * 0.62, cy + h * 0.1, cx + w * 0.1, cy + h * 0.05, TC.rock2, 1);
+  wline(c, cx - w * 0.5, cy + h * 0.28, cx + w * 0.0, cy + h * 0.24, TC.rock2, 1);
+  wline(c, cx - w * 0.2, cy - h * 0.55, cx - w * 0.08, cy + h * 0.1, TC.rock0, 1);
+  wline(c, cx + w * 0.24, cy - h * 0.2, cx + w * 0.3, cy + h * 0.4, TC.rock0, 1);
+  wline(c, cx - w * 0.05, cy - h * 0.95, cx + w * 0.02, cy - h * 0.45, TC.rock6, 1);
+  // edge lights
+  for (let i = 0; i < 8; i++) {
+    const t = i / 8;
+    wset(c, cx - w * 0.8 + w * 0.55 * t, cy - h * 0.05 - h * 0.7 * t, warmTop);
+  }
+  wset(c, cx - w * 0.5, cy - h * 0.3, mix(TC.rock5, TC.sand4, 0.3));
+  wset(c, cx - w * 0.2, cy - h * 0.62, mix(TC.rock5, TC.sand4, 0.3));
+  // moss and grass at the foot
+  for (let i = 0; i < 5; i++) {
+    wset(c, cx - w * 0.5 + i * w * 0.22, cy + h * 0.68 + (i % 2) * 2, i % 2 ? TC.moss2 : TC.moss1);
+  }
+  if (rng.chance(0.8)) {
+    wset(c, cx - w * 0.7, cy + h * 0.6, TC.moss1);
+    wset(c, cx + w * 0.6, cy + h * 0.62, TC.moss0);
+  }
+}
+
+function tileMountain(c, rng, variant = 0) {
+  texture(c, rng, [TC.rock1, TC.rock2, TC.rock3, TC.rock4, TC.rock5], {
+    light: 0,
+    jitter: 0.1,
+    edgeFade: 0.12,
+    fine: true,
+  });
+  // Periodic strata give the rock field a continuous, tileable structure.
+  for (let y = 0; y < TS; y++) {
+    for (let x = 0; x < TS; x++) {
+      const s =
+        Math.sin(((x + y * 2) / TS) * Math.PI * 2 + 0.4) * 0.7 +
+        Math.sin(((x * 2 - y) / TS) * Math.PI * 2 + 1.1) * 0.3;
+      if (s > 0.95) c.blend(x, y, TC.rock5, 0.16);
+      else if (s < -1.0) c.blend(x, y, TC.rock1, 0.2);
+    }
+  }
+  // Two large cliff masses that cross the tile borders and wrap around.
+  for (const [x, y, r] of [[16, 26, 20], [50, 50, 17]]) {
+    facetRock(c, rng, x, y, r);
+  }
+  // wrapped outcrops feather the bases at the borders
+  for (const [cx, cy, r] of [[4, 14, 4], [60, 36, 4], [34, 61, 3], [12, 58, 3], [58, 6, 3]]) {
+    wdisc(c, cx, cy, r + 1, TC.rock2);
+    wdisc(c, cx, cy, r, TC.rock4);
+    wdisc(c, cx - 1, cy - 1, r * 0.55, TC.rock5);
+    wset(c, cx - 1, cy - 1, TC.rock6);
+    wset(c, cx + 1, cy + 1, TC.rock1);
+    wshade(c, cx + 1, cy + 2, r + 2, r, TC.shadow, 0.22);
+  }
+  scatterWrapped(c, rng, 12, 2, (x, y) => pebble(c, x, y, 1));
+  scatterWrapped(c, rng, 8, 2, (x, y) => grassTuft(c, x, y, 0.8));
+  scatterWrapped(c, rng, 8, 2, (x, y) => {
+    wset(c, x, y, TC.moss0);
+    wset(c, x + 1, y, TC.moss1);
+  });
+  if (variant === 1) {
+    wset(c, 31, 37, TC.moss2);
+    wset(c, 32, 37, TC.moss1);
+    wset(c, 33, 38, TC.moss0);
+  } else if (variant === 2) {
+    scatterInterior(c, rng, 3, 10, (x, y) => pebble(c, x, y, 1));
+  }
+}
+
+function tileWasteland(c, rng, variant = 0) {
+  texture(c, rng, [TC.sand1, TC.sand2, TC.sand3, TC.sand4, TC.sand5], {
+    light: 0,
+    jitter: 0.1,
+    edgeFade: 0.05,
+  });
+  // Shared toroidal crack layout for all variants; the pattern tiles seamlessly.
+  const seeds = [];
+  for (let i = 0; i < 10; i++) seeds.push({ x: rng.float() * TS, y: rng.float() * TS });
+  const crack = new Uint8Array(TS * TS);
+  for (let y = 0; y < TS; y++) {
+    for (let x = 0; x < TS; x++) {
+      let d1 = Infinity;
+      let d2 = Infinity;
+      for (const s of seeds) {
+        let dx = Math.abs(x - s.x);
+        let dy = Math.abs(y - s.y);
+        dx = Math.min(dx, TS - dx);
+        dy = Math.min(dy, TS - dy);
+        const d = dx * dx + dy * dy;
+        if (d < d1) {
+          d2 = d1;
+          d1 = d;
+        } else if (d < d2) d2 = d;
+      }
+      const edge = Math.sqrt(d2) - Math.sqrt(d1);
+      const wobble = (hash2(x, y, 771) - 0.5) * 1.6;
+      if (edge + wobble < 2.4) {
+        crack[y * TS + x] = 1;
+        c.set(x, y, TC.sand0);
+      } else if (edge + wobble < 4.0) {
+        c.blend(x, y, TC.sand0, 0.22);
+      }
+    }
+  }
+  for (let y = 0; y < TS; y++) {
+    for (let x = 0; x < TS; x++) {
+      if (!crack[y * TS + x]) continue;
+      const up = (y + TS - 1) % TS;
+      const left = (x + TS - 1) % TS;
+      if (!crack[up * TS + x] && hash2(x, y, 99) < 0.6) c.set(left, y, TC.sand6);
+      if (!crack[y * TS + left] && hash2(x, y, 123) < 0.4) c.set(x, up, TC.sand5);
+    }
+  }
+  scatterWrapped(c, rng, 8, 2, (x, y) => pebble(c, x, y, 1));
+  scatterWrapped(c, rng, 6, 3, (x, y) => {
+    wshade(c, x, y + 1, 3, 1.5, TC.shadow, 0.2);
+    wline(c, x, y, x - 2, y - 3, TC.sand0);
+    wline(c, x, y, x + 2, y - 2, TC.sand0);
+    wline(c, x, y, x, y - 4, TC.moss1);
+    wset(c, x + 2, y - 3, TC.moss1);
+    wset(c, x - 2, y - 4, TC.sand2);
+  });
+  if (variant === 1) {
+    wline(c, 30, 30, 28, 26, TC.sand0);
+    wline(c, 30, 30, 33, 27, TC.sand0);
+    wset(c, 31, 25, TC.moss1);
+  } else if (variant === 2) {
+    pebble(c, 38, 38, 1);
+    wset(c, 36, 40, TC.moss1);
+    wset(c, 37, 40, TC.moss0);
+  }
+}
+
+// -- water: 4-frame loops ---------------------------------------------------
+
+function waterBase(c, rng, ramp, detail) {
+  const n1 = noiseField(rng, 6);
+  const n2 = noiseField(rng, 12);
+  for (let y = 0; y < TS; y++) {
+    for (let x = 0; x < TS; x++) {
+      const u = x / TS;
+      const v = y / TS;
+      let val = 0.54 * sampleNoise(n1, u, v) + 0.34 * sampleNoise(n2, u, v) + 0.12 * 0.5;
+      val += (hash2(x, y, 5) - 0.5) * 0.08;
+      const idx = Math.max(0, Math.min(ramp.length - 1, Math.floor(val * ramp.length)));
+      c.set(x, y, ramp[idx]);
+      if (detail && sampleNoise(n2, u * 2, v * 2) > 0.72) {
+        c.blend(x, y, ramp[Math.min(ramp.length - 1, idx + 1)], 0.22);
+      }
+    }
+  }
+}
+
+function waterRipple(c, x, y, color, phase) {
+  for (let i = 0; i < 8; i++) {
+    const xx = (x + i + phase) % TS;
+    const yy = y + Math.round(Math.sin((xx / TS) * Math.PI * 2) * 1.2);
+    wset(c, xx, yy, color);
+  }
+}
+
+function tileShallow(c, rng, frame = 0) {
+  waterBase(c, rng, [TC.water3, TC.water4, TC.water5, TC.water6, TC.water7], true);
+  const phase = frame * 16; // loops after 4 frames
+  const tint = noiseField(rng, 4);
+  for (let y = 0; y < TS; y++) {
+    for (let x = 0; x < TS; x++) {
+      const s =
+        Math.sin(((y * 2 + phase) / TS) * Math.PI * 2 + 0.8 * Math.sin(((x + phase) / TS) * Math.PI * 2)) * 0.7 +
+        Math.sin(((y * 3 - phase) / TS) * Math.PI * 2 + 1.2 * Math.sin(((x * 2 + phase) / TS) * Math.PI * 2 + 0.5)) * 0.3;
+      if (s > 0.9) c.blend(x, y, TC.water9, 0.55);
+      else if (s > 0.62) c.blend(x, y, TC.water8, 0.4);
+      else if (s < -0.72) c.blend(x, y, TC.water2, 0.2);
+      // soft, large-scale sand/algae tint (no discrete objects or rings)
+      const n = sampleNoise(tint, x / TS, y / TS);
+      if (n > 0.64) c.blend(x, y, TC.sand3, (n - 0.64) * 0.22);
+      else if (n < 0.32) c.blend(x, y, TC.moss1, (0.32 - n) * 0.18);
+      const edge = Math.min(x, y, TS - 1 - x, TS - 1 - y);
+      if (edge >= 6 && s > 0.96 && hash2(x, y, 41) < 0.04) c.set(x, y, TC.water10);
+    }
+  }
+}
+
+function tileRiver(c, rng, frame = 0) {
+  waterBase(c, rng, [TC.water1, TC.water2, TC.water3, TC.water4, TC.water5], true);
+  const phase = frame * 16; // loops after 4 frames (64px period)
+  const tint = noiseField(rng, 4);
+  for (let y = 0; y < TS; y++) {
+    for (let x = 0; x < TS; x++) {
+      // Broad flowing crests, periodic in x and y so multi-tile water has no grid.
+      const band =
+        Math.sin(((y * 2 + phase) / TS) * Math.PI * 2 + 0.9 * Math.sin(((x + phase) / TS) * Math.PI * 2)) * 0.7 +
+        Math.sin(((y * 3 - phase) / TS) * Math.PI * 2 + 0.6 * Math.sin(((x * 2 + phase) / TS) * Math.PI * 2 + 1.7)) * 0.3;
+      if (band > 0.88) c.blend(x, y, TC.water7, 0.5);
+      else if (band > 0.58) c.blend(x, y, TC.water6, 0.3);
+      else if (band < -0.78) c.blend(x, y, TC.water0, 0.35);
+      else if (band < -0.55) c.blend(x, y, TC.water1, 0.22);
+      // subtle broad depth/tint variation, no per-tile rocks or foam rings
+      const n = sampleNoise(tint, x / TS, y / TS);
+      if (n > 0.66) c.blend(x, y, TC.water6, (n - 0.66) * 0.14);
+      else if (n < 0.34) c.blend(x, y, TC.water0, (0.34 - n) * 0.12);
+      const edge = Math.min(x, y, TS - 1 - x, TS - 1 - y);
+      if (edge >= 6 && band > 0.94 && hash2(x, y, 17) < 0.03) c.set(x, y, TC.water8);
+      if (edge >= 6 && band > 0.99 && hash2(x, y, 19) < 0.012) c.set(x, y, TC.water9);
+    }
+  }
+}
+
+// -- constructed terrain ----------------------------------------------------
 
 function tileBridge(c, rng) {
-  c.rect(0, 0, 32, 32, TL.wood);
-  for (let y = 0; y < 32; y += 5) {
-    c.hline(y, 0, 31, TL.woodDark);
-    c.hline(y + 1, 0, 31, TL.woodLight);
-    for (let i = 0; i < 6; i++) {
-      wset(c, rng.int(1, 30), y + rng.int(2, 4), TL.woodDark);
+  for (let row = 0; row < 8; row++) {
+    const y = row * 8;
+    const shadePick = rng.pick([TC.wood4, TC.wood5, TC.wood5, TC.wood6]);
+    wrect(c, 0, y, TS, 7, shadePick);
+    wrect(c, 0, y, TS, 1, mix(shadePick, TC.wood8, 0.35));
+    wrect(c, 0, y + 7, TS, 1, TC.wood2);
+    for (let i = 0; i < 8; i++) wset(c, rng.int(0, TS - 1), y + rng.int(1, 6), rng.chance(0.5) ? TC.wood3 : TC.wood7);
+    for (const nx of [10, 22, 42, 54]) {
+      wset(c, nx, y + 2, TC.iron4);
+      wset(c, nx + 1, y + 2, TC.iron2);
+      wset(c, nx, y + 5, TC.iron3);
     }
-    for (const x of [5, 13, 21, 29]) wset(c, x, y + 2, TL.gold);
   }
-  for (const rx of [1, 28]) {
-    c.rect(rx, 0, 3, 32, TL.woodDark);
-    c.rect(rx + 1, 0, 1, 32, TL.woodLight);
+  wshade(c, 0, 0, TS, 2, TC.shadow, 0.22);
+  for (const [x0, mirror] of [[2, false], [54, true]]) {
+    wshade(c, x0 + 5, 32, 6, 30, TC.shadow, 0.3);
+    wrect(c, x0, 0, 7, TS, TC.wood2);
+    wrect(c, x0 + 1, 0, 5, TS, TC.wood4);
+    wrect(c, x0 + 1, 0, 1, TS, TC.wood6);
+    wrect(c, x0 + 6, 0, 1, TS, TC.wood1);
+    for (let py = 0; py < TS; py += 16) {
+      wrect(c, x0 - 1, py, 9, 7, TC.wood3);
+      wrect(c, x0, py, 7, 2, TC.wood6);
+      wrect(c, x0 + 1, py + 2, 4, 3, TC.wood4);
+      wrect(c, x0, py + 5, 7, 1, TC.wood1);
+      wset(c, x0 + 2, py + 1, TC.wood8);
+      wline(c, mirror ? x0 + 6 : x0 + 1, py + 6, mirror ? x0 + 1 : x0 + 6, py + 16, TC.wood2, 2);
+    }
   }
-  for (let y = 2; y < 32; y += 8) {
-    c.rect(0, y, 32, 2, TL.woodDark);
-    c.hline(y + 2, 0, 31, TL.woodLight);
-    c.rect(0, y, 3, 2, TL.wood);
-    c.rect(29, y, 3, 2, TL.wood);
+  for (let py = 4; py < TS; py += 16) {
+    wset(c, 6, py, TC.canvas2);
+    wset(c, 5, py + 1, TC.canvas1);
+    wset(c, 57, py, TC.canvas2);
+    wset(c, 58, py + 1, TC.canvas1);
   }
-  c.hline(0, 0, 31, TL.woodDark);
-  c.hline(31, 0, 31, TL.woodDark);
+  wshade(c, 8, 32, 3, 30, TC.moss0, 0.18);
+  wshade(c, 56, 32, 3, 30, TC.moss0, 0.18);
 }
 
 function tileCity(c, rng) {
-  c.rect(0, 0, 32, 32, TL.stoneDark);
-  for (let row = 0; row < 4; row++) {
-    const y = row * 8;
-    const off = row % 2 ? 4 : 0;
-    for (let k = 0; k < 4; k++) {
-      const x = (k * 8 + off + 32) % 32;
-      const tint = rng.float();
-      const color = tint < 0.2 ? TL.stoneLight : tint < 0.32 ? TL.stoneDark : TL.stone;
-      wrect(c, x, y, 7, 7, color);
-      for (let i = 0; i < 7; i++) wset(c, x + i, y, TL.stoneLight);
-      if (rng.chance(0.35)) wset(c, x + rng.int(1, 5), y + rng.int(2, 5), TL.stoneDark);
+  texture(c, rng, [TC.stone2, TC.stone3, TC.stone4, TC.stone5], { light: 0.12, jitter: 0.14 });
+  const slab = 16;
+  for (let gy = 0; gy < 4; gy++) {
+    for (let gx = 0; gx < 4; gx++) {
+      const x = gx * slab + (gy % 2 ? 8 : 0);
+      const y = gy * slab;
+      const base = [TC.stone4, TC.stone3, TC.stone5][rng.pick([0, 0, 1, 1, 2])];
+      wrect(c, x + 1, y + 1, slab - 2, slab - 2, base);
+      wrect(c, x + 1, y + 1, slab - 2, 1, mix(base, TC.stone7, 0.55));
+      wrect(c, x + 1, y + 1, 1, slab - 2, mix(base, TC.stone7, 0.35));
+      wrect(c, x + 1, y + slab - 2, slab - 2, 1, mix(base, TC.stone0, 0.5));
+      wrect(c, x + slab - 2, y + 1, 1, slab - 2, mix(base, TC.stone0, 0.4));
+      for (let i = 0; i < 6; i++) wset(c, x + rng.int(2, slab - 3), y + rng.int(2, slab - 3), rng.pick([TC.stone3, TC.stone5]));
+      if (rng.chance(0.4)) {
+        const cx = x + rng.int(4, slab - 4);
+        const cy = y + rng.int(4, slab - 4);
+        wline(c, cx, cy, cx + rng.int(-3, 3), cy + rng.int(2, 5), TC.stone1);
+      }
+      if (rng.chance(0.3)) {
+        wset(c, x + rng.int(2, slab - 3), y + rng.int(2, slab - 3), TC.moss1);
+        wset(c, x + 1, y + slab - 3, TC.moss0);
+      }
     }
   }
-  for (let y = 7; y < 32; y += 8) c.hline(y, 0, 31, TL.stoneDark);
-  for (let i = 0; i < 10; i++) wset(c, rng.int(0, 31), rng.int(0, 31), TL.stoneLight);
+  for (let i = 0; i <= 4; i++) {
+    const y = i * slab;
+    c.hline(y % TS, 0, TS - 1, TC.stone1);
+    c.blend(0, y % TS, TC.shadow, 0.2);
+  }
+  for (let gy = 0; gy < 4; gy++) {
+    for (let i = 0; i < 4; i++) {
+      const x = (i * slab + (gy % 2 ? 8 : 0) + slab - 2) % TS;
+      c.vline(x, gy * slab, gy * slab + slab - 1, TC.stone1);
+    }
+  }
+  scatterWrapped(c, rng, 14, 2, (x, y) => {
+    wset(c, x, y, rng.pick([TC.soil3, TC.grass2, TC.stone6]));
+    if (rng.chance(0.5)) wset(c, x + 1, y, TC.soil2);
+  });
+  scatterWrapped(c, rng, 6, 2, (x, y) => {
+    wset(c, x, y, rng.chance(0.5) ? TC.leaf4 : TC.leaf5);
+    wset(c, x + 1, y, TC.leaf3);
+  });
+  scatterWrapped(c, rng, 5, 2, (x, y) => {
+    wset(c, x, y, TC.moss2);
+    wset(c, x, y + 1, TC.moss1);
+  });
+  for (let i = 0; i < 4; i++) {
+    wset(c, rng.int(2, 61), rng.int(2, 61), TC.stone7);
+    wset(c, rng.int(2, 61), rng.int(2, 61), TC.water7);
+  }
 }
 
 function tileHouse(c, rng) {
-  c.rect(0, 0, 32, 32, TL.soil);
-  groundSpeckle(c, rng, [TL.soilDark, TL.soilLight, TL.grassDark], 10);
-  c.rect(2, 2, 28, 20, TL.stoneDark);
-  for (let y = 4; y < 21; y += 4) {
-    c.hline(y, 3, 28, TL.stone);
-    for (let x = 4; x < 28; x += 4) {
-      wset(c, x, y + 1, TL.stoneLight);
-      wset(c, x + 1, y + 2, TL.stone);
-      wset(c, x, y + 3, TL.stoneDark);
+  texture(c, rng, [TC.grass1, TC.grass2, TC.grass3, TC.soil3, TC.soil4], { light: 0.14, jitter: 0.16 });
+  scatterWrapped(c, rng, 8, 2, (x, y) => grassTuft(c, x, y, 0.8));
+  wshade(c, 35, 40, 30, 22, TC.shadow, 0.3);
+  const x0 = 5, x1 = 59, roofTop = 5, roofBottom = 36, wallBottom = 58;
+  wrect(c, x0 + 2, roofBottom, x1 - x0 - 3, wallBottom - roofBottom, TC.canvas3);
+  wshade(c, x0 + 6, roofBottom + 16, 24, 10, TC.canvas1, 0.25);
+  for (let i = 0; i < 60; i++) wset(c, rng.int(x0 + 3, x1 - 4), rng.int(roofBottom + 1, wallBottom - 2), rng.chance(0.5) ? TC.canvas2 : TC.canvas4);
+  wrect(c, x0 + 2, roofBottom, x1 - x0 - 3, 2, TC.wood2);
+  wrect(c, x0 + 2, roofBottom + 2, x1 - x0 - 3, 1, TC.wood4);
+  for (const bx of [x0 + 2, 21, 42, x1 - 4]) wrect(c, bx, roofBottom, 3, wallBottom - roofBottom, TC.wood3);
+  for (const bx of [x0 + 2, 21, 42, x1 - 4]) {
+    wrect(c, bx, roofBottom, 1, wallBottom - roofBottom, TC.wood5);
+    wrect(c, bx + 2, roofBottom, 1, wallBottom - roofBottom, TC.wood1);
+  }
+  const dx = 27, dw = 11;
+  wrect(c, dx, 44, dw, wallBottom - 44 + 1, TC.wood1);
+  wrect(c, dx + 1, 45, dw - 2, wallBottom - 45, TC.wood3);
+  wrect(c, dx + 2, 46, 2, wallBottom - 47, TC.wood2);
+  wrect(c, dx + dw - 4, 46, 2, wallBottom - 47, TC.wood2);
+  wline(c, dx + dw / 2, 45, dx + dw / 2, wallBottom - 1, TC.wood1);
+  wset(c, dx + dw - 4, 50, TC.gold4);
+  wset(c, dx + dw - 4, 51, TC.gold2);
+  wrect(c, dx - 2, 42, dw + 4, 2, TC.wood2);
+  wrect(c, dx - 2, 42, 1, wallBottom - 42, TC.wood4);
+  wrect(c, dx + dw + 1, 42, 1, wallBottom - 42, TC.wood1);
+  for (const wx of [10, 47]) {
+    wrect(c, wx, 45, 9, 8, TC.wood1);
+    wrect(c, wx + 1, 46, 7, 6, TC.canvas4);
+    wrect(c, wx + 1, 46, 7, 1, TC.wood3);
+    wrect(c, wx + 1, 51, 7, 1, TC.wood3);
+    for (let i = 2; i < 7; i += 2) c.vline(wx + i, 46, 51, TC.wood3);
+    wset(c, wx + 2, 46, TC.canvas5);
+  }
+  wrect(c, x0 + 1, wallBottom - 2, x1 - x0 - 1, 3, TC.stone4);
+  for (let x = x0 + 1; x < x1; x += 7) {
+    wset(c, x, wallBottom - 1, TC.stone2);
+    wset(c, x + 1, wallBottom - 2, TC.stone6);
+  }
+  wrect(c, x0 + 1, wallBottom + 1, x1 - x0 - 1, 2, TC.stone2);
+  wshade(c, 32, roofBottom + 3, 30, 4, TC.shadow, 0.35);
+  wrect(c, x0, roofTop, x1 - x0, roofBottom - roofTop + 1, TC.stone2);
+  wrect(c, x0, roofTop, x1 - x0, 3, TC.stone3);
+  wrect(c, x0 + 1, roofTop + 1, x1 - x0 - 2, 1, TC.stone5);
+  for (let y = roofTop + 5; y < roofBottom; y += 5) {
+    const rowDark = rng.chance(0.5) ? TC.stone1 : TC.stone2;
+    wrect(c, x0 + 1, y, x1 - x0 - 2, 4, rowDark);
+    for (let x = x0 + 2; x < x1 - 1; x += 6) {
+      wset(c, x, y, TC.stone4);
+      wset(c, x + 1, y + 1, TC.stone5);
+      wset(c, x + 1, y + 2, TC.stone3);
+      wset(c, x, y + 3, TC.stone1);
+      wset(c, x + 3, y + 1, TC.stone3);
     }
+    wrect(c, x0 + 1, y + 3, x1 - x0 - 2, 1, TC.stone0);
   }
-  c.hline(2, 2, 29, TL.woodDark);
-  c.hline(3, 4, 27, TL.wood);
-  c.set(2, 1, TL.gold);
-  c.set(29, 1, TL.gold);
-  c.set(3, 2, TL.gold);
-  c.set(28, 2, TL.gold);
-  c.rect(4, 22, 24, 9, TL.white);
-  c.hline(22, 4, 27, TL.stoneDark);
-  c.hline(23, 5, 26, TL.stoneLight);
-  c.rect(13, 24, 7, 7, TL.woodDark);
-  c.rect(14, 25, 5, 6, TL.wood);
-  c.vline(16, 25, 30, TL.woodDark);
-  c.set(18, 27, TL.gold);
-  for (const wx of [6, 23]) {
-    c.rect(wx, 24, 4, 4, TL.woodDark);
-    c.rect(wx + 1, 25, 2, 2, TL.stoneLight);
-    c.vline(wx + 2, 24, 27, TL.woodDark);
-    c.hline(26, wx, wx + 3, TL.woodDark);
+  wrect(c, x0 - 1, roofBottom - 2, x1 - x0 + 2, 3, TC.stone3);
+  wrect(c, x0 - 1, roofBottom + 1, x1 - x0 + 2, 1, TC.wood2);
+  wrect(c, x0, roofTop - 1, x1 - x0, 2, TC.stone1);
+  wrect(c, x0 + 1, roofTop - 2, x1 - x0 - 2, 1, TC.stone3);
+  for (const fx of [x0 + 1, x1 - 2]) {
+    wset(c, fx, roofTop - 4, TC.gold3);
+    wset(c, fx, roofTop - 3, TC.gold4);
+    wset(c, fx + (fx < 32 ? -1 : 1), roofTop - 2, TC.gold2);
   }
-  c.hline(30, 4, 27, TL.stoneDark);
-  c.hline(31, 2, 29, TL.soilDark);
+  for (let i = 0; i < 10; i++) wset(c, rng.int(x0 + 2, x1 - 3), rng.int(roofTop + 2, roofBottom - 2), TC.moss1);
+  wrect(c, 46, roofTop - 6, 7, 10, TC.stone3);
+  wrect(c, 47, roofTop - 5, 5, 8, TC.stone4);
+  wrect(c, 46, roofTop - 7, 7, 2, TC.stone2);
+  wset(c, 49, roofTop - 6, TC.stone1);
+  wset(c, 48, roofTop + 2, TC.stone1);
+  for (let i = 0; i < 3; i++) flower(c, 8 + i * 5, 60, TC.canvas4, TC.gold4);
+  flower(c, 55, 59, TC.red4, TC.gold4);
 }
 
 function tileCamp(c, rng) {
-  c.rect(0, 0, 32, 32, TL.soil);
-  groundSpeckle(c, rng, [TL.soilDark, TL.soilLight, TL.grass, TL.grassDark], 22);
-  c.poly([[5, 27], [16, 8], [27, 27]], TL.white);
-  c.poly([[16, 8], [27, 27], [20, 27]], TL.stoneLight);
-  c.line(5, 27, 16, 8, TL.soilDark);
-  c.line(16, 8, 27, 27, TL.soilDark);
-  c.hline(27, 5, 27, TL.soilDark);
-  c.poly([[13, 27], [16, 19], [19, 27]], TL.stoneDark);
-  c.vline(16, 19, 27, TL.soilDark);
-  c.set(16, 6, TL.woodDark);
-  c.set(16, 7, TL.wood);
-  c.set(15, 7, TL.woodLight);
-  c.vline(29, 10, 27, TL.woodDark);
-  c.rect(28, 10, 3, 7, TL.red);
-  c.set(29, 9, TL.gold);
-  c.set(28, 11, TL.white);
-  c.set(6, 28, TL.red);
-  c.set(7, 29, TL.gold);
-  c.set(5, 29, TL.woodDark);
-  c.set(7, 28, TL.red);
-  c.hline(30, 4, 27, TL.soilDark);
-  c.set(4, 29, TL.soilDark);
+  texture(c, rng, [TC.soil2, TC.soil3, TC.soil4, TC.grass2, TC.grass3], { light: 0.14, jitter: 0.16 });
+  scatterWrapped(c, rng, 12, 3, (x, y) => grassTuft(c, x, y, 0.8));
+  groundShadow(c, 25, 46, 22, 8, 0.35);
+  c.poly([[7, 50], [25, 10], [43, 50]], TC.canvas2);
+  c.poly([[25, 10], [43, 50], [33, 50]], TC.canvas1);
+  c.poly([[14, 50], [25, 22], [30, 50]], TC.canvas3);
+  c.line(7, 50, 25, 10, TC.canvas0, 2);
+  c.line(25, 10, 43, 50, TC.canvas0, 2);
+  c.hline(50, 7, 43, TC.canvas0);
+  for (let i = 0; i < 4; i++) c.line(10 + i * 8, 50, 20 + i * 3, 22 + i * 3, TC.canvas1, 1);
+  c.poly([[21, 50], [25, 32], [30, 50]], TC.soil2);
+  c.poly([[22, 50], [25, 36], [28, 50]], TC.canvas0);
+  c.line(25, 32, 25, 50, TC.wood2, 1);
+  wrect(c, 24, 7, 3, 5, TC.wood4);
+  wset(c, 25, 5, TC.gold4);
+  wline(c, 25, 9, 44, 47, TC.canvas1, 1);
+  wline(c, 25, 9, 7, 47, TC.canvas1, 1);
+  groundShadow(c, 52, 54, 12, 4, 0.3);
+  c.poly([[43, 57], [53, 38], [63, 57]], TC.canvas2);
+  c.poly([[53, 38], [63, 57], [57, 57]], TC.canvas1);
+  c.poly([[50, 57], [53, 45], [56, 57]], TC.soil2);
+  c.line(43, 57, 53, 38, TC.canvas0, 1);
+  c.line(53, 38, 63, 57, TC.canvas0, 1);
+  wrect(c, 57, 10, 2, 26, TC.wood3);
+  c.poly([[59, 11], [63, 13], [62, 22], [59, 20]], TC.red2);
+  c.poly([[59, 11], [61, 12], [61, 20], [59, 19]], TC.red4);
+  wset(c, 58, 9, TC.gold4);
+  wset(c, 61, 14, TC.gold3);
+  wshade(c, 12, 58, 9, 7, TC.shadow, 0.25);
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2;
+    wset(c, Math.round(12 + Math.cos(a) * 7), Math.round(58 + Math.sin(a) * 4), TC.stone4);
+    wset(c, Math.round(12 + Math.cos(a) * 7) + 1, Math.round(58 + Math.sin(a) * 4) + 1, TC.stone2);
+  }
+  wline(c, 7, 60, 16, 55, TC.wood2, 2);
+  wline(c, 8, 55, 15, 61, TC.wood3, 2);
+  c.ellipse(12, 57, 4, 3, TC.red2);
+  c.ellipse(12, 56, 2.5, 2.5, TC.red4);
+  c.ellipse(12, 55, 1.5, 2, TC.gold4);
+  wset(c, 12, 53, TC.gold6);
+  wset(c, 12, 52, TC.white);
+  wshade(c, 48, 60, 8, 3, TC.shadow, 0.25);
+  wrect(c, 44, 54, 8, 7, TC.wood3);
+  wrect(c, 45, 55, 6, 5, TC.wood5);
+  wline(c, 45, 55, 50, 60, TC.wood2, 1);
+  wline(c, 50, 55, 45, 60, TC.wood2, 1);
+  wset(c, 46, 56, TC.wood7);
+  c.ellipse(58, 58, 4, 5, TC.wood2);
+  c.ellipse(58, 58, 3, 4, TC.wood4);
+  c.hline(55, 55, 61, TC.iron2);
+  c.hline(61, 55, 61, TC.iron2);
+  wset(c, 57, 56, TC.wood7);
+  for (let i = 0; i < 4; i++) {
+    wset(c, 20 + i * 6, 58 + (i % 2) * 2, TC.soil2);
+    wset(c, 21 + i * 6, 59 + (i % 2) * 2, TC.soil1);
+  }
+}
+
+function crenel(c, x, y, w, h) {
+  wrect(c, x, y, w, h, TC.stone4);
+  wrect(c, x, y, w, 2, TC.stone6);
+  wrect(c, x, y, 2, h - 1, TC.stone5);
+  wrect(c, x + w - 2, y + 1, 2, h - 1, TC.stone2);
+  wrect(c, x, y + h - 2, w, 2, TC.stone1);
+  for (let yy = y + 4; yy < y + h - 2; yy += 5) c.hline(yy, x + 1, x + w - 2, TC.stone2);
+  wset(c, x + 3, y + 3, TC.stone3);
+  wset(c, x + w - 4, y + 6, TC.stone3);
+}
+
+function brickWall(c, x0, y0, x1, y1, rng, blockH = 8, blockW = 16) {
+  wrect(c, x0, y0, x1 - x0, y1 - y0, TC.stone2);
+  for (let y = y0; y < y1; y += blockH) {
+    const off = (Math.floor((y - y0) / blockH) % 2) * Math.floor(blockW / 2);
+    for (let x = x0 - blockW; x < x1; x += blockW) {
+      const bx = x + off;
+      const tone = rng.pick([TC.stone3, TC.stone4, TC.stone4, TC.stone5]);
+      const bx0 = Math.max(x0, bx + 1);
+      const bx1 = Math.min(x1 - 1, bx + blockW - 2);
+      if (bx1 <= bx0) continue;
+      const bh = Math.min(blockH - 2, y1 - y - 2);
+      wrect(c, bx0, y + 1, bx1 - bx0 + 1, bh, tone);
+      wrect(c, bx0, y + 1, bx1 - bx0 + 1, 1, mix(tone, TC.stone7, 0.5));
+      wrect(c, bx0, y + bh, bx1 - bx0 + 1, 1, mix(tone, TC.stone0, 0.5));
+      if (rng.chance(0.25)) wset(c, bx0 + rng.int(1, Math.max(1, bx1 - bx0 - 1)), y + rng.int(2, 4), TC.stone2);
+      if (rng.chance(0.2)) wset(c, bx0, y + rng.int(2, 4), TC.moss0);
+    }
+  }
 }
 
 function tileTower(c, rng) {
-  c.rect(0, 0, 32, 32, TL.stone);
-  for (let x = 0; x < 32; x += 8) {
-    c.rect(x, 0, 5, 6, TL.stoneLight);
-    c.hline(0, x, x + 4, TL.stone);
-    c.rect(x + 5, 0, 3, 6, TL.stoneDark);
+  texture(c, rng, [TC.grass1, TC.grass2, TC.stone3, TC.stone4], { light: 0.12, jitter: 0.16 });
+  wshade(c, 34, 40, 32, 26, TC.shadow, 0.3);
+  wrect(c, 2, 2, 60, 14, TC.stone3);
+  for (let x = 2; x < 62; x += 12) {
+    crenel(c, x, 0, 8, 12);
+    wrect(c, x + 8, 0, 4, 12, TC.stone1);
+    wshade(c, x + 8, 8, 3, 4, TC.shadow, 0.3);
   }
-  c.hline(6, 0, 31, TL.stoneDark);
-  for (let y = 7; y < 32; y += 5) {
-    const off = (Math.floor((y - 7) / 5) % 2) * 4;
-    for (let k = 0; k < 4; k++) {
-      const x = (k * 8 + off + 32) % 32;
-      const color = rng.chance(0.25) ? TL.stoneLight : TL.stone;
-      wrect(c, x, y, 7, 4, color);
-      for (let i = 0; i < 7; i++) wset(c, x + i, y, TL.stoneLight);
-      wset(c, x + 7, y + 4, TL.stoneDark);
-    }
+  wrect(c, 2, 12, 60, 2, TC.stone1);
+  wshade(c, 32, 16, 30, 3, TC.shadow, 0.4);
+  brickWall(c, 2, 17, 62, 58, rng, 8, 16);
+  for (const [x, y] of [[11, 26], [49, 26]]) {
+    wrect(c, x, y, 3, 9, TC.stone0);
+    wrect(c, x + 1, y + 1, 1, 7, TC.stone1);
+    wset(c, x, y, TC.stone2);
   }
-  for (const tx of [0, 28]) {
-    c.rect(tx, 7, 4, 25, TL.stoneLight);
-    c.vline(tx === 0 ? 3 : 28, 7, 31, TL.stoneDark);
-    c.vline(tx === 0 ? 0 : 31, 7, 31, TL.stoneDark);
-    for (let y = 10; y < 31; y += 7) wset(c, tx + 1, y, TL.stoneDark);
+  wrect(c, 20, 43, 24, 16, TC.stone0);
+  c.ellipse(32, 43, 12, 9, TC.stone0);
+  for (let i = 0; i < 11; i++) {
+    const a = Math.PI + (i / 10) * Math.PI;
+    const x = Math.round(32 + Math.cos(a) * 13);
+    const y = Math.round(43 + Math.sin(a) * 10);
+    wset(c, x, y, TC.stone6);
+    wset(c, x, y + 1, TC.stone4);
+    wset(c, x + 1, y + 1, TC.stone3);
   }
-  c.ellipse(16, 26, 6, 6, TL.stoneDark);
-  c.rect(10, 26, 13, 6, TL.stoneDark);
-  c.rect(12, 25, 9, 7, TL.woodDark);
-  for (let x = 13; x < 21; x += 3) c.vline(x, 25, 31, TL.wood);
-  c.set(16, 25, TL.woodLight);
-  c.hline(31, 10, 22, TL.stoneDark);
-  c.rect(3, 10, 1, 12, TL.woodDark);
-  c.rect(4, 10, 4, 5, TL.red);
-  c.set(5, 10, TL.white);
-  for (const y of [14, 21]) c.rect(7, y, 1, 3, TL.stoneDark);
+  wrect(c, 23, 44, 8, 15, TC.wood2);
+  wrect(c, 33, 44, 8, 15, TC.wood2);
+  for (const dx of [23, 33]) {
+    wrect(c, dx, 44, 8, 2, TC.wood4);
+    wrect(c, dx, 50, 8, 1, TC.iron2);
+    wrect(c, dx, 55, 8, 1, TC.iron2);
+    for (let xx = dx + 1; xx < dx + 8; xx += 3) c.vline(xx, 46, 58, TC.wood1);
+  }
+  wset(c, 30, 51, TC.iron4);
+  wset(c, 33, 51, TC.iron4);
+  wrect(c, 18, 60, 28, 3, TC.stone4);
+  wrect(c, 20, 62, 24, 2, TC.stone3);
+  wshade(c, 32, 60, 15, 2, TC.shadow, 0.3);
+  wrect(c, 56, 18, 2, 22, TC.wood2);
+  c.poly([[58, 19], [62, 21], [61, 31], [58, 29]], TC.red2);
+  c.poly([[58, 19], [60, 20], [60, 29], [58, 28]], TC.red4);
+  wset(c, 57, 17, TC.gold4);
+  for (const tx of [16, 48]) {
+    wrect(c, tx, 35, 2, 5, TC.wood2);
+    wset(c, tx, 33, TC.red3);
+    wset(c, tx, 32, TC.gold4);
+    wset(c, tx, 31, TC.gold6);
+  }
+  for (let i = 0; i < 18; i++) wset(c, rng.int(4, 60), rng.int(18, 62), TC.moss0);
+  wshade(c, 32, 64, 34, 4, TC.shadow, 0.28);
 }
 
 function tileTreasure(c, rng) {
-  c.rect(0, 0, 32, 32, TL.stoneDark);
-  for (let row = 0; row < 4; row++) {
-    const y = row * 8;
-    const off = row % 2 ? 4 : 0;
-    for (let k = 0; k < 4; k++) {
-      const x = (k * 8 + off + 32) % 32;
-      wrect(c, x, y, 7, 7, rng.chance(0.3) ? TL.stone : TL.rock);
-      for (let i = 0; i < 7; i++) wset(c, x + i, y, TL.stoneLight);
+  texture(c, rng, [TC.stone1, TC.stone2, TC.stone3, TC.stone4], { light: 0.1, jitter: 0.14 });
+  for (let gy = 0; gy < 4; gy++) {
+    for (let gx = 0; gx < 4; gx++) {
+      const x = (gx * 16 + (gy % 2 ? 8 : 0)) % TS;
+      const y = gy * 16;
+      wrect(c, x + 1, y + 1, 14, 14, rng.pick([TC.stone2, TC.stone3]));
+      wrect(c, x + 1, y + 1, 14, 1, TC.stone5);
+      wrect(c, x + 1, y + 14, 14, 1, TC.stone1);
+      wset(c, x + 1, y + 1, TC.stone6);
     }
   }
-  c.ellipse(16, 30, 11, 3, TL.rockDark);
-  c.ellipse(16, 18, 9, 4, TL.wood);
-  c.rect(7, 17, 18, 3, TL.woodLight);
-  c.rect(7, 20, 18, 9, TL.wood);
-  c.rect(7, 20, 18, 1, TL.woodLight);
-  c.rect(7, 27, 18, 2, TL.woodDark);
-  for (const x of [10, 15, 20]) c.vline(x, 15, 28, TL.gold);
-  c.hline(20, 7, 24, TL.gold);
-  c.rect(14, 22, 4, 5, TL.gold);
-  c.set(15, 24, TL.stoneDark);
-  c.set(16, 24, TL.stoneDark);
-  c.ellipse(26, 29, 4, 2, TL.gold);
-  c.set(25, 28, TL.white);
-  c.set(27, 28, TL.gold);
-  c.set(28, 27, TL.white);
-  c.set(6, 13, TL.white);
-  c.set(27, 12, TL.gold);
-  c.set(9, 11, TL.gold);
+  for (const [px, py] of [[6, 8], [50, 8]]) {
+    groundShadow(c, px + 4, py + 26, 8, 5, 0.35);
+    wrect(c, px, py, 9, 26, TC.stone3);
+    wrect(c, px + 1, py, 7, 26, TC.stone5);
+    wrect(c, px, py, 1, 26, TC.stone6);
+    wrect(c, px + 8, py, 1, 26, TC.stone1);
+    wrect(c, px - 2, py + 24, 13, 3, TC.stone4);
+    wrect(c, px - 1, py + 23, 11, 1, TC.stone6);
+    for (let y = py + 4; y < py + 22; y += 6) c.hline(y, px + 1, px + 7, TC.stone3);
+  }
+  groundShadow(c, 32, 51, 18, 7, 0.4);
+  wrect(c, 16, 36, 32, 17, TC.wood2);
+  wrect(c, 17, 37, 30, 15, TC.wood4);
+  for (let i = 0; i < 5; i++) c.hline(38 + i * 3, 17, 46, i % 2 ? TC.wood3 : TC.wood5);
+  c.ellipse(32, 37, 16, 6, TC.wood2);
+  c.ellipse(32, 36, 15, 5, TC.wood4);
+  c.ellipse(32, 34, 14, 3, TC.wood6);
+  for (const bx of [19, 31, 43]) {
+    wrect(c, bx, 35, 3, 18, TC.iron2);
+    wrect(c, bx, 35, 2, 18, TC.iron4);
+    wset(c, bx, 36, TC.iron5);
+  }
+  wrect(c, 16, 43, 32, 1, TC.iron2);
+  wrect(c, 29, 42, 7, 7, TC.gold2);
+  wrect(c, 30, 43, 5, 5, TC.gold4);
+  wset(c, 32, 45, TC.iron1);
+  wset(c, 32, 46, TC.iron1);
+  wset(c, 30, 43, TC.gold6);
+  wrect(c, 22, 33, 20, 3, TC.gold3);
+  wrect(c, 23, 34, 18, 2, TC.gold5);
+  for (let i = 0; i < 14; i++) wset(c, rng.int(23, 40), rng.int(33, 35), TC.gold6);
+  for (const [cx, cy, r] of [[11, 52, 6], [50, 54, 5], [58, 45, 4]]) {
+    groundShadow(c, cx, cy + 2, r + 2, 3, 0.3);
+    c.ellipse(cx, cy, r, r * 0.45, TC.gold2);
+    c.ellipse(cx, cy - 1, r - 1, r * 0.35, TC.gold3);
+    for (let i = 0; i < 8; i++) wset(c, cx + rng.int(-r + 1, r - 1), cy + rng.int(-2, 2), TC.gold5);
+  }
+  for (const [gx, gy, gem] of [[44, 50, [TC.gemBlue1, TC.gemBlue2, TC.gemBlue3]], [20, 54, [TC.gemRed1, TC.gemRed2, TC.gemRed3]], [36, 53, [TC.gemGreen1, TC.gemGreen2, TC.gemGreen3]]]) {
+    wset(c, gx, gy, gem[0]);
+    wset(c, gx + 1, gy, gem[1]);
+    wset(c, gx, gy - 1, gem[2]);
+    wset(c, gx + 1, gy - 1, gem[2]);
+    wset(c, gx + 2, gy, gem[1]);
+    wset(c, gx + 1, gy + 1, gem[0]);
+    wset(c, gx - 1, gy - 2, TC.white);
+  }
+  wshade(c, 32, 36, 20, 10, TC.gold4, 0.12);
+  for (const [sx, sy] of [[10, 24], [52, 30], [28, 22], [57, 58]]) {
+    wset(c, sx, sy, TC.gold6);
+    wset(c, sx + 1, sy, TC.gold4);
+    wset(c, sx, sy + 1, TC.gold4);
+    wset(c, sx - 1, sy, TC.white);
+  }
 }
 
 function tileWall(c, rng) {
-  c.rect(0, 0, 32, 32, TL.stoneDark);
-  // Crenellated parapet: pale merlons separated by deep shadow embrasures.
-  for (let x = 0; x < 32; x += 8) {
-    c.rect(x, 0, 5, 10, TL.stoneLight);
-    c.hline(0, x, x + 4, TL.stone);
-    c.hline(1, x, x + 4, TL.stoneLight);
-    c.vline(x + 4, 1, 9, TL.stone);
-    c.hline(5, x, x + 4, TL.stone);
-    c.set(x, 9, TL.stone);
-    c.set(x + 2, 5, TL.stone);
-    c.rect(x + 5, 0, 3, 10, TL.rockDark);
-    c.set(x + 5, 0, TL.stoneDark);
+  texture(c, rng, [TC.stone2, TC.stone3, TC.stone4], { light: 0.12, jitter: 0.14 });
+  wrect(c, 0, 0, 64, 15, TC.stone3);
+  for (let x = 0; x < 64; x += 16) {
+    crenel(c, x, 0, 11, 14);
+    wrect(c, x + 11, 0, 5, 14, TC.stone1);
+    wshade(c, x + 11, 9, 4, 4, TC.shadow, 0.35);
   }
-  c.hline(10, 0, 31, TL.rockDark);
-  c.hline(11, 0, 31, TL.stoneDark);
-  // Wall face is deliberately darker than the parapet so the silhouette reads.
-  for (let y = 12; y < 32; y += 5) {
-    const off = (Math.floor((y - 12) / 5) % 2) * 4;
-    for (let k = 0; k < 4; k++) {
-      const x = (k * 8 + off + 32) % 32;
-      const color = rng.chance(0.3) ? TL.stone : TL.rockDark;
-      wrect(c, x, y, 7, 4, color);
-      for (let i = 0; i < 7; i++) wset(c, x + i, y, TL.stone);
-      wset(c, x + 7, y + 4, TL.rockDark);
-    }
+  wrect(c, 0, 13, 64, 2, TC.stone1);
+  wshade(c, 32, 17, 32, 4, TC.shadow, 0.4);
+  brickWall(c, 0, 17, 64, 64, rng, 8, 16);
+  wrect(c, 29, 27, 4, 11, TC.stone0);
+  wrect(c, 30, 28, 2, 9, TC.stone1);
+  wset(c, 29, 27, TC.stone2);
+  for (let i = 0; i < 22; i++) wset(c, rng.int(2, 61), rng.int(19, 62), TC.moss0);
+  for (let i = 0; i < 10; i++) wset(c, rng.int(2, 61), rng.int(19, 62), TC.moss1);
+  let cx = rng.int(8, 56);
+  let cy = 20;
+  for (let i = 0; i < 10; i++) {
+    wset(c, cx, cy, TC.stone1);
+    cx += rng.int(-1, 2);
+    cy += rng.int(2, 4);
   }
-  c.hline(31, 0, 31, TL.rockDark);
-  // Arrow slit.
-  c.rect(15, 17, 1, 4, TL.rockDark);
-  c.rect(14, 18, 3, 2, TL.rockDark);
-  for (let i = 0; i < 6; i++) wset(c, rng.int(1, 30), rng.int(13, 30), TL.stoneLight);
+  wshade(c, 32, 62, 32, 3, TC.shadow, 0.3);
+  for (let x = 0; x < 64; x++) c.blend(x, 1, TC.stone7, 0.4);
 }
 
-const TILE_BUILDERS = {
-  plain: tilePlain,
-  grass: tileGrass,
-  forest: tileForest,
-  mountain: tileMountain,
-  wasteland: tileWasteland,
-  shallow: tileShallow,
-  river: tileRiver,
-  bridge: tileBridge,
-  city: tileCity,
-  house: tileHouse,
-  camp: tileCamp,
-  tower: tileTower,
-  treasure: tileTreasure,
-  wall: tileWall,
+// ===========================================================================
+// Units — 64×80 chibi soldiers, 2-frame idle, rich palette, 2px outline
+// ===========================================================================
+
+const UW = 64;
+const UH = 80;
+const UX = 32;
+const OUTLINE_PX = 2;
+const FEET_ROW = 77;
+
+const UT = {
+  outline: col('#191320'),
+  rim: col('#f6ecd2'),
+  shadow: col('#18131a'),
+  white: col('#f4efe4'),
+  offwhite: col('#d7d0bf'),
+  skin0: col('#9c6341'),
+  skin1: col('#bf8354'),
+  skin2: col('#dda06f'),
+  skin3: col('#eec08d'),
+  skin4: col('#f8d9ae'),
+  hair0: col('#191316'),
+  hair1: col('#261d23'),
+  hair2: col('#392a31'),
+  hair3: col('#523d46'),
+  iron0: col('#232830'),
+  iron1: col('#333c47'),
+  iron2: col('#4a5563'),
+  iron3: col('#65717f'),
+  iron4: col('#8994a2'),
+  iron5: col('#b6c1cb'),
+  iron6: col('#e4eaf0'),
+  rock4: col('#5b5b68'),
+  rock5: col('#767684'),
+  leather0: col('#2a1b0f'),
+  leather1: col('#402c18'),
+  leather2: col('#5d4326'),
+  leather3: col('#7c5d38'),
+  leather4: col('#9a7a4e'),
+  wood0: col('#25160b'),
+  wood1: col('#3d2712'),
+  wood2: col('#56381b'),
+  wood3: col('#724e28'),
+  wood4: col('#906737'),
+  wood5: col('#b08851'),
+  gold0: col('#68450f'),
+  gold1: col('#916719'),
+  gold2: col('#ba8d2b'),
+  gold3: col('#dfb94e'),
+  gold4: col('#f7dd8d'),
+  red0: col('#4e1210'),
+  red1: col('#761d17'),
+  red2: col('#9f3023'),
+  red3: col('#c64f38'),
+  red4: col('#e87c5d'),
+  gemBlue0: col('#1b405f'),
+  gemBlue1: col('#2b6f99'),
+  gemBlue2: col('#4fa2c8'),
+  gemBlue3: col('#a2e3f4'),
+  gemRed0: col('#5c171a'),
+  gemRed1: col('#8f2b2e'),
+  gemRed2: col('#c24c4a'),
+  gemRed3: col('#f28e7f'),
+  gemGreen0: col('#1d3b22'),
+  gemGreen1: col('#2f6b3a'),
+  gemGreen2: col('#5aa35c'),
+  gemGreen3: col('#a9e1a2'),
+  canvas0: col('#5c5340'),
+  canvas1: col('#817558'),
+  canvas2: col('#a89a78'),
+  canvas3: col('#cbbd98'),
+  canvas4: col('#e5dab8'),
+  canvas5: col('#f6efd8'),
+  clay0: col('#6f4630'),
+  clay1: col('#8f5c40'),
+  clay2: col('#b07755'),
+  clay3: col('#c99169'),
+  clay4: col('#e0ac82'),
+  clay5: col('#f0c9a2'),
+  fur0: col('#241d16'),
+  fur1: col('#3a2e21'),
+  fur2: col('#55432f'),
+  fur3: col('#705a3f'),
+  fur4: col('#8e7553'),
+  fur5: col('#ae946d'),
+  horse0: col('#3c2614'),
+  horse1: col('#55361c'),
+  horse2: col('#6f4a28'),
+  horse3: col('#8a5f34'),
+  horse4: col('#a67a48'),
+  horse5: col('#c59a63'),
+  mane0: col('#25170e'),
+  mane1: col('#382617'),
+  mane2: col('#4e3622'),
+  hoof0: col('#2b2523'),
+  hoof1: col('#44403c'),
+  gem: col('#6fe0ff'),
 };
-
-const TILE_IDS = Object.keys(TILE_BUILDERS);
-
-// ---------------------------------------------------------------------------
-// Unit sprites — 32x48 chibi soldiers, top-down, 1px dark outline
-// ---------------------------------------------------------------------------
 
 const TEAM = {
   cao: {
-    main: col('#4a6fa5'),
-    light: col('#7d9fd0'),
-    dark: col('#2b4468'),
-    deeper: col('#1d2f4a'),
-    cloth: col('#3a527a'),
-    trim: col('#b9cce0'),
-    accent: col('#d7e3f2'),
+    deep: col('#121f36'),
+    dark: col('#1e3150'),
+    base: col('#2b4770'),
+    main: col('#3e6298'),
+    light: col('#5e86bb'),
+    lighter: col('#8fb2dc'),
+    trim: col('#d3e3f6'),
+    accent: col('#abc8ea'),
+    cloth: col('#20324c'),
+    shadow: col('#0d1727'),
   },
   enemy: {
-    main: col('#c8a13a'),
-    light: col('#e8cd72'),
-    dark: col('#87651b'),
-    deeper: col('#5c4512'),
-    cloth: col('#8a6a2a'),
-    trim: col('#d9c37a'),
-    accent: col('#f5e4ae'),
+    deep: col('#3a2909'),
+    dark: col('#5d4415'),
+    base: col('#856326'),
+    main: col('#b28d32'),
+    light: col('#d6b555'),
+    lighter: col('#f0d98e'),
+    trim: col('#f6e8b8'),
+    accent: col('#dbc47c'),
+    cloth: col('#5b4718'),
+    shadow: col('#241804'),
   },
   ally: {
-    main: col('#4f7a4f'),
-    light: col('#7fab7f'),
-    dark: col('#315030'),
-    deeper: col('#203a20'),
-    cloth: col('#3f6040'),
-    trim: col('#a9c9a0'),
-    accent: col('#d3e6c8'),
+    deep: col('#142a15'),
+    dark: col('#244224'),
+    base: col('#345c34'),
+    main: col('#4a764a'),
+    light: col('#6c9c6d'),
+    lighter: col('#9bc597'),
+    trim: col('#d6e9cd'),
+    accent: col('#b8d5af'),
+    cloth: col('#29462a'),
+    shadow: col('#0e1c0f'),
   },
 };
-
-const UC = {
-  outline: col('#1a1420'),
-  skin: col('#eec08a'),
-  skinShade: col('#c08a5c'),
-  skinLight: col('#f7d6a8'),
-  hair: col('#2a2026'),
-  hairLight: col('#46353c'),
-  metal: col('#c9d2dc'),
-  metalDark: col('#848e9c'),
-  metalLight: col('#eef2f6'),
-  leather: col('#5e4226'),
-  leatherDark: col('#3b2a18'),
-  leatherLight: col('#8a6438'),
-  wood: col('#8a5a2a'),
-  woodDark: col('#593818'),
-  woodLight: col('#b08048'),
-  gold: col('#e2bd4a'),
-  goldLight: col('#f6e290'),
-  red: col('#b23a2e'),
-  redDark: col('#7a231a'),
-  white: col('#eee8da'),
-  cloth: col('#6b6a78'),
-  hood: col('#3a3446'),
-  straw: col('#c8a860'),
-  strawDark: col('#8f7440'),
-  clay: col('#b9764c'),
-  clayLight: col('#d99a6e'),
-  clayDark: col('#7f4a2e'),
-  horse: col('#8a5a32'),
-  horseLight: col('#b98a56'),
-  horseDark: col('#5a381c'),
-  mane: col('#30241a'),
-  fur: col('#5c4a32'),
-  furLight: col('#8f7752'),
-  furDark: col('#392d20'),
-  bow: col('#7a5a2c'),
-  bowDark: col('#4a3418'),
-  sack: col('#c4b284'),
-  sackDark: col('#96855a'),
-  ribbon: col('#f2c6d8'),
-};
-
-const FACTIONS = ['cao', 'enemy', 'ally'];
 
 const FAMILIES = [
   'lord',
@@ -954,1196 +1970,1470 @@ const FAMILIES = [
   'emperor',
   'wizard',
 ];
-
+const FACTIONS = ['cao', 'enemy', 'ally'];
 const DIRECTIONS = ['down', 'up', 'left', 'right'];
-
-/** Families that ride a horse (the mount is drawn behind the rider). */
 const MOUNTED = new Set(['cavalry', 'horseArcher', 'horseStrategist', 'xiliang']);
-
-/** Families that wear a robe/skirt instead of armour and boots. */
 const ROBED = new Set(['strategist', 'taoist', 'fengshui', 'dancer', 'civilian', 'emperor', 'wizard']);
 
-const UNIT_W = 32;
-const UNIT_H = 48;
-const CX = 16;
+// -- small drawing helpers ---------------------------------------------------
 
-const familyLabel = (family) => family.replace(/([a-z])([A-Z])/g, '$1 $2').toUpperCase();
+function bevel(c, x, y, w, h, base, light, dark) {
+  c.rect(x, y, w, h, base);
+  c.hline(y, x, x + w - 1, light);
+  c.vline(x, y, y + h - 1, light);
+  c.hline(y + h - 1, x + 1, x + w - 1, dark);
+  c.vline(x + w - 1, y + 1, y + h - 1, dark);
+}
 
-// -- mount ------------------------------------------------------------------
+function plate(c, x, y, w, h, base, light, dark, shine = false) {
+  bevel(c, x, y, w, h, base, light, dark);
+  if (shine) c.rect(x + 2, y + 2, Math.max(1, w - 5), 1, light);
+}
 
-function drawMount(c, f, rng, facing) {
-  const cx = CX;
-  if (facing === 'down') {
-    // Three-quarter front view: the horse's head is turned to the viewer's
-    // left (weapons are held on the right), which reads as a mount instead
-    // of a second face in the middle of the sprite.
-    c.ellipse(17, 34, 8, 6, UC.horse);
-    c.ellipse(17, 36, 5, 4, UC.horseLight);
-    c.poly([[14, 32], [9, 26], [5, 28], [10, 36]], UC.horse);
-    c.ellipse(6, 33, 3.5, 4.5, UC.horseLight);
-    c.rect(3, 35, 4, 2, UC.horseLight);
-    c.rect(3, 37, 3, 1, UC.horseDark);
-    c.rect(6, 29, 1, 8, UC.sack);
-    c.set(4, 32, UC.outline);
-    c.set(5, 36, UC.outline);
-    c.line(14, 31, 9, 26, UC.mane, 2);
-    c.set(9, 25, UC.mane);
-    c.set(7, 25, UC.mane);
-    c.set(7, 27, UC.mane);
-    c.hline(35, 4, 7, UC.leatherDark);
-    c.rect(12, 37, 3, 8, UC.horseDark);
-    c.rect(20, 37, 3, 8, UC.horseDark);
-    c.rect(12, 44, 3, 2, UC.leatherDark);
-    c.rect(20, 44, 3, 2, UC.leatherDark);
-    c.hline(45, 12, 14, UC.leatherLight);
-    c.hline(45, 20, 22, UC.leatherLight);
-    c.rect(11, 26, 11, 3, UC.leatherDark);
-    c.rect(12, 25, 9, 2, f.main);
-    c.hline(27, 12, 20, f.light);
-    c.set(11, 27, UC.gold);
-    c.set(21, 27, UC.gold);
-  } else if (facing === 'up') {
-    // Rear view: rump, braided tail, hind hooves and saddle.
-    c.ellipse(16, 34, 8, 6, UC.horse);
-    c.ellipse(16, 32, 6, 4, UC.horseLight);
-    c.ellipse(16, 38, 5, 3, UC.horseDark);
-    c.rect(11, 37, 3, 8, UC.horseDark);
-    c.rect(20, 37, 3, 8, UC.horseDark);
-    c.rect(11, 44, 3, 2, UC.leatherDark);
-    c.rect(20, 44, 3, 2, UC.leatherDark);
-    c.hline(45, 11, 13, UC.leatherLight);
-    c.hline(45, 20, 22, UC.leatherLight);
-    c.rect(15, 34, 3, 8, UC.mane);
-    c.rect(14, 41, 5, 4, UC.mane);
-    c.hline(36, 15, 17, f.trim);
-    c.set(15, 44, UC.horseLight);
-    c.set(17, 44, UC.horseLight);
-    c.set(16, 37, UC.horseLight);
-    c.ellipse(16, 29, 5, 3, UC.horseLight);
-    c.rect(11, 26, 11, 3, UC.leatherDark);
-    c.rect(12, 25, 9, 2, f.main);
-    c.hline(27, 12, 20, f.light);
-    c.set(11, 27, UC.gold);
-    c.set(21, 27, UC.gold);
-    c.set(9, 24, UC.horseDark);
-    c.set(22, 24, UC.horseDark);
+function metalBand(c, x, y, w, h) {
+  c.rect(x, y, w, h, UT.iron2);
+  c.hline(y, x, x + w - 1, UT.iron4);
+  c.hline(y + h - 1, x, x + w - 1, UT.iron0);
+  for (let i = x + 2; i < x + w - 1; i += 5) c.set(i, y + 1, UT.iron5);
+}
+
+function foldLine(c, x, y0, y1, dark, light) {
+  c.vline(x, y0, y1, dark);
+  c.vline(x + 1, y0 + 2, y1 - 1, light);
+}
+
+function drawEye(c, x, y) {
+  c.rect(x, y, 3, 3, UT.outline);
+  c.set(x + 1, y, UT.white);
+  c.set(x + 2, y + 1, UT.skin0);
+  c.set(x, y + 2, UT.skin1);
+}
+
+// -- head & headgear --------------------------------------------------------
+
+function drawHead(c, f, family, facing, bob, hb) {
+  const up = facing === 'up';
+  const profile = facing === 'right';
+  // hair mass
+  c.ellipse(UX, hb, 13, 12, UT.hair1);
+  c.ellipse(UX - 1, hb - 1, 11, 10, UT.hair2);
+  c.ellipse(UX - 3, hb - 5, 5, 3, UT.hair3);
+
+  if (up) {
+    // back of the head: strands + tied hair / headgear
+    for (let i = -1; i <= 1; i++) {
+      c.line(UX + i * 5, hb - 10, UX + i * 6, hb + 9, UT.hair0, 1);
+      c.line(UX + i * 5, hb - 8, UX + i * 5 + 1, hb + 6, UT.hair3, 1);
+    }
+    c.ellipse(UX, hb + 4, 9, 6, UT.hair1);
+    c.rect(UX - 2, hb + 8, 4, 6, UT.skin1);
+    drawHeadgear(c, f, family, facing, bob, hb);
+    return;
+  }
+
+  if (!profile) {
+    // front face
+    c.ellipse(UX, hb + 6, 10, 8, UT.skin3);
+    c.ellipse(UX + 2, hb + 7, 7, 6, UT.skin2);
+    c.ellipse(UX - 3, hb + 4, 5, 4, UT.skin4);
+    c.ellipse(UX + 4, hb + 2, 3, 2, UT.skin2);
+    // ears
+    c.ellipse(UX - 11, hb + 5, 2, 3.5, UT.skin2);
+    c.ellipse(UX + 11, hb + 5, 2, 3.5, UT.skin2);
+    c.set(UX - 11, hb + 5, UT.skin1);
+    c.set(UX + 11, hb + 5, UT.skin1);
+    // jagged fringe
+    c.rect(UX - 11, hb - 3, 22, 4, UT.hair1);
+    for (let i = -10; i <= 10; i += 3) {
+      c.set(UX + i, hb + 1, UT.hair1);
+      c.set(UX + i + 1, hb + 2, UT.hair2);
+    }
+    // sideburns
+    c.rect(UX - 12, hb - 1, 3, 9, UT.hair1);
+    c.rect(UX + 10, hb - 1, 3, 9, UT.hair1);
+    // brows, eyes, nose, mouth
+    c.hline(hb + 2, UX - 7, UX - 4, UT.hair0);
+    c.hline(hb + 2, UX + 4, UX + 7, UT.hair0);
+    drawEye(c, UX - 8, hb + 3);
+    drawEye(c, UX + 5, hb + 3);
+    c.hline(hb + 4, UX - 6, UX - 5, UT.skin1);
+    c.hline(hb + 4, UX + 5, UX + 6, UT.skin1);
+    c.set(UX, hb + 6, UT.skin1);
+    c.set(UX, hb + 7, UT.skin0);
+    c.hline(hb + 9, UX - 3, UX + 2, UT.skin0);
+    c.set(UX - 1, hb + 10, UT.skin1);
+    c.set(UX + 1, hb + 10, UT.skin1);
+    // chin shading
+    c.hline(hb + 12, UX - 4, UX + 3, UT.skin1);
   } else {
-    const legs = [6, 10, 18, 22];
-    legs.forEach((x, i) => {
-      c.rect(x, 36, 2, 9, i === 0 || i === 3 ? UC.horseDark : UC.horse);
-      c.rect(x, 44, 3, 2, UC.leatherDark);
-      c.set(x, 45, UC.leatherLight);
-    });
-    c.ellipse(14, 33, 9, 5, UC.horse);
-    c.ellipse(14, 35, 7, 3, UC.horseLight);
-    c.poly([[18, 30], [23, 23], [27, 24], [22, 33]], UC.horse);
-    c.rect(24, 21, 5, 5, UC.horse);
-    c.rect(28, 23, 2, 2, UC.horseLight);
-    c.rect(27, 22, 1, 3, UC.sack);
-    c.set(29, 23, UC.horseDark);
-    c.set(25, 23, UC.outline);
-    c.hline(24, 26, 29, UC.leatherDark);
-    c.rect(24, 19, 2, 2, UC.mane);
-    c.set(23, 20, UC.mane);
-    c.line(19, 29, 24, 23, UC.mane, 1);
-    c.line(18, 27, 23, 22, UC.mane, 1);
-    c.line(6, 29, 4, 35, UC.mane, 2);
-    c.set(4, 37, UC.mane);
-    c.rect(10, 28, 9, 3, UC.leatherDark);
-    c.rect(11, 27, 7, 2, f.main);
-    c.hline(28, 11, 17, f.light);
+    // profile looking right
+    c.ellipse(UX + 3, hb + 6, 9, 8, UT.skin3);
+    c.ellipse(UX + 5, hb + 7, 6, 5, UT.skin2);
+    c.ellipse(UX - 4, hb + 2, 7, 9, UT.hair1);
+    c.ellipse(UX - 6, hb + 2, 5, 7, UT.hair2);
+    c.rect(UX + 2, hb - 4, 9, 3, UT.hair1);
+    c.rect(UX - 6, hb - 1, 4, 10, UT.hair1);
+    c.set(UX + 12, hb + 6, UT.skin4);
+    c.hline(hb + 5, UX + 11, UX + 12, UT.skin2);
+    drawEye(c, UX + 7, hb + 3);
+    c.hline(hb + 2, UX + 6, UX + 9, UT.hair0);
+    c.hline(hb + 10, UX + 7, UX + 10, UT.skin0);
+    c.set(UX + 10, hb + 11, UT.skin1);
+    c.ellipse(UX - 4, hb + 5, 2, 3, UT.skin1);
+    c.hline(hb + 12, UX + 1, UX + 8, UT.skin1);
+  }
+  drawHeadgear(c, f, family, facing, bob, hb);
+}
+
+function drawHeadgear(c, f, family, facing, bob, hb) {
+  const up = facing === 'up';
+  const front = !up;
+  switch (family) {
+    case 'lord': {
+      // metal helmet with gold trim and a tall red plume
+      c.ellipse(UX, hb - 5, 14, 7, UT.iron1);
+      c.ellipse(UX, hb - 6, 12, 5.5, UT.iron2);
+      c.ellipse(UX - 3, hb - 8, 7, 2.5, UT.iron4);
+      metalBand(c, UX - 14, hb - 1, 28, 3);
+      plate(c, UX - 13, hb - 1, 26, 4, f.main, f.light, f.dark);
+      c.hline(hb, UX - 11, UX + 10, f.trim);
+      // cheek guards
+      plate(c, UX - 17, hb + 2, 5, 11, f.dark, f.base, f.shadow);
+      if (facing === 'right') plate(c, UX + 11, hb + 8, 4, 6, f.dark, f.base, f.shadow);
+      else plate(c, UX + 12, hb + 2, 5, 11, f.dark, f.base, f.shadow);
+      // gold ridge + plume
+      c.rect(UX - 1, hb - 12, 2, 9, UT.gold2);
+      c.rect(UX - 1, hb - 15, 2, 3, UT.gold3);
+      c.rect(UX - 2, hb - 23, 4, 9, UT.red1);
+      c.rect(UX - 1, hb - 25, 2, 5, UT.red2);
+      c.rect(UX - 1, hb - 27, 2, 3, UT.red3);
+      c.rect(UX - 2, hb - 23, 1, 8, UT.red0);
+      c.set(UX, hb - 28, UT.gold4);
+      c.set(UX, hb - 20, UT.gold3);
+      break;
+    }
+    case 'infantry': {
+      c.ellipse(UX, hb - 5, 14, 7, UT.iron1);
+      c.ellipse(UX, hb - 6, 12, 5.5, UT.iron3);
+      c.ellipse(UX - 3, hb - 8, 7, 2.5, UT.iron5);
+      metalBand(c, UX - 14, hb - 1, 28, 3);
+      plate(c, UX - 13, hb - 1, 26, 3, f.main, f.light, f.dark);
+      c.rect(UX - 17, hb + 1, 5, 12, f.dark);
+      if (facing === 'right') c.rect(UX + 11, hb + 7, 4, 7, f.dark);
+      else c.rect(UX + 12, hb + 1, 5, 12, f.dark);
+      c.rect(UX - 2, hb - 11, 4, 4, f.trim);
+      c.set(UX - 8, hb + 2, UT.gold3);
+      c.set(UX + 7, hb + 2, UT.gold3);
+      break;
+    }
+    case 'cavalry':
+    case 'xiliang': {
+      c.ellipse(UX, hb - 5, 14, 7, UT.iron1);
+      c.ellipse(UX, hb - 6, 12, 5.5, UT.iron3);
+      c.ellipse(UX - 3, hb - 8, 7, 2.5, UT.iron5);
+      metalBand(c, UX - 14, hb - 1, 28, 3);
+      plate(c, UX - 13, hb - 1, 26, 4, f.main, f.light, f.dark);
+      c.rect(UX - 17, hb + 2, 5, 12, f.dark);
+      if (facing === 'right') c.rect(UX + 11, hb + 8, 4, 7, f.dark);
+      else c.rect(UX + 12, hb + 2, 5, 12, f.dark);
+      c.rect(UX - 1, hb - 12, 2, 8, UT.gold2);
+      c.rect(UX - 2, hb - 18, 4, 7, UT.red1);
+      c.rect(UX - 1, hb - 20, 2, 3, UT.red2);
+      c.set(UX, hb - 21, UT.gold4);
+      if (family === 'xiliang') {
+        // fur trim + heavier cheek guards
+        c.rect(UX - 17, hb - 1, 34, 4, UT.fur5);
+        c.rect(UX - 17, hb - 1, 34, 1, UT.fur4);
+        c.rect(UX - 18, hb + 2, 4, 12, UT.leather1);
+        c.rect(UX + 14, hb + 2, 4, 12, UT.leather1);
+      }
+      break;
+    }
+    case 'archer':
+    case 'horseArcher': {
+      c.ellipse(UX, hb - 5, 14, 6, UT.leather0);
+      c.ellipse(UX, hb - 6, 12, 5, UT.leather2);
+      c.ellipse(UX - 3, hb - 8, 7, 2.5, UT.leather4);
+      c.hline(hb - 1, UX - 14, UX + 13, UT.leather1);
+      c.rect(UX - 13, hb - 1, 26, 4, f.main);
+      c.hline(hb - 1, UX - 12, UX + 11, f.light);
+      c.rect(UX - 17, hb + 1, 4, 9, f.dark);
+      if (facing === 'right') c.rect(UX + 12, hb + 8, 3, 6, f.dark);
+      else c.rect(UX + 14, hb + 1, 4, 9, f.dark);
+      // feather
+      c.line(UX + 10, hb - 10, UX + 18, hb - 22, UT.white, 2);
+      c.line(UX + 12, hb - 10, UX + 19, hb - 20, f.trim, 1);
+      c.set(UX + 16, hb - 21, UT.offwhite);
+      break;
+    }
+    case 'martial': {
+      c.rect(UX - 13, hb - 4, 26, 5, f.trim);
+      c.rect(UX - 13, hb - 5, 26, 2, f.light);
+      c.rect(UX - 2, hb - 8, 4, 4, UT.hair1);
+      c.line(UX - 13, hb - 2, UX - 20, hb + 8, f.trim, 2);
+      c.line(UX - 20, hb + 8, UX - 17, hb + 14, f.light, 2);
+      c.ellipse(UX - 18, hb + 15, 2, 3, f.dark);
+      break;
+    }
+    case 'navy': {
+      c.rect(UX - 14, hb - 4, 28, 5, f.dark);
+      c.rect(UX - 14, hb - 5, 28, 2, f.main);
+      c.rect(UX + 12, hb - 1, 5, 4, f.trim);
+      c.line(UX + 16, hb + 1, UX + 21, hb + 12, f.main, 2);
+      c.line(UX - 15, hb + 1, UX - 20, hb + 10, f.main, 2);
+      c.set(UX + 17, hb + 12, UT.gold3);
+      c.set(UX - 16, hb + 10, UT.gold3);
+      break;
+    }
+    case 'bandit': {
+      c.rect(UX - 14, hb - 7, 28, 7, UT.leather0);
+      c.rect(UX - 14, hb - 7, 28, 2, UT.leather2);
+      for (let i = -12; i <= 12; i += 4) c.set(UX + i, hb - 6, UT.leather1);
+      c.rect(UX - 13, hb + 7, 26, 6, UT.leather0);
+      c.rect(UX - 12, hb + 7, 24, 2, UT.leather2);
+      c.rect(UX - 17, hb - 7, 4, 10, UT.leather1);
+      c.rect(UX + 14, hb - 7, 4, 10, UT.leather1);
+      c.set(UX - 17, hb + 3, UT.leather2);
+      c.set(UX + 17, hb + 3, UT.leather2);
+      // red headband knot
+      c.rect(UX - 3, hb - 9, 6, 2, UT.red2);
+      c.set(UX + 4, hb - 9, UT.red1);
+      c.set(UX + 6, hb - 8, UT.red1);
+      break;
+    }
+    case 'strategist':
+    case 'fengshui':
+    case 'horseStrategist': {
+      c.rect(UX - 9, hb - 15, 18, 4, UT.canvas0);
+      c.rect(UX - 7, hb - 18, 14, 4, UT.canvas1);
+      c.rect(UX - 9, hb - 11, 18, 3, f.dark);
+      c.hline(hb - 11, UX - 8, UX + 7, f.trim);
+      c.rect(UX - 11, hb - 9, 22, 3, f.main);
+      c.hline(hb - 8, UX - 10, UX + 9, f.light);
+      c.rect(UX - 14, hb - 6, 4, 10, f.dark);
+      c.rect(UX + 11, hb - 6, 4, 10, f.dark);
+      c.rect(UX - 1, hb - 20, 2, 3, UT.gold2);
+      c.set(UX, hb - 21, UT.gold3);
+      if (family === 'fengshui') {
+        c.rect(UX - 3, hb - 16, 7, 2, UT.white);
+        c.set(UX - 2, hb - 17, UT.white);
+        c.set(UX + 1, hb - 17, UT.white);
+      } else {
+        c.set(UX - 5, hb - 16, UT.gold3);
+      }
+      break;
+    }
+    case 'taoist': {
+      c.rect(UX - 11, hb - 13, 22, 6, UT.canvas0);
+      c.rect(UX - 9, hb - 16, 18, 4, UT.canvas1);
+      c.rect(UX - 12, hb - 7, 24, 4, UT.iron1);
+      c.hline(hb - 7, UX - 11, UX + 10, UT.iron3);
+      c.rect(UX - 7, hb - 6, 14, 3, UT.white);
+      c.set(UX - 3, hb - 5, UT.red2);
+      c.set(UX, hb - 5, UT.red2);
+      c.set(UX + 3, hb - 5, UT.red2);
+      c.rect(UX - 15, hb - 6, 4, 10, UT.canvas0);
+      c.rect(UX + 12, hb - 6, 4, 10, UT.canvas0);
+      c.rect(UX - 1, hb - 18, 2, 3, UT.gold2);
+      break;
+    }
+    case 'dancer': {
+      c.ellipse(UX, hb - 10, 8, 6, UT.hair1);
+      c.ellipse(UX - 2, hb - 12, 4, 3, UT.hair3);
+      c.set(UX - 7, hb - 13, UT.gold3);
+      c.set(UX + 6, hb - 14, UT.gold4);
+      c.rect(UX - 1, hb - 17, 2, 6, UT.gold2);
+      c.set(UX + 7, hb - 10, UT.gemRed2);
+      c.set(UX - 7, hb - 7, UT.gemBlue2);
+      c.line(UX + 7, hb - 8, UX + 15, hb + 6, f.trim, 1);
+      c.line(UX - 7, hb - 7, UX - 16, hb + 8, f.light, 1);
+      break;
+    }
+    case 'emperor': {
+      // mian'guan: flat board crown + hanging beads
+      c.rect(UX - 18, hb - 15, 36, 4, UT.gold2);
+      c.rect(UX - 17, hb - 16, 34, 2, UT.gold3);
+      c.rect(UX - 15, hb - 13, 30, 2, UT.gold1);
+      c.rect(UX - 9, hb - 11, 18, 5, f.main);
+      c.hline(hb - 11, UX - 8, UX + 7, f.trim);
+      c.rect(UX - 18, hb - 12, 2, 8, UT.gold2);
+      c.rect(UX + 16, hb - 12, 2, 8, UT.gold2);
+      c.set(UX - 18, hb - 4, UT.red2);
+      c.set(UX + 17, hb - 4, UT.red2);
+      for (let i = -12; i <= 12; i += 6) c.set(UX + i, hb - 17, UT.gold4);
+      // hanging bead strings at the sides
+      for (const bx of [UX - 20, UX + 19]) {
+        for (let i = 0; i < 4; i++) c.set(bx, hb - 10 + i * 2, i % 2 ? UT.red3 : UT.gold3);
+      }
+      break;
+    }
+    case 'civilian': {
+      c.ellipse(UX, hb - 4, 21, 5, UT.canvas2);
+      c.ellipse(UX, hb - 4, 19, 4, UT.canvas3);
+      c.ellipse(UX, hb - 7, 11, 5, UT.canvas2);
+      c.ellipse(UX - 2, hb - 9, 7, 3, UT.canvas3);
+      for (let i = -17; i <= 17; i += 4) c.line(UX + i * 0.55, hb - 8, UX + i, hb - 1, UT.canvas1, 1);
+      c.hline(hb - 2, UX - 18, UX + 17, UT.canvas1);
+      c.rect(UX - 12, hb - 3, 24, 3, f.main);
+      c.hline(hb - 3, UX - 11, UX + 10, f.trim);
+      break;
+    }
+    case 'wizard': {
+      c.poly([[UX - 13, hb - 3], [UX, hb - 26], [UX + 13, hb - 3]], UT.canvas0);
+      c.poly([[UX - 9, hb - 3], [UX, hb - 21], [UX + 9, hb - 3]], f.dark);
+      c.ellipse(UX, hb - 3, 19, 4, UT.canvas1);
+      c.hline(hb - 2, UX - 18, UX + 17, UT.canvas0);
+      c.rect(UX - 13, hb - 5, 26, 2, f.main);
+      c.set(UX - 2, hb - 17, UT.gold4);
+      c.set(UX + 4, hb - 12, UT.gold3);
+      c.set(UX - 6, hb - 9, UT.gold3);
+      c.set(UX + 1, hb - 23, UT.gold4);
+      // long white beard
+      c.rect(UX - 5, hb + 9, 11, 4, UT.white);
+      c.rect(UX - 4, hb + 12, 9, 5, UT.offwhite);
+      c.poly([[UX - 4, hb + 16], [UX + 4, hb + 16], [UX, hb + 24]], UT.white);
+      c.hline(hb + 10, UX - 4, UX + 4, UT.offwhite);
+      c.rect(UX - 8, hb + 6, 4, 3, UT.white);
+      c.rect(UX + 5, hb + 6, 4, 3, UT.white);
+      break;
+    }
+    default:
+      break;
   }
 }
 
-// -- lord cape --------------------------------------------------------------
+// -- body -------------------------------------------------------------------
 
-function drawCape(c, f, facing, overlay) {
-  const cx = CX;
+function drawLegs(c, f, facing, bob, mounted) {
+  if (mounted) {
+    // thighs over the saddle, boots in stirrups
+    c.rect(UX - 10, 44 + bob, 8, 9, UT.leather1);
+    c.rect(UX + 2, 44 + bob, 8, 9, UT.leather1);
+    c.hline(44 + bob, UX - 9, UX - 3, UT.leather2);
+    c.hline(44 + bob, UX + 3, UX + 9, UT.leather2);
+    c.rect(UX - 11, 50 + bob, 8, 5, UT.leather1);
+    c.rect(UX + 3, 50 + bob, 8, 5, UT.leather1);
+    if (true) {
+      c.rect(UX - 9, 45 + bob, 6, 3, f.base);
+      c.hline(45 + bob, UX - 8, UX - 4, f.light);
+      c.rect(UX + 3, 45 + bob, 6, 3, f.base);
+      c.hline(45 + bob, UX + 4, UX + 8, f.light);
+    }
+    c.rect(UX - 12, 53 + bob, 9, 4, UT.iron2);
+    c.rect(UX + 4, 53 + bob, 9, 4, UT.iron2);
+    c.hline(53 + bob, UX - 11, UX - 4, UT.iron4);
+    c.hline(53 + bob, UX + 4, UX + 11, UT.iron4);
+    return;
+  }
+  // neutral cloth trousers + team-coloured knee plates
+  c.rect(UX - 9, 53, 8, 17, UT.leather1);
+  c.rect(UX + 1, 53, 8, 17, UT.leather1);
+  c.rect(UX - 9, 53, 2, 17, UT.leather0);
+  c.rect(UX + 7, 53, 2, 17, UT.leather0);
+  c.hline(55, UX - 7, UX - 3, UT.leather2);
+  c.hline(55, UX + 3, UX + 7, UT.leather2);
+  c.rect(UX - 8, 58, 6, 4, f.base);
+  c.rect(UX + 2, 58, 6, 4, f.base);
+  c.hline(58, UX - 7, UX - 3, f.light);
+  c.hline(58, UX + 3, UX + 7, f.light);
+  // boots
+  for (const bx of [UX - 12, UX + 2]) {
+    c.rect(bx, 68, 11, 9, UT.leather1);
+    c.rect(bx, 68, 11, 2, UT.leather3);
+    c.rect(bx + 1, 70, 9, 3, UT.leather2);
+    c.rect(bx + 2, 69, 7, 1, UT.leather4);
+    c.rect(bx, 75, 11, 2, UT.leather0);
+    c.hline(75, bx + 1, bx + 10, UT.leather2);
+    c.rect(bx, 70, 1, 5, UT.leather0);
+    c.rect(bx + 10, 70, 1, 5, UT.leather0);
+  }
+  // boot toes
+  c.rect(UX - 12, 76, 11, 1, UT.leather3);
+  c.rect(UX + 2, 76, 11, 1, UT.leather3);
+}
+
+function drawRobeSkirt(c, f, family, facing, bob) {
+  const top = 52 + bob;
+  // flared skirt
+  c.poly([[UX - 9, top], [UX + 9, top], [UX + 17, 73], [UX - 16, 73]], f.main);
+  c.poly([[UX + 3, top], [UX + 9, top], [UX + 17, 73], [UX + 8, 73]], f.dark);
+  c.poly([[UX - 9, top], [UX - 4, top], [UX - 8, 73], [UX - 16, 73]], f.light);
+  // vertical folds
+  for (const fx of [-12, -6, 0, 6, 12]) {
+    c.line(UX + fx, top + 2, UX + fx * 1.5, 71, fx % 2 ? f.dark : f.light, 1);
+  }
+  // hem trim
+  c.poly([[UX - 16, 69], [UX + 17, 69], [UX + 17, 73], [UX - 16, 73]], f.trim);
+  c.hline(71, UX - 15, UX + 16, f.dark);
+  // shoes
+  c.rect(UX - 8, 73, 7, 5, UT.leather1);
+  c.rect(UX + 2, 73, 7, 5, UT.leather1);
+  c.hline(73, UX - 7, UX - 2, UT.leather3);
+  c.hline(73, UX + 3, UX + 8, UT.leather3);
+  c.rect(UX - 8, 76, 7, 1, UT.leather0);
+  c.rect(UX + 2, 76, 7, 1, UT.leather0);
+
+  if (family === 'dancer') {
+    // slit showing legs + anklets
+    c.poly([[UX - 4, 55], [UX + 4, 55], [UX + 6, 72], [UX - 6, 72]], f.dark);
+    c.rect(UX - 4, 56, 3, 16, UT.skin2);
+    c.rect(UX + 2, 56, 3, 16, UT.skin2);
+    c.rect(UX - 4, 56, 1, 16, UT.skin3);
+    c.rect(UX + 4, 56, 1, 16, UT.skin3);
+    c.rect(UX - 4, 68, 3, 2, UT.gold2);
+    c.rect(UX + 2, 68, 3, 2, UT.gold2);
+  }
+  if (family === 'emperor') {
+    c.line(UX - 8, top + 1, UX - 13, 70, UT.gold2, 2);
+    c.line(UX + 7, top + 1, UX + 12, 70, UT.gold2, 2);
+    c.hline(68, UX - 14, UX + 15, UT.gold2);
+    c.ellipse(UX, 61, 5, 5, UT.gold2);
+    c.ellipse(UX, 61, 3, 3, UT.gold4);
+    c.set(UX, 61, UT.red2);
+  }
+  if (family === 'wizard') {
+    c.set(UX - 7, 56, UT.gold4);
+    c.set(UX + 8, 60, UT.gold3);
+    c.set(UX - 2, 64, UT.gold3);
+    c.set(UX + 4, 66, UT.gold4);
+    c.set(UX - 10, 63, UT.offwhite);
+  }
+  if (family === 'taoist') {
+    c.rect(UX - 4, 55, 8, 6, UT.white);
+    c.set(UX, 57, UT.red2);
+    c.set(UX - 2, 58, UT.red2);
+    c.set(UX + 2, 58, UT.red2);
+  }
+  if (family === 'fengshui') {
+    c.ellipse(UX, 58, 4, 4, UT.white);
+    c.hline(57, UX - 2, UX + 2, UT.iron1);
+    c.hline(59, UX - 2, UX + 2, UT.iron1);
+    c.set(UX - 2, 55, UT.iron1);
+    c.set(UX + 2, 55, UT.iron1);
+  }
+}
+
+function drawTorsoRobe(c, f, family, facing, bob) {
+  const top = 30 + bob;
+  c.rect(UX - 2, top - 3, 4, 4, UT.skin1);
+  // collar V
+  c.rect(UX - 9, top, 18, 4, f.main);
+  c.hline(top, UX - 8, UX + 7, f.trim);
+  c.line(UX - 7, top + 1, UX, top + 7, UT.white, 1);
+  c.line(UX + 7, top + 1, UX, top + 7, UT.white, 1);
+  // body
+  c.rect(UX - 9, top + 4, 18, 18, f.main);
+  c.rect(UX - 9, top + 4, 18, 2, f.light);
+  c.rect(UX + 2, top + 5, 7, 16, f.dark);
+  // wide sleeves
+  for (const side of [-1, 1]) {
+    const sx = side < 0 ? UX - 21 : UX + 9;
+    c.rect(sx, top + 5, 12, 15, f.main);
+    c.rect(sx + (side < 0 ? 0 : 8), top + 5, 4, 15, f.dark);
+    c.rect(sx, top + 18, 12, 4, f.trim);
+    c.hline(top + 18, sx + 1, sx + 10, f.light);
+    // hands
+    c.rect(side < 0 ? UX - 20 : UX + 12, top + 21, 5, 5, UT.skin2);
+    c.rect(side < 0 ? UX - 20 : UX + 12, top + 21, 2, 5, UT.skin1);
+  }
+  // sash
+  c.rect(UX - 9, top + 17, 18, 4, f.dark);
+  c.hline(top + 17, UX - 8, UX + 7, f.light);
+  c.rect(UX - 2, top + 17, 5, 4, f.trim);
+  c.rect(UX - 1, top + 18, 3, 2, UT.gold2);
+  // folds
+  for (const fx of [-6, -3, 3, 6]) c.vline(UX + fx, top + 6, top + 20, fx % 2 ? f.dark : f.light);
+  // family emblems
+  if (family === 'emperor') {
+    c.hline(top + 3, UX - 8, UX + 7, UT.gold2);
+    c.hline(top + 14, UX - 8, UX + 7, UT.gold2);
+    c.ellipse(UX, top + 9, 4, 4, UT.gold2);
+    c.ellipse(UX, top + 9, 2, 2, UT.gold4);
+  } else if (family === 'wizard') {
+    c.set(UX - 5, top + 6, UT.gold4);
+    c.set(UX + 4, top + 11, UT.gold3);
+    c.set(UX - 2, top + 15, UT.gold3);
+    c.set(UX + 6, top + 7, UT.offwhite);
+  } else if (family === 'dancer') {
+    c.hline(top + 5, UX - 7, UX + 6, f.trim);
+    c.set(UX - 1, top + 8, UT.gold3);
+    c.set(UX + 3, top + 12, UT.gemBlue2);
+  } else if (family === 'civilian') {
+    c.rect(UX - 9, top + 15, 18, 3, f.main);
+    c.hline(top + 15, UX - 8, UX + 7, f.trim);
+  }
+}
+
+function drawArmourTorso(c, f, family, facing, bob) {
+  const top = 30 + bob;
+  const ragged = family === 'bandit';
+  const sleeveless = family === 'navy' || family === 'martial';
+  const main = ragged ? UT.leather2 : f.main;
+  const light = ragged ? UT.leather4 : f.light;
+  const dark = ragged ? UT.leather0 : f.dark;
+  if (!sleeveless) c.rect(UX - 2, top - 3, 4, 4, UT.skin1);
+  // shoulder base
+  c.rect(UX - 11, top, 22, 4, dark);
+  if (sleeveless) {
+    // bare chest + team vest straps
+    c.rect(UX - 9, top + 3, 18, 20, UT.skin2);
+    c.rect(UX - 9, top + 3, 18, 2, UT.skin3);
+    c.rect(UX + 2, top + 4, 7, 18, UT.skin1);
+    c.rect(UX - 9, top + 1, 5, 22, main);
+    c.rect(UX + 5, top + 1, 5, 22, main);
+    c.hline(top + 1, UX - 8, UX - 5, light);
+    c.hline(top + 1, UX + 6, UX + 8, light);
+    // muscle / wrap
+    c.rect(UX - 4, top + 6, 8, 3, UT.skin1);
+    c.hline(top + 7, UX - 5, UX + 4, UT.skin0);
+    c.rect(UX - 2, top + 12, 4, 6, f.dark);
+    c.rect(UX - 1, top + 13, 2, 2, f.light);
+    // arms bare
+    for (const side of [-1, 1]) {
+      const ax = side < 0 ? UX - 21 : UX + 10;
+      c.rect(ax, top + 5, 11, 17, UT.skin2);
+      c.rect(ax + 8, top + 5, 3, 17, UT.skin1);
+      c.rect(ax, top + 19, 11, 4, UT.skin1);
+      c.rect(ax + 2, top + 21, 6, 2, UT.skin0);
+    }
+  } else {
+    // chest armour
+    c.rect(UX - 10, top + 3, 20, 20, main);
+    plate(c, UX - 9, top + 4, 18, 9, light, f.lighter, dark, true);
+    plate(c, UX - 9, top + 14, 18, 7, f.base, light, dark);
+    c.hline(top + 13, UX - 9, UX + 8, dark);
+    c.vline(UX, top + 4, top + 21, dark);
+    c.vline(UX - 2, top + 5, top + 12, light);
+    // side lames
+    for (let i = 0; i < 3; i++) {
+      c.rect(UX - 11, top + 7 + i * 4, 3, 3, dark);
+      c.rect(UX + 9, top + 7 + i * 4, 3, 3, dark);
+      c.hline(top + 7 + i * 4, UX - 10, UX - 9, f.base);
+      c.hline(top + 7 + i * 4, UX + 9, UX + 10, f.base);
+    }
+    // gold trim for lord / xiliang
+    if (family === 'lord' || family === 'xiliang') {
+      c.hline(top + 4, UX - 8, UX + 7, UT.gold2);
+      c.hline(top + 20, UX - 8, UX + 7, UT.gold2);
+      c.set(UX - 4, top + 6, UT.gold3);
+      c.set(UX + 3, top + 6, UT.gold3);
+    }
+    if (family === 'xiliang') {
+      c.rect(UX - 13, top, 26, 4, UT.fur5);
+      c.rect(UX - 13, top, 26, 2, UT.fur4);
+      c.set(UX - 12, top + 1, UT.fur3);
+      c.set(UX + 11, top + 1, UT.fur3);
+    }
+    // arms with vambraces
+    for (const side of [-1, 1]) {
+      const ax = side < 0 ? UX - 21 : UX + 11;
+      c.rect(ax, top + 4, 10, 8, dark);
+      c.rect(ax + (side < 0 ? 0 : 7), top + 4, 3, 8, main);
+      c.hline(top + 4, ax + 1, ax + 8, light);
+      metalBand(c, ax, top + 12, 10, 8);
+      c.rect(ax + 2, top + 13, 6, 2, UT.iron4);
+      c.rect(ax + 2, top + 19, 6, 4, UT.skin2);
+      c.rect(ax + 2, top + 19, 2, 4, UT.skin1);
+    }
+  }
+  // belt
+  c.rect(UX - 10, top + 21, 20, 4, UT.leather1);
+  c.hline(top + 21, UX - 9, UX + 8, UT.leather3);
+  c.rect(UX - 3, top + 21, 7, 4, UT.gold2);
+  c.rect(UX - 2, top + 22, 5, 2, UT.gold4);
+  c.set(UX, top + 23, UT.gold0);
+  // tassets
+  c.rect(UX - 10, top + 25, 9, 6, f.base);
+  c.rect(UX + 2, top + 25, 9, 6, f.base);
+  c.hline(top + 25, UX - 9, UX - 3, f.light);
+  c.hline(top + 25, UX + 3, UX + 9, f.light);
+  c.hline(top + 30, UX - 9, UX - 3, f.dark);
+  c.hline(top + 30, UX + 3, UX + 9, f.dark);
+  c.set(UX - 6, top + 27, UT.gold3);
+  c.set(UX + 5, top + 27, UT.gold3);
+  if (ragged) {
+    // torn hem + team sash
+    c.line(UX - 10, top + 4, UX + 9, top + 19, f.main, 3);
+    c.line(UX - 10, top + 4, UX + 9, top + 19, f.light, 1);
+    for (let x = UX - 10; x <= UX + 10; x += 4) c.set(x, top + 30, UT.leather0);
+  }
+}
+
+function drawCape(c, f, facing, bob, overlay) {
   if (facing === 'up') {
     if (!overlay) return;
-    c.poly([[cx - 7, 15], [cx + 6, 15], [cx + 7, 25], [cx + 4, 35], [cx - 5, 35], [cx - 8, 25]], f.deeper);
-    c.poly([[cx - 7, 15], [cx + 6, 15], [cx + 6, 23], [cx + 3, 33], [cx - 4, 33], [cx - 7, 23]], f.dark);
-    c.vline(cx, 16, 34, f.main);
-    c.line(cx - 7, 16, cx - 8, 24, f.trim, 1);
-    c.line(cx + 6, 16, cx + 7, 24, f.trim, 1);
-    c.hline(34, cx - 5, cx + 4, f.trim);
-    c.set(cx - 2, 26, f.light);
-    c.set(cx + 1, 29, f.light);
+    c.poly([[UX - 13, 30 + bob], [UX + 12, 30 + bob], [UX + 16, 52 + bob], [UX + 11, 70], [UX - 10, 70], [UX - 16, 52 + bob]], f.deep);
+    c.poly([[UX - 11, 32 + bob], [UX + 10, 32 + bob], [UX + 12, 52 + bob], [UX + 7, 67], [UX - 7, 67], [UX - 12, 52 + bob]], f.dark);
+    c.vline(UX, 33 + bob, 68, f.main);
+    c.line(UX - 12, 33 + bob, UX - 14, 51 + bob, f.trim, 1);
+    c.line(UX + 11, 33 + bob, UX + 13, 51 + bob, f.trim, 1);
+    c.hline(68, UX - 9, UX + 9, f.trim);
+    for (const fx of [-8, -4, 5, 9]) foldLine(c, UX + fx, 36 + bob, 64, f.deep, f.main);
+    c.ellipse(UX, 41 + bob, 3, 3, UT.gold2);
     return;
   }
   if (overlay) return;
   if (facing === 'down') {
-    c.poly([[cx - 6, 15], [cx + 5, 15], [cx + 7, 25], [cx + 4, 34], [cx - 5, 34], [cx - 8, 25]], f.deeper);
-    c.line(cx - 8, 24, cx - 5, 33, f.trim, 1);
-    c.line(cx + 7, 24, cx + 4, 33, f.trim, 1);
-    c.set(cx - 7, 29, f.dark);
-    c.set(cx + 6, 29, f.dark);
+    c.poly([[UX - 13, 30 + bob], [UX + 12, 30 + bob], [UX + 18, 55], [UX + 12, 70], [UX - 11, 70], [UX - 18, 55]], f.deep);
+    c.line(UX - 17, 53, UX - 11, 69, f.trim, 1);
+    c.line(UX + 16, 53, UX + 11, 69, f.trim, 1);
+    c.set(UX - 15, 58, f.main);
+    c.set(UX + 14, 58, f.main);
   } else {
-    c.poly([[cx - 3, 15], [cx + 4, 15], [cx + 3, 24], [cx - 1, 34], [cx - 8, 37], [cx - 10, 27], [cx - 8, 20]], f.deeper);
-    c.line(cx - 8, 35, cx - 9, 28, f.trim, 1);
-    c.line(cx - 8, 24, cx - 6, 20, f.dark, 1);
+    c.poly([[UX - 5, 30 + bob], [UX + 9, 30 + bob], [UX + 8, 46], [UX + 2, 66], [UX - 14, 70], [UX - 21, 54], [UX - 17, 40]], f.deep);
+    c.line(UX - 19, 52, UX - 13, 68, f.trim, 1);
+    for (let i = 0; i < 3; i++) foldLine(c, UX - 16 + i * 4, 38, 65, f.shadow, f.dark);
   }
 }
 
-// -- head + headgear --------------------------------------------------------
+// -- weapons & props --------------------------------------------------------
 
-function drawTrigram(c, x, y) {
-  c.ellipse(x, y, 3, 3, UC.white);
-  c.hline(y - 2, x - 1, x + 1, UC.hood);
-  c.hline(y, x - 1, x + 1, UC.hood);
-  c.set(x - 1, y + 2, UC.hood);
-  c.set(x + 1, y + 2, UC.hood);
-}
-
-function drawHeadgear(c, f, family, rng, facing) {
-  const cx = CX;
-  const profile = facing === 'right';
-  const forward = profile ? 1 : 0;
-
-  switch (family) {
-    case 'lord': {
-      c.ellipse(cx, 7, 6, 3.5, UC.metalDark);
-      c.ellipse(cx, 7, 5, 2.8, UC.metal);
-      c.hline(9, cx - 6, cx + 6, f.main);
-      c.rect(cx - 6, 9, 12, 1, f.deeper);
-      c.rect(cx - 1, 9, 2, 2, UC.gold);
-      if (facing !== 'up') {
-        c.rect(cx - 7, 9, 2, 3, f.dark);
-        c.rect(cx + 5, 9, 2, 3, f.dark);
-      }
-      c.rect(cx, 1, 2, 5, UC.red);
-      c.rect(cx, 0, 2, 1, UC.goldLight);
-      c.set(cx - 1, 3, UC.redDark);
-      c.set(cx + 2, 4, UC.redDark);
-      c.set(cx - 2, 8, UC.gold);
-      break;
-    }
-    case 'infantry': {
-      c.ellipse(cx, 7, 6, 3.5, UC.metalDark);
-      c.ellipse(cx, 7, 5, 2.6, UC.metal);
-      c.rect(cx - 6, 8, 12, 2, f.main);
-      c.hline(8, cx - 6, cx + 5, f.light);
-      c.rect(cx - 7, 9, 2, 4, f.dark);
-      c.rect(cx + 5, 9, 2, 4, f.dark);
-      c.rect(cx - 1, 6, 2, 2, f.trim);
-      break;
-    }
-    case 'cavalry':
-    case 'horseArcher':
-    case 'xiliang':
-    case 'horseStrategist': {
-      c.ellipse(cx, 7, 6, 3.5, UC.metalDark);
-      c.ellipse(cx, 7, 5, 2.6, UC.metal);
-      c.rect(cx - 6, 8, 12, 2, f.main);
-      if (family === 'xiliang') {
-        c.rect(cx - 7, 9, 14, 2, UC.white);
-        c.set(cx - 7, 10, UC.white);
-        c.set(cx + 6, 10, UC.white);
-        c.rect(cx, 1, 2, 5, UC.red);
-        c.rect(cx, 0, 2, 1, UC.gold);
-      } else if (family === 'horseArcher') {
-        c.line(cx + 4, 6, cx + 8, 2, UC.white, 1);
-        c.line(cx + 5, 6, cx + 9, 3, f.light, 1);
-      } else {
-        c.rect(cx - 1, 5, 2, 2, f.light);
-      }
-      c.rect(cx - 7, 9, 2, 3, f.dark);
-      c.rect(cx + 5, 9, 2, 3, f.dark);
-      break;
-    }
-    case 'archer': {
-      c.ellipse(cx, 7, 6, 3.5, UC.leatherDark);
-      c.ellipse(cx, 7, 5, 2.6, UC.leather);
-      c.rect(cx - 6, 8, 12, 2, f.main);
-      c.hline(9, cx - 6, cx + 6, f.dark);
-      c.line(cx + 4, 6, cx + 8, 1, UC.white, 1);
-      c.line(cx + 5, 6, cx + 9, 2, f.light, 1);
-      if (facing !== 'up') {
-        c.rect(cx - 7, 9, 2, 3, f.dark);
-        c.rect(cx + 5, 9, 2, 3, f.dark);
-      }
-      break;
-    }
-    case 'martial': {
-      c.rect(cx - 6, 5, 12, 2, f.trim);
-      c.rect(cx - 6, 6, 12, 1, f.dark);
-      c.rect(cx - 1, 4, 2, 2, f.main);
-      if (facing !== 'up') {
-        c.line(cx - 6, 6, cx - 9, 10, f.trim, 1);
-        c.line(cx - 9, 10, cx - 8, 12, f.light, 1);
-      } else {
-        c.line(cx + 5, 6, cx + 8, 11, f.trim, 1);
-        c.line(cx + 8, 11, cx + 7, 13, f.light, 1);
-      }
-      break;
-    }
-    case 'navy': {
-      c.rect(cx - 6, 6, 12, 3, f.dark);
-      c.hline(6, cx - 6, cx + 5, f.main);
-      c.rect(cx + 5, 7, 2, 2, f.trim);
-      c.line(cx + 7, 8, cx + 9, 12, f.main, 1);
-      c.line(cx - 7, 8, cx - 9, 10, f.main, 1);
-      break;
-    }
-    case 'bandit': {
-      c.rect(cx - 6, 5, 12, 4, UC.hood);
-      c.hline(5, cx - 6, cx + 5, f.dark);
-      c.hline(8, cx - 6, cx + 5, UC.hood);
-      // face scarf covers only the lower half, leaving the eye band readable
-      c.rect(cx - 5, 12, 10, 2, UC.hood);
-      c.hline(12, cx - 5, cx + 4, f.dark);
-      c.rect(cx - 4, 14, 8, 1, UC.skinShade);
-      c.set(cx - 5, 9, UC.hood);
-      c.set(cx + 4, 9, UC.hood);
-      c.set(cx - 6, 8, f.main);
-      c.set(cx + 5, 8, f.main);
-      c.set(cx - 7, 6, UC.hood);
-      c.set(cx + 6, 6, UC.hood);
-      c.set(cx - 8, 5, UC.hood);
-      c.set(cx + 6, 9, UC.hood);
-      c.rect(cx - 3, 10, 1, 2, UC.outline);
-      c.rect(cx + 2, 10, 1, 2, UC.outline);
-      c.set(cx - 3, 9, UC.hair);
-      c.set(cx + 2, 9, UC.hair);
-      break;
-    }
-    case 'strategist':
-    case 'fengshui': {
-      c.rect(cx - 5, 4, 10, 3, UC.hood);
-      c.rect(cx - 4, 2, 8, 3, UC.hood);
-      c.hline(2, cx - 4, cx + 3, f.trim);
-      c.rect(cx - 5, 6, 10, 1, f.trim);
-      c.rect(cx - 6, 5, 1, 4, UC.hood);
-      c.rect(cx + 5, 5, 1, 4, UC.hood);
-      if (family === 'fengshui') {
-        c.set(cx - 1, 3, UC.white);
-        c.set(cx, 3, UC.white);
-        c.set(cx + 1, 3, UC.white);
-      } else {
-        c.set(cx, 3, f.light);
-      }
-      break;
-    }
-    case 'taoist': {
-      c.rect(cx - 5, 4, 10, 3, UC.hood);
-      c.rect(cx - 4, 2, 8, 3, UC.hood);
-      c.rect(cx - 5, 6, 10, 2, UC.white);
-      c.set(cx - 1, 6, UC.red);
-      c.set(cx + 1, 6, UC.red);
-      c.rect(cx - 6, 5, 1, 4, UC.hood);
-      c.rect(cx + 5, 5, 1, 4, UC.hood);
-      break;
-    }
-    case 'dancer': {
-      c.ellipse(cx, 3.5, 3, 2.5, UC.hair);
-      c.ellipse(cx - 1, 3, 1.5, 1, UC.hairLight);
-      c.set(cx + 2, 2, UC.gold);
-      c.set(cx + 3, 1, UC.goldLight);
-      c.line(cx + 2, 4, cx + 5, 8, f.trim, 1);
-      c.line(cx - 2, 4, cx - 5, 9, f.light, 1);
-      break;
-    }
-    case 'emperor': {
-      c.rect(cx - 8, 1, 16, 2, UC.gold);
-      c.hline(1, cx - 8, cx + 7, UC.goldLight);
-      c.rect(cx - 6, 3, 12, 2, f.main);
-      c.rect(cx - 5, 5, 10, 1, f.trim);
-      c.rect(cx - 8, 2, 1, 6, UC.gold);
-      c.rect(cx + 7, 2, 1, 6, UC.gold);
-      c.set(cx - 8, 8, UC.red);
-      c.set(cx + 7, 8, UC.red);
-      c.set(cx - 3, 4, UC.gold);
-      c.set(cx + 2, 4, UC.gold);
-      break;
-    }
-    case 'civilian': {
-      c.ellipse(cx, 7, 7, 2.5, UC.straw);
-      c.hline(7, cx - 7, cx + 6, UC.strawDark);
-      c.ellipse(cx, 5, 4, 2, UC.straw);
-      c.hline(4, cx - 3, cx + 3, UC.strawDark);
-      c.rect(cx - 4, 8, 8, 1, f.dark);
-      break;
-    }
-    case 'wizard': {
-      c.poly([[cx - 6, 9], [cx, 0], [cx + 6, 9]], UC.hood);
-      c.poly([[cx - 4, 9], [cx, 3], [cx + 4, 9]], f.dark);
-      c.rect(cx - 8, 8, 16, 2, f.main);
-      c.hline(8, cx - 7, cx + 6, f.trim);
-      c.set(cx, 3, UC.gold);
-      c.set(cx + 1, 5, UC.goldLight);
-      c.set(cx - 2, 6, UC.gold);
-      c.rect(cx - 2, 12, 5, 3, UC.white);
-      c.rect(cx - 1, 15, 3, 2, UC.white);
-      c.set(cx, 17, UC.white);
-      break;
-    }
-    default:
-      break;
+function drawSword(c, facing, hx, hy, gold = false, sway = 0) {
+  if (facing === 'right') {
+    c.line(hx - 4, hy + 6, hx + 2, hy - 1, UT.leather1, 4);
+    c.line(hx, hy, hx + 5, hy - 5, gold ? UT.gold3 : UT.iron4, 4);
+    const bx = hx + 3, by = hy - 3;
+    c.line(bx, by, bx + 13, by - 22, UT.iron3, 4);
+    c.line(bx + 2, by - 2, bx + 14, by - 21, UT.iron5, 1);
+    c.line(bx + 1, by - 4, bx + 4, by - 10, UT.iron6, 1);
+    c.set(bx + 14, by - 24, UT.iron5);
+    c.set(hx - 5, hy + 7, UT.gold2);
+  } else {
+    const x = hx + sway;
+    c.rect(x, hy - 7, 5, 9, UT.leather1);
+    c.rect(x, hy - 7, 2, 9, UT.leather2);
+    c.rect(x - 2, hy - 10, 9, 3, gold ? UT.gold3 : UT.iron4);
+    c.rect(x, hy - 33, 5, 24, UT.iron3);
+    c.rect(x + 1, hy - 32, 2, 22, UT.iron5);
+    c.rect(x + 3, hy - 32, 1, 20, UT.iron2);
+    c.rect(x + 1, hy - 35, 3, 3, UT.iron5);
+    c.rect(x + 1, hy - 12, 3, 1, UT.iron1);
+    c.rect(x, hy + 1, 5, 2, UT.gold2);
   }
 }
 
-function drawHead(c, f, family, rng, facing, mounted) {
-  const cx = CX;
-  const top = 4;
+function drawShield(c, f, facing, bob) {
+  const cy = 44 + bob;
+  if (facing === 'right') {
+    // held forward
+    c.ellipse(UX + 20, cy, 8, 15, f.dark);
+    c.ellipse(UX + 19, cy, 7, 14, f.main);
+    c.ellipse(UX + 17, cy - 1, 4, 12, f.light);
+    c.ellipse(UX + 19, cy, 3, 8, f.base);
+    c.ellipse(UX + 20, cy, 2, 6, UT.iron3);
+    c.ellipse(UX + 20, cy, 1, 3, UT.iron5);
+    c.vline(UX + 13, cy - 12, cy + 12, UT.iron2);
+    for (let i = -10; i <= 10; i += 5) c.set(UX + 25, cy + i, UT.iron4);
+  } else {
+    const bx = UX - 20;
+    c.ellipse(bx + 1, cy + 1, 11, 16, f.shadow);
+    c.ellipse(bx, cy, 11, 16, f.dark);
+    c.ellipse(bx, cy, 9, 14, f.main);
+    c.ellipse(bx - 2, cy - 2, 6, 10, f.light);
+    c.ellipse(bx, cy, 3, 8, f.base);
+    c.ellipse(bx, cy, 2, 5, UT.iron4);
+    c.ellipse(bx - 1, cy - 1, 1, 2, UT.iron6);
+    c.hline(cy - 16, bx - 8, bx + 8, f.trim);
+    c.hline(cy + 15, bx - 8, bx + 8, f.dark);
+    for (let i = -12; i <= 12; i += 6) {
+      c.set(bx - 8, cy + i, UT.iron3);
+      c.set(bx + 8, cy + i, UT.iron3);
+    }
+    c.rect(bx - 1, cy - 20, 2, 4, UT.leather1);
+  }
+}
+
+function drawSpear(c, facing, hx, hy, sway = 0) {
+  if (facing === 'right') {
+    c.line(hx - 26, 68, hx + 20, hy - 6, UT.wood2, 4);
+    c.line(hx - 25, 67, hx + 20, hy - 7, UT.wood4, 1);
+    c.line(hx + 18, hy - 10, hx + 30, hy - 28, UT.iron3, 4);
+    c.line(hx + 19, hy - 12, hx + 30, hy - 27, UT.iron5, 1);
+    c.set(hx + 31, hy - 30, UT.iron6);
+    c.rect(hx + 10, hy - 2, 6, 5, UT.red2);
+    c.rect(hx + 10, hy - 2, 3, 4, UT.red3);
+    c.rect(hx - 6, 46, 6, 3, UT.leather2);
+  } else {
+    const x = hx + sway;
+    c.rect(x, 5, 4, 70, UT.wood2);
+    c.rect(x + 1, 6, 1, 68, UT.wood4);
+    c.rect(x + 3, 6, 1, 68, UT.wood1);
+    c.rect(x - 1, 20, 6, 3, UT.leather2);
+    c.rect(x - 1, 52, 6, 3, UT.leather2);
+    c.rect(x, 2, 4, 8, UT.iron3);
+    c.rect(x + 1, 2, 2, 6, UT.iron5);
+    c.rect(x + 1, 0, 2, 3, UT.iron4);
+    c.rect(x - 2, 10, 8, 3, UT.red2);
+    c.rect(x - 1, 10, 5, 2, UT.red3);
+    c.rect(x, 13, 3, 2, UT.red1);
+    c.rect(x + 1, 8, 2, 1, UT.gold3);
+  }
+}
+
+function drawBow(c, facing, hx, hy, sway = 0, quiver = true) {
+  if (facing === 'right') {
+    // curved bow held forward
+    for (let i = 0; i <= 22; i++) {
+      const t = i / 22;
+      const x = hx + 1 + Math.round(4 * Math.sin(Math.PI * t));
+      const y = hy - 22 + i * 2;
+      c.set(x, y, UT.wood0);
+      c.set(x + 1, y, UT.wood2);
+      c.set(x + 2, y, UT.wood4);
+    }
+    c.line(hx + 2, hy - 22, hx + 2, hy + 22, UT.offwhite, 1);
+    c.rect(hx + 3, hy - 2, 4, 6, UT.leather2);
+    c.hline(hy, hx + 4, hx + 22, UT.wood3);
+    c.set(hx + 23, hy, UT.iron5);
+    c.line(hx + 18, hy - 6, hx + 21, hy - 3, UT.red3, 1);
+  } else {
+    const x = hx + 2 + sway;
+    for (let i = 0; i <= 22; i++) {
+      const t = i / 22;
+      const bx = x + Math.round(5 * Math.sin(Math.PI * t));
+      const y = hy - 24 + i * 2;
+      c.set(bx, y, UT.wood0);
+      c.set(bx - 1, y, UT.wood2);
+      c.set(bx - 2, y, UT.wood4);
+    }
+    c.vline(x, hy - 24, hy + 20, UT.offwhite);
+    c.rect(x - 2, hy - 4, 6, 8, UT.leather2);
+    c.rect(x - 1, hy - 3, 4, 6, UT.leather3);
+    c.rect(x - 1, hy - 1, 4, 1, UT.gold2);
+    c.set(x, hy - 26, UT.iron4);
+    c.set(x, hy + 22, UT.iron4);
+  }
+  if (quiver && facing !== 'down') {
+    // quiver on the back / hip (drawn here so it reads next to the bow)
+    const bx = facing === 'right' ? UX - 20 : UX + 12;
+    c.rect(bx, 26, 7, 18, UT.leather1);
+    c.rect(bx + 1, 27, 5, 15, UT.leather3);
+    c.hline(29, bx + 1, bx + 5, UT.leather4);
+    for (let i = 0; i < 3; i++) {
+      c.vline(bx + 1 + i * 2, 18, 26, UT.wood3);
+      c.set(bx + 1 + i * 2, 17, UT.iron4);
+      c.set(bx + 2 + i * 2, 20, UT.white);
+    }
+  }
+}
+
+function drawFan(c, f, facing, hx, hy, sway = 0) {
+  const fx = hx + 2 + sway;
+  const fy = hy - 14;
+  if (facing === 'right') {
+    c.line(hx - 2, hy, fx, fy + 8, f.dark, 3);
+    c.ellipse(fx + 5, fy, 8, 6, f.trim);
+    c.ellipse(fx + 5, fy, 7, 5, UT.canvas4);
+    c.ellipse(fx + 4, fy - 1, 5, 3, UT.white);
+    for (let i = -2; i <= 2; i++) c.line(fx - 1, fy + 6, fx + 5 + i * 3, fy - 4, f.dark, 1);
+    c.rect(fx - 2, fy + 6, 3, 3, UT.wood3);
+    c.set(fx + 8, fy - 4, f.light);
+  } else {
+    c.line(hx - 3, hy, fx, fy + 12, f.dark, 3);
+    c.ellipse(fx, fy, 9, 7, f.trim);
+    c.ellipse(fx, fy, 8, 6, UT.canvas4);
+    c.ellipse(fx - 1, fy - 1, 6, 4, UT.white);
+    for (let i = -3; i <= 3; i++) c.line(fx, fy + 6, fx + i * 2.6, fy - 5, f.dark, 1);
+    c.rect(fx - 1, fy + 6, 3, 4, UT.wood3);
+    c.set(fx - 3, fy - 4, f.light);
+    c.set(fx + 2, fy - 6, f.trim);
+  }
+}
+
+function drawStaff(c, f, facing, hx, hy, sway = 0) {
+  if (facing === 'right') {
+    c.line(hx - 28, 70, hx + 10, hy - 12, UT.wood2, 4);
+    c.line(hx - 27, 69, hx + 10, hy - 13, UT.wood4, 1);
+    c.line(hx + 8, hy - 16, hx + 16, hy - 30, UT.wood2, 4);
+    c.ellipse(hx + 17, hy - 32, 4, 4, UT.wood3);
+    c.ellipse(hx + 17, hy - 33, 3, 3, UT.wood5);
+    c.rect(hx + 13, hy - 26, 5, 2, UT.gold2);
+    c.rect(hx - 2, 44, 6, 4, UT.leather2);
+    c.rect(hx + 14, hy - 36, 2, 2, f.trim);
+  } else {
+    const x = hx + sway;
+    c.vline(x, 5, 74, UT.wood2);
+    c.vline(x + 1, 6, 73, UT.wood4);
+    c.vline(x + 2, 7, 73, UT.wood1);
+    c.ellipse(x, 4, 4, 4, UT.wood3);
+    c.ellipse(x - 1, 3, 2, 2, UT.wood5);
+    c.rect(x - 3, 9, 7, 2, UT.gold2);
+    c.rect(x - 3, 18, 7, 2, f.trim);
+    c.rect(x - 3, 56, 7, 3, UT.leather2);
+    c.rect(x - 1, 2, 2, 2, f.light);
+  }
+}
+
+function drawDao(c, facing, hx, hy, sway = 0) {
+  if (facing === 'right') {
+    c.line(hx - 3, hy + 5, hx + 2, hy, UT.leather1, 4);
+    c.line(hx, hy - 1, hx + 4, hy - 5, UT.gold2, 4);
+    c.line(hx + 3, hy - 4, hx + 10, hy - 14, UT.iron3, 4);
+    c.line(hx + 6, hy - 8, hx + 13, hy - 17, UT.iron4, 3);
+    c.line(hx + 8, hy - 10, hx + 15, hy - 18, UT.iron5, 1);
+    c.set(hx + 16, hy - 19, UT.iron6);
+    c.set(hx - 4, hy + 6, UT.gold2);
+  } else {
+    const x = hx + sway;
+    c.rect(x, hy - 2, 4, 10, UT.leather1);
+    c.rect(x - 1, hy - 4, 6, 3, UT.gold2);
+    c.rect(x + 3, hy - 22, 4, 16, UT.iron3);
+    c.rect(x + 4, hy - 21, 1, 12, UT.iron5);
+    c.line(x + 5, hy - 24, x + 12, hy - 30, UT.iron3, 4);
+    c.line(x + 7, hy - 26, x + 13, hy - 31, UT.iron5, 1);
+    c.set(x + 14, hy - 32, UT.iron6);
+    c.rect(x - 1, hy + 7, 6, 2, UT.gold2);
+  }
+}
+
+function drawTrident(c, f, facing, hx, hy, sway = 0) {
+  if (facing === 'right') {
+    c.line(hx - 26, 70, hx + 16, hy - 14, UT.wood2, 4);
+    c.line(hx - 25, 69, hx + 16, hy - 15, UT.wood4, 1);
+    c.line(hx + 14, hy - 18, hx + 26, hy - 32, UT.iron3, 3);
+    c.line(hx + 24, hy - 32, hx + 28, hy - 40, UT.iron4, 2);
+    c.line(hx + 26, hy - 36, hx + 32, hy - 34, UT.iron4, 2);
+    c.line(hx + 26, hy - 36, hx + 22, hy - 42, UT.iron4, 2);
+    c.rect(hx + 12, hy - 20, 5, 3, f.trim);
+  } else {
+    const x = hx + sway;
+    c.rect(x, 10, 4, 64, UT.wood2);
+    c.rect(x + 1, 11, 1, 62, UT.wood4);
+    c.rect(x + 3, 12, 1, 60, UT.wood1);
+    c.rect(x - 7, 8, 18, 3, UT.iron3);
+    c.hline(8, x - 6, x + 10, UT.iron5);
+    c.rect(x - 7, 2, 3, 8, UT.iron3);
+    c.rect(x - 6, 1, 1, 6, UT.iron5);
+    c.rect(x + 1, 0, 4, 9, UT.iron3);
+    c.rect(x + 2, 0, 1, 7, UT.iron5);
+    c.rect(x + 10, 2, 3, 8, UT.iron3);
+    c.rect(x + 11, 1, 1, 6, UT.iron5);
+    c.set(x - 6, 0, UT.iron6);
+    c.set(x + 2, 0, UT.iron6);
+    c.set(x + 11, 0, UT.iron6);
+    c.rect(x - 2, 16, 8, 3, f.trim);
+    c.rect(x - 2, 56, 8, 3, UT.leather2);
+  }
+}
+
+function drawRibbons(c, f, facing, bob, sway = 0) {
+  const top = 32 + bob;
+  if (facing === 'right') {
+    c.line(UX - 14, top + 6, UX - 24, top - 2, f.lighter, 2);
+    c.line(UX - 24, top - 2, UX - 30, top + 8, f.trim, 2);
+    c.line(UX - 30, top + 8, UX - 24, top + 18, UT.white, 1);
+    c.line(UX - 8, top + 20, UX - 22, top + 28, f.lighter, 2);
+    c.line(UX - 22, top + 28, UX - 28, top + 40, f.trim, 2);
+    c.line(UX - 28, top + 40, UX - 20, top + 48, UT.white, 1);
+    c.line(UX + 10, top + 4, UX + 20, top - 8, f.trim, 2);
+    c.line(UX + 20, top - 8, UX + 28, top - 2, f.lighter, 2);
+  } else {
+    c.line(UX - 12, top + 4, UX - 24, top - 4, f.lighter, 2);
+    c.line(UX - 24, top - 4, UX - 30, top + 6, f.trim, 2);
+    c.line(UX - 30, top + 6, UX - 24, top + 16, UT.white, 1);
+    c.line(UX + 11, top + 4, UX + 24, top - 6, f.trim, 2);
+    c.line(UX + 24, top - 6, UX + 30, top + 2, f.lighter, 2);
+    c.line(UX + 30, top + 2, UX + 24, top + 12, UT.white, 1);
+    c.line(UX - 6, top + 27, UX - 20, top + 36, f.lighter, 2);
+    c.line(UX - 20, top + 36, UX - 26, top + 50, f.trim, 2);
+    c.line(UX + 5, top + 27, UX + 20, top + 38, f.trim, 2);
+    c.line(UX + 20, top + 38, UX + 26, top + 50, f.lighter, 2);
+  }
+}
+
+// -- mounts -----------------------------------------------------------------
+
+function drawMount(c, f, facing, rng) {
+  const H = UT;
+  if (facing === 'down') {
+    // front legs + hooves
+    for (const lx of [UX - 19, UX + 10]) {
+      c.rect(lx, 58, 9, 17, UT.horse1);
+      c.rect(lx + 1, 58, 6, 15, UT.horse2);
+      c.rect(lx + 1, 74, 9, 4, UT.hoof0);
+      c.rect(lx + 2, 75, 7, 2, UT.hoof1);
+      c.hline(76, lx + 2, lx + 8, UT.iron3);
+    }
+    // chest / body
+    c.ellipse(UX + 2, 55, 20, 16, UT.horse1);
+    c.ellipse(UX + 1, 58, 16, 12, UT.horse2);
+    c.ellipse(UX - 2, 62, 10, 7, UT.horse3);
+    c.ellipse(UX - 5, 60, 5, 4, UT.horse4);
+    // neck + head turned to the viewer-left
+    c.poly([[UX - 8, 54], [UX - 20, 34], [UX - 29, 37], [UX - 16, 64]], UT.horse1);
+    c.ellipse(UX - 24, 45, 9, 13, UT.horse2);
+    c.ellipse(UX - 26, 48, 6, 10, UT.horse3);
+    c.rect(UX - 37, 48, 12, 7, UT.horse4);
+    c.rect(UX - 37, 53, 11, 2, UT.horse1);
+    c.rect(UX - 26, 37, 2, 14, UT.canvas5);
+    c.set(UX - 30, 43, UT.outline);
+    c.set(UX - 31, 52, UT.outline);
+    c.set(UX - 28, 52, UT.outline);
+    c.ellipse(UX - 29, 28, 3, 6, UT.horse1);
+    c.ellipse(UX - 20, 29, 3, 6, UT.horse1);
+    c.ellipse(UX - 29, 29, 1.5, 3, UT.horse3);
+    c.ellipse(UX - 20, 30, 1.5, 3, UT.horse3);
+    c.poly([[UX - 22, 36], [UX - 17, 27], [UX - 13, 36]], UT.mane0);
+    c.line(UX - 16, 36, UX - 23, 50, UT.mane0, 3);
+    c.line(UX - 15, 37, UX - 22, 49, UT.mane1, 1);
+    c.hline(52, UX - 37, UX - 27, UT.leather1);
+    c.hline(51, UX - 36, UX - 28, UT.leather3);
+    // saddle
+    c.rect(UX - 8, 44, 26, 8, UT.leather1);
+    c.rect(UX - 7, 44, 24, 2, f.main);
+    c.hline(44, UX - 6, UX + 16, f.light);
+    c.rect(UX - 6, 47, 22, 3, UT.leather2);
+    c.rect(UX - 10, 49, 6, 3, UT.gold2);
+    c.rect(UX + 14, 49, 6, 3, UT.gold2);
+    c.rect(UX - 13, 52, 4, 10, UT.leather1);
+    c.rect(UX + 19, 52, 4, 10, UT.leather1);
+    c.rect(UX - 13, 61, 6, 3, UT.iron2);
+    c.rect(UX + 17, 61, 6, 3, UT.iron2);
+  } else if (facing === 'up') {
+    for (const lx of [UX - 19, UX + 10]) {
+      c.rect(lx, 58, 9, 17, UT.horse1);
+      c.rect(lx + 1, 58, 6, 15, UT.horse2);
+      c.rect(lx + 1, 74, 9, 4, UT.hoof0);
+      c.rect(lx + 2, 75, 7, 2, UT.hoof1);
+    }
+    c.ellipse(UX, 54, 20, 16, UT.horse1);
+    c.ellipse(UX - 2, 51, 15, 11, UT.horse2);
+    c.ellipse(UX - 4, 48, 8, 5, UT.horse3);
+    c.ellipse(UX + 6, 58, 9, 8, UT.horse1);
+    // braided tail
+    c.rect(UX - 2, 55, 5, 19, UT.mane0);
+    c.rect(UX - 1, 56, 2, 17, UT.mane1);
+    c.rect(UX - 4, 70, 9, 6, UT.mane0);
+    c.rect(UX - 3, 71, 6, 4, UT.mane2);
+    c.hline(64, UX - 3, UX + 2, f.trim);
+    c.set(UX, 67, f.light);
+    // saddle
+    c.rect(UX - 8, 44, 26, 8, UT.leather1);
+    c.rect(UX - 7, 44, 24, 2, f.main);
+    c.hline(44, UX - 6, UX + 16, f.light);
+    c.rect(UX - 6, 47, 22, 3, UT.leather2);
+    c.rect(UX - 10, 49, 6, 3, UT.gold2);
+    c.rect(UX + 14, 49, 6, 3, UT.gold2);
+    c.ellipse(UX - 14, 52, 4, 7, UT.horse2);
+    c.ellipse(UX + 15, 52, 4, 7, UT.horse2);
+  } else {
+    // side profile facing right
+    const legs = [[UX - 22, 58], [UX - 15, 58], [UX + 12, 58], [UX + 19, 58]];
+    legs.forEach(([lx], i) => {
+      c.rect(lx, 58, 6, 17, i === 0 || i === 3 ? UT.horse1 : UT.horse2);
+      c.rect(lx + 1, 59, 4, 14, UT.horse3);
+      c.rect(lx, 74, 8, 4, UT.hoof0);
+      c.rect(lx + 1, 75, 6, 2, UT.hoof1);
+      c.rect(lx + 1, 68, 4, 2, UT.horse1);
+    });
+    c.ellipse(UX - 4, 53, 19, 13, UT.horse1);
+    c.ellipse(UX - 5, 56, 15, 9, UT.horse2);
+    c.ellipse(UX - 9, 52, 9, 6, UT.horse3);
+    c.ellipse(UX - 12, 48, 5, 3, UT.horse4);
+    // neck and head
+    c.poly([[UX + 7, 52], [UX + 19, 32], [UX + 26, 35], [UX + 14, 58]], UT.horse1);
+    c.ellipse(UX + 23, 35, 8, 11, UT.horse2);
+    c.rect(UX + 27, 36, 6, 8, UT.horse4);
+    c.rect(UX + 29, 42, 4, 2, UT.horse1);
+    c.rect(UX + 21, 27, 2, 6, UT.canvas5);
+    c.set(UX + 25, 33, UT.outline);
+    c.set(UX + 31, 42, UT.outline);
+    c.set(UX + 28, 42, UT.outline);
+    c.ellipse(UX + 20, 24, 3, 5, UT.horse1);
+    c.ellipse(UX + 27, 25, 3, 5, UT.horse1);
+    c.ellipse(UX + 20, 25, 1.5, 3, UT.horse3);
+    c.ellipse(UX + 27, 26, 1.5, 3, UT.horse3);
+    c.poly([[UX + 19, 29], [UX + 23, 20], [UX + 27, 29]], UT.mane0);
+    c.line(UX + 21, 30, UX + 19, 48, UT.mane0, 3);
+    c.line(UX + 22, 31, UX + 21, 47, UT.mane1, 1);
+    // tail
+    c.line(UX - 22, 45, UX - 29, 62, UT.mane0, 4);
+    c.line(UX - 24, 47, UX - 30, 60, UT.mane1, 1);
+    c.line(UX - 29, 62, UX - 25, 70, UT.mane0, 3);
+    c.set(UX - 26, 71, UT.mane2);
+    // bridle + saddle
+    c.hline(40, UX + 25, UX + 32, UT.leather1);
+    c.line(UX + 27, 40, UX + 20, 48, UT.leather2, 1);
+    c.rect(UX - 10, 44, 24, 8, UT.leather1);
+    c.rect(UX - 9, 44, 22, 2, f.main);
+    c.hline(44, UX - 8, UX + 12, f.light);
+    c.rect(UX - 8, 47, 20, 3, UT.leather2);
+    c.rect(UX - 12, 49, 5, 3, UT.gold2);
+    c.rect(UX + 11, 49, 5, 3, UT.gold2);
+    c.rect(UX - 5, 51, 4, 9, UT.leather1);
+    c.rect(UX + 7, 51, 4, 9, UT.leather1);
+    c.rect(UX - 6, 60, 6, 3, UT.iron2);
+    c.rect(UX + 6, 60, 6, 3, UT.iron2);
+  }
+}
+
+// -- quiver & small extras --------------------------------------------------
+
+function drawQuiver(c, facing) {
   if (facing === 'up') {
-    c.ellipse(cx, 9, 6, 6, UC.hair);
-    c.ellipse(cx - 1, 7, 3, 2, UC.hairLight);
-    c.ellipse(cx + 2, 12, 2, 2, UC.hair);
-    c.set(cx - 5, 11, UC.hair);
-    c.set(cx + 4, 11, UC.hair);
-  } else if (facing === 'down') {
-    c.ellipse(cx, 9, 6, 6, UC.hair);
-    c.ellipse(cx, 11, 4, 4, UC.skin);
-    c.ellipse(cx - 3, 7, 1.5, 1, UC.skinLight);
-    c.rect(cx - 5, 6, 10, 2, UC.hair);
-    c.rect(cx - 5, 8, 2, 3, UC.hair);
-    c.rect(cx + 4, 8, 2, 3, UC.hair);
-    c.set(cx - 6, 11, UC.skinShade);
-    c.set(cx + 5, 11, UC.skinShade);
-    c.rect(cx - 3, 10, 1, 2, UC.outline);
-    c.rect(cx + 2, 10, 1, 2, UC.outline);
-    c.set(cx, 13, UC.skinShade);
-    c.hline(14, cx - 2, cx + 2, UC.skinShade);
-  } else {
-    c.ellipse(cx - 1, 9, 5, 6, UC.hair);
-    c.ellipse(cx + 1, 11, 4, 4, UC.skin);
-    c.ellipse(cx - 3, 8, 2, 3, UC.hair);
-    c.rect(cx + 1, 6, 4, 2, UC.hair);
-    c.set(cx + 5, 11, UC.skinLight);
-    c.rect(cx + 3, 10, 1, 2, UC.outline);
-    c.set(cx + 4, 13, UC.skinShade);
-    c.set(cx + 1, 13, UC.skinShade);
-    c.set(cx - 5, 12, UC.hair);
-  }
-  // 1px jaw shadow keeps the chibi head readable against the torso.
-  if (facing !== 'up') c.hline(15, cx - 3, cx + 2, UC.outline);
-  drawHeadgear(c, f, family, rng, facing);
-}
-
-// -- torso / legs / robe ----------------------------------------------------
-
-function drawRobeSkirt(c, f, family, facing) {
-  const cx = CX;
-  const hemY = 43;
-  c.poly([[cx - 5, 27], [cx + 4, 27], [cx + 7, hemY], [cx - 8, hemY]], f.main);
-  c.poly([[cx - 5, 27], [cx - 2, 27], [cx - 3, hemY], [cx - 8, hemY]], f.dark);
-  c.rect(cx - 8, hemY - 2, 16, 2, f.trim);
-  c.vline(cx, 30, hemY - 3, f.dark);
-  c.set(cx - 6, hemY - 4, f.light);
-  c.set(cx + 5, hemY - 6, f.light);
-  if (family === 'dancer') {
-    c.rect(cx - 4, 34, 3, 9, UC.skinShade);
-    c.rect(cx + 2, 34, 3, 9, UC.skinShade);
-    c.rect(cx - 4, 34, 1, 9, UC.skin);
-    c.rect(cx + 4, 34, 1, 9, UC.skin);
-    c.rect(cx - 7, 38, 3, 5, f.light);
-    c.rect(cx + 5, 38, 3, 5, f.light);
-    c.rect(cx - 4, 42, 3, 1, UC.gold);
-    c.rect(cx + 2, 42, 3, 1, UC.gold);
-  }
-  if (family === 'emperor') {
-    c.line(cx - 5, 29, cx - 6, 42, UC.gold, 1);
-    c.line(cx + 4, 29, cx + 5, 42, UC.gold, 1);
-    c.hline(42, cx - 7, cx + 6, UC.gold);
-    c.set(cx - 2, 36, UC.gold);
-    c.set(cx + 1, 36, UC.gold);
-  }
-  if (family === 'wizard') {
-    c.set(cx - 4, 32, UC.goldLight);
-    c.set(cx + 3, 35, UC.goldLight);
-    c.set(cx - 1, 39, UC.gold);
-    c.set(cx + 5, 30, UC.white);
-  }
-  if (family === 'civilian') {
-    c.rect(cx - 5, 29, 10, 2, f.main);
-    c.set(cx - 2, 29, f.light);
-  }
-}
-
-function drawRobeTorso(c, f, family, facing, mounted, top) {
-  const cx = CX;
-  c.rect(cx - 5, top, 10, 12, f.main);
-  if (mounted) {
-    c.rect(cx - 7, top + 2, 3, 7, f.main);
-    c.rect(cx + 5, top + 2, 3, 7, f.main);
-    c.rect(cx - 7, top + 9, 3, 1, f.trim);
-    c.rect(cx + 5, top + 9, 3, 1, f.trim);
-  } else {
-    c.rect(cx - 7, top + 2, 3, 9, f.main);
-    c.rect(cx + 5, top + 2, 3, 9, f.main);
-    c.rect(cx - 7, top + 11, 3, 1, f.trim);
-    c.rect(cx + 5, top + 11, 3, 1, f.trim);
-  }
-  c.set(cx - 3, top, UC.white);
-  c.set(cx + 2, top, UC.white);
-  c.line(cx - 3, top, cx, top + 3, UC.white, 1);
-  c.line(cx + 3, top, cx, top + 3, UC.white, 1);
-  c.vline(cx, top + 4, top + 9, f.trim);
-  c.rect(cx - 5, top + 9, 10, 2, f.dark);
-  c.rect(cx - 2, top + 9, 4, 2, f.trim);
-  c.rect(cx - 7, top + 11, 2, 2, UC.skin);
-  c.rect(cx + 6, top + 11, 2, 2, UC.skin);
-
-  switch (family) {
-    case 'taoist': {
-      c.rect(cx - 2, top + 3, 4, 5, UC.white);
-      c.set(cx - 1, top + 4, UC.red);
-      c.set(cx, top + 5, UC.red);
-      c.set(cx + 1, top + 6, UC.red);
-      break;
-    }
-    case 'fengshui': {
-      drawTrigram(c, cx, top + 5);
-      break;
-    }
-    case 'emperor': {
-      c.hline(top + 2, cx - 5, cx + 4, UC.gold);
-      c.hline(top + 8, cx - 5, cx + 4, UC.gold);
-      c.ellipse(cx, top + 5, 2, 2, UC.gold);
-      c.set(cx, top + 5, UC.red);
-      break;
-    }
-    case 'wizard': {
-      c.set(cx - 3, top + 3, UC.goldLight);
-      c.set(cx + 2, top + 6, UC.goldLight);
-      c.set(cx - 1, top + 8, UC.gold);
-      break;
-    }
-    case 'strategist': {
-      c.rect(cx - 1, top + 2, 2, 2, UC.gold);
-      break;
-    }
-    case 'dancer': {
-      c.hline(top + 2, cx - 4, cx + 3, f.trim);
-      c.set(cx, top + 4, UC.gold);
-      c.set(cx - 2, top + 6, UC.goldLight);
-      break;
-    }
-    case 'civilian': {
-      c.rect(cx - 5, top + 7, 10, 2, f.main);
-      break;
-    }
-    default:
-      break;
-  }
-}
-
-function drawArmourTorso(c, f, family, facing, mounted, top, height) {
-  const cx = CX;
-  const sleeveless = family === 'navy' || family === 'martial';
-  const ragged = family === 'bandit';
-  const main = ragged ? UC.leather : f.main;
-  const light = ragged ? UC.leatherLight : f.light;
-  const dark = ragged ? UC.leatherDark : f.dark;
-  c.rect(cx - 1, top - 2, 3, 2, UC.skinShade);
-
-  if (sleeveless) {
-    c.rect(cx - 4, top + 1, 8, height - 3, UC.skinShade);
-    c.rect(cx - 4, top + 1, 8, 1, UC.skin);
-    c.rect(cx - 5, top + 1, 2, height - 3, main);
-    c.rect(cx + 4, top + 1, 2, height - 3, main);
-    c.rect(cx - 5, top, 10, 2, main);
-    c.hline(top, cx - 5, cx + 4, light);
-    c.rect(cx - 7, top + 2, 3, 7, UC.skin);
-    c.rect(cx + 5, top + 2, 3, 7, UC.skin);
-    c.rect(cx - 7, top + 8, 3, 1, UC.skinShade);
-    c.rect(cx + 5, top + 8, 3, 1, UC.skinShade);
-    c.rect(cx - 5, top + height - 2, 10, 2, UC.leatherDark);
-    c.rect(cx - 1, top + height - 2, 2, 2, UC.gold);
-    if (family === 'martial') {
-      c.rect(cx - 2, top + 3, 2, 2, f.main);
-      c.rect(cx + 1, top + 5, 1, 1, f.main);
-    } else {
-      c.vline(cx, top + 2, top + height - 3, f.main);
-      c.rect(cx - 2, top + 3, 4, 2, f.main);
-    }
-    return;
-  }
-
-  c.rect(cx - 5, top, 10, height, main);
-  if (ragged) {
-    c.line(cx - 5, top + 1, cx + 4, top + height - 3, f.main, 2);
-    c.line(cx - 5, top + 1, cx + 4, top + height - 3, f.light, 1);
-    c.rect(cx - 5, top, 10, 2, light);
-    for (let x = cx - 5; x <= cx + 4; x += 2) c.set(x, top + height - 1, UC.leatherDark);
-    c.set(cx - 3, top + 3, UC.leatherDark);
-    c.set(cx + 2, top + 6, UC.leatherDark);
-  } else {
-    c.rect(cx - 5, top, 10, 2, light);
-    c.rect(cx - 3, top + 3, 6, 5, light);
-    c.vline(cx - 5, top + 1, top + height - 2, dark);
-    c.vline(cx + 4, top + 1, top + height - 2, dark);
-    c.vline(cx, top + 2, top + 6, dark);
-  }
-
-  if (family === 'lord' || family === 'xiliang') {
-    c.hline(top + 8, cx - 5, cx + 4, UC.gold);
-    c.hline(top + 7, cx - 5, cx + 4, light);
-  }
-  if (family === 'xiliang') {
-    c.rect(cx - 6, top, 12, 2, UC.white);
-    c.set(cx - 6, top + 1, UC.white);
-    c.set(cx + 5, top + 1, UC.white);
-  }
-  c.rect(cx - 5, top + height - 2, 10, 2, UC.leatherDark);
-  c.rect(cx - 1, top + height - 2, 2, 2, UC.gold);
-  c.ellipse(cx - 6, top + 1, 3, 2, dark);
-  c.ellipse(cx + 5, top + 1, 3, 2, dark);
-  c.set(cx - 7, top + 1, light);
-  c.set(cx + 6, top + 1, light);
-  c.rect(cx - 8, top + 2, 3, 7, dark);
-  c.rect(cx + 5, top + 2, 3, 7, dark);
-  c.rect(cx - 8, top + 9, 2, 2, UC.skin);
-  c.rect(cx + 6, top + 9, 2, 2, UC.skin);
-}
-
-function drawLegs(c, f, family, facing, mounted) {
-  const cx = CX;
-  if (mounted) {
-    c.rect(cx - 6, 24, 4, 5, f.deeper);
-    c.rect(cx + 2, 24, 4, 5, f.deeper);
-    c.rect(cx - 7, 28, 3, 3, UC.leatherDark);
-    c.rect(cx + 4, 28, 3, 3, UC.leatherDark);
-    c.hline(28, cx - 6, cx - 4, UC.leather);
-    c.hline(28, cx + 4, cx + 6, UC.leather);
-    if (facing === 'right') {
-      c.rect(cx - 5, 24, 4, 5, f.dark);
-      c.rect(cx - 6, 28, 3, 3, UC.leatherDark);
-    }
-    return;
-  }
-  if (ROBED.has(family)) {
-    c.rect(cx - 3, 44, 3, 2, UC.leatherDark);
-    c.rect(cx + 1, 44, 3, 2, UC.leatherDark);
-    return;
-  }
-  c.rect(cx - 4, 28, 3, 12, f.deeper);
-  c.rect(cx + 1, 28, 3, 12, f.deeper);
-  c.rect(cx - 4, 29, 1, 9, f.dark);
-  c.rect(cx + 3, 29, 1, 9, f.dark);
-  c.rect(cx - 4, 33, 3, 1, f.main);
-  c.rect(cx + 1, 33, 3, 1, f.main);
-  c.rect(cx - 5, 40, 5, 6, UC.leatherDark);
-  c.rect(cx, 40, 5, 6, UC.leatherDark);
-  c.vline(cx, 40, 45, UC.outline);
-  c.hline(41, cx - 4, cx - 2, UC.leather);
-  c.hline(41, cx + 1, cx + 3, UC.leather);
-  c.hline(45, cx - 5, cx - 1, UC.leatherLight);
-  c.hline(45, cx, cx + 4, UC.leatherLight);
-  c.set(cx - 5, 40, UC.leather);
-  c.set(cx + 4, 40, UC.leather);
-}
-
-function drawQuiver(c, f, facing) {
-  const cx = CX;
-  if (facing === 'up') {
-    c.rect(cx - 3, 17, 6, 9, UC.leatherDark);
-    c.rect(cx - 2, 18, 4, 7, UC.leather);
-    for (const x of [cx - 2, cx, cx + 2]) {
-      c.vline(x, 13, 17, UC.woodLight);
-      c.set(x, 12, UC.metalLight);
-      c.set(x + 1, 14, UC.white);
+    c.rect(UX - 6, 22, 12, 20, UT.leather1);
+    c.rect(UX - 5, 23, 10, 17, UT.leather3);
+    c.hline(24, UX - 4, UX + 3, UT.leather4);
+    c.hline(38, UX - 4, UX + 3, UT.leather0);
+    for (let i = 0; i < 3; i++) {
+      c.vline(UX - 4 + i * 4, 12, 22, UT.wood3);
+      c.set(UX - 4 + i * 4, 11, UT.iron4);
+      c.set(UX - 3 + i * 4, 14, UT.white);
     }
   } else if (facing === 'down') {
-    c.rect(cx + 2, 17, 3, 7, UC.leatherDark);
-    c.rect(cx + 3, 18, 1, 5, UC.leather);
-    c.vline(cx + 4, 14, 18, UC.woodLight);
-    c.set(cx + 4, 13, UC.metalLight);
-    c.set(cx + 5, 15, UC.white);
-  } else {
-    c.rect(cx - 4, 17, 3, 8, UC.leatherDark);
-    c.rect(cx - 3, 18, 1, 6, UC.leather);
-    c.vline(cx - 5, 13, 18, UC.woodLight);
-    c.set(cx - 5, 12, UC.metalLight);
-    c.set(cx - 6, 14, UC.white);
-  }
-}
-
-// -- held weapons / props ---------------------------------------------------
-
-function drawSword(c, f, facing, { gold = false, short = false } = {}) {
-  const cx = CX;
-  const guard = gold ? UC.gold : UC.metalDark;
-  if (facing === 'right') {
-    c.line(20, 27, 23, 24, UC.leatherDark, 2);
-    c.line(22, 24, 25, 22, guard, 2);
-    c.line(24, 22, short ? 29 : 30, short ? 16 : 13, UC.metal, 2);
-    c.line(25, 21, short ? 29 : 30, short ? 15 : 12, UC.metalLight, 1);
-    c.set(20, 28, UC.gold);
-  } else {
-    if (short) {
-      // Held clear of the sleeve so the 1px outline separates blade and body.
-      c.rect(25, 23, 2, 3, UC.leatherDark);
-      c.rect(24, 22, 3, 1, guard);
-      c.rect(25, 14, 2, 8, UC.metal);
-      c.vline(26, 15, 21, UC.metalLight);
-      c.set(25, 13, UC.metal);
-      c.set(26, 13, UC.metalLight);
-      c.set(25, 26, UC.gold);
-      c.rect(23, 24, 2, 2, UC.skin);
-    } else {
-      c.rect(23, 23, 2, 4, UC.leatherDark);
-      c.rect(22, 22, 4, 1, guard);
-      c.rect(23, 11, 2, 11, UC.metal);
-      c.vline(24, 12, 21, UC.metalLight);
-      c.set(23, 10, UC.metal);
-      c.set(24, 10, UC.metalLight);
-      c.set(23, 27, UC.gold);
-      c.rect(22, 24, 2, 2, UC.skin);
+    c.rect(UX + 9, 24, 8, 18, UT.leather1);
+    c.rect(UX + 10, 25, 6, 15, UT.leather3);
+    c.hline(26, UX + 10, UX + 15, UT.leather4);
+    for (let i = 0; i < 2; i++) {
+      c.vline(UX + 11 + i * 3, 15, 24, UT.wood3);
+      c.set(UX + 11 + i * 3, 14, UT.iron4);
+      c.set(UX + 12 + i * 3, 17, UT.white);
     }
-  }
-}
-
-function drawShield(c, f, facing) {
-  const cx = CX;
-  if (facing === 'right') {
-    c.ellipse(27, 25, 4, 6, f.dark);
-    c.ellipse(27, 25, 3, 5, f.main);
-    c.ellipse(27, 25, 1.5, 2, UC.metal);
-    c.vline(23, 20, 30, UC.metalDark);
-    c.set(29, 21, f.light);
-    c.set(29, 27, f.light);
   } else {
-    c.ellipse(7, 25, 5, 7, f.dark);
-    c.ellipse(7, 25, 4, 6, f.main);
-    c.ellipse(7, 25, 1.5, 2, UC.metal);
-    c.hline(19, 4, 10, f.light);
-    c.hline(30, 4, 10, f.deeper);
-    c.set(4, 21, f.trim);
-    c.set(9, 21, f.trim);
-  }
-}
-
-function drawSpear(c, f, facing) {
-  const cx = CX;
-  if (facing === 'right') {
-    c.line(8, 44, 29, 6, UC.wood, 2);
-    c.line(9, 43, 29, 7, UC.woodLight, 1);
-    c.rect(28, 2, 2, 5, UC.metal);
-    c.set(29, 1, UC.metalLight);
-    c.rect(26, 8, 3, 2, UC.red);
-    c.set(25, 10, UC.redDark);
-    c.line(20, 29, 22, 27, UC.leatherDark, 2);
-  } else {
-    c.vline(26, 8, 43, UC.wood);
-    c.vline(25, 9, 42, UC.woodLight);
-    c.rect(25, 4, 2, 4, UC.metal);
-    c.set(25, 3, UC.metal);
-    c.set(26, 3, UC.metalLight);
-    c.rect(24, 9, 3, 2, UC.red);
-    c.set(24, 11, UC.redDark);
-    c.rect(24, 24, 2, 3, UC.leatherDark);
-    c.rect(24, 24, 2, 1, UC.skin);
-  }
-}
-
-function drawBow(c, f, facing) {
-  const cx = CX;
-  if (facing === 'right') {
-    for (let i = 0; i <= 16; i++) {
-      const t = i / 16;
-      const x = 26 + Math.round(2.5 * Math.sin(Math.PI * t));
-      const y = 13 + i;
-      c.set(x, y, UC.bowDark);
-      c.set(x + 1, y, UC.bow);
+    c.rect(UX - 18, 24, 8, 18, UT.leather1);
+    c.rect(UX - 17, 25, 6, 15, UT.leather3);
+    c.hline(26, UX - 17, UX - 12, UT.leather4);
+    for (let i = 0; i < 2; i++) {
+      c.vline(UX - 16 + i * 3, 15, 24, UT.wood3);
+      c.set(UX - 16 + i * 3, 14, UT.iron4);
+      c.set(UX - 15 + i * 3, 17, UT.white);
     }
-    c.vline(25, 13, 29, UC.metalLight);
-    c.hline(22, 24, 31, UC.woodLight);
-    c.set(31, 22, UC.metalLight);
-    c.set(30, 21, UC.white);
-    c.line(21, 22, 25, 24, f.dark, 2);
-    c.rect(24, 23, 2, 2, UC.skin);
-  } else {
-    for (let i = 0; i <= 16; i++) {
-      const t = i / 16;
-      const x = 25 + Math.round(3 * Math.sin(Math.PI * t));
-      const y = 13 + i;
-      c.set(x, y, UC.bowDark);
-      c.set(x - 1, y, UC.bow);
-    }
-    c.vline(23, 13, 29, UC.metalLight);
-    c.rect(21, 22, 3, 2, UC.skin);
-    c.rect(24, 20, 2, 3, UC.leatherDark);
-  }
-}
-
-function drawFan(c, f, facing) {
-  const cx = CX;
-  const fx = facing === 'right' ? 26 : 26;
-  const fy = facing === 'right' ? 16 : 18;
-  c.line(21, 21, fx - 2, fy + 2, f.dark, 2);
-  c.rect(fx - 2, fy + 1, 2, 2, UC.skin);
-  c.ellipse(fx, fy, 4, 3, f.trim);
-  c.ellipse(fx, fy, 3, 2, UC.white);
-  c.line(fx - 2, fy + 2, fx, fy - 2, UC.hood, 1);
-  c.line(fx, fy + 2, fx, fy - 2, UC.hood, 1);
-  c.line(fx + 2, fy + 2, fx, fy - 2, UC.hood, 1);
-  c.vline(fx - 1, fy + 2, fy + 4, UC.woodDark);
-  c.set(fx + 1, fy - 1, f.light);
-}
-
-function drawStaff(c, f, facing) {
-  const cx = CX;
-  if (facing === 'right') {
-    c.line(9, 44, 29, 9, UC.wood, 2);
-    c.line(10, 43, 29, 10, UC.woodLight, 1);
-    c.ellipse(29, 7, 2, 2, UC.woodLight);
-    c.set(29, 4, UC.gold);
-    c.hline(30, 27, 29, f.trim);
-    c.line(19, 31, 21, 29, UC.leatherDark, 2);
-  } else {
-    c.line(21, 22, 25, 22, f.dark, 2);
-    c.rect(24, 21, 2, 2, UC.skin);
-    c.vline(25, 8, 42, UC.wood);
-    c.vline(26, 9, 41, UC.woodDark);
-    c.ellipse(25, 6, 2, 2, UC.woodLight);
-    c.set(25, 4, UC.gold);
-    c.hline(12, 24, 26, UC.leatherDark);
-    c.hline(34, 24, 26, f.trim);
-    c.rect(24, 24, 2, 2, UC.skin);
-  }
-}
-
-function drawDao(c, f, facing) {
-  const cx = CX;
-  if (facing === 'right') {
-    c.line(21, 27, 24, 25, UC.leatherDark, 2);
-    c.set(20, 28, UC.gold);
-    c.line(23, 24, 25, 23, UC.gold, 2);
-    c.line(24, 22, 27, 19, UC.metal, 2);
-    c.line(26, 20, 30, 17, UC.metal, 2);
-    c.line(25, 19, 29, 16, UC.metalLight, 1);
-    c.set(30, 16, UC.metalLight);
-  } else {
-    c.rect(24, 24, 2, 4, UC.leatherDark);
-    c.set(23, 28, UC.gold);
-    c.rect(23, 23, 4, 1, UC.gold);
-    c.line(25, 22, 28, 19, UC.metal, 2);
-    c.line(27, 20, 30, 17, UC.metal, 2);
-    c.line(25, 21, 29, 17, UC.metalLight, 1);
-    c.set(30, 16, UC.metalLight);
-    c.set(24, 25, UC.skin);
-  }
-}
-
-function drawTrident(c, f, facing) {
-  if (facing === 'right') {
-    c.line(9, 44, 27, 13, UC.woodDark, 2);
-    c.line(10, 43, 27, 14, UC.woodLight, 1);
-    c.line(27, 13, 29, 4, UC.metal, 2);
-    c.line(27, 14, 24, 7, UC.metal, 1);
-    c.line(27, 14, 30, 8, UC.metal, 1);
-    c.set(24, 5, UC.metalLight);
-    c.set(30, 6, UC.metalLight);
-    c.set(29, 2, UC.metalLight);
-    c.line(20, 30, 23, 28, UC.leatherDark, 2);
-  } else {
-    c.vline(26, 10, 43, UC.wood);
-    c.vline(25, 11, 42, UC.woodLight);
-    c.rect(22, 10, 9, 1, UC.metal);
-    c.vline(26, 3, 10, UC.metal);
-    c.set(26, 2, UC.metalLight);
-    c.vline(22, 6, 10, UC.metal);
-    c.vline(30, 6, 10, UC.metal);
-    c.set(22, 5, UC.metalLight);
-    c.set(30, 5, UC.metalLight);
-    c.rect(24, 24, 2, 3, UC.skin);
-  }
-}
-
-function drawRibbons(c, f, facing) {
-  if (facing === 'right') {
-    c.line(18, 22, 12, 18, f.trim, 1);
-    c.line(12, 18, 8, 20, f.light, 1);
-    c.line(8, 20, 5, 15, f.trim, 1);
-    c.set(4, 13, f.light);
-    c.line(17, 26, 10, 29, f.trim, 1);
-    c.line(10, 29, 5, 27, f.light, 1);
-    c.line(22, 22, 28, 16, f.trim, 1);
-    c.line(28, 16, 31, 18, f.light, 1);
-    c.line(14, 6, 10, 3, f.light, 1);
-    c.line(18, 6, 22, 4, f.trim, 1);
-  } else {
-    c.line(22, 23, 28, 19, f.trim, 1);
-    c.line(28, 19, 31, 13, f.light, 1);
-    c.line(31, 13, 28, 9, f.trim, 1);
-    c.line(10, 23, 5, 18, f.trim, 1);
-    c.line(5, 18, 2, 12, f.light, 1);
-    c.line(2, 12, 5, 8, f.trim, 1);
-    c.line(14, 6, 10, 3, f.light, 1);
-    c.line(18, 6, 22, 4, f.trim, 1);
-    c.set(30, 7, UC.white);
-    c.set(3, 12, UC.white);
-  }
-}
-
-function drawHeldItem(c, f, family, facing) {
-  switch (family) {
-    case 'lord':
-      drawSword(c, f, facing, { gold: true });
-      break;
-    case 'infantry':
-      drawShield(c, f, facing);
-      drawSword(c, f, facing, { short: true });
-      break;
-    case 'cavalry':
-    case 'xiliang':
-      drawSpear(c, f, facing);
-      break;
-    case 'archer':
-    case 'horseArcher':
-      drawBow(c, f, facing);
-      break;
-    case 'martial':
-      drawStaff(c, f, facing);
-      break;
-    case 'bandit':
-      drawDao(c, f, facing);
-      break;
-    case 'strategist':
-    case 'horseStrategist':
-      drawFan(c, f, facing);
-      break;
-    case 'taoist':
-    case 'fengshui':
-      drawSword(c, f, facing, { short: true });
-      break;
-    case 'dancer':
-      drawRibbons(c, f, facing);
-      break;
-    case 'navy':
-      drawTrident(c, f, facing);
-      break;
-    default:
-      break;
   }
 }
 
 // -- special bodies ---------------------------------------------------------
 
-function drawBeast(c, f, rng, facing) {
-  const cx = CX;
-  const fur = UC.fur;
-  const furL = UC.furLight;
-  const furD = UC.furDark;
+function drawBeast(c, f, facing, bob, rng) {
+  const F = UT;
+  const lift = bob;
   if (facing === 'down') {
-    for (const x of [7, 12, 19, 24]) {
-      c.rect(x, 36, 3, 8, furD);
-      c.rect(x, 43, 4, 3, furD);
-      c.set(x + 1, 45, UC.leatherDark);
-      c.set(x, 45, UC.sack);
-      c.set(x + 2, 45, UC.sack);
+    // four legs
+    for (const lx of [10, 22, 34, 46]) {
+      c.rect(lx, 60, 9, 15, UT.fur1);
+      c.rect(lx + 1, 61, 6, 12, UT.fur2);
+      c.rect(lx, 72, 11, 5, UT.fur0);
+      c.rect(lx + 1, 74, 9, 3, UT.fur1);
+      for (let i = 0; i < 3; i++) c.set(lx + 2 + i * 3, 76, UT.canvas4);
     }
-    c.ellipse(cx, 31, 10, 9, fur);
-    c.ellipse(cx, 34, 7, 5, furL);
-    c.ellipse(cx - 3, 27, 4, 2, furD);
-    c.rect(cx - 8, 28, 16, 2, f.main);
-    c.hline(28, cx - 8, cx + 7, f.light);
-    c.ellipse(cx, 17, 7, 7, fur);
-    c.ellipse(cx, 20, 4, 3, furL);
-    c.set(cx - 1, 21, UC.outline);
-    c.set(cx + 1, 21, UC.outline);
-    c.set(cx - 4, 15, UC.outline);
-    c.set(cx + 3, 15, UC.outline);
-    c.hline(23, cx - 2, cx + 2, UC.outline);
-    c.set(cx - 2, 24, UC.white);
-    c.set(cx + 2, 24, UC.white);
-    c.ellipse(cx - 5, 9, 3, 3, fur);
-    c.ellipse(cx + 5, 9, 3, 3, fur);
-    c.ellipse(cx - 5, 9, 1.5, 1.5, furD);
-    c.ellipse(cx + 5, 9, 1.5, 1.5, furD);
-    c.ellipse(cx - 2, 12, 2, 2, furL);
-    c.rect(cx - 5, 23, 10, 2, f.main);
-    c.set(cx - 5, 23, f.light);
-    c.set(cx + 4, 23, f.light);
+    // body
+    c.ellipse(UX, 50 + lift, 23, 18, UT.fur1);
+    c.ellipse(UX, 54 + lift, 18, 13, UT.fur2);
+    c.ellipse(UX - 3, 56 + lift, 12, 8, UT.fur3);
+    c.ellipse(UX - 6, 58 + lift, 7, 5, UT.fur4);
+    // fur texture
+    for (let i = 0; i < 30; i++) {
+      const a = rng.float() * Math.PI * 2;
+      const rr = rng.float() * 17;
+      c.set(UX + Math.cos(a) * rr, 52 + lift + Math.sin(a) * rr * 0.7, rng.chance(0.5) ? UT.fur0 : UT.fur4);
+    }
+    // team harness
+    c.rect(UX - 18, 42 + lift, 36, 6, f.main);
+    c.hline(42 + lift, UX - 17, UX + 16, f.light);
+    c.hline(47 + lift, UX - 17, UX + 16, f.dark);
+    c.rect(UX - 3, 42 + lift, 7, 6, f.trim);
+    c.rect(UX - 2, 43 + lift, 5, 4, UT.gold2);
+    // mane ruff
+    c.ellipse(UX, 31 + lift, 19, 13, UT.fur0);
+    // head
+    c.ellipse(UX, 24 + lift, 16, 15, UT.fur1);
+    c.ellipse(UX - 3, 21 + lift, 12, 10, UT.fur2);
+    c.ellipse(UX - 5, 19 + lift, 6, 4, UT.fur4);
+    // ears
+    c.ellipse(UX - 12, 10 + lift, 5, 6, UT.fur1);
+    c.ellipse(UX + 12, 10 + lift, 5, 6, UT.fur1);
+    c.ellipse(UX - 12, 11 + lift, 2, 3, UT.fur0);
+    c.ellipse(UX + 12, 11 + lift, 2, 3, UT.fur0);
+    // muzzle + face
+    c.ellipse(UX, 30 + lift, 9, 7, UT.fur4);
+    c.ellipse(UX, 32 + lift, 6, 4, UT.fur5);
+    c.ellipse(UX, 31 + lift, 2, 2, UT.fur0);
+    c.rect(UX - 1, 33 + lift, 3, 1, UT.fur0);
+    c.set(UX - 6, 27 + lift, UT.canvas4);
+    c.set(UX + 5, 27 + lift, UT.canvas4);
+    c.set(UX - 6, 26 + lift, UT.outline);
+    c.set(UX + 5, 26 + lift, UT.outline);
+    // fangs
+    c.set(UX - 3, 34 + lift, UT.white);
+    c.set(UX + 2, 34 + lift, UT.white);
+    // claws
+    c.rect(UX - 8, 39 + lift, 16, 2, UT.fur0);
   } else if (facing === 'up') {
-    for (const x of [7, 12, 19, 24]) {
-      c.rect(x, 36, 3, 8, furD);
-      c.rect(x, 43, 4, 3, furD);
+    for (const lx of [10, 22, 34, 46]) {
+      c.rect(lx, 60, 9, 15, UT.fur1);
+      c.rect(lx + 1, 61, 6, 12, UT.fur2);
+      c.rect(lx, 72, 11, 5, UT.fur0);
+      c.rect(lx + 1, 74, 9, 3, UT.fur1);
     }
-    c.ellipse(cx, 31, 10, 9, fur);
-    c.ellipse(cx, 28, 7, 4, furL);
-    c.ellipse(cx, 33, 6, 4, furD);
-    c.ellipse(cx, 17, 7, 7, fur);
-    c.ellipse(cx - 5, 9, 3, 3, fur);
-    c.ellipse(cx + 5, 9, 3, 3, fur);
-    c.ellipse(cx - 5, 9, 1.5, 1.5, furD);
-    c.ellipse(cx + 5, 9, 1.5, 1.5, furD);
-    c.ellipse(cx - 2, 13, 3, 2, furD);
-    c.rect(cx - 1, 36, 3, 8, furD);
-    c.set(cx, 45, UC.leatherDark);
-    c.rect(cx - 5, 23, 10, 2, f.main);
-    c.rect(cx - 8, 28, 16, 2, f.main);
-    c.hline(28, cx - 8, cx + 7, f.light);
-    c.vline(cx, 29, 34, f.trim);
+    c.ellipse(UX, 50 + lift, 23, 18, UT.fur1);
+    c.ellipse(UX, 46 + lift, 18, 13, UT.fur2);
+    c.ellipse(UX - 2, 44 + lift, 11, 8, UT.fur3);
+    c.ellipse(UX, 32 + lift, 17, 15, UT.fur1);
+    c.ellipse(UX - 1, 29 + lift, 12, 10, UT.fur2);
+    c.ellipse(UX - 12, 18 + lift, 5, 6, UT.fur1);
+    c.ellipse(UX + 12, 18 + lift, 5, 6, UT.fur1);
+    c.ellipse(UX - 12, 19 + lift, 2, 3, UT.fur0);
+    c.ellipse(UX + 12, 19 + lift, 2, 3, UT.fur0);
+    c.rect(UX - 2, 42 + lift, 5, 6, UT.fur0);
+    c.rect(UX - 1, 43 + lift, 3, 4, UT.fur4);
+    c.rect(UX - 18, 50 + lift, 36, 6, f.main);
+    c.hline(50 + lift, UX - 17, UX + 16, f.light);
+    c.rect(UX - 3, 50 + lift, 7, 6, f.trim);
+    // tail
+    c.rect(UX - 2, 64, 4, 10, UT.fur0);
+    c.rect(UX - 3, 72, 6, 4, UT.fur1);
   } else {
-    const legs = [6, 10, 18, 22];
-    legs.forEach((x, i) => {
-      c.rect(x, 36, 2, 9, i === 0 || i === 3 ? furD : fur);
-      c.rect(x, 44, 3, 2, furD);
-      c.set(x, 45, UC.sack);
+    // quadruped profile facing right
+    const legSets = [UX - 24, UX - 17, UX + 10, UX + 17];
+    legSets.forEach((lx, i) => {
+      c.rect(lx, 60, 7, 15, i === 0 || i === 3 ? UT.fur1 : UT.fur2);
+      c.rect(lx + 1, 61, 4, 12, UT.fur3);
+      c.rect(lx, 72, 9, 5, UT.fur0);
+      c.rect(lx + 1, 74, 7, 3, UT.fur1);
+      for (let k = 0; k < 2; k++) c.set(lx + 2 + k * 3, 76, UT.canvas4);
     });
-    c.ellipse(13, 32, 9, 7, fur);
-    c.ellipse(13, 34, 7, 4, furL);
-    c.ellipse(9, 29, 4, 2, furD);
-    c.ellipse(23, 17, 6, 6, fur);
-    c.ellipse(23, 20, 3, 2, furL);
-    c.rect(28, 18, 3, 3, furL);
-    c.set(30, 18, UC.outline);
-    c.set(29, 21, UC.white);
-    c.set(26, 16, UC.outline);
-    c.ellipse(22, 11, 2, 2, fur);
-    c.ellipse(22, 11, 1, 1, furD);
-    c.ellipse(27, 12, 2, 2, fur);
-    c.ellipse(27, 12, 1, 1, furD);
-    c.ellipse(21, 22, 4, 3, fur);
-    c.line(5, 27, 3, 33, furD, 2);
-    c.set(3, 35, furD);
-    c.rect(9, 26, 8, 2, f.main);
-    c.rect(10, 25, 6, 2, f.light);
+    c.ellipse(UX - 8, 50 + lift, 21, 16, UT.fur1);
+    c.ellipse(UX - 8, 54 + lift, 16, 10, UT.fur2);
+    c.ellipse(UX - 12, 52 + lift, 10, 7, UT.fur3);
+    c.ellipse(UX - 15, 49 + lift, 6, 4, UT.fur4);
+    // head
+    c.ellipse(UX + 15, 30 + lift, 14, 14, UT.fur1);
+    c.ellipse(UX + 17, 28 + lift, 10, 9, UT.fur2);
+    c.ellipse(UX + 12, 24 + lift, 5, 3, UT.fur4);
+    c.ellipse(UX + 25, 32 + lift, 7, 6, UT.fur4);
+    c.ellipse(UX + 28, 33 + lift, 4, 4, UT.fur5);
+    c.set(UX + 31, 33 + lift, UT.fur0);
+    c.rect(UX + 25, 37 + lift, 6, 1, UT.fur0);
+    c.set(UX + 21, 28 + lift, UT.canvas4);
+    c.set(UX + 21, 27 + lift, UT.outline);
+    c.ellipse(UX + 8, 18 + lift, 4, 6, UT.fur1);
+    c.ellipse(UX + 8, 19 + lift, 2, 3, UT.fur0);
+    c.ellipse(UX + 24, 20 + lift, 4, 5, UT.fur1);
+    c.ellipse(UX + 24, 21 + lift, 2, 2, UT.fur0);
+    c.set(UX + 26, 38 + lift, UT.white);
+    c.set(UX + 29, 38 + lift, UT.white);
+    // harness + tail
+    c.rect(UX - 22, 40 + lift, 26, 5, f.main);
+    c.hline(40 + lift, UX - 21, UX + 3, f.light);
+    c.line(UX - 28, 44 + lift, UX - 34, 58 + lift, UT.fur0, 4);
+    c.line(UX - 31, 47 + lift, UX - 36, 58 + lift, UT.fur1, 2);
   }
 }
 
-function drawPuppet(c, f, rng, facing) {
-  const cx = CX;
-  const base = UC.clay;
-  const light = UC.clayLight;
-  const dark = UC.clayDark;
-  if (facing === 'down') {
-    c.rect(11, 31, 4, 12, base);
-    c.rect(17, 31, 4, 12, base);
-    c.rect(10, 41, 5, 5, dark);
-    c.rect(17, 41, 5, 5, dark);
-    c.hline(45, 10, 14, UC.clayDark);
-    c.hline(45, 17, 21, UC.clayDark);
-    c.rect(10, 16, 12, 15, base);
-    c.rect(12, 18, 8, 9, light);
-    c.rect(13, 19, 6, 2, f.main);
-    c.rect(14, 21, 4, 2, f.dark);
-    c.rect(7, 17, 3, 7, base);
-    c.ellipse(8, 25, 2, 2, dark);
-    c.rect(7, 26, 3, 6, base);
-    c.rect(22, 17, 3, 7, base);
-    c.ellipse(23, 25, 2, 2, dark);
-    c.rect(22, 26, 3, 6, base);
-    c.rect(10, 4, 12, 12, base);
-    c.rect(12, 6, 8, 6, light);
-    c.vline(16, 4, 15, dark);
-    c.hline(10, 10, 21, dark);
-    c.rect(13, 9, 2, 2, UC.outline);
-    c.rect(17, 9, 2, 2, UC.outline);
-    c.rect(14, 13, 4, 1, dark);
-    c.rect(11, 15, 10, 2, f.main);
-    c.set(12, 15, f.light);
-    c.set(20, 15, f.light);
-    c.rect(9, 6, 1, 6, dark);
-    c.rect(22, 6, 1, 6, dark);
-  } else if (facing === 'up') {
-    c.rect(11, 31, 4, 12, base);
-    c.rect(17, 31, 4, 12, base);
-    c.rect(10, 41, 5, 5, dark);
-    c.rect(17, 41, 5, 5, dark);
-    c.rect(10, 16, 12, 15, base);
-    c.rect(12, 18, 8, 9, dark);
-    c.rect(13, 19, 6, 3, f.main);
-    c.rect(7, 17, 3, 7, base);
-    c.ellipse(8, 25, 2, 2, dark);
-    c.rect(7, 26, 3, 6, base);
-    c.rect(22, 17, 3, 7, base);
-    c.ellipse(23, 25, 2, 2, dark);
-    c.rect(22, 26, 3, 6, base);
-    c.rect(10, 4, 12, 12, base);
-    c.rect(12, 6, 8, 6, dark);
-    c.vline(16, 4, 15, dark);
-    c.hline(10, 10, 21, dark);
-    c.rect(11, 15, 10, 2, f.main);
-    c.set(12, 15, f.light);
-    c.set(20, 15, f.light);
-  } else {
-    c.rect(12, 31, 4, 12, base);
-    c.rect(19, 31, 4, 12, base);
-    c.rect(11, 41, 5, 5, dark);
-    c.rect(19, 41, 5, 5, dark);
-    c.rect(11, 16, 11, 15, base);
-    c.rect(13, 18, 6, 9, light);
-    c.rect(13, 19, 5, 2, f.main);
-    c.rect(7, 17, 3, 7, base);
-    c.ellipse(8, 25, 2, 2, dark);
-    c.rect(7, 26, 3, 6, base);
-    c.rect(10, 4, 12, 12, base);
-    c.rect(12, 6, 8, 6, light);
-    c.vline(16, 4, 15, dark);
-    c.hline(9, 13, 19, dark);
-    c.rect(15, 9, 2, 2, UC.outline);
-    c.rect(17, 13, 2, 1, dark);
-    c.rect(11, 15, 11, 2, f.main);
-    c.rect(22, 17, 3, 7, base);
-    c.ellipse(23, 25, 2, 2, dark);
-    c.rect(22, 26, 3, 6, base);
+function drawPuppet(c, f, facing, bob) {
+  const lift = bob;
+  if (facing === 'up') {
+    c.rect(UX - 6, 60, 7, 14, UT.clay1);
+    c.rect(UX + 1, 60, 7, 14, UT.clay1);
+    c.rect(UX - 7, 72, 9, 5, UT.clay0);
+    c.rect(UX + 0, 72, 9, 5, UT.clay0);
+    c.rect(UX - 12, 30 + lift, 24, 26, UT.clay1);
+    c.rect(UX - 10, 32 + lift, 20, 22, UT.clay2);
+    c.rect(UX - 6, 35 + lift, 12, 3, f.main);
+    c.rect(UX - 12, 30 + lift, 3, 26, UT.clay0);
+    c.rect(UX + 9, 30 + lift, 3, 26, UT.clay3);
+    c.rect(UX - 20, 32 + lift, 8, 18, UT.clay1);
+    c.ellipse(UX - 20, 51 + lift, 5, 5, UT.clay0);
+    c.rect(UX - 22, 55 + lift, 8, 10, UT.clay1);
+    c.rect(UX + 12, 32 + lift, 8, 18, UT.clay1);
+    c.ellipse(UX + 16, 51 + lift, 5, 5, UT.clay0);
+    c.rect(UX + 14, 55 + lift, 8, 10, UT.clay1);
+    c.rect(UX - 11, 12 + lift, 22, 18, UT.clay1);
+    c.rect(UX - 9, 14 + lift, 18, 14, UT.clay2);
+    c.hline(21 + lift, UX - 10, UX + 9, UT.clay0);
+    c.rect(UX - 1, 12 + lift, 2, 18, UT.clay0);
+    c.rect(UX - 13, 28 + lift, 26, 3, f.main);
+    return;
+  }
+  const profile = facing === 'right';
+  // blocky legs
+  c.rect(UX - 7, 60, 6, 14, UT.clay1);
+  c.rect(UX + 1, 60, 6, 14, UT.clay1);
+  c.ellipse(UX - 4, 59, 4, 3, UT.clay0);
+  c.ellipse(UX + 4, 59, 4, 3, UT.clay0);
+  c.rect(UX - 8, 72, 8, 5, UT.clay0);
+  c.rect(UX, 72, 8, 5, UT.clay0);
+  // blocky body
+  c.rect(UX - 11, 31 + lift, 22, 27, UT.clay1);
+  c.rect(UX - 9, 33 + lift, 18, 23, UT.clay2);
+  c.rect(UX - 11, 31 + lift, 2, 27, UT.clay0);
+  c.rect(UX + 9, 31 + lift, 2, 27, UT.clay3);
+  c.hline(37 + lift, UX - 9, UX + 8, UT.clay3);
+  c.hline(48 + lift, UX - 9, UX + 8, UT.clay0);
+  c.vline(UX, 33 + lift, 55 + lift, UT.clay0);
+  // team emblem
+  c.rect(UX - 5, 40 + lift, 10, 5, f.main);
+  c.rect(UX - 4, 41 + lift, 8, 3, f.light);
+  c.rect(UX - 1, 42 + lift, 2, 1, f.trim);
+  // segmented arms
+  c.rect(UX - 20, 33 + lift, 8, 11, UT.clay1);
+  c.ellipse(UX - 17, 45 + lift, 5, 5, UT.clay0);
+  c.rect(UX - 21, 49 + lift, 8, 10, UT.clay1);
+  c.rect(UX + 12, 33 + lift, 8, 11, UT.clay1);
+  c.ellipse(UX + 15, 45 + lift, 5, 5, UT.clay0);
+  c.rect(UX + 13, 49 + lift, 8, 10, UT.clay1);
+  // head
+  c.rect(UX - 11, 8 + lift, 22, 20, UT.clay1);
+  c.rect(UX - 9, 10 + lift, 18, 16, UT.clay2);
+  c.rect(UX - 9, 10 + lift, 18, 2, UT.clay3);
+  c.rect(UX - 11, 8 + lift, 2, 20, UT.clay0);
+  c.rect(UX, 8 + lift, 1, 20, UT.clay0);
+  c.rect(UX - 6, 15 + lift, 4, 4, UT.outline);
+  c.rect(UX + 3, 15 + lift, 4, 4, UT.outline);
+  c.set(UX - 5, 16 + lift, UT.clay5);
+  c.set(UX + 4, 16 + lift, UT.clay5);
+  c.rect(UX - 4, 22 + lift, 9, 2, UT.clay0);
+  c.rect(UX - 3, 24 + lift, 7, 1, UT.clay1);
+  c.rect(UX - 12, 27 + lift, 25, 3, f.main);
+  if (profile) {
+    c.rect(UX + 9, 30 + lift, 8, 12, UT.clay1);
+    c.ellipse(UX + 14, 43 + lift, 4, 4, UT.clay0);
+    c.rect(UX + 12, 47 + lift, 7, 9, UT.clay1);
   }
 }
 
-function drawSiege(c, f, rng, facing) {
+function drawSiege(c, f, facing, bob) {
+  const lift = bob;
   if (facing === 'right') {
-    for (const wx of [9, 21]) {
-      c.ellipse(wx + 1, 41, 4.5, 4.5, UC.leatherDark);
-      c.ellipse(wx, 40, 4, 4, UC.wood);
-      c.ellipse(wx, 40, 2, 2, UC.woodDark);
-      c.set(wx, 40, UC.gold);
-      c.line(wx, 37, wx, 43, UC.woodLight, 1);
-      c.line(wx - 3, 40, wx + 3, 40, UC.woodLight, 1);
+    for (const wx of [UX - 18, UX + 12]) {
+      c.ellipse(wx, 66, 11, 11, UT.leather0);
+      c.ellipse(wx, 66, 9, 9, UT.wood2);
+      c.ellipse(wx, 66, 6, 6, UT.wood4);
+      c.ellipse(wx, 66, 2, 2, UT.wood1);
+      c.set(wx, 66, UT.gold2);
+      for (let i = 0; i < 4; i++) {
+        const a = (i / 4) * Math.PI * 2;
+        c.line(wx, 66, wx + Math.cos(a) * 8, 66 + Math.sin(a) * 8, UT.wood5, 1);
+      }
+      c.ellipse(wx, 66, 11, 11, UT.leather1);
+      c.ellipse(wx, 66, 9, 9, UT.wood3);
+      c.set(wx, 66, UT.gold2);
     }
-    c.rect(5, 31, 20, 7, UC.wood);
-    c.rect(5, 31, 20, 2, UC.woodLight);
-    c.hline(37, 5, 24, UC.woodDark);
-    c.rect(5, 31, 2, 7, UC.woodDark);
-    c.line(14, 31, 26, 14, UC.wood, 2);
-    c.line(15, 31, 26, 15, UC.woodLight, 1);
-    c.ellipse(26, 13, 3, 3, UC.woodDark);
-    c.ellipse(26, 13, 2, 2, UC.wood);
-    c.line(18, 31, 18, 22, UC.woodDark, 2);
-    c.line(18, 22, 25, 22, UC.wood, 1);
-    c.vline(4, 12, 30, UC.woodDark);
-    c.rect(2, 12, 3, 6, f.main);
-    c.hline(12, 2, 4, f.light);
-    c.set(3, 11, UC.gold);
-    c.hline(38, 5, 24, f.dark);
+    // cart bed
+    c.rect(UX - 24, 52, 44, 12, UT.wood2);
+    c.rect(UX - 23, 53, 42, 3, UT.wood4);
+    c.hline(62, UX - 24, UX + 19, UT.wood0);
+    for (let x = UX - 20; x < UX + 18; x += 6) c.vline(x, 55, 61, UT.wood1);
+    c.rect(UX - 24, 52, 3, 12, UT.wood0);
+    // catapult arm + bucket
+    c.line(UX - 4, 52, UX + 21, 13 + lift, UT.wood2, 5);
+    c.line(UX - 3, 52, UX + 22, 14 + lift, UT.wood4, 2);
+    c.ellipse(UX + 23, 12 + lift, 7, 6, UT.wood1);
+    c.ellipse(UX + 23, 12 + lift, 5, 4, UT.wood3);
+    c.rect(UX + 18, 8 + lift, 11, 3, UT.wood1);
+    // support + rope
+    c.line(UX - 4, 52, UX + 2, 34 + lift, UT.wood1, 3);
+    c.line(UX + 2, 34 + lift, UX + 20, 16 + lift, UT.canvas1, 1);
+    c.set(UX + 2, 33 + lift, UT.iron3);
+    // banner
+    c.rect(UX - 20, 20, 3, 34, UT.wood2);
+    c.poly([[UX - 19, 21], [UX - 7, 24], [UX - 12, 33], [UX - 19, 31]], f.main);
+    c.poly([[UX - 19, 21], [UX - 13, 23], [UX - 15, 31], [UX - 19, 30]], f.light);
+    c.set(UX - 20, 18, UT.gold3);
+    c.set(UX - 16, 27, f.trim);
+    // stones
+    c.ellipse(UX + 12, 57, 3, 2, UT.rock4);
+    c.ellipse(UX + 6, 58, 2, 2, UT.rock5);
   } else {
-    // Front/back view: draw the two wheels first, then the cart bed over them.
-    for (const wx of [4, 27]) {
-      c.ellipse(wx + 1, 41, 4.5, 4.5, UC.leatherDark);
-      c.ellipse(wx, 40, 4, 4, UC.wood);
-      c.ellipse(wx, 40, 2, 2, UC.woodDark);
-      c.set(wx, 40, UC.gold);
-      c.line(wx, 37, wx, 43, UC.woodLight, 1);
+    // front/back view: wheels at the sides, bed across, arm in the middle
+    for (const wx of [UX - 22, UX + 22]) {
+      c.ellipse(wx, 62, 7, 14, UT.leather0);
+      c.ellipse(wx, 62, 5, 12, UT.wood2);
+      c.ellipse(wx, 62, 2, 6, UT.wood4);
+      c.set(wx, 62, UT.gold2);
+      for (let i = 0; i < 3; i++) {
+        c.hline(56 + i * 6, wx - 4, wx + 4, UT.wood1);
+      }
     }
-    c.rect(7, 31, 18, 8, UC.wood);
-    c.rect(7, 31, 18, 2, UC.woodLight);
-    c.hline(37, 7, 24, UC.woodDark);
-    c.hline(34, 7, 24, UC.woodDark);
-    for (let x = 10; x < 24; x += 4) c.vline(x, 33, 36, UC.woodDark);
-    c.line(16, 31, 11, 12, UC.wood, 2);
-    c.line(15, 31, 10, 12, UC.woodLight, 1);
-    c.ellipse(10, 11, 3, 3, UC.woodDark);
-    c.ellipse(10, 11, 2, 2, UC.wood);
-    c.line(16, 31, 16, 19, UC.woodDark, 2);
-    c.line(11, 19, 21, 19, UC.wood, 1);
-    c.vline(27, 12, 30, UC.woodDark);
-    c.rect(28, 12, 3, 6, f.main);
-    c.set(29, 11, UC.gold);
-    c.hline(38, 7, 24, f.dark);
-    c.rect(16, 20, 2, 2, UC.gold);
+    c.rect(UX - 20, 52, 40, 10, UT.wood2);
+    c.rect(UX - 19, 53, 38, 3, UT.wood4);
+    c.hline(61, UX - 20, UX + 19, UT.wood0);
+    for (let x = UX - 16; x < UX + 16; x += 6) c.vline(x, 55, 60, UT.wood1);
+    c.line(UX, 52, UX - 10, 12 + lift, UT.wood2, 5);
+    c.line(UX + 1, 52, UX - 9, 13 + lift, UT.wood4, 2);
+    c.ellipse(UX - 11, 10 + lift, 7, 6, UT.wood1);
+    c.ellipse(UX - 11, 10 + lift, 5, 4, UT.wood3);
+    c.line(UX, 52, UX + 2, 32 + lift, UT.wood1, 3);
+    c.rect(UX + 16, 20, 3, 34, UT.wood2);
+    c.poly([[UX + 17, 21], [UX + 29, 24], [UX + 24, 33], [UX + 17, 31]], f.main);
+    c.poly([[UX + 17, 21], [UX + 23, 23], [UX + 21, 31], [UX + 17, 30]], f.light);
+    c.set(UX + 16, 18, UT.gold3);
+    c.rect(UX - 6, 40, 12, 5, UT.wood1);
+    c.hline(40, UX - 5, UX + 5, UT.wood4);
   }
 }
 
-function drawSupply(c, f, rng, facing) {
+function drawSupply(c, f, facing, bob) {
+  const lift = bob;
   if (facing === 'right') {
-    for (const wx of [8, 19]) {
-      c.ellipse(wx + 1, 41, 4.5, 4.5, UC.leatherDark);
-      c.ellipse(wx, 40, 4, 4, UC.wood);
-      c.ellipse(wx, 40, 2, 2, UC.woodDark);
-      c.set(wx, 40, UC.gold);
-      c.line(wx, 37, wx, 43, UC.woodLight, 1);
+    for (const wx of [UX - 16, UX + 14]) {
+      c.ellipse(wx, 68, 10, 10, UT.leather0);
+      c.ellipse(wx, 68, 8, 8, UT.wood2);
+      c.ellipse(wx, 68, 5, 5, UT.wood4);
+      c.ellipse(wx, 68, 2, 2, UT.wood1);
+      c.set(wx, 68, UT.gold2);
+      for (let i = 0; i < 4; i++) {
+        const a = (i / 4) * Math.PI * 2 + 0.4;
+        c.line(wx, 68, wx + Math.cos(a) * 7, 68 + Math.sin(a) * 7, UT.wood5, 1);
+      }
     }
-    c.rect(4, 30, 21, 9, UC.wood);
-    c.rect(4, 30, 21, 2, UC.woodLight);
-    c.hline(38, 4, 24, UC.woodDark);
-    c.ellipse(10, 28, 5, 4, UC.sack);
-    c.ellipse(18, 26, 5, 4, UC.sack);
-    c.ellipse(23, 29, 4, 3, UC.sack);
-    c.ellipse(9, 27, 3, 2, UC.sackDark);
-    c.ellipse(17, 25, 3, 2, UC.sackDark);
-    c.line(6, 29, 14, 29, UC.leatherDark, 1);
-    c.line(14, 27, 22, 27, UC.leatherDark, 1);
-    c.line(21, 24, 25, 18, UC.gold, 1);
-    c.line(22, 24, 26, 18, UC.goldLight, 1);
-    c.line(23, 24, 27, 19, UC.gold, 1);
-    c.vline(3, 14, 30, UC.woodDark);
-    c.rect(1, 14, 3, 5, f.main);
-    c.set(2, 13, UC.gold);
-    c.hline(30, 4, 24, f.dark);
-    c.rect(25, 31, 4, 5, UC.woodDark);
-    c.rect(26, 32, 2, 3, UC.woodLight);
-    c.hline(33, 25, 28, UC.gold);
+    c.rect(UX - 22, 54, 40, 11, UT.wood2);
+    c.rect(UX - 21, 55, 38, 3, UT.wood4);
+    c.hline(64, UX - 22, UX + 17, UT.wood0);
+    for (let x = UX - 18; x < UX + 16; x += 6) c.vline(x, 57, 63, UT.wood1);
+    // sacks (bob on frame B)
+    c.ellipse(UX - 8, 48 + lift, 10, 8, UT.canvas2);
+    c.ellipse(UX + 4, 44 + lift, 10, 9, UT.canvas3);
+    c.ellipse(UX + 13, 49 + lift, 7, 6, UT.canvas2);
+    c.ellipse(UX - 8, 46 + lift, 7, 4, UT.canvas4);
+    c.ellipse(UX + 4, 42 + lift, 7, 4, UT.canvas4);
+    c.ellipse(UX + 13, 47 + lift, 5, 3, UT.canvas3);
+    c.hline(46 + lift, UX - 14, UX - 2, UT.leather1);
+    c.hline(41 + lift, UX - 1, UX + 9, UT.leather1);
+    c.hline(50 + lift, UX + 9, UX + 18, UT.leather1);
+    // wheat
+    for (let i = 0; i < 4; i++) c.line(UX + 16, 44 + lift, UX + 20 + i, 30 + lift, UT.gold2, 1);
+    for (let i = 0; i < 6; i++) c.set(UX + 19 + (i % 3), 32 + lift + i * 2, UT.gold4);
+    // barrel
+    c.ellipse(UX + 19, 58, 5, 6, UT.wood1);
+    c.ellipse(UX + 19, 58, 4, 5, UT.wood3);
+    c.hline(55, UX + 15, UX + 23, UT.iron2);
+    c.hline(61, UX + 15, UX + 23, UT.iron2);
+    // banner
+    c.rect(UX - 24, 22, 3, 32, UT.wood2);
+    const wave = lift ? 1 : 0;
+    c.poly([[UX - 23, 23], [UX - 11 + wave, 26], [UX - 16 + wave, 35], [UX - 23, 33]], f.main);
+    c.poly([[UX - 23, 23], [UX - 17, 25], [UX - 19 + wave, 33], [UX - 23, 32]], f.light);
+    c.set(UX - 24, 20, UT.gold3);
   } else {
-    for (const wx of [4, 27]) {
-      c.ellipse(wx + 1, 41, 4.5, 4.5, UC.leatherDark);
-      c.ellipse(wx, 40, 4, 4, UC.wood);
-      c.ellipse(wx, 40, 2, 2, UC.woodDark);
-      c.set(wx, 40, UC.gold);
-      c.line(wx, 37, wx, 43, UC.woodLight, 1);
+    for (const wx of [UX - 24, UX + 24]) {
+      c.ellipse(wx, 64, 6, 14, UT.leather0);
+      c.ellipse(wx, 64, 4, 12, UT.wood2);
+      c.ellipse(wx, 64, 2, 6, UT.wood4);
+      c.set(wx, 64, UT.gold2);
+      for (let i = 0; i < 3; i++) c.hline(58 + i * 5, wx - 4, wx + 3, UT.wood1);
     }
-    c.rect(6, 31, 20, 7, UC.wood);
-    c.rect(6, 31, 20, 2, UC.woodLight);
-    c.hline(37, 6, 25, UC.woodDark);
-    c.ellipse(11, 28, 5, 4, UC.sack);
-    c.ellipse(19, 27, 6, 4, UC.sack);
-    c.ellipse(12, 27, 3, 2, UC.sackDark);
-    c.ellipse(18, 26, 3, 2, UC.sackDark);
-    c.line(7, 29, 15, 29, UC.leatherDark, 1);
-    c.line(15, 28, 23, 28, UC.leatherDark, 1);
-    c.line(21, 25, 24, 19, UC.gold, 1);
-    c.line(22, 25, 25, 19, UC.goldLight, 1);
-    c.line(20, 25, 23, 19, UC.gold, 1);
-    c.vline(27, 15, 30, UC.woodDark);
-    c.rect(28, 15, 3, 5, f.main);
-    c.set(29, 14, UC.gold);
-    c.hline(30, 6, 25, f.dark);
-    c.rect(9, 31, 4, 5, UC.woodDark);
-    c.rect(10, 32, 2, 3, UC.woodLight);
-    c.hline(33, 9, 12, UC.gold);
+    c.rect(UX - 20, 54, 40, 10, UT.wood2);
+    c.rect(UX - 19, 55, 38, 3, UT.wood4);
+    c.hline(63, UX - 20, UX + 19, UT.wood0);
+    c.ellipse(UX - 7, 48 + lift, 10, 8, UT.canvas2);
+    c.ellipse(UX + 6, 46 + lift, 11, 9, UT.canvas3);
+    c.ellipse(UX + 15, 50 + lift, 6, 5, UT.canvas2);
+    c.ellipse(UX - 7, 46 + lift, 7, 4, UT.canvas4);
+    c.ellipse(UX + 6, 44 + lift, 7, 4, UT.canvas4);
+    c.hline(46 + lift, UX - 13, UX, UT.leather1);
+    c.hline(43 + lift, UX + 1, UX + 10, UT.leather1);
+    for (let i = 0; i < 4; i++) c.line(UX + 18, 46, UX + 22 + i, 34, UT.gold2, 1);
+    for (let i = 0; i < 6; i++) c.set(UX + 21 + (i % 3), 36 + i * 2, UT.gold4);
+    c.rect(UX - 22, 22, 3, 30, UT.wood2);
+    c.poly([[UX - 21, 23], [UX - 9, 26], [UX - 14, 35], [UX - 21, 33]], f.main);
+    c.poly([[UX - 21, 23], [UX - 15, 25], [UX - 17, 33], [UX - 21, 32]], f.light);
+    c.set(UX - 22, 20, UT.gold3);
   }
 }
 
-// -- assembly ---------------------------------------------------------------
+// -- soldier assembly -------------------------------------------------------
 
-function drawSoldier(c, f, family, rng, facing, mounted) {
-  const cx = CX;
-  const top = mounted ? 14 : 16;
-  drawLegs(c, f, family, facing, mounted);
-  if (ROBED.has(family) && !mounted) drawRobeSkirt(c, f, family, facing);
-  if (ROBED.has(family)) drawRobeTorso(c, f, family, facing, mounted, top);
-  else drawArmourTorso(c, f, family, facing, mounted, top, mounted ? 11 : 12);
-  drawHead(c, f, family, rng, facing, mounted);
-  if (family === 'archer' || family === 'horseArcher') drawQuiver(c, f, facing);
-  if (family === 'navy') {
-    c.rect(cx - 3, 37, 2, 6, UC.skin);
-    c.rect(cx + 1, 37, 2, 6, UC.skin);
+function drawSoldier(c, f, family, facing, bob) {
+  const mounted = MOUNTED.has(family);
+  const robed = ROBED.has(family);
+  const top = (mounted ? 27 : 30) + bob;
+  const hb = (mounted ? 14 : 17) + bob;
+  if (mounted) {
+    drawLegs(c, f, facing, bob, true);
+  } else {
+    drawLegs(c, f, facing, bob, false);
+  }
+  // archers carry the quiver behind the torso (front/back handled separately)
+  if ((family === 'archer' || family === 'horseArcher') && facing !== 'up') drawQuiver(c, facing);
+  if (robed && !mounted) drawRobeSkirt(c, f, family, facing, bob);
+  if (robed) drawTorsoRobe(c, f, family, facing, bob);
+  else drawArmourTorso(c, f, family, facing, bob);
+  drawHead(c, f, family, facing, bob, hb);
+  if ((family === 'archer' || family === 'horseArcher') && facing === 'up') drawQuiver(c, facing);
+}
+
+function drawWeapon(c, f, family, facing, bob, mounted, sway) {
+  const hi = mounted ? -7 : 0;
+  const hy = 49 + bob + hi;
+  const hx = 49;
+  switch (family) {
+    case 'lord':
+      drawSword(c, facing, hx, hy, true, sway);
+      break;
+    case 'infantry':
+      drawShield(c, f, facing, bob);
+      drawSword(c, facing, hx, hy, false, sway);
+      break;
+    case 'cavalry':
+    case 'xiliang':
+      drawSpear(c, facing, hx, hy, sway);
+      break;
+    case 'archer':
+    case 'horseArcher':
+      drawBow(c, facing, hx, hy, sway, false);
+      break;
+    case 'martial':
+      drawStaff(c, f, facing, hx, hy, sway);
+      break;
+    case 'bandit':
+      drawDao(c, facing, hx, hy, sway);
+      break;
+    case 'strategist':
+    case 'horseStrategist':
+      drawFan(c, f, facing, hx, hy, sway);
+      break;
+    case 'taoist':
+    case 'fengshui':
+      drawSword(c, facing, hx, hy, false, sway);
+      break;
+    case 'dancer':
+      drawRibbons(c, f, facing, bob, sway);
+      break;
+    case 'navy':
+      drawTrident(c, f, facing, hx, hy, sway);
+      break;
+    case 'wizard':
+      drawStaff(c, f, facing, hx, hy, sway);
+      break;
+    default:
+      break;
   }
 }
 
-function buildUnit(factionId, family, dir) {
+function buildUnit(factionId, family, dir, frame = 0) {
   const f = TEAM[factionId];
   const facing = dir === 'left' ? 'right' : dir;
-  const rng = new Rng(`unit|${factionId}|${family}|${facing}`);
-  const c = new Canvas(UNIT_W, UNIT_H);
+  const rng = new Rng(`unit|${factionId}|${family}|${facing}|${frame}`);
+  const c = new Canvas(UW, UH);
+  const bob = frame ? -1 : 0;
+  const sway = frame ? 1 : 0;
   const mounted = MOUNTED.has(family);
 
   if (family === 'beast') {
-    drawBeast(c, f, rng, facing);
+    drawBeast(c, f, facing, bob, rng);
   } else if (family === 'puppet') {
-    drawPuppet(c, f, rng, facing);
+    drawPuppet(c, f, facing, bob);
   } else if (family === 'siege') {
-    drawSiege(c, f, rng, facing);
+    drawSiege(c, f, facing, bob);
   } else if (family === 'supply') {
-    drawSupply(c, f, rng, facing);
+    drawSupply(c, f, facing, bob);
   } else {
-    if (mounted) drawMount(c, f, rng, facing);
-    if (family === 'lord') drawCape(c, f, facing, false);
-    drawSoldier(c, f, family, rng, facing, mounted);
-    if (family === 'lord') drawCape(c, f, facing, true);
-    drawHeldItem(c, f, family, facing);
+    if (mounted) drawMount(c, f, facing, rng);
+    if (family === 'lord') drawCape(c, f, facing, bob, false);
+    drawSoldier(c, f, family, facing, bob);
+    if (family === 'lord') drawCape(c, f, facing, bob, true);
+    drawWeapon(c, f, family, facing, bob, mounted, sway);
   }
 
-  c.outline(UC.outline);
+  c.rimLight(UT.rim, 0.22);
+  c.outline(UT.outline, OUTLINE_PX);
   return dir === 'left' ? c.mirrorX() : c;
 }
 
-// ---------------------------------------------------------------------------
-// Contact sheet (all 252 sprites at 2x, labelled)
-// ---------------------------------------------------------------------------
+const familyLabel = (family) => family.replace(/([a-z])([A-Z])/g, '$1 $2').toUpperCase();
 
-// 3x5 pixel font, uppercase only. Good enough for generated review labels.
+// -- contact-sheet font -----------------------------------------------------
+
 const FONT = {
   A: ['010', '101', '111', '101', '101'],
   B: ['110', '101', '110', '101', '110'],
@@ -2209,102 +3499,254 @@ function drawText(c, text, x, y, color, scale = 1) {
   return cx;
 }
 
-const SHEET_BG = col('#1d2027');
-const SHEET_ROW_A = col('#23272f');
-const SHEET_ROW_B = col('#20242b');
-const SHEET_GRID = col('#363b46');
-const SHEET_GROUP = col('#484f5e');
-const SHEET_LABEL = col('#e8e6df');
-const SHEET_MUTED = col('#9aa3b2');
-const FACTION_HEADER = {
-  cao: col('#7fa8d8'),
-  enemy: col('#e8c95a'),
-  ally: col('#8fbf8f'),
+
+const TILE_IDS = ['plain', 'grass', 'forest', 'mountain', 'wasteland', 'shallow', 'river', 'bridge', 'city', 'house', 'camp', 'tower', 'treasure', 'wall'];
+const LAND_VARIANTS = ['plain', 'grass', 'forest', 'wasteland', 'mountain'];
+const WATER_IDS = ['shallow', 'river'];
+const TILE_BUILDERS = {
+  plain: tilePlain,
+  grass: tileGrass,
+  forest: tileForest,
+  mountain: tileMountain,
+  wasteland: tileWasteland,
+  shallow: tileShallow,
+  river: tileRiver,
+  bridge: tileBridge,
+  city: tileCity,
+  house: tileHouse,
+  camp: tileCamp,
+  tower: tileTower,
+  treasure: tileTreasure,
+  wall: tileWall,
 };
-const FACTION_SWATCH = { cao: TEAM.cao.main, enemy: TEAM.enemy.main, ally: TEAM.ally.main };
+
+function buildTileCanvases() {
+  const tiles = new Map();
+  for (const id of TILE_IDS) {
+    const isWater = WATER_IDS.includes(id);
+    const isLand = LAND_VARIANTS.includes(id);
+    const variants = isWater ? 4 : isLand ? 3 : 1;
+    for (let v = 0; v < variants; v++) {
+      // Land variants share one feature layout and differ only by a subtle tonal
+      // shift + tiny feature swaps. Water frames share one static base so edges
+      // line up; only the animated wave phase differs per frame.
+      const rng = new Rng(isLand ? `tile|${id}|layout` : isWater ? `tile|${id}|base` : `tile|${id}`);
+      const c = new Canvas(TS, TS);
+      TILE_BUILDERS[id](c, rng, v);
+      if (isLand) applyTone(c, LAND_TONES[v]);
+      quantizeCanvas(c, 36);
+      tiles.set(isWater ? `${id}-f${v}` : v === 0 ? id : `${id}-v${v}`, c);
+    }
+    if (isWater) tiles.set(id, tiles.get(`${id}-f0`));
+  }
+  return tiles;
+}
+
+function generateTiles(tiles) {
+  const outputs = new Map();
+  let bytes = 0;
+  const colorCounts = [];
+  for (const [key, canvas] of tiles) {
+    const png = encodePng(canvas);
+    outputs.set(`public/assets/tiles/${key}.png`, png);
+    bytes += png.length;
+    colorCounts.push([key, canvas.colorSet().size]);
+  }
+  return { outputs, bytes, colorCounts };
+}
+
+// ---------------------------------------------------------------------------
+// Contact sheet (all 504 base+idle frames, labelled) and battlefield preview
+// ---------------------------------------------------------------------------
+
+const SHEET_BG = col('#1b1e25');
+const SHEET_ROW_A = col('#20242c');
+const SHEET_ROW_B = col('#1d2129');
+const SHEET_GRID = col('#323844');
+const SHEET_LABEL = col('#ece8de');
+const SHEET_MUTED = col('#98a1b2');
+const SHEET_HEADER = { cao: col('#88b0e0'), enemy: col('#e6c966'), ally: col('#93c893') };
+const SHEET_SWATCH = { cao: TEAM.cao.main, enemy: TEAM.enemy.main, ally: TEAM.ally.main };
 
 function buildContactSheet(units) {
-  const scale = 2;
-  const cellW = UNIT_W * scale + 4;
-  const cellH = UNIT_H * scale + 4;
-  const gapX = 4;
-  const gapY = 6;
-  const pad = 14;
-  const labelW = 150;
-  const groupW = 4 * cellW + 3 * gapX;
-  const width = pad * 2 + labelW + 3 * groupW + 2 * 8;
-  const headerH = 78;
-  const rowH = cellH + gapY;
-  const height = pad * 2 + headerH + FAMILIES.length * rowH - gapY;
+  const cellW = 67;
+  const cellH = 84;
+  const pad = 16;
+  const labelW = 160;
+  const groupGap = 10;
+  const colsPerFaction = 8;
+  const groupW = colsPerFaction * cellW - 3;
+  const width = pad * 2 + labelW + 3 * groupW + 2 * groupGap;
+  const headerH = 84;
+  const rowH = cellH + 6;
+  const footerH = 30;
+  const height = pad * 2 + headerH + FAMILIES.length * rowH + footerH;
 
   const c = new Canvas(width, height);
   c.rect(0, 0, width, height, SHEET_BG);
-
-  // Title
-  drawText(c, 'LEGEND OF CAO CAO - PROCEDURAL UNIT SPRITES', pad, pad, SHEET_LABEL, 3);
+  drawText(c, 'LEGEND OF CAO CAO - UNIT SPRITES 2.0', pad, pad, SHEET_LABEL, 3);
   drawText(
     c,
-    '3 FACTIONS X 21 FAMILIES X 4 DIRECTIONS = 252 SPRITES - 32X48 SOURCE - SHOWN AT 2X',
+    '64X80 - 3 FACTIONS X 21 FAMILIES X 4 DIRECTIONS X 2 FRAMES = 504 SPRITES',
     pad,
-    pad + 22,
+    pad + 20,
     SHEET_MUTED,
     1,
   );
 
-  const gridTop = pad + 40;
-  const groupStart = (gi) => pad + labelW + gi * (groupW + 8);
-
-  // Faction group headers
-  FACTIONS.forEach((faction, gi) => {
+  const headTop = pad + 40;
+  const groupStart = (gi) => pad + labelW + gi * (groupW + groupGap);
+  for (let gi = 0; gi < FACTIONS.length; gi++) {
+    const faction = FACTIONS[gi];
     const gx = groupStart(gi);
-    drawText(c, faction.toUpperCase(), gx + groupW / 2 - textWidth(faction, 2) / 2, gridTop, FACTION_HEADER[faction], 2);
-    const subtitle = faction === 'cao' ? 'STEEL BLUE' : faction === 'enemy' ? 'OCHRE' : 'GREEN';
-    drawText(c, subtitle, gx + groupW / 2 - textWidth(subtitle, 1) / 2, gridTop + 12, SHEET_MUTED, 1);
-    c.rect(gx, gridTop + 21, groupW, 2, FACTION_HEADER[faction]);
-  });
+    drawText(c, faction.toUpperCase(), gx + groupW / 2 - textWidth(faction, 2) / 2, headTop, SHEET_HEADER[faction], 2);
+    const subtitle = faction === 'cao' ? 'STEEL BLUE' : faction === 'enemy' ? 'OCHRE / YELLOW TURBANS' : 'GREEN';
+    drawText(c, subtitle, gx + groupW / 2 - textWidth(subtitle, 1) / 2, headTop + 13, SHEET_MUTED, 1);
+    c.rect(gx, headTop + 21, groupW, 2, SHEET_HEADER[faction]);
+    for (let di = 0; di < DIRECTIONS.length; di++) {
+      const pairX = gx + di * 2 * cellW;
+      const label = DIRECTIONS[di].toUpperCase();
+      drawText(c, label, pairX + cellW - textWidth(label, 1) / 2, headTop + 27, SHEET_MUTED, 1);
+      drawText(c, 'A', pairX + 26, headTop + 37, SHEET_MUTED, 1);
+      drawText(c, 'B', pairX + cellW + 26, headTop + 37, SHEET_MUTED, 1);
+    }
+  }
 
-  const dirTop = gridTop + 28;
-  DIRECTIONS.forEach((dir, di) => {
-    FACTIONS.forEach((faction, gi) => {
-      const gx = groupStart(gi);
-      const x = gx + di * (cellW + gapX);
-      drawText(c, dir.toUpperCase(), x + cellW / 2 - textWidth(dir, 1) / 2, dirTop, SHEET_MUTED, 1);
-    });
-  });
-
-  const tableTop = dirTop + 12;
-  FAMILIES.forEach((family, fi) => {
+  const tableTop = pad + headerH;
+  for (let fi = 0; fi < FAMILIES.length; fi++) {
+    const family = FAMILIES[fi];
     const rowY = tableTop + fi * rowH;
     c.rect(pad, rowY, width - pad * 2, cellH, fi % 2 ? SHEET_ROW_A : SHEET_ROW_B);
-    // family label + faction swatch
-    c.rect(pad + 4, rowY + cellH / 2 - 4, 8, 8, FACTION_SWATCH.cao);
-    drawText(c, familyLabel(family), pad + 18, rowY + cellH / 2 - 5, SHEET_LABEL, 2);
-    c.rect(pad, rowY + cellH, width - pad * 2, 1, SHEET_GRID);
-    FACTIONS.forEach((faction, gi) => {
+    for (let k = 0; k < 3; k++) {
+      c.rect(pad + 4, rowY + cellH / 2 - 13 + k * 4, 10, 3, SHEET_SWATCH[FACTIONS[k]]);
+    }
+    const label = family.replace(/([a-z])([A-Z])/g, '$1 $2').toUpperCase();
+    drawText(c, label, pad + 20, rowY + cellH / 2 - 5, SHEET_LABEL, 2);
+    drawText(c, 'X3', pad + 20, rowY + cellH / 2 + 12, SHEET_MUTED, 1);
+    c.hline(rowY + cellH, pad, width - pad - 1, SHEET_GRID);
+
+    for (let gi = 0; gi < FACTIONS.length; gi++) {
+      const faction = FACTIONS[gi];
       const gx = groupStart(gi);
       const sprite = units.get(`${faction}-${family}`);
-      DIRECTIONS.forEach((dir, di) => {
-        const x = gx + di * (cellW + gapX);
-        c.rect(x, rowY, cellW, cellH, fi % 2 ? SHEET_ROW_A : SHEET_ROW_B);
-        c.hline(rowY, x, x + cellW - 1, SHEET_GRID);
-        c.hline(rowY + cellH - 1, x, x + cellW - 1, SHEET_GRID);
-        c.vline(x, rowY, rowY + cellH - 1, SHEET_GRID);
-        c.vline(x + cellW - 1, rowY, rowY + cellH - 1, SHEET_GRID);
-        if (sprite) c.blit(sprite[dir].scale(scale), x + 2, rowY + 2);
-      });
-    });
-  });
+      for (let di = 0; di < DIRECTIONS.length; di++) {
+        for (let frame = 0; frame < 2; frame++) {
+          const x = gx + (di * 2 + frame) * cellW;
+          const y = rowY;
+          c.rect(x, y, cellW - 3, cellH - 4, fi % 2 ? SHEET_ROW_A : SHEET_ROW_B);
+          c.hline(y, x, x + cellW - 4, SHEET_GRID);
+          c.hline(y + cellH - 5, x, x + cellW - 4, SHEET_GRID);
+          c.vline(x, y, y + cellH - 5, SHEET_GRID);
+          c.vline(x + cellW - 4, y, y + cellH - 5, SHEET_GRID);
+          const key = frame ? `${DIRECTIONS[di]}-b` : DIRECTIONS[di];
+          c.blit(sprite[key], x + 1, y + 2);
+        }
+      }
+      if (gi < FACTIONS.length - 1) {
+        c.vline(gx + groupW + groupGap / 2, rowY, rowY + cellH - 1, SHEET_GRID);
+      }
+    }
+  }
 
-  // Footer
-  const footerY = height - pad - 10;
+  const footY = height - pad - 10;
   drawText(
     c,
-    'GENERATED BY tools/gen-assets.mjs - DO NOT EDIT - RUN "NODE tools/gen-assets.mjs" TO REGENERATE',
+    'GENERATED BY tools/gen-assets.mjs - IDLE FRAMES ALTERNATE <DIR>.PNG (A) AND <DIR>-B.PNG (B) - DO NOT EDIT',
     pad,
-    footerY,
+    footY,
     SHEET_MUTED,
     1,
   );
+  return c;
+}
+
+function buildPreviewBattlefield(tiles, units) {
+  // Base land ids; variants are auto-picked with a low-frequency field (the same
+  // idea the renderer uses so variant patches form regions, not per-tile noise).
+  const MAP = [
+    ['mountain', 'mountain', 'forest', 'forest', 'grass', 'plain', 'grass', 'house', 'tower', 'city'],
+    ['mountain', 'forest', 'forest', 'grass', 'grass', 'plain', 'camp', 'city', 'city', 'wall'],
+    ['wasteland', 'forest', 'grass', 'grass', 'plain', 'grass', 'grass', 'city', 'treasure', 'tower'],
+    ['wasteland', 'grass', 'grass', 'plain', 'grass', 'grass', 'city', 'city', 'city', 'wall'],
+    ['plain', 'grass', 'grass', 'grass', 'plain', 'grass', 'plain', 'city', 'city', 'city'],
+    ['grass', 'plain', 'shallow-f2', 'river-f1', 'river-f1', 'bridge', 'river-f1', 'river-f1', 'shallow-f2', 'grass'],
+    ['plain', 'grass', 'shallow-f2', 'river-f1', 'river-f1', 'bridge', 'river-f1', 'river-f1', 'shallow-f2', 'grass'],
+    ['grass', 'plain', 'grass', 'grass', 'plain', 'grass', 'plain', 'grass', 'grass', 'plain'],
+  ];
+  const previewVariant = (x, y, id) => {
+    if (!LAND_VARIANTS.includes(id)) return id;
+    const n = Math.sin(x * 0.63 + y * 0.37 + id.length * 1.9) + Math.sin(x * 0.21 - y * 0.53 + 2.3);
+    const v = n > 0.9 ? 2 : n > -0.25 ? 1 : 0;
+    return v ? `${id}-v${v}` : id;
+  };
+  const PICKS = [
+    { key: 'cao-lord', dir: 'down', x: 5, y: 6, why: 'player lord crossing the bridge (bridge tile readability)' },
+    { key: 'cao-cavalry', dir: 'right', x: 6, y: 7, why: 'mounted profile next to the river' },
+    { key: 'cao-archer', dir: 'down', frame: 1, x: 3, y: 4, why: 'ranged infantry on grass, idle B frame' },
+    { key: 'enemy-bandit', dir: 'left', x: 1, y: 2, why: 'enemy in the forest edge (team colour contrast)' },
+    { key: 'enemy-beast', dir: 'down', x: 0, y: 1, why: 'beast on the mountain (silhouette vs terrain)' },
+    { key: 'ally-strategist', dir: 'down', x: 6, y: 1, why: 'ally caster near the camp (green vs ochre/blue)' },
+  ];
+  const scale = 2;
+  const tilePx = TS * scale;
+  const mapW = 10 * tilePx;
+  const mapH = MAP.length * tilePx;
+  const capH = 104;
+  const pad = 16;
+  const width = mapW + pad * 2;
+  const height = mapH + pad * 2 + capH;
+  const c = new Canvas(width, height);
+  c.rect(0, 0, width, height, SHEET_BG);
+
+  for (let y = 0; y < MAP.length; y++) {
+    for (let x = 0; x < MAP[y].length; x++) {
+      const key = previewVariant(x, y, MAP[y][x]);
+      const tile = tiles.get(key);
+      if (!tile) throw new Error(`preview missing tile ${key}`);
+      c.blit(tile.scale(scale), pad + x * tilePx, pad + y * tilePx);
+    }
+  }
+
+  for (const pick of PICKS) {
+    const feetX = pad + pick.x * tilePx + tilePx / 2;
+    const feetY = pad + pick.y * tilePx + tilePx - 6;
+    // soft contact shadow (renderer will emulate this at runtime)
+    c.shadeEllipse(feetX, feetY - 12, 46, 16, UT.shadow, 0.3);
+    c.shadeEllipse(feetX, feetY - 12, 26, 9, UT.shadow, 0.2);
+    const frames = units.get(pick.key);
+    const sprite = frames[pick.frame ? `${pick.dir}-b` : pick.dir];
+    if (!sprite) throw new Error(`preview missing unit ${pick.key}/${pick.dir}`);
+    const scaled = sprite.scale(scale);
+    c.blit(scaled, Math.round(feetX - scaled.w / 2), Math.round(feetY - 156));
+  }
+
+  // frame + caption
+  const border = col('#0e1116');
+  c.rect(0, 0, width, 3, border);
+  c.rect(0, height - 3, width, 3, border);
+  c.rect(0, 0, 3, height, border);
+  c.rect(width - 3, 0, 3, height, border);
+
+  const capY = pad + mapH + 10;
+  drawText(c, 'BATTLEFIELD PREVIEW - 10X8 TILES @2X + 6 UNITS - ART 2.1', pad, capY, SHEET_LABEL, 2);
+  drawText(
+    c,
+    'PICKS: CAO LORD ON BRIDGE / CAO CAVALRY BY RIVER / CAO ARCHER (IDLE B) ON GRASS /',
+    pad,
+    capY + 18,
+    SHEET_MUTED,
+    1,
+  );
+  drawText(
+    c,
+    'LAND VARIANTS AUTO-PICKED BY LOW-FREQUENCY NOISE / RIVER-F1 + SHALLOW-F2 FRAMES - ENEMY BANDIT IN FOREST',
+    pad,
+    capY + 28,
+    SHEET_MUTED,
+    1,
+  );
+  drawText(c, 'ALLY STRATEGIST AT CAMP / CAO LORD ON BRIDGE / CAO CAVALRY BY RIVER / CAO ARCHER (IDLE B) ON GRASS - SOFT DIRECTIONAL LIGHT + AO', pad, capY + 42, SHEET_MUTED, 1);
+  drawText(c, 'GENERATED BY tools/gen-assets.mjs', pad, capY + 56, SHEET_MUTED, 1);
   return c;
 }
 
@@ -2313,310 +3755,425 @@ function buildContactSheet(units) {
 // ---------------------------------------------------------------------------
 
 const TILE_INFO = {
-  plain: ['平原', 'soil with sparse grass tufts and pebbles'],
-  grass: ['草原', 'denser grass, blades and patches'],
-  forest: ['树林', 'dark canopy clusters with highlights'],
-  mountain: ['山地', 'grey faceted boulders and scree'],
-  wasteland: ['荒地', 'cracked dry earth, sparse scrub'],
-  shallow: ['浅滩', 'pale blue water, ripples and stones'],
-  river: ['大河', 'dark blue water with flowing waves'],
-  bridge: ['桥梁', 'wooden plank deck with side rails'],
-  city: ['城内', 'grey stone paving blocks'],
-  house: ['民居', 'tiled roof over plaster wall and door'],
-  camp: ['兵营', 'tented camp with banner and campfire'],
-  tower: ['关隘', 'stone gatehouse with crenellations and arch'],
-  treasure: ['宝物库', 'treasure chest with gold and sparkles'],
-  wall: ['城墙', 'crenellated stone wall with arrow slit'],
+  plain: ['平原', 'uniform dirt dither, subtle tonal noise, tiny scattered stones/blades'],
+  grass: ['草原', 'uniform blade texture, subtle tone, no large motifs'],
+  forest: ['树林', 'continuous wrapped canopy, gaps, undergrowth'],
+  mountain: ['山地', 'wrapped cliff masses, strata, feathered scree/moss'],
+  wasteland: ['荒地', 'cracked plates (seamless Voronoi), dry scrub'],
+  shallow: ['浅滩', 'seamless animated caustics/tints, no discrete objects'],
+  river: ['大河', 'seamless animated wave crests, no rocks or foam rings'],
+  bridge: ['桥梁', 'plank deck, rails, posts, iron nails'],
+  city: ['城内', 'large stone paving slabs, cracks, moss'],
+  house: ['民居', 'tiled roof, plaster wall, beams, door, chimney'],
+  camp: ['兵营', 'tents, banner, campfire, crates, barrel'],
+  tower: ['关隘', 'crenellated gatehouse, arch, doors, torches'],
+  treasure: ['宝物库', 'stone chamber, pillars, chest, gold, gems'],
+  wall: ['城墙', 'crenellated parapet, stone blocks, arrow slit'],
 };
 
 const FAMILY_INFO = {
-  lord: 'sword + plume helmet + cape',
-  infantry: 'sword + round shield',
-  cavalry: 'horse + spear',
-  archer: 'bow + quiver + feathered cap',
-  horseArcher: 'horse + bow + quiver',
-  siege: 'wooden catapult cart',
-  martial: 'long staff + headband tails',
-  bandit: 'curved blade + face scarf',
-  strategist: 'feather fan + scholar cap',
-  taoist: 'short sword + talisman + hood cap',
-  fengshui: 'short sword + trigram disc',
-  horseStrategist: 'horse + feather fan',
-  dancer: 'flowing ribbons + skirt slit',
-  xiliang: 'horse + spear + fur trim + plume',
-  navy: 'trident + bandana + bare arms',
-  beast: 'bear-like beast with team harness',
-  puppet: 'clay figure with visible joints',
-  supply: 'sack cart with wheat and barrel',
-  civilian: 'plain robe + straw hat + team sash',
-  emperor: 'wide imperial crown + gold-trimmed robe',
-  wizard: 'pointed hat, beard, starred robe',
+  lord: 'gold-trimmed plate + cape + plume + sword',
+  infantry: 'metal helmet + tower shield + sword',
+  cavalry: 'plate rider + horse anatomy + spear',
+  archer: 'leather cap + bow + back quiver',
+  horseArcher: 'mounted archer + bow + quiver',
+  siege: 'wooden catapult cart, wheels, rope, banner',
+  martial: 'bare arms, headband, long staff',
+  bandit: 'face scarf, ragged tunic, curved dao',
+  strategist: 'scholar cap, robes, feather fan',
+  taoist: 'hood cap, white talisman, short sword',
+  fengshui: 'scholar cap, trigram disc, short sword',
+  horseStrategist: 'mounted caster, feather fan',
+  dancer: 'hair bun, flowing ribbons, slit skirt',
+  xiliang: 'fur-trimmed heavy cavalry, plume, spear',
+  navy: 'bandana, bare arms, trident',
+  beast: 'bear-like beast, fur texture, fangs, harness',
+  puppet: 'clay figure, visible ball joints, team emblem',
+  supply: 'cart, sacks, barrel, wheat, banner',
+  civilian: 'straw hat, plain robe, team sash',
+  emperor: 'mian-guan crown, gold-trimmed robe, emblem',
+  wizard: 'pointed hat, long beard, starred robe, staff',
 };
 
 function buildAssetsMarkdown(stats) {
-  const lines = [];
-  lines.push('# Asset pack — caocao-legend');
-  lines.push('');
-  lines.push('**Generated file — do not hand-edit.** Regenerate with `node tools/gen-assets.mjs`');
-  lines.push('(or `npm run assets`). The generator is fully deterministic, so the same source');
-  lines.push('always produces byte-identical PNGs.');
-  lines.push('');
-  lines.push('Spec: `docs/DATA-CONTRACT.md` §2. Generator: [`tools/gen-assets.mjs`](../../tools/gen-assets.mjs).');
-  lines.push('');
-  lines.push('## Summary');
-  lines.push('');
-  lines.push('| Kind | Count | Dimensions | Location | Bytes |');
-  lines.push('| --- | ---: | --- | --- | ---: |');
-  lines.push(`| Terrain tiles | ${TILE_IDS.length} | 32×32 RGBA | \`public/assets/tiles/<terrainId>.png\` | ${stats.tileBytes.toLocaleString('en-US')} |`);
-  lines.push(`| Unit sprites | ${FACTIONS.length * FAMILIES.length * DIRECTIONS.length} | 32×48 RGBA | \`public/assets/units/<faction>-<family>/<dir>.png\` | ${stats.unitBytes.toLocaleString('en-US')} |`);
-  lines.push(`| Contact sheet | 1 | ${stats.sheetW}×${stats.sheetH} RGBA | \`public/assets/units/contact-sheet.png\` | ${stats.sheetBytes.toLocaleString('en-US')} |`);
-  lines.push('');
-  lines.push(`Total generated PNG bytes: **${(stats.tileBytes + stats.unitBytes + stats.sheetBytes).toLocaleString('en-US')}**.`);
-  lines.push('');
-  lines.push('## Terrain tiles (32×32, `public/assets/tiles/`)');
-  lines.push('');
-  lines.push('All tiles are drawn with a shared 24-colour palette (within the 16–24 colour');
-  lines.push('budget in the data contract) and are deterministic.');
-  lines.push('');
-  lines.push('| terrainId | Name | Look |');
-  lines.push('| --- | --- | --- |');
+  const L = [];
+  L.push('# Asset pack — caocao-legend (Art 2.1)');
+  L.push('');
+  L.push('**Generated file — do not hand-edit.** Regenerate with `node tools/gen-assets.mjs`');
+  L.push('(or `npm run assets`). Fully deterministic: the same source always produces');
+  L.push('byte-identical PNGs.');
+  L.push('');
+  L.push('Art 2.0 upgraded the pack to 64px tiles, 64×80 units, land variants, a 4-frame');
+  L.push('water loop, a second idle frame for every unit, a labelled contact sheet and a');
+  L.push('battlefield preview. Art 2.1 is a targeted tiling-artifact pass: calmer plain/grass');
+  L.push('field edges, subtle (±3–6% brightness) variants sharing one layout, seamless water');
+  L.push('wave phases, and wrap-feathered forest canopies / mountain cliff bases. Units are');
+  L.push('unchanged from 2.0.');
+  L.push('');
+  L.push('## Summary');
+  L.push('');
+  L.push('| Kind | Count | Dimensions | Location | Bytes |');
+  L.push('| --- | ---: | --- | --- | ---: |');
+  L.push(`| Terrain tiles (base + variants + water frames) | ${stats.tileCount} | 64×64 RGBA | \`public/assets/tiles/<key>.png\` | ${stats.tileBytes.toLocaleString('en-US')} |`);
+  L.push(`| Unit sprites (base + idle) | ${stats.unitCount} | 64×80 RGBA | \`public/assets/units/<faction>-<family>/<key>.png\` | ${stats.unitBytes.toLocaleString('en-US')} |`);
+  L.push(`| Contact sheet | 1 | ${stats.sheetW}×${stats.sheetH} RGBA | \`public/assets/units/contact-sheet.png\` | ${stats.sheetBytes.toLocaleString('en-US')} |`);
+  L.push(`| Battlefield preview | 1 | ${stats.previewW}×${stats.previewH} RGBA | \`public/assets/preview-battlefield.png\` | ${stats.previewBytes.toLocaleString('en-US')} |`);
+  L.push('');
+  L.push(`Total generated PNG files: **${stats.pngCount}** (${stats.pngBytes.toLocaleString('en-US')} bytes).`);
+  L.push('');
+  L.push('## Terrain tiles — `public/assets/tiles/`');
+  L.push('');
+  L.push('All tiles are 64×64 RGBA, opaque and edge-to-edge with no baked grid lines.');
+  L.push('Directional light and ambient occlusion are applied to objects (cliff facets, roofs,');
+  L.push('tents, chests) rather than as a per-tile gradient, so large fields do not show a');
+  L.push('checkerboard. `plain` is mostly uniform earth (fine 1px dither + a whisper of');
+  L.push('large-scale tone + a handful of tiny stones/blades scattered with per-variant RNG);');
+  L.push('`grass` is mostly uniform 1–4px blade texture with no large motifs. There are no');
+  L.push('large bush/cluster motifs to stamp a one-tile pattern into a big field. Each tile is');
+  L.push('quantized to **24–36 unique colours** (24–40 budget).');
+  L.push('');
+  L.push('| Key | Name | Look |');
+  L.push('| --- | --- | --- |');
   for (const id of TILE_IDS) {
     const [name, look] = TILE_INFO[id];
-    lines.push(`| \`${id}\` | ${name} | ${look} |`);
+    L.push(`| \`${id}\` | ${name} | ${look} |`);
   }
-  lines.push('');
-  lines.push('## Unit sprites (32×48, `public/assets/units/`)');
-  lines.push('');
-  lines.push('Path pattern: `public/assets/units/<faction>-<family>/<direction>.png` — e.g.');
-  lines.push('`public/assets/units/cao-cavalry/down.png`. The renderer resolves a unit via its');
-  lines.push('`spriteKey` (`${faction}-${family}`, matching `Unit.spriteKey` in `src/core/types.ts`)');
-  lines.push('plus the current facing direction (`down` / `up` / `left` / `right`).');
-  lines.push('');
-  lines.push('### Factions and team colours');
-  lines.push('');
-  lines.push('| faction | Armour main | Light | Dark | Meaning |');
-  lines.push('| --- | --- | --- | --- | --- |');
-  const teamHex = { cao: ['#4a6fa5', '#7d9fd0', '#2b4468'], enemy: ['#c8a13a', '#e8cd72', '#87651b'], ally: ['#4f7a4f', '#7fab7f', '#315030'] };
-  const teamMeaning = { cao: 'Cao Cao / player', enemy: 'enemy forces (Yellow Turbans etc.)', ally: 'allied NPCs' };
+  L.push('');
+  L.push('### Land variants (subtle per-cell variation)');
+  L.push('');
+  L.push('`plain`, `grass`, `forest`, `wasteland`, `mountain` also provide `-v1` and `-v2`');
+  L.push('variants. They keep the same **composition** (uniform earth / blade texture /');
+  L.push('forest canopy / cliff terrain) and do not introduce a different large motif. They');
+  L.push('differ by a subtle whole-tile brightness/temperature shift (measured ~+3.1% to');
+  L.push('+5.6% / −3.1% to −4.4%) plus tiny detail shifts: plain/grass scatter their handful');
+  L.push('of 1–2px stones/blades with a per-variant seed; forest/mountain/wasteland share');
+  L.push('their feature layout with only tiny accents toggled.');
+  L.push('');
+  L.push('Pick variants from **coherent low-frequency noise regions**, not per-tile hashing,');
+  L.push('e.g. sample smooth value-noise at the cell and map to {0,1,2}. This makes tonal');
+  L.push('variation form soft areas instead of salt-and-pepper tiles. A per-cell hash is only');
+  L.push('appropriate for feature variety if you disable variant tone differences.');
+  L.push('');
+  L.push('| Base | v1 | v2 |');
+  L.push('| --- | --- | --- |');
+  for (const id of LAND_VARIANTS) L.push(`| \`${id}.png\` | \`${id}-v1.png\` | \`${id}-v2.png\` |`);
+  L.push('');
+  L.push('### Animated water (4-frame loop)');
+  L.push('');
+  L.push('`shallow` and `river` provide `-f0.png` … `-f3.png`. **The base file is byte-identical');
+  L.push('to `-f0.png`**. All frames share one static base texture (so tile edges line up) and');
+  L.push('animate only a periodic wave phase shifted by an integer number of pixels per frame;');
+  L.push('4 frames complete a 64px period and loop. There are **no discrete rocks, sand bars');
+  L.push('or foam rings** in the water tiles at all — only continuous caustic/crest bands — so');
+  L.push('a multi-tile river cannot show a per-tile motif. Playback: keep **one frame index for');
+  L.push('all water tiles** so a river never shows a frame seam, e.g.');
+  L.push('`f = floor(timeMs / 160) % 4`; 6–8 fps reads well.');
+  L.push('');
+  L.push('| Terrain | Frames |');
+  L.push('| --- | --- |');
+  for (const id of WATER_IDS) L.push(`| \`${id}\` | \`${id}.png\` (= f0), \`${id}-f1.png\`, \`${id}-f2.png\`, \`${id}-f3.png\` |`);
+  L.push('');
+  L.push('## Unit sprites — `public/assets/units/`');
+  L.push('');
+  L.push('Path pattern: `public/assets/units/<faction>-<family>/<frame>.png` — e.g.');
+  L.push('`public/assets/units/cao-cavalry/down.png` and its idle partner');
+  L.push('`public/assets/units/cao-cavalry/down-b.png`.');
+  L.push('');
+  L.push('| Frame key | Meaning |');
+  L.push('| --- | --- |');
+  L.push('| `down`, `up`, `left`, `right` | base frame for each direction |');
+  L.push('| `down-b`, `up-b`, `left-b`, `right-b` | idle/breathing frame (upper body bobs 1 px, weapon sways 1 px) |');
+  L.push('');
+  L.push('All 504 files are 64×80 RGBA with transparent background, a 2px dark outline');
+  L.push('(`#191320`), a warm rim light on top-left silhouette edges and **exact left =');
+  L.push('mirror(right)**. Sprites are bottom-anchored: feet/hooves/wheels occupy the bottom');
+  L.push('rows (~76–78) and the outline reaches row 79. The renderer can alternate');
+  L.push('`<dir>.png` ↔ `<dir>-b.png` at ~2–3 fps while a unit idles.');
+  L.push('');
+  L.push('### Factions and team colours');
+  L.push('');
+  L.push('| faction | Deep | Dark | Base | Main | Light | Lighter | Trim |');
+  L.push('| --- | --- | --- | --- | --- | --- | --- | --- |');
+  const teamHex = {
+    cao: ['#121f36', '#1e3150', '#2b4770', '#3e6298', '#5e86bb', '#8fb2dc', '#d3e3f6'],
+    enemy: ['#3a2909', '#5d4415', '#856326', '#b28d32', '#d6b555', '#f0d98e', '#f6e8b8'],
+    ally: ['#142a15', '#244224', '#345c34', '#4a764a', '#6c9c6d', '#9bc597', '#d6e9cd'],
+  };
   for (const faction of FACTIONS) {
-    const [main, light, dark] = teamHex[faction];
-    lines.push(`| \`${faction}\` | \`${main}\` | \`${light}\` | \`${dark}\` | ${teamMeaning[faction]} |`);
+    const t = teamHex[faction];
+    L.push(`| \`${faction}\` | \`${t[0]}\` | \`${t[1]}\` | \`${t[2]}\` | \`${t[3]}\` | \`${t[4]}\` | \`${t[5]}\` | \`${t[6]}\` |`);
   }
-  lines.push('');
-  lines.push('### Families (scene identity)');
-  lines.push('');
-  lines.push(`Each of the ${FAMILIES.length} families is generated for every faction in all`);
-  lines.push(`4 directions (${FACTIONS.length * FAMILIES.length * DIRECTIONS.length} PNGs total).`);
-  lines.push('');
-  lines.push('| family | Silhouette / prop |');
-  lines.push('| --- | --- |');
-  for (const family of FAMILIES) lines.push(`| \`${family}\` | ${FAMILY_INFO[family]} |`);
-  lines.push('');
-  lines.push('### Directions');
-  lines.push('');
-  lines.push('| direction | pose |');
-  lines.push('| --- | --- |');
-  lines.push('| `down` | facing the camera: face, chest, front of legs |');
-  lines.push('| `up` | back view: hair/back, cape, quiver |');
-  lines.push('| `right` | right-facing profile |');
-  lines.push('| `left` | exact horizontal mirror of `right` |');
-  lines.push('');
-  lines.push('Sprites are chibi-proportioned with feet anchored at the bottom centre (row 45 of');
-  lines.push('48, plus the 1px outline), and every opaque region is enclosed by a 1px dark');
-  lines.push('outline (`#1a1420`). Transparent background; do not add a ground shadow here —');
-  lines.push('the renderer draws it per tile.');
-  lines.push('');
-  lines.push('## Contact sheet');
-  lines.push('');
-  lines.push(`\`${stats.sheetW}×${stats.sheetH}\` — \`public/assets/units/contact-sheet.png\` shows all 252 sprites at 2×, grouped by`);
-  lines.push('faction and direction, with family labels. It is a review artifact only; the game');
-  lines.push('does not load it. Regenerate it with the rest of the pack.');
-  lines.push('');
-  lines.push('## Regeneration and verification');
-  lines.push('');
-  lines.push('```bash');
-  lines.push('node tools/gen-assets.mjs          # write all assets + docs (deterministic)');
-  lines.push('node tools/gen-assets.mjs --check  # verify files on disk match the generator (exit 1 on drift)');
-  lines.push('npm run assets                     # package.json wrapper for the first command');
-  lines.push('```');
-  lines.push('');
-  lines.push('The script needs only Node.js built-ins (`node:zlib`, `node:fs`,');
-  lines.push('`node:path`); there are no image libraries and no network access. It prints file');
-  lines.push('counts and byte totals, then re-reads every PNG to verify signature and dimensions.');
-  lines.push('');
-  lines.push('### Implementation notes');
-  lines.push('');
-  lines.push('- PNG encoder: hand-written; RGBA8, filter type 0, `zlib.deflateSync`, CRC32 + chunk framing.');
-  lines.push('- Randomness: `mulberry32` seeded from FNV-1a hashes of stable keys (`tile|<id>`,');
-  lines.push('  `unit|<faction>|<family>|<facing>`). No `Math.random`, no timestamps.');
-  lines.push('- Outline: silhouette dilation (8-neighbour) into transparent pixels, so every prop');
-  lines.push('  and limb gets the same 1px dark edge.');
-  lines.push('- Left sprites are generated by mirroring the right sprite pixel-for-pixel.');
-  lines.push('');
-  lines.push('## Art-direction notes and compromises');
-  lines.push('');
-  lines.push('- Unit sprites use a stylised top-down / three-quarter chibi view rather than a strict');
-  lines.push('  90-degree overhead view; this keeps faces, weapons and team colours readable at 32×48.');
-  lines.push('- Mounted `down`/`up` frames turn the horse head to the side / show the rump and braided');
-  lines.push('  tail. A literal head-on horse face reads as a second character at this size, so the');
-  lines.push('  three-quarter mount is a deliberate readability compromise.');
-  lines.push('- The `wall` tile carries its own crenellated parapet, so stacking wall tiles vertically');
-  lines.push('  repeats the battlement band. This is a single-tile art limitation; the renderer can');
-  lines.push('  draw wall rows with the parapet only on the top row if a cleaner skyline is wanted.');
-  lines.push('- Tiles are opaque and edge-to-edge; props are clipped at tile borders (e.g. bridge rails,');
-  lines.push('  house eaves). No tile-level outline is baked in, so the map does not get a grid.');
-  lines.push('- No idle/animation frames are included (the contract marks them optional).');
-  lines.push('- Sprites have transparent backgrounds; the renderer owns ground shadows/highlights.');
-  lines.push('');
-  return lines.join('\n') + '\n';
+  L.push('');
+  L.push('### Families (silhouette identity)');
+  L.push('');
+  L.push(`| family | Signature |`);
+  L.push('| --- | --- |');
+  for (const family of FAMILIES) L.push(`| \`${family}\` | ${FAMILY_INFO[family]} |`);
+  L.push('');
+  L.push('## Contact sheet');
+  L.push('');
+  L.push(`\`public/assets/units/contact-sheet.png\` (${stats.sheetW}×${stats.sheetH}) shows all`);
+  L.push('504 frames at 1× (native 64×80), grouped by faction → direction → base/idle (A/B),');
+  L.push('with family labels. Review artifact only; the game does not load it.');
+  L.push('');
+  L.push('## Battlefield preview');
+  L.push('');
+  L.push(`\`public/assets/preview-battlefield.png\` (${stats.previewW}×${stats.previewH}) composites a`);
+  L.push('10×8 tile area at 2× with six units (with a soft contact shadow, as the renderer');
+  L.push('will draw) to check readability in context. Land variants are auto-picked from a');
+  L.push('smooth low-frequency sine field, matching the region-based renderer approach; water');
+  L.push('uses `river-f1` and `shallow-f2` with one frame index across connected water. The');
+  L.push('map also exercises `bridge`, `city`, `wall`, `tower`, `house`, `camp` and `treasure`');
+  L.push('so tiling artifacts are easy to spot at a glance.');
+  L.push('');
+  L.push('Picks and justification:');
+  L.push('');
+  L.push('- **Cao lord on the bridge** — checks bridge deck/rail contrast plus the faction');
+  L.push('  steel-blue armour against warm wood.');
+  L.push('- **Cao cavalry in profile next to the river** — mounted silhouette over a busy');
+  L.push('  animated water background.');
+  L.push('- **Cao archer (idle B) on grass** — checks the second idle frame and ranged');
+  L.push('  silhouette over the busiest green terrain.');
+  L.push('- **Enemy bandit in the forest** — ochre against dark canopy (faction readability).');
+  L.push('- **Enemy beast on the mountain** — large non-humanoid silhouette against grey rock.');
+  L.push('- **Ally strategist near the camp** — green caster against tents/canvas; covers the');
+  L.push('  third faction and a robed class.');
+  L.push('');
+  L.push('## Renderer integration checklist');
+  L.push('');
+  L.push('- Tile size is now **64×64**; unit sprites are **64×80** with feet at row 77.');
+  L.push('  Draw sprites bottom-anchored on the tile (the 64×80 art can overhang the tile top).');
+  L.push('- `spriteKey` is unchanged (`<faction>-<family>`); load base frames as before and');
+  L.push('  add `<dir>-b.png` for idle. Alternate base/idle every ~350–500 ms while idle.');
+  L.push('- Tile keys keep the 14 base ids; resolve `-v1`/`-v2` for plain/grass/forest/');
+  L.push('  wasteland/mountain and `-f0..-f3` for shallow/river. `<id>.png` for water equals');
+  L.push('  `-f0.png`; animate all connected water tiles with the same frame index.');
+  L.push('- Sprites already have a 2px outline + rim light and a transparent background; draw a');
+  L.push('  soft contact shadow (e.g. an ellipse under the feet, ~40–50 px wide at 1×) and the');
+  L.push('  optional screen vignette in the renderer, not in the PNGs.');
+  L.push('- Pick land variants from low-frequency value noise at (x, y) mapped to {0,1,2} so');
+  L.push('  subtle tone shifts form regions; keep water frame indices in sync across the map.');
+  L.push('');
+  L.push('## Regeneration and verification');
+  L.push('');
+  L.push('```bash');
+  L.push('node tools/gen-assets.mjs          # write all assets + docs (deterministic)');
+  L.push('node tools/gen-assets.mjs --check  # verify files on disk match the generator (exit 1 on drift)');
+  L.push('npm run assets                     # package.json wrapper for the first command');
+  L.push('```');
+  L.push('');
+  L.push('The script uses only Node.js built-ins (`node:zlib`, `node:fs`, `node:path`) and');
+  L.push('prints file counts, byte totals, colour-budget checks, and re-reads every PNG');
+  L.push('header to verify signature and dimensions.');
+  L.push('');
+  L.push('## Art direction and compromises');
+  L.push('');
+  L.push('- **Lighting:** soft top-left key light: highlights on top/left faces, shadows and');
+  L.push('  AO on bottom/right, cast shadows for trees/buildings/tents/chests.');
+  L.push('- **Tiles:** 64px, hand-authored ramps, 24–36 colours per tile, no black grid lines.');
+  L.push('  Plain is a flat earth dither with a whisper of large-scale tone and a handful of');
+  L.push('  tiny per-variant stones/blades; grass is uniform blade texture with tiny rare');
+  L.push('  stones/specks. No large bush/cluster/flower stamps. Variants keep the same');
+  L.push('  composition and only shift tone ±3–6% plus tiny detail placement.');
+  L.push('- **Water:** static base shared by all frames and tiles; only continuous periodic');
+  L.push('  caustic/crest bands animate. No rocks, sand bars or foam rings anywhere, so');
+  L.push('  multi-tile rivers/shallows have no grid seams. All connected water must use the');
+  L.push('  same frame.');
+  L.push('- **Forest / mountain:** canopies and cliff masses are drawn with wrap-aware');
+  L.push('  primitives (leaf clusters, outcrops, scree) so their footprints feather across tile');
+  L.push('  borders and forest/mountain fields connect instead of showing square stamps.');
+  L.push('- **Units:** stylised top-down / three-quarter chibi, 2px outline + rim light, layered');
+  L.push('  armour plates, cloth folds, faces, per-family weapons/props. Mounted down/up frames');
+  L.push('  turn the horse head sideways / show rump+braided tail because a head-on horse face');
+  L.push('  reads as a second character at this size.');
+  L.push('- **Wall tiling:** the `wall` tile carries its own crenellated parapet. Stacked');
+  L.push('  vertically it repeats the battlement band; for a cleaner skyline the renderer can');
+  L.push('  draw the parapet only on the top wall row.');
+  L.push('- **Frames:** 4-frame water loop and 2-frame idle only; no walk/attack animations.');
+  L.push('- **Left/right:** left is the exact mirror of right (per contract).');
+  L.push('');
+  return L.join('\n') + '\n';
 }
 
 function buildToolsReadme(stats) {
-  const lines = [];
-  lines.push('# tools/');
-  lines.push('');
-  lines.push('## gen-assets.mjs — procedural pixel-art generator');
-  lines.push('');
-  lines.push('Pure Node.js (>= 20, tested on Node 24), **zero external dependencies**. Writes the');
-  lines.push('whole art pack required by `docs/DATA-CONTRACT.md` §2:');
-  lines.push('');
-  lines.push('| Output | Count | Details |');
-  lines.push('| --- | ---: | --- |');
-  lines.push(`| \`public/assets/tiles/<terrainId>.png\` | ${TILE_IDS.length} | 32×32 RGBA top-down terrain |`);
-  lines.push(`| \`public/assets/units/<faction>-<family>/<dir>.png\` | ${FACTIONS.length * FAMILIES.length * DIRECTIONS.length} | 32×48 RGBA chibi soldiers |`);
-  lines.push(`| \`public/assets/units/contact-sheet.png\` | 1 | ${stats.sheetW}×${stats.sheetH} review grid, 2× sprites + labels |`);
-  lines.push('| `public/assets/ASSETS.md` | 1 | generated key list + integration notes |');
-  lines.push('');
-  lines.push('### Usage');
-  lines.push('');
-  lines.push('```bash');
-  lines.push('node tools/gen-assets.mjs          # generate / overwrite everything');
-  lines.push('node tools/gen-assets.mjs --check  # verify existing files are up to date (CI-friendly)');
-  lines.push('npm run assets                     # npm wrapper for the default generation');
-  lines.push('```');
-  lines.push('');
-  lines.push('The script is safe to re-run: it always writes the same bytes for the same source.');
-  lines.push('`--check` regenerates in memory and compares against disk, exiting `1` if anything is');
-  lines.push('missing, stale, or hand-edited.');
-  lines.push('');
-  lines.push('### How it works');
-  lines.push('');
-  lines.push('1. A tiny raster `Canvas` class (RGBA, set/rect/line/ellipse/polygon/outline/mirror/scale).');
-  lines.push('2. A hand-written PNG encoder: RGBA8 colour type 6, filter 0 rows, `node:zlib`');
-  lines.push('   `deflateSync`, CRC32 over each chunk (`IHDR`, `IDAT`, `IEND`).');
-  lines.push('3. A deterministic `mulberry32` PRNG seeded with FNV-1a hashes of stable strings, so');
-  lines.push('   terrain speckle, canopy highlights and boulder facets are reproducible forever.');
-  lines.push('4. A 24-colour terrain palette shared by all 14 tiles; unit sprites add skin, metal,');
-  lines.push('   leather, wood, horse and clay tones on top of the faction armour palette.');
-  lines.push('5. Unit pipeline: mount/cape/body/limbs → head + family headgear → family weapon or');
-  lines.push('   prop → 1px dark outline dilation → (for `left`) exact horizontal mirror.');
-  lines.push('6. The contact sheet composes the generated sprites at 2× with a 3×5 bitmap font for');
-  lines.push('   labels; it uses the same in-memory sprites, so it can never drift from the PNGs.');
-  lines.push('');
-  lines.push('### Adding or changing content');
-  lines.push('');
-  lines.push('- **Terrain**: add a builder to `TILE_BUILDERS` in `gen-assets.mjs`; re-run. The tile id');
-  lines.push('  must match the `terrainId` used by `src/data/terrain.ts`.');
-  lines.push('- **Family**: append to `FAMILIES`; add headgear in `drawHeadgear`, a body branch in');
-  lines.push('  `drawArmourTorso`/`drawRobeTorso` and a weapon/prop in `drawHeldItem` (or a custom');
-  lines.push('  body like `drawBeast`). 3 factions × 4 directions are generated automatically;');
-  lines.push('  update `FAMILY_INFO` for the docs.');
-  lines.push('- **Palette**: faction colours live in `TEAM`; shared unit tones in `UC`; terrain tones');
-  lines.push('  in `TL`. Keep `TL` at 24 colours or fewer to stay inside the contract budget.');
-  lines.push('- Generated files are committed artifacts: never hand-edit them. Change the script and');
-  lines.push('  regenerate, then run `--check` to confirm the tree is current.');
-  lines.push('');
-  lines.push('### Review workflow');
-  lines.push('');
-  lines.push('Open `public/assets/units/contact-sheet.png` (all 252 sprites at 2×, labelled).');
-  lines.push('Individual tiles and sprites are plain RGBA PNGs, so they can be inspected in any');
-  lines.push('image viewer or dropped straight onto the map. At 2× zoom the 1px dark outline and');
-  lines.push('the family weapon silhouettes remain readable.');
-  lines.push('');
-  return lines.join('\n') + '\n';
+  const L = [];
+  L.push('# tools/');
+  L.push('');
+  L.push('## gen-assets.mjs — procedural pixel-art generator (Art 2.1)');
+  L.push('');
+  L.push('Pure Node.js (>= 20, tested on Node 24), **zero external dependencies**. Generates');
+  L.push('the full art pack for the 64px renderer:');
+  L.push('');
+  L.push('| Output | Count | Details |');
+  L.push('| --- | ---: | --- |');
+  L.push(`| \`public/assets/tiles/<key>.png\` | ${stats.tileCount} | 64×64 RGBA; 14 base + 10 land variants + 8 water frames |`);
+  L.push(`| \`public/assets/units/<faction>-<family>/<key>.png\` | ${stats.unitCount} | 64×80 RGBA; 252 base + 252 idle frames |`);
+  L.push(`| \`public/assets/units/contact-sheet.png\` | 1 | ${stats.sheetW}×${stats.sheetH} labelled review grid |`);
+  L.push(`| \`public/assets/preview-battlefield.png\` | 1 | ${stats.previewW}×${stats.previewH} 10×8 battlefield mock at 2× |`);
+  L.push('| `public/assets/ASSETS.md` | 1 | generated key list + integration + art direction |');
+  L.push('');
+  L.push('### Usage');
+  L.push('');
+  L.push('```bash');
+  L.push('node tools/gen-assets.mjs          # generate / overwrite everything');
+  L.push('node tools/gen-assets.mjs --check  # verify existing files are current (CI-friendly)');
+  L.push('npm run assets                     # npm wrapper for default generation');
+  L.push('```');
+  L.push('');
+  L.push('The script is safe to re-run: identical source ⇒ byte-identical output. `--check`');
+  L.push('regenerates in memory, compares against disk, and exits `1` on missing/stale/hand-');
+  L.push('edited files.');
+  L.push('');
+  L.push('### How it works');
+  L.push('');
+  L.push('1. Raster `Canvas`: RGBA set/rect/line/ellipse/polygon/blend/shadeEllipse/outline/');
+  L.push('   rimLight/mirrorX/scale/blit — the whole generator is built on this primitive.');
+  L.push('2. Hand-written PNG encoder: RGBA8 (colour type 6), filter-0 rows, `node:zlib`');
+  L.push('   `deflateSync`, CRC32 per chunk (IHDR/IDAT/IEND).');
+  L.push('3. Deterministic `mulberry32` PRNG seeded from FNV-1a hashes of stable keys');
+  L.push('   (`tile|<id>|<variant|frame>`, `unit|<faction>|<family>|<facing>|<frame>`),');
+  L.push('   plus an order-independent 2D hash for dither. No `Math.random`, no timestamps.');
+  L.push('4. Tiles: plain is a flat earth dither + subtle large-scale tone + a handful of tiny');
+  L.push('   per-variant stones/blades; grass is uniform 1–4px blade texture with tiny rare');
+  L.push('   specks. No large bush/cluster motifs. Land variants keep the same composition and');
+  L.push('   apply a ±3–6% multiplicative tone shift plus tiny per-variant detail placement.');
+  L.push('   Forest canopies and mountain cliff masses use wrap-aware primitives so footprints');
+  L.push('   feather across tile edges. Water frames share one static base and animate only a');
+  L.push('   periodic phase; there are no discrete rocks/sand/foam rings. Everything is');
+  L.push('   quantized with a deterministic median-cut to at most 36 colours.');
+  L.push('5. Units: layered mount/cape/legs/torso/arms/head/headgear/weapon pipeline. Frame B');
+  L.push('   reuses the same geometry with a 1px upper-body bob and 1px weapon sway. Then a rim');
+  L.push('   light pass and a 2px outline dilation; `left` is the exact mirror of `right`.');
+  L.push('6. Composites (contact sheet + battlefield preview) are composed from the same');
+  L.push('   in-memory canvases as the PNG exports, so they can never drift from the assets.');
+  L.push('7. `--check` regenerates into memory and byte-compares all 540 generated files.');
+  L.push('');
+  L.push('### Extending');
+  L.push('');
+  L.push('- **Tile**: add a builder to `TILE_BUILDERS`; add the id to `TILE_IDS` and (if it');
+  L.push('  needs variants/frames) to `LAND_VARIANTS` / `WATER_IDS`. Keep everything inside');
+  L.push('  the 24–40 colour budget (quantizer max is 36).');
+  L.push('- **Unit family**: append to `FAMILIES`, add headgear in `drawHeadgear`, body/robe');
+  L.push('  branches and a weapon/prop in `drawWeapon` (or a custom body like `drawBeast`).');
+  L.push('  504 PNGs + contact sheet + preview are generated automatically.');
+  L.push('- **Palette**: faction ramps live in `TEAM`; shared unit tones in `UT`; terrain tones');
+  L.push('  in `TC`. Keep `TC` ramps coherent; the tile quantizer enforces the colour cap.');
+  L.push('- Generated PNGs are committed artifacts: change the script, regenerate, run');
+  L.push('  `--check`, and never hand-edit output files.');
+  L.push('');
+  L.push('### Review workflow');
+  L.push('');
+  L.push('1. Open `public/assets/units/contact-sheet.png` for all 504 frames.');
+  L.push('2. Open `public/assets/preview-battlefield.png` for in-context readability.');
+  L.push('3. Spot-check individual tiles/sprites in any image viewer; all are plain RGBA PNGs.');
+  L.push('');
+  return L.join('\n') + '\n';
 }
 
 // ---------------------------------------------------------------------------
-// Main
+// Final pipeline
 // ---------------------------------------------------------------------------
 
-function generate() {
-  const started = Date.now();
-  const outputs = new Map(); // repo-relative path -> Buffer
-
-  // Terrain tiles
-  let tileBytes = 0;
-  const tileColors = new Set();
-  const tileCanvases = new Map();
-  for (const id of TILE_IDS) {
-    const rng = new Rng(`tile|${id}`);
-    const c = new Canvas(32, 32);
-    TILE_BUILDERS[id](c, rng);
-    tileCanvases.set(id, c);
-    for (const rgb of c.colorSet()) tileColors.add(rgb);
-    const png = encodePng(c);
-    tileBytes += png.length;
-    outputs.set(`public/assets/tiles/${id}.png`, png);
-  }
-
-  // Unit sprites (grouped by faction-family for the contact sheet)
-  const units = new Map(); // '<faction>-<family>' -> { down, up, left, right }
-  let unitBytes = 0;
+function buildUnitSet() {
+  const units = new Map();
+  let bytes = 0;
+  const outputs = new Map();
   for (const faction of FACTIONS) {
     for (const family of FAMILIES) {
       const key = `${faction}-${family}`;
-      const dirs = {};
+      const frames = {};
       for (const dir of DIRECTIONS) {
-        const c = buildUnit(faction, family, dir);
-        const bbox = c.bbox();
-        if (!bbox) throw new Error(`empty sprite: ${key}/${dir}`);
-        if (bbox.maxY < 44) throw new Error(`sprite not bottom-anchored: ${key}/${dir} maxY=${bbox.maxY}`);
-        const png = encodePng(c);
-        unitBytes += png.length;
-        outputs.set(`public/assets/units/${key}/${dir}.png`, png);
-        dirs[dir] = c;
+        for (let frame = 0; frame < 2; frame++) {
+          const c = buildUnit(faction, family, dir, frame);
+          const frameKey = frame ? `${dir}-b` : dir;
+          frames[frameKey] = c;
+          const png = encodePng(c);
+          bytes += png.length;
+          outputs.set(`public/assets/units/${key}/${frameKey}.png`, png);
+        }
       }
-      units.set(key, dirs);
+      // hard guarantees for the renderer contract
+      for (const [frameKey, c] of Object.entries(frames)) {
+        const box = c.bbox();
+        if (!box) throw new Error(`empty sprite ${key}/${frameKey}`);
+        if (box.maxY < 74) throw new Error(`sprite not bottom-anchored ${key}/${frameKey} maxY=${box.maxY}`);
+      }
+      units.set(key, frames);
     }
   }
-
-  // Contact sheet
-  const sheet = buildContactSheet(units);
-  const sheetPng = encodePng(sheet);
-  outputs.set('public/assets/units/contact-sheet.png', sheetPng);
-
-  const stats = {
-    tileBytes,
-    unitBytes,
-    sheetBytes: sheetPng.length,
-    sheetW: sheet.w,
-    sheetH: sheet.h,
-    tileColors: tileColors.size,
-  };
-
-  // Generated docs
-  const assetsMd = Buffer.from(buildAssetsMarkdown(stats), 'utf8');
-  const toolsReadme = Buffer.from(buildToolsReadme(stats), 'utf8');
-  outputs.set('public/assets/ASSETS.md', assetsMd);
-  outputs.set('tools/README.md', toolsReadme);
-
-  return { outputs, stats, tileCanvases };
+  return { units, outputs, bytes };
 }
 
-function verifyPngs(outputs) {
+function buildTileSet() {
+  const tiles = buildTileCanvases();
+  const { outputs, bytes, colorCounts } = generateTiles(tiles);
+  // water base must be byte-identical to f0
+  for (const id of WATER_IDS) {
+    if (!outputs.get(`public/assets/tiles/${id}.png`).equals(outputs.get(`public/assets/tiles/${id}-f0.png`))) {
+      throw new Error(`water base ${id}.png != ${id}-f0.png`);
+    }
+  }
+  const minColors = Math.min(...colorCounts.map((c) => c[1]));
+  const maxColors = Math.max(...colorCounts.map((c) => c[1]));
+  if (minColors < 24 || maxColors > 40) {
+    const offenders = colorCounts.filter(([, n]) => n < 24 || n > 40).map(([k, n]) => `${k}:${n}`).join(', ');
+    throw new Error(`tile colour budget violated: ${minColors}-${maxColors} (${offenders})`);
+  }
+  return { tiles, outputs, bytes, colorCounts, minColors, maxColors };
+}
+
+function generateAll() {
+  const started = Date.now();
+  const tileSet = buildTileSet();
+  const unitSet = buildUnitSet();
+  const sheet = buildContactSheet(unitSet.units);
+  const preview = buildPreviewBattlefield(tileSet.tiles, unitSet.units);
+  const sheetPng = encodePng(sheet);
+  const previewPng = encodePng(preview);
+  const outputs = new Map();
+  for (const [rel, buf] of tileSet.outputs) outputs.set(rel, buf);
+  for (const [rel, buf] of unitSet.outputs) outputs.set(rel, buf);
+  outputs.set('public/assets/units/contact-sheet.png', sheetPng);
+  outputs.set('public/assets/preview-battlefield.png', previewPng);
+
+  const pngFiles = [...outputs.entries()].filter(([p]) => p.endsWith('.png'));
+  const pngBytes = pngFiles.reduce((n, [, b]) => n + b.length, 0);
+  const stats = {
+    tileCount: tileSet.outputs.size,
+    tileBytes: tileSet.bytes,
+    unitCount: unitSet.outputs.size,
+    unitBytes: unitSet.bytes,
+    sheetW: sheet.w,
+    sheetH: sheet.h,
+    sheetBytes: sheetPng.length,
+    previewW: preview.w,
+    previewH: preview.h,
+    previewBytes: previewPng.length,
+    pngCount: pngFiles.length,
+    pngBytes,
+    tileMinColors: tileSet.minColors,
+    tileMaxColors: tileSet.maxColors,
+  };
+  const assetsMd = Buffer.from(buildAssetsMarkdown(stats), 'utf8');
+  const readme = Buffer.from(buildToolsReadme(stats), 'utf8');
+  outputs.set('public/assets/ASSETS.md', assetsMd);
+  outputs.set('tools/README.md', readme);
+  stats.assetsBytes = assetsMd.length;
+  stats.readmeBytes = readme.length;
+  stats.elapsed = Date.now() - started;
+  return { outputs, stats, sheet, preview };
+}
+
+function verifyOutputs(outputs) {
   let checked = 0;
-  for (const [path, buf] of outputs) {
-    if (!path.endsWith('.png')) continue;
+  for (const [rel, buf] of outputs) {
+    if (!rel.endsWith('.png')) continue;
     const size = readPngSize(buf);
-    if (!size) throw new Error(`invalid PNG output: ${path}`);
-    if (path.includes('/units/') && path.includes('contact-sheet') === false) {
-      if (size.width !== UNIT_W || size.height !== UNIT_H) {
-        throw new Error(`bad unit dimensions: ${path} -> ${size.width}x${size.height}`);
-      }
-    } else if (path.includes('/tiles/')) {
-      if (size.width !== 32 || size.height !== 32) {
-        throw new Error(`bad tile dimensions: ${path} -> ${size.width}x${size.height}`);
-      }
+    if (!size) throw new Error(`invalid PNG: ${rel}`);
+    if (rel.includes('/tiles/')) {
+      if (size.width !== 64 || size.height !== 64) throw new Error(`bad tile dimensions ${rel}: ${size.width}x${size.height}`);
+    } else if (rel.includes('/units/') && !rel.endsWith('contact-sheet.png')) {
+      if (size.width !== 64 || size.height !== 80) throw new Error(`bad unit dimensions ${rel}: ${size.width}x${size.height}`);
     }
     checked++;
   }
@@ -2625,9 +4182,8 @@ function verifyPngs(outputs) {
 
 function main() {
   const started = Date.now();
-  const { outputs, stats } = generate();
-  const pngCount = verifyPngs(outputs);
-  const bytes = (list) => list.reduce((n, [p, b]) => n + (p.endsWith('.png') ? b.length : 0), 0);
+  const { outputs, stats } = generateAll();
+  const pngChecked = verifyOutputs(outputs);
 
   if (CHECK_ONLY) {
     const mismatches = [];
@@ -2638,12 +4194,12 @@ function main() {
     }
     if (mismatches.length) {
       console.error(`Art pack check FAILED — ${mismatches.length} file(s) out of date:`);
-      for (const m of mismatches.slice(0, 20)) console.error(`  - ${m}`);
-      if (mismatches.length > 20) console.error(`  ... and ${mismatches.length - 20} more`);
+      for (const m of mismatches.slice(0, 25)) console.error(`  - ${m}`);
+      if (mismatches.length > 25) console.error(`  ... and ${mismatches.length - 25} more`);
       console.error('Run: node tools/gen-assets.mjs');
       process.exit(1);
     }
-    console.log(`Art pack up to date: ${outputs.size} generated files identical to disk (${pngCount} PNGs verified).`);
+    console.log(`Art pack up to date: ${outputs.size} files identical to disk (${pngChecked} PNGs verified).`);
     return;
   }
 
@@ -2655,26 +4211,23 @@ function main() {
     written++;
   }
 
-  const tileList = [...outputs].filter(([p]) => p.startsWith('public/assets/tiles/'));
-  const unitList = [...outputs].filter(([p]) => p.startsWith('public/assets/units/') && !p.endsWith('contact-sheet.png'));
-  const docList = [...outputs].filter(([p]) => !p.endsWith('.png'));
-  const allPngBytes = bytes([...outputs]);
-
-  console.log('Procedural art pack generated by tools/gen-assets.mjs');
-  console.log(`  tiles:            ${String(tileList.length).padStart(4)} files  ${String(bytes(tileList)).padStart(9)} bytes`);
-  console.log(`  unit sprites:     ${String(unitList.length).padStart(4)} files  ${String(bytes(unitList)).padStart(9)} bytes  (3 factions x 21 families x 4 dirs, 32x48)`);
-  console.log(`  contact sheet:    1 file   ${String(stats.sheetBytes).padStart(9)} bytes  (${stats.sheetW}x${stats.sheetH}, 2x sprites + labels)`);
-  console.log(`  docs:             ${String(docList.length).padStart(4)} files  ${String(docList.reduce((n, [, b]) => n + b.length, 0)).padStart(9)} bytes`);
-  console.log(`  ----------------------------------------------------------------`);
-  console.log(`  total:            ${String(written).padStart(4)} files  ${String(allPngBytes).padStart(9)} PNG bytes`);
-  console.log(`  verified:         ${pngCount} PNG headers (signature + IHDR dimensions)`);
-  console.log(`  terrain palette:  ${stats.tileColors} colours (contract: 16-24)`);
-  console.log(`  unit anchors:     all 252 sprites opaque at bottom rows, feet at row 45 + outline`);
-  console.log(`  deterministic:    seeded mulberry32 (FNV-1a keys), no Math.random / timestamps`);
+  console.log('ART 2.0 procedural pack generated by tools/gen-assets.mjs');
+  console.log(`  tiles:            ${String(stats.tileCount).padStart(3)} files  ${String(stats.tileBytes).padStart(9)} bytes  (14 base + 10 variants + 8 water frames, 64x64)`);
+  console.log(`  unit sprites:     ${String(stats.unitCount).padStart(3)} files  ${String(stats.unitBytes).padStart(9)} bytes  (252 base + 252 idle, 64x80)`);
+  console.log(`  contact sheet:      1 file  ${String(stats.sheetBytes).padStart(9)} bytes  (${stats.sheetW}x${stats.sheetH})`);
+  console.log(`  battlefield:        1 file  ${String(stats.previewBytes).padStart(9)} bytes  (${stats.previewW}x${stats.previewH})`);
+  console.log(`  docs:               2 files  ${String(stats.assetsBytes + stats.readmeBytes).padStart(9)} bytes  (ASSETS.md + tools/README.md)`);
+  console.log('  ----------------------------------------------------------------');
+  console.log(`  total:            ${String(written).padStart(3)} files  ${String(stats.pngBytes).padStart(9)} PNG bytes`);
+  console.log(`  verified:         ${pngChecked} PNG headers (signature + IHDR dimensions)`);
+  console.log(`  tile palette:     ${stats.tileMinColors}-${stats.tileMaxColors} colours per tile (budget 24-40)`);
+  console.log(`  water frames:     shallow/river base = f0 (byte-identical), 4-frame loops`);
+  console.log(`  unit anchor:      64x80, 2px outline, bottom-anchored (outline to row 79), left = mirror(right)`);
+  console.log(`  deterministic:    seeded mulberry32 + FNV-1a keys, no Math.random / timestamps`);
   console.log(`  elapsed:          ${Date.now() - started} ms`);
   console.log('');
-  console.log(`Wrote ${ROOT}/public/assets/ (tiles/, units/, ASSETS.md) and ${ROOT}/tools/README.md`);
-  console.log('Review: public/assets/units/contact-sheet.png');
+  console.log(`Wrote ${ROOT}/public/assets/ and ${ROOT}/tools/README.md`);
+  console.log('Review: public/assets/units/contact-sheet.png + public/assets/preview-battlefield.png');
 }
 
 main();

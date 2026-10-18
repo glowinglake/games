@@ -9,6 +9,8 @@ TypeScript + React + Canvas 2D，战术引擎与数据、渲染完全分离，�
 ![title](docs/screenshots/title.png)
 ![battle](docs/screenshots/battle.png)
 
+> 美术为程序生成（`tools/gen-assets.mjs`，零依赖）：64px 地形 + 64×80 单位，含变体、无缝水面帧与待机帧；地形大面积连续化处理，避免 64px 图案重复。
+
 | 出战准备 | 移动范围自动显示 |
 |---|---|
 | ![deploy](docs/screenshots/deploy.png) | ![select](docs/screenshots/select-range.png) |
@@ -40,7 +42,7 @@ npm run assets
 npm run dev             # http://localhost:5188
 
 # 4. 其它命令
-npm test                # 74 个单元/集成测试
+npm test                # 77 个单元/集成测试
 npm run typecheck       # tsc --noEmit
 npm run build           # 生产构建
 ```
@@ -89,6 +91,9 @@ npm run build           # 生产构建
 - **章节流程**：出战准备（选择 3-5 名武将编成）→ 战斗 → 战后封赏（战利品/金币/升级/加入武将）→ **整备** → 分支路线 → 下一关；第一章包含 6 关与「追击董卓」分支。
 - **整备**：商店买卖（装备/消耗品/印绶/果子）、装备/卸下（武器按兵种限制）、印绶转职、果子提升基础能力；价格与果子来源为近似设计（原版价目未公开）。
 - **阵营标识**：我方/友军/敌军分别用蓝实线、绿虚线、金色底座 +「我/友/敌」角标区分，血量条颜色同步区分。
+- **画面（Art 2.2）**：64×64 地形瓦片（耕地/草地/森林等 3 变体、水面 4 帧无缝动画）、64×80 单位立绘（252 张基础 + 252 张待机帧）、地形边缘混合/程序化草丛与碎石点缀、单位软阴影、地形接触阴影、暗角与环境光、漂移云影、雨/雪/阴天粒子、悬停显示单位/地形信息与攻击预览、标题画面战斗场景背景。
+- **占位与生成**：任何单位/增援/事件生成点被占用时自动落到最近空位；移动前二次校验；测试模拟 10 回合 AI 后仍保证无同格单位（修复了友军踩到我方格子的 bug）。
+- **占位规则（bug 修复）**：任何单位、增援、事件生成都不会与其它单位同格；生成点被占用时自动放到最近空位，移动前二次校验占位。
 
 界面（`src/ui/` + `src/render/`）：Canvas 像素渲染、移动范围/攻击范围/策略范围高亮、路径点、伤害飘字、回合横幅、对话与选项、战斗结算、Demo 通关页。
 
@@ -128,7 +133,7 @@ caocao-legend/
 ├─ public/assets/  # 程序生成：地形瓦片 + 252 单位立绘 + 接触表（npm run assets）
 ├─ tools/          # gen-assets.mjs（无依赖 PNG 生成器）
 ├─ docs/           # DATA-CONTRACT.md, FIDELITY.md, screenshots/
-└─ tests behind `src/**/*.test.ts`（74 tests）
+└─ tests behind `src/**/*.test.ts`（77 tests）
 ```
 
 数据包与美术包的生成契约见 [`docs/DATA-CONTRACT.md`](docs/DATA-CONTRACT.md)；

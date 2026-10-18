@@ -117,36 +117,29 @@ export class Battle {
     // Player deployment.
     for (const deployment of options.deployments) {
       const unit = deployment.unit;
-      unit.pos = { ...deployment.cell };
       unit.faction = 'cao';
       unit.acted = false;
       unit.moved = false;
-      this.units.push(unit);
+      unit.lastPath = undefined;
+      this.addUnit(unit, deployment.cell);
     }
 
     // Enemies.
     for (const spawn of options.stage.enemies) {
-      const level = spawn.level;
-      this.units.push(
-        materializeUnit(spawn.unitId, {
-          level,
-          faction: 'enemy',
-          ai: spawn.ai,
-          pos: spawn.cell,
-        }),
-      );
+      this.spawnUnit(spawn.unitId, spawn.cell, {
+        level: spawn.level,
+        faction: 'enemy',
+        ai: spawn.ai,
+      });
     }
 
     // Allied NPCs.
     for (const spawn of options.stage.allies ?? []) {
-      this.units.push(
-        materializeUnit(spawn.unitId, {
-          level: spawn.level,
-          faction: 'ally',
-          ai: spawn.ai ?? 'ally',
-          pos: spawn.cell,
-        }),
-      );
+      this.spawnUnit(spawn.unitId, spawn.cell, {
+        level: spawn.level,
+        faction: 'ally',
+        ai: spawn.ai ?? 'ally',
+      });
     }
 
     // Story intro plays before the in-battle event dialogue.
@@ -156,6 +149,70 @@ export class Battle {
 
     this.pushLog(`第 ${this.turn} 回合开始。`);
     this.triggerEvent('battleStart');
+  }
+
+  // -------------------------------------------------------------------------
+  // Spawning / occupancy
+  // -------------------------------------------------------------------------
+
+  /** Spawn a unit, nudging it to the nearest free tile if the target is occupied. */
+  spawnUnit(
+    defId: string,
+    cell: Cell,
+    options: { level?: number; faction?: Unit['faction']; ai?: Unit['ai'] } = {},
+  ): Unit {
+    const unit = materializeUnit(defId, {
+      level: options.level,
+      faction: options.faction ?? 'enemy',
+      ai: options.ai,
+      pos: cell,
+    });
+    this.addUnit(unit, cell);
+    this.emit({ type: 'spawn', unitUid: unit.uid });
+    return unit;
+  }
+
+  private addUnit(unit: Unit, desired: Cell): void {
+    const cell = this.findFreeCell(desired);
+    unit.pos = { ...cell };
+    this.units.push(unit);
+    if (cell.x !== desired.x || cell.y !== desired.y) {
+      this.pushLog(`${unit.name} 被安置在空位 (${cell.x + 1}, ${cell.y + 1})。`);
+    }
+  }
+
+  private isCellFree(cell: Cell): boolean {
+    if (!inBounds(this.grid, cell)) return false;
+    if (this.terrainAt(cell).blocked) return false;
+    return !this.unitAt(cell);
+  }
+
+  private findFreeCell(desired: Cell): Cell {
+    if (this.isCellFree(desired)) return desired;
+    for (let radius = 1; radius <= 8; radius += 1) {
+      const candidates = ring(this.grid, desired, radius, radius)
+        .filter((cell) => this.isCellFree(cell))
+        .sort(
+          (a, b) =>
+            Math.abs(a.x - desired.x) + Math.abs(a.y - desired.y) -
+            (Math.abs(b.x - desired.x) + Math.abs(b.y - desired.y)),
+        );
+      if (candidates.length) return candidates[0];
+    }
+    return desired;
+  }
+
+  /** Throws when two living units share a tile (invariant used by tests). */
+  assertUniquePositions(): void {
+    const seen = new Map<string, string>();
+    for (const unit of this.activeUnits) {
+      const key = cellKey(unit.pos);
+      const previous = seen.get(key);
+      if (previous) {
+        throw new Error(`Overlap at ${key}: ${previous} and ${unit.name}`);
+      }
+      seen.set(key, unit.name);
+    }
   }
 
   // -------------------------------------------------------------------------
@@ -268,6 +325,8 @@ export class Battle {
 
   moveUnit(unit: Unit, target: Cell): boolean {
     if (unit.hp <= 0 || unit.moved) return false;
+    const occupant = this.unitAt(target);
+    if (occupant && occupant.uid !== unit.uid) return false;
     const reachable = this.reachable(unit);
     const reach = reachable.get(cellKey(target));
     if (!reach) return false;
@@ -605,14 +664,11 @@ export class Battle {
         this.emit({ type: 'dialogue' });
       }
       for (const spawn of event.spawn ?? []) {
-        this.units.push(
-          materializeUnit(spawn.unitId, {
-            level: spawn.level,
-            faction: 'enemy',
-            ai: spawn.ai,
-            pos: spawn.cell,
-          }),
-        );
+        this.spawnUnit(spawn.unitId, spawn.cell, {
+          level: spawn.level,
+          faction: 'enemy',
+          ai: spawn.ai,
+        });
       }
       if (event.loot?.length) this.loot.push(...event.loot);
     }
