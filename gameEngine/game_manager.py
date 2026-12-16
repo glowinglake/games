@@ -111,6 +111,7 @@ class GameManager:
         self.selected_unit = None
         self.selected_unit_before_action = None
         self.reachable_tiles = []
+        self.reachable_tiles_path = {}
         self.message = f"Entered Grid Mode for Chapter {chapter_id}"
     
     def end_turn(self):
@@ -171,7 +172,7 @@ class GameManager:
                     self.selected_unit = clicked_unit
                     self.selected_unit["hasMoved"] = self.ACTION_STATE_SELECTED
                     move_range = 5
-                    self.reachable_tiles = self.calculate_reachable_tiles((clicked_unit["x"], clicked_unit["y"]), move_range)
+                    self.reachable_tiles, self.reachable_tiles_path = self.calculate_reachable_tiles((clicked_unit["x"], clicked_unit["y"]), move_range)
                     self.message = f"Selected unit {clicked_unit['unitId']}"
                 else:
                     self.message = "Not your unit or unit already moved."
@@ -266,32 +267,36 @@ class GameManager:
     def calculate_reachable_tiles(self, start_xy, move_range):
         """
         Simple BFS ignoring obstacles or blocked tiles:
-        Returns a list of (x,y) within 'move_range' steps from start_xy.
+        Returns a tuple of:
+        - list of (x,y) coordinates within move_range steps from start_xy
+        - dict mapping (x,y) -> path list showing how to reach that tile
         """
         w = self.current_grid_data.get("width")
         h = self.current_grid_data.get("height")
         visited = set()
         queue = deque()
-        queue.append((start_xy[0], start_xy[1], 0))  # (x, y, distance)
+        # Store (x, y, distance, path) in queue
+        queue.append((start_xy[0], start_xy[1], 0, [(start_xy[0], start_xy[1])]))
         visited.add((start_xy[0], start_xy[1]))
 
         reachable = []
+        paths = {}  # Maps (x,y) -> path list
         while queue:
-            x, y, dist = queue.popleft()
+            x, y, dist, path = queue.popleft()
             # Any tile within move_range is "reachable"
             if dist <= move_range:
                 if (not (x == start_xy[0] and y == start_xy[1])) and self.get_unit_at(x, y):
                     continue
                 reachable.append((x, y))
+                paths[(x, y)] = path
                 # Explore neighbors
-                for nx, ny in [(x+1,y),(x-1,y),(x,y+1),(x,y-1)]:
+                for nx, ny in [(x+1,y), (x-1,y), (x,y+1), (x,y-1)]:
                     if 0 <= nx < w and 0 <= ny < h:
                         if (nx, ny) not in visited:
-                            # Optionally, also skip if there's an obstacle or a unit occupying that tile?
-                            # For now, ignoring collisions:
                             visited.add((nx, ny))
-                            queue.append((nx, ny, dist+1))
-        return reachable
+                            new_path = path + [(nx, ny)]
+                            queue.append((nx, ny, dist+1, new_path))
+        return reachable, paths
 
     def attack_unit(self, attacker, defender):
         """Simple damage formula: defender.HP -= attacker.attack. If HP <= 0, remove them."""
