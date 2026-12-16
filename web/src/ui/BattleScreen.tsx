@@ -252,24 +252,57 @@ export function BattleScreen({
     return [];
   }, [selected, mode, attackTargets, moving]);
 
-  // Push view state to renderer.
+  const reachableSet = useMemo(() => new Set<string>(reachable.keys()), [reachable]);
+  const attackCellSet = useMemo(
+    () => new Set(highlightedAttackTargets.map((unit) => cellKey(unit.pos))),
+    [highlightedAttackTargets],
+  );
+  const tacticCellSet = useMemo(
+    () => new Set(tacticCells.map((cell) => cellKey(cell))),
+    [tacticCells],
+  );
+  const tacticFootprintSet = useMemo(
+    () => new Set(tacticFootprint.map((cell) => cellKey(cell))),
+    [tacticFootprint],
+  );
+  const treasureCells = useMemo(
+    () => battle.unclaimedTreasureCells(),
+    [battle, battle.version],
+  );
+
+  // Push view state to renderer only when view inputs actually change.
   useEffect(() => {
     rendererRef.current?.setView({
       selectedUid,
       mode,
-      reachable: new Set(reachable.keys()),
-      attackCells: new Set(highlightedAttackTargets.map((unit) => cellKey(unit.pos))),
-      tacticCells: new Set(tacticCells.map((cell) => cellKey(cell))),
-      tacticFootprintCells: new Set(tacticFootprint.map((cell) => cellKey(cell))),
+      reachable: reachableSet,
+      attackCells: attackCellSet,
+      tacticCells: tacticCellSet,
+      tacticFootprintCells: tacticFootprintSet,
       threatCells,
-      treasureCells: battle.unclaimedTreasureCells(),
+      treasureCells,
       showThreat,
       showGrid,
       pathCells,
       hoverCell: hoverCell ?? undefined,
       speedMultiplier: speedCfg.animMul,
     });
-  });
+  }, [
+    selectedUid,
+    mode,
+    reachableSet,
+    attackCellSet,
+    tacticCellSet,
+    tacticFootprintSet,
+    threatCells,
+    treasureCells,
+    showThreat,
+    showGrid,
+    pathCells,
+    hoverCell,
+    speedCfg.animMul,
+    battle.version,
+  ]);
 
   function waitForMoveAnimation(): void {
     if (moveTimerRef.current !== undefined) {
