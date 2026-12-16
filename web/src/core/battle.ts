@@ -27,7 +27,7 @@ import {
 } from './grid';
 import { computeReachable, type Reach, type WalkContext } from './pathfinding';
 import { Rng } from './rng';
-import { resolveTactic, tacticCost, validTacticCells, canCastAt } from './tactics';
+import { resolveTactic, tacticAreaCells, tacticCost, validTacticCells, canCastAt } from './tactics';
 import { moveCostFor } from './terrain';
 import type {
   BattleEvent,
@@ -315,6 +315,40 @@ export class Battle {
     });
   }
 
+  tacticFootprint(unit: Unit, tactic: TacticDef, target: Cell): Cell[] {
+    if (tactic.target === 'allEnemies' || tactic.area === 'all') {
+      return this.activeUnits
+        .filter((other) => other.faction === 'enemy')
+        .map((other) => other.pos);
+    }
+    return tacticAreaCells(unit, tactic, target, this.grid);
+  }
+
+  /** Union of cells that any living enemy can attack on its next turn. */
+  enemyThreatCells(): Set<string> {
+    const threat = new Set<string>();
+    for (const enemy of this.unitsOf('enemy')) {
+      const cls = classOf(enemy);
+      const maxR = cls.range.max + (unitEffects(enemy).rangeBonus ?? 0);
+      const reach = computeReachable(this.moveContext(enemy), enemy.pos);
+      const origins: Cell[] = [enemy.pos];
+      for (const entry of reach.values()) {
+        origins.push(entry.cell);
+      }
+      for (const origin of origins) {
+        for (const cell of attackRangeCells(this.grid, origin, cls.range.min, maxR, cls.directions)) {
+          threat.add(cellKey(cell));
+        }
+      }
+    }
+    return threat;
+  }
+
+  /** Read-only event stream for renderer animations & SFX. */
+  get events(): readonly BattleEvent[] {
+    return this.eventHistory;
+  }
+
   preview(attacker: Unit, defender: Unit): CombatPreview {
     return previewAttack(attacker, defender, this.combatContext);
   }
@@ -333,6 +367,19 @@ export class Battle {
     unit.pos = { x: target.x, y: target.y };
     unit.moved = true;
     unit.lastPath = reach.path.map((step) => ({ x: step.x, y: step.y }));
+    this.emit({ type: 'move', unitUid: unit.uid });
+    return true;
+  }
+
+  /** Undo a player unit's move before an action has been committed. */
+  undoMove(unit: Unit, origin: Cell): boolean {
+    if (unit.hp <= 0 || unit.acted || !unit.moved) return false;
+    if (!inBounds(this.grid, origin)) return false;
+    const occupant = this.unitAt(origin);
+    if (occupant && occupant.uid !== unit.uid) return false;
+    unit.pos = { x: origin.x, y: origin.y };
+    unit.moved = false;
+    unit.lastPath = undefined;
     this.emit({ type: 'move', unitUid: unit.uid });
     return true;
   }

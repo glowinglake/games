@@ -1,6 +1,7 @@
-import type { Campaign } from '../core/campaign';
-import type { CampaignResult } from '../core/campaign';
+import type { Campaign, CampaignResult } from '../core/campaign';
 import { ITEMS_BY_ID, UNITS_BY_ID } from '../data';
+import { sfx } from '../render/audio';
+import { portraitUrlByDefId } from './portraits';
 
 interface InterludeScreenProps {
   campaign: Campaign;
@@ -26,11 +27,11 @@ export function InterludeScreen({
       <div className="interlude-card">
         <p className="title-kicker">BATTLE CLEAR</p>
         <h1>{stageName} · 平定</h1>
-        <p className="end-sub">战后整备与封赏（整备界面将在下一阶段交付）。</p>
+        <p className="end-sub">战后封赏已毕，可前往军备整备强化部队，或直接进军下一关。</p>
 
         <div className="end-grid">
           <section>
-            <h3>战利品</h3>
+            <h3>缴获战利品</h3>
             {result.loot.length ? (
               <ul>
                 {result.loot.map((item, index) => (
@@ -40,23 +41,26 @@ export function InterludeScreen({
             ) : (
               <p className="muted">无</p>
             )}
-            <h3>军资</h3>
+            <h3>军资赏赐</h3>
             <p>
-              本战获得 <strong>{result.gold}</strong> 金，现有 {campaign.state.gold} 金。
+              本战获得 <strong>{result.gold}</strong> 金，现有 <strong>{campaign.state.gold}</strong> 金。
             </p>
-            <h3>加入武将</h3>
+            <h3>新晋武将</h3>
             {result.recruits.length ? (
-              <ul>
+              <div className="recruit-portraits">
                 {result.recruits.map((id) => (
-                  <li key={id}>{UNITS_BY_ID[id]?.name ?? id}</li>
+                  <div key={id} className="recruit-chip">
+                    <img src={portraitUrlByDefId(id, 'cao')} alt={UNITS_BY_ID[id]?.name ?? id} />
+                    <span>{UNITS_BY_ID[id]?.name ?? id}</span>
+                  </div>
                 ))}
-              </ul>
+              </div>
             ) : (
               <p className="muted">无</p>
             )}
           </section>
           <section>
-            <h3>成长</h3>
+            <h3>战功成长</h3>
             {result.levelUps.length ? (
               <ul>
                 {result.levelUps.map((entry) => (
@@ -68,7 +72,7 @@ export function InterludeScreen({
             ) : (
               <p className="muted">本战无人升级</p>
             )}
-            <h3>下一战</h3>
+            <h3>下一战役</h3>
             {nextStage ? (
               <p>
                 {nextStage.chapter} · <strong>{nextStage.name}</strong>
@@ -93,18 +97,32 @@ export function InterludeScreen({
         <div className="end-actions">
           {nextStage ? (
             <>
-              <button className="menu-button primary" onClick={onDeploy}>
+              <button
+                type="button"
+                className="menu-button primary"
+                onClick={() => {
+                  sfx.select();
+                  onDeploy();
+                }}
+              >
                 出战下一关
               </button>
-              <button className="menu-button" onClick={onArmory}>
-                整备
+              <button
+                type="button"
+                className="menu-button"
+                onClick={() => {
+                  sfx.click();
+                  onArmory();
+                }}
+              >
+                军备整备
               </button>
-              <button className="menu-button" onClick={onTitle}>
+              <button type="button" className="menu-button" onClick={onTitle}>
                 返回标题
               </button>
             </>
           ) : (
-            <button className="menu-button primary" onClick={onTitle}>
+            <button type="button" className="menu-button primary" onClick={onTitle}>
               返回标题
             </button>
           )}

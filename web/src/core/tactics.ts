@@ -156,6 +156,38 @@ export function validTacticCells(
   return cells;
 }
 
+/** Cells covered by a tactic's AoE footprint when aimed at `target`. */
+export function tacticAreaCells(
+  caster: Unit,
+  tactic: TacticDef,
+  target: Cell,
+  grid: Grid,
+): Cell[] {
+  const inBoundsCell = (c: Cell) =>
+    c.x >= 0 && c.y >= 0 && c.x < grid.cols && c.y < grid.rows;
+
+  if (tactic.target === 'self') return [caster.pos];
+  switch (tactic.area) {
+    case 'single':
+      return inBoundsCell(target) ? [target] : [];
+    case 'cross':
+      return [
+        target,
+        { x: target.x + 1, y: target.y },
+        { x: target.x - 1, y: target.y },
+        { x: target.x, y: target.y + 1 },
+        { x: target.x, y: target.y - 1 },
+      ].filter(inBoundsCell);
+    case 'square3':
+      return ring(grid, target, 0, 1);
+    case 'line':
+      return lineBetween(caster.pos, target).filter(inBoundsCell);
+    case 'all':
+    default:
+      return inBoundsCell(target) ? [target] : [];
+  }
+}
+
 function affectedUnits(
   caster: Unit,
   tactic: TacticDef,

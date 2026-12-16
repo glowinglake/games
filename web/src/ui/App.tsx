@@ -168,8 +168,15 @@ export function App() {
 
       {screen === 'prologue' && campaign && (
         <div className="prologue-screen">
+          <img
+            className="prologue-bg"
+            src={`${import.meta.env.BASE_URL}assets/prologue-bg.jpg`}
+            alt=""
+            aria-hidden="true"
+          />
+          <div className="prologue-scrim" aria-hidden="true" />
           <div className="prologue-heading">
-            <span className="chapter-tag">序章</span>
+            <span className="chapter-tag">序章 · 中平元年</span>
             <h1>乱世之奸雄</h1>
             <p>建安风骨，始于颍川。</p>
           </div>

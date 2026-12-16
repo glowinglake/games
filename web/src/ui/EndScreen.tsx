@@ -1,7 +1,7 @@
-import type { Campaign } from '../core/campaign';
-import type { CampaignResult } from '../core/campaign';
+import type { Campaign, CampaignResult } from '../core/campaign';
 import type { EndData } from './App';
 import { ITEMS_BY_ID, UNITS_BY_ID } from '../data';
+import { portraitUrlByDefId } from './portraits';
 
 interface EndScreenProps {
   campaign: Campaign;
@@ -15,18 +15,18 @@ export function EndScreen({ campaign, endData, onRestart, onTitle }: EndScreenPr
   const ambition = endData?.ambition ?? campaign.state.ambition;
   const band =
     ambition <= 15 ? '蓝（忠臣 / 神话）' : ambition >= 85 ? '红（奸雄 / 称帝）' : '金（中间 / 史实）';
-  const stageName = endData?.stageName ?? '战役';
+  const stageName = endData?.stageName ?? '第一章';
 
   return (
     <div className="end-screen">
       <div className="end-card">
-        <p className="title-kicker">CHAPTER CLEAR</p>
-        <h1>{stageName} · 平定</h1>
-        <p className="end-sub">本章战斗全部完成——后续章节与整备系统将在下一阶段交付。</p>
+        <p className="title-kicker">CHAPTER 1 CLEAR</p>
+        <h1>{stageName} · 凯旋</h1>
+        <p className="end-sub">第一章·霸王诞生（六关战役）全数平定，建安霸业自此开启。</p>
 
         <div className="end-grid">
           <section>
-            <h3>战利品</h3>
+            <h3>本战战利品</h3>
             {result?.loot.length ? (
               <ul>
                 {result.loot.map((item, index) => (
@@ -36,33 +36,19 @@ export function EndScreen({ campaign, endData, onRestart, onTitle }: EndScreenPr
             ) : (
               <p className="muted">无</p>
             )}
-            <h3>军资</h3>
+            <h3>军资结余</h3>
             <p>
-              本战获得 <strong>{result?.gold ?? 0}</strong> 金，现有{' '}
-              <strong>{campaign.state.gold}</strong> 金。
+              本战获得 <strong>{result?.gold ?? 0}</strong> 金，现有 <strong>{campaign.state.gold}</strong> 金。
             </p>
-            <h3>加入武将</h3>
-            {result?.recruits.length ? (
-              <ul>
-                {result.recruits.map((id) => (
-                  <li key={id}>{UNITS_BY_ID[id]?.name ?? id}</li>
-                ))}
-              </ul>
-            ) : (
-              <p className="muted">无</p>
-            )}
-            <h3>成长</h3>
-            {result?.levelUps.length ? (
-              <ul>
-                {result.levelUps.map((entry) => (
-                  <li key={entry.name}>
-                    {entry.name} → Lv {entry.level}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="muted">本战无人升级</p>
-            )}
+            <h3>麾下阵容</h3>
+            <div className="recruit-portraits">
+              {campaign.roster.map((u) => (
+                <div key={u.defId} className="recruit-chip">
+                  <img src={portraitUrlByDefId(u.defId, 'cao')} alt={UNITS_BY_ID[u.defId]?.name ?? u.name} />
+                  <span>{u.name} Lv{u.level}</span>
+                </div>
+              ))}
+            </div>
           </section>
           <section>
             <h3>曹操的野心</h3>
@@ -71,22 +57,22 @@ export function EndScreen({ campaign, endData, onRestart, onTitle }: EndScreenPr
             </p>
             <p className="muted">
               野心 ≤15 → 蓝线（魔王孔明）；16–84 → 金线（曹丕称帝，史实）；≥85 →
-              红线（曹操称帝）。分线点在第 31 关「马超迎击战」之后。
+              红线（曹操称帝）。
             </p>
-            <h3>下一阶段计划</h3>
+            <h3>后续章节预告</h3>
             <ul>
-              <li>第二章·群雄割据（濮阳、宛城、下邳）</li>
-              <li>整备界面：商店、装备、印绶转职、果子</li>
-              <li>野心值 22 选项与三线全关卡</li>
+              <li>第二章·群雄割据（濮阳之战、宛城之战、吕布包围战）</li>
+              <li>单挑演出与宝物图鉴系统</li>
+              <li>三线分歧全战役与结局</li>
             </ul>
           </section>
         </div>
 
         <div className="end-actions">
-          <button className="menu-button primary" onClick={onRestart}>
-            重新开始
+          <button type="button" className="menu-button primary" onClick={onRestart}>
+            再战一局
           </button>
-          <button className="menu-button" onClick={onTitle}>
+          <button type="button" className="menu-button" onClick={onTitle}>
             返回标题
           </button>
         </div>

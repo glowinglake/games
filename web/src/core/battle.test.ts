@@ -230,4 +230,49 @@ describe('tile occupancy invariants', () => {
       if (battle.outcome) break;
     }
   });
+
+  it('allows undoing a move before an action is committed, and refuses after acting', () => {
+    const { battle } = freshBattle();
+    const cao = battle.unitsOf('cao')[0];
+    const origin = { ...cao.pos };
+    const reach = [...battle.reachable(cao).values()].find(
+      (r) => r.cell.x !== origin.x || r.cell.y !== origin.y,
+    );
+    expect(reach).toBeDefined();
+    expect(battle.moveUnit(cao, reach!.cell)).toBe(true);
+    expect(cao.moved).toBe(true);
+    expect(cao.pos).toEqual(reach!.cell);
+
+    expect(battle.undoMove(cao, origin)).toBe(true);
+    expect(cao.moved).toBe(false);
+    expect(cao.pos).toEqual(origin);
+
+    // Move again and commit wait -> undo must be rejected
+    expect(battle.moveUnit(cao, reach!.cell)).toBe(true);
+    battle.wait(cao);
+    expect(battle.undoMove(cao, origin)).toBe(false);
+    expect(cao.pos).toEqual(reach!.cell);
+  });
+
+  it('computes non-empty enemyThreatCells and tacticFootprint cells', () => {
+    const { battle } = freshBattle();
+    const threat = battle.enemyThreatCells();
+    expect(threat.size).toBeGreaterThan(0);
+
+    const cao = battle.unitsOf('cao')[0];
+    const crossTactic = {
+      id: 'test-cross',
+      name: '测试十字计',
+      category: 'fire' as const,
+      mp: 8,
+      range: 3,
+      area: 'cross' as const,
+      target: 'enemy' as const,
+      accuracy: 0.9,
+      effect: { kind: 'damage' as const, power: 1 },
+      desc: '测试用十字火计',
+    };
+    const footprint = battle.tacticFootprint(cao, crossTactic, { x: 5, y: 5 });
+    expect(footprint.length).toBe(5);
+  });
 });

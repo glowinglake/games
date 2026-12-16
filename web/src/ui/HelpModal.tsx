@@ -1,46 +1,106 @@
+import { useEffect, useRef } from 'react';
+
 interface HelpModalProps {
   onClose: () => void;
 }
 
 export function HelpModal({ onClose }: HelpModalProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (!dialog.open) {
+      dialog.showModal();
+    }
+
+    const handleClose = () => {
+      dialog.returnValue = '';
+      onClose();
+    };
+    dialog.addEventListener('close', handleClose);
+
+    // Progressive enhancement fallback for browsers without native closedby="any"
+    let pressedOutside = false;
+    const isOutside = (event: PointerEvent) => {
+      const r = dialog.getBoundingClientRect();
+      return (
+        event.clientX < r.left ||
+        event.clientX > r.right ||
+        event.clientY < r.top ||
+        event.clientY > r.bottom
+      );
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      pressedOutside = isOutside(event);
+    };
+    const onPointerUp = (event: PointerEvent) => {
+      if (pressedOutside && isOutside(event)) {
+        dialog.close();
+      }
+    };
+    const hasClosedBy = 'closedBy' in HTMLDialogElement.prototype;
+    if (!hasClosedBy) {
+      dialog.addEventListener('pointerdown', onPointerDown);
+      dialog.addEventListener('pointerup', onPointerUp);
+    }
+
+    return () => {
+      dialog.removeEventListener('close', handleClose);
+      if (!hasClosedBy) {
+        dialog.removeEventListener('pointerdown', onPointerDown);
+        dialog.removeEventListener('pointerup', onPointerUp);
+      }
+    };
+  }, [onClose]);
+
   return (
-    <div className="modal-backdrop" onClick={onClose} role="presentation">
-      <div className="modal" onClick={(event) => event.stopPropagation()}>
-        <h2>操作与系统说明</h2>
-        <h3>操作</h3>
-        <ul>
-          <li>左键点击我方单位：选中，<strong>自动显示蓝色移动范围</strong>；点击蓝色格子直接移动（只走上下左右）。</li>
-          <li>移动动画播放完、行动菜单出现后，才能攻击/施法；AI 也是先走完再出招。</li>
-          <li>「攻击」后点击红色范围内的敌人；移动过也可攻击。</li>
-          <li>「策略」后点击紫色范围内的目标；自身增益类策略直接施放。</li>
-          <li>右键或「取消」：退出当前操作模式。</li>
-          <li>「结束回合」：我方全体行动完毕后进入敌方回合。</li>
-          <li>战前「出战准备」选择编成武将；战后「封赏」页领取战利品与金币；「整备」中可买卖装备、装备/卸下、用印绶转职、吃果子提升能力。</li>
-          <li>友军与敌军会逐个单位行动：友军先、敌军后，每个单位之间有短暂演出间隔。</li>
-          <li>鼠标悬停单位可查看名称/HP；攻击模式下悬停敌人会显示命中率、伤害区间与反击预估。</li>
-          <li>我方=蓝色实线底座+「我」，友军=绿色虚线+「友」，敌军=金色+「敌」。</li>
-        </ul>
-        <h3>已实现的原版机制</h3>
-        <ul>
-          <li>阵营回合制、无 ZOC、8 方向移动/攻击（4 方向兵种受限制）。</li>
-          <li>地形双向乘算攻防；雨雪禁火系；森林/山地/水中各类兵种适性。</li>
-          <li>非对称兵种相克：步兵克弓兵 ×1.5、步兵打骑兵 ×0.6、弓兵克骑兵 ×1.5。</li>
-          <li>命中/暴击/连击分段函数；反击 80%；玉玺必暴击、黄金铠防暴击、连环铠防连击。</li>
-          <li>15/30 级印绶转职（本关暂未开放）、等级上限 50、S/A/B/C 成长与阈值降级。</li>
-          <li>装备成长与卖装备换果子（框架已实现，商店/整备界面后续补充）。</li>
-          <li>策略命中/伤害系数、四神宝玉天气条件、状态异常（毒/混乱/麻痹/禁咒）。</li>
-          <li>野心值（红蓝条）与三结局阈值；本 Demo 仅有开场选择影响野心。</li>
-          <li>战斗中可反复存档/读档是原版特性；本 Demo 提供进度存档（localStorage）。</li>
-        </ul>
-        <h3>说明</h3>
-        <p>
-          本作是同人复刻研究项目：美术为程序生成，剧本为原创重述，数值尽量
-          1:1 参考 1998 年 Windows 原版。原版图像、音乐与文本版权归 KOEI TECMO 所有。
-        </p>
-        <div className="modal-actions">
-          <button onClick={onClose}>关闭</button>
-        </div>
-      </div>
-    </div>
+    <dialog
+      ref={dialogRef}
+      className="modal-dialog"
+      aria-labelledby="help-dialog-title"
+      {...({ closedby: 'any' } as Record<string, string>)}
+    >
+      <h1 id="help-dialog-title">操作与战棋系统说明</h1>
+
+      <h2>基础操作与快捷键</h2>
+      <ul>
+        <li>
+          <strong>选中与移动：</strong>点击我军武将自动显示蓝色移动范围与金色行军路径箭头；移动后可直接点击红框敌人发动攻击，或使用身旁的悬浮指令菜单。
+        </li>
+        <li>
+          <strong>撤回移动（Esc / 右键）：</strong>移动后、尚未攻击或待机前，按 <kbd>Esc</kbd>、右键或点「撤回移动」可立即回到原位重新布阵。
+        </li>
+        <li>
+          <strong>战前预测与范围预览：</strong>悬停攻击目标显示双人立绘战前预测卡（命中、伤害、会心、克制、反击与击破提示）；施放策略时悬停目标实时预览 AoE 影响范围。
+        </li>
+        <li>
+          <strong>战术工具栏：</strong><kbd>Tab</kbd> 切换下一名待行动武将 · <kbd>E</kbd> 显示敌军威胁范围 · <kbd>G</kbd> 开关网格 · <kbd>M</kbd> 开关音效 · 顶部可切换 1× / 2× / 快进速度。
+        </li>
+        <li>
+          <strong>战前与战后：</strong>在「出战准备」可预览战场小地图并调整编成；在「军备整备」可买卖装备、穿戴卸下、印绶转职、使用能力果子。
+        </li>
+      </ul>
+
+      <h2>核心原版机制</h2>
+      <ul>
+        <li>阵营回合制（我军 → 友军 → 敌军）、无 ZOC、4/8 方向攻击与反击（80% 威力）。</li>
+        <li>地形攻防乘算与兵种适性（平原/草原/树林/山地/浅滩/大河/城内/兵营/关隘/宝物库）。</li>
+        <li>非对称兵种相克：步兵克弓兵 ×1.5、步兵打骑兵 ×0.6、弓兵克骑兵 ×1.5。</li>
+        <li>命中、会心、连击分段公式；雨雪禁火系策略；状态异常（毒/混乱/麻痹/禁咒）。</li>
+        <li>15/30 级印绶转职、S/A/B/C 成长与 90/70/50 能力果子跨档、野心值三线分歧。</li>
+      </ul>
+
+      <h2>关于本作</h2>
+      <p>
+        本作是《三國志曹操傳》（1998）同人复刻项目：立绘、战场地形与人物美术均为原创绘制，剧本原创重述，核心数值尽量对齐原版。
+      </p>
+
+      <form method="dialog" className="modal-actions">
+        <button type="submit" autoFocus>
+          关闭
+        </button>
+      </form>
+    </dialog>
   );
 }

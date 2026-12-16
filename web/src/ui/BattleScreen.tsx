@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ITEMS_BY_ID, TACTICS_BY_ID } from '../data';
-import type { Campaign } from '../core/campaign';
-import type { CampaignResult } from '../core/campaign';
+import type { Campaign, CampaignResult } from '../core/campaign';
 import { cellKey } from '../core/grid';
-import { effectiveGrade } from '../core/formulas';
+import { counterMultiplier, effectiveGrade } from '../core/formulas';
+import { terrainMods } from '../core/terrain';
 import { BattleRenderer, type ActionMode } from '../render/renderer';
+import { sfx } from '../render/audio';
 import type { Battle } from '../core/battle';
 import type {
   Cell,
@@ -17,12 +18,19 @@ import {
   abilities,
   attackRangeOf,
   classOf,
+  familyOf,
   moveRangeOf,
   unitTactics,
 } from '../core/unit';
 import { DialogueBox } from './DialogueBox';
+import { ItemKindIcon, VolumeIcon } from './Icons';
+import { unitPortraitUrl } from './portraits';
 
-const AI_STEP_DELAY_MS = 680;
+const SPEED_OPTIONS = [
+  { label: '1×', delayMs: 560, animMul: 1 },
+  { label: '2×', delayMs: 260, animMul: 2 },
+  { label: '快进', delayMs: 110, animMul: 3.2 },
+] as const;
 
 const WEATHER_LABEL: Record<string, string> = {
   sunny: '晴',
@@ -87,6 +95,16 @@ export function BattleScreen({
   const [showItems, setShowItems] = useState(false);
   const [aiPhaseLabel, setAiPhaseLabel] = useState<string | null>(null);
   const [moving, setMoving] = useState(false);
+  const [showThreat, setShowThreat] = useState(false);
+  const [showGrid, setShowGrid] = useState(true);
+  const [speedIdx, setSpeedIdx] = useState(0);
+  const [muted, setMuted] = useState(() => sfx.isMuted);
+  const [moveOrigin, setMoveOrigin] = useState<{ uid: string; cell: Cell } | null>(null);
+
+  const speedCfg = SPEED_OPTIONS[speedIdx];
+  const speedRef = useRef(speedCfg);
+  speedRef.current = speedCfg;
+
   const aiTimerRef = useRef<number | undefined>(undefined);
   const aiRunningRef = useRef(false);
   const moveTimerRef = useRef<number | undefined>(undefined);
@@ -95,11 +113,21 @@ export function BattleScreen({
   const clickHandlerRef = useRef<(cell: Cell, button: number) => void>(() => {});
   const finishedRef = useRef(false);
 
-  const bump = () => setVersion((version) => version + 1);
+  const bump = useCallback(() => setVersion((version) => version + 1), []);
 
   const selected = selectedUid
     ? battle.units.find((unit) => unit.uid === selectedUid && unit.hp > 0)
     : undefined;
+
+  const unactedWei = useMemo(
+    () => battle.unitsOf('cao').filter((unit) => battle.canActivate(unit)),
+    [battle, battle.version],
+  );
+
+  const totalWei = useMemo(
+    () => battle.unitsOf('cao').length,
+    [battle, battle.version],
+  );
 
   const reachable = useMemo(() => {
     if (mode !== 'move' || !selected) return new Map();
@@ -120,13 +148,60 @@ export function BattleScreen({
     return battle.tacticCells(selected, pendingTactic);
   }, [battle, mode, selected, pendingTactic, battle.version]);
 
+  const tacticFootprint = useMemo(() => {
+    if (mode !== 'tactic' || !selected || !pendingTactic || !hoverCell) return [];
+    const valid = tacticCells.some((c) => c.x === hoverCell.x && c.y === hoverCell.y);
+    if (!valid) return [];
+    return battle.tacticFootprint(selected, pendingTactic, hoverCell);
+  }, [battle, mode, selected, pendingTactic, hoverCell, tacticCells]);
+
+  const threatCells = useMemo(() => {
+    if (!showThreat) return new Set<string>();
+    return battle.enemyThreatCells();
+  }, [battle, showThreat, battle.version]);
+
   const dialogueLine: DialogueLine | undefined = battle.currentDialogueLine;
   const dialogueActive = !!dialogueLine;
   const victory = battle.phase === 'victory';
   const defeat = battle.phase === 'defeat';
   const showResult = (victory || defeat) && !dialogueActive && !!battle.outcome;
 
-  // Dev-only handle used by the CDP smoke tests.
+  const canUndoMove =
+    !!selected &&
+    !!moveOrigin &&
+    moveOrigin.uid === selected.uid &&
+    selected.moved &&
+    !selected.acted &&
+    !moving &&
+    battle.phase === 'player';
+
+  // Combat forecast when hovering any attackable enemy
+  const hoveredUnit = hoverCell ? battle.unitAt(hoverCell) : undefined;
+  const hoveredTerrain = hoverCell ? battle.terrainAt(hoverCell) : undefined;
+
+  const combatForecast = useMemo(() => {
+    if (!selected || !hoveredUnit || selected.faction !== 'cao' || selected.acted || moving) {
+      return null;
+    }
+    if (hoveredUnit.faction !== 'enemy') return null;
+    if (!attackTargets.some((t) => t.uid === hoveredUnit.uid)) return null;
+    const preview = battle.preview(selected, hoveredUnit);
+    const advantage = counterMultiplier(familyOf(selected), familyOf(hoveredUnit));
+    const atkTerrain = battle.terrainAt(selected.pos);
+    const defTerrain = battle.terrainAt(hoveredUnit.pos);
+    return {
+      attacker: selected,
+      defender: hoveredUnit,
+      preview,
+      advantage,
+      atkTerrain,
+      defTerrain,
+      atkTerrainBonus: Math.round((terrainMods(atkTerrain, familyOf(selected)).atkMul - 1) * 100),
+      defTerrainBonus: Math.round((terrainMods(defTerrain, familyOf(hoveredUnit)).defMul - 1) * 100),
+    };
+  }, [battle, selected, hoveredUnit, attackTargets, moving, battle.version]);
+
+  // Dev-only handle used by smoke tests.
   useEffect(() => {
     if (!import.meta.env.DEV) return;
     const globalWindow = window as unknown as Record<string, unknown>;
@@ -161,21 +236,34 @@ export function BattleScreen({
 
   const pathCells = useMemo(() => {
     if (mode !== 'move' || !hoverCell) return [];
-    return reachable.get(cellKey(hoverCell))?.path ?? [];
-  }, [mode, hoverCell, reachable]);
+    const path = reachable.get(cellKey(hoverCell))?.path ?? [];
+    if (!path.length || !selected) return [];
+    return [selected.pos, ...path];
+  }, [mode, hoverCell, reachable, selected]);
 
-  // Push view state to the renderer after every render.
+  // Highlight enemies in attack range both in explicit attack mode AND after moving (1-click attack!)
+  const highlightedAttackTargets = useMemo(() => {
+    if (!selected || selected.faction !== 'cao' || selected.acted || moving) return [];
+    if (mode === 'attack') return attackTargets;
+    if (mode === 'idle' && selected.moved) return attackTargets;
+    return [];
+  }, [selected, mode, attackTargets, moving]);
+
+  // Push view state to renderer.
   useEffect(() => {
     rendererRef.current?.setView({
       selectedUid,
       mode,
       reachable: new Set(reachable.keys()),
-      attackCells: new Set(
-        (mode === 'attack' ? attackTargets : []).map((unit) => cellKey(unit.pos)),
-      ),
+      attackCells: new Set(highlightedAttackTargets.map((unit) => cellKey(unit.pos))),
       tacticCells: new Set(tacticCells.map((cell) => cellKey(cell))),
+      tacticFootprintCells: new Set(tacticFootprint.map((cell) => cellKey(cell))),
+      threatCells,
+      showThreat,
+      showGrid,
       pathCells,
       hoverCell: hoverCell ?? undefined,
+      speedMultiplier: speedCfg.animMul,
     });
   });
 
@@ -184,11 +272,12 @@ export function BattleScreen({
       window.clearTimeout(moveTimerRef.current);
     }
     const startedAt = performance.now();
+    const minWait = Math.round(220 / speedRef.current.animMul);
     const check = () => {
       const elapsed = performance.now() - startedAt;
       const animating = rendererRef.current?.hasActiveMotions() ?? false;
-      if ((animating || elapsed < 260) && elapsed < 1800) {
-        moveTimerRef.current = window.setTimeout(check, 90);
+      if ((animating || elapsed < minWait) && elapsed < 1600) {
+        moveTimerRef.current = window.setTimeout(check, 60);
         return;
       }
       moveTimerRef.current = undefined;
@@ -196,27 +285,76 @@ export function BattleScreen({
       setMessage('');
       bump();
     };
-    moveTimerRef.current = window.setTimeout(check, 90);
+    moveTimerRef.current = window.setTimeout(check, 60);
   }
 
-  function selectUnit(unit: Unit): void {
-    setSelectedUid(unit.uid);
-    setShowTactics(false);
-    setShowItems(false);
-    setPendingTacticId(undefined);
-    const canMove = battle.canActivate(unit) && !unit.moved;
-    if (canMove) {
+  const selectUnit = useCallback(
+    (unit: Unit): void => {
+      sfx.select();
+      setSelectedUid(unit.uid);
+      setShowTactics(false);
+      setShowItems(false);
+      setPendingTacticId(undefined);
+      setMoveOrigin((prev) => (prev && prev.uid === unit.uid ? prev : null));
+      const canMove = battle.canActivate(unit) && !unit.moved;
+      if (canMove) {
+        setMode('move');
+        setMessage('点击蓝色格子移动；或直接点击红框敌人攻击');
+      } else {
+        setMode('idle');
+        setMessage('');
+      }
+    },
+    [battle],
+  );
+
+  const cycleNextUnit = useCallback((): void => {
+    if (battle.phase !== 'player' || moving || dialogueActive) return;
+    if (!unactedWei.length) return;
+    const idx = unactedWei.findIndex((u) => u.uid === selectedUid);
+    const next = unactedWei[(idx + 1) % unactedWei.length];
+    if (next) selectUnit(next);
+  }, [battle.phase, moving, dialogueActive, unactedWei, selectedUid, selectUnit]);
+
+  const handleUndoMove = useCallback((): void => {
+    if (!selected || !moveOrigin || moveOrigin.uid !== selected.uid) return;
+    if (battle.undoMove(selected, moveOrigin.cell)) {
+      sfx.cancel();
+      rendererRef.current?.snapUnitPosition(selected);
+      setMoveOrigin(null);
+      setShowTactics(false);
+      setShowItems(false);
+      setPendingTacticId(undefined);
       setMode('move');
-      setMessage('点击蓝色格子移动；或选择攻击 / 策略 / 待机');
-    } else {
-      setMode('idle');
-      setMessage('');
+      setMessage('已撤回移动，请重新选择落点');
+      bump();
     }
-  }
+  }, [battle, selected, moveOrigin, bump]);
 
-  function cancel(): void {
+  const cancel = useCallback((): void => {
+    if (mode !== 'idle' || showTactics || showItems) {
+      sfx.cancel();
+      setMode('idle');
+      setPendingTacticId(undefined);
+      setShowTactics(false);
+      setShowItems(false);
+      setMessage('');
+      return;
+    }
+    if (canUndoMove) {
+      handleUndoMove();
+      return;
+    }
+    setSelectedUid(undefined);
+    setMessage('');
+  }, [mode, showTactics, showItems, canUndoMove, handleUndoMove]);
+
+  function commitActionCleanup(): void {
+    setMoveOrigin(null);
     setMode('idle');
     setPendingTacticId(undefined);
+    setShowTactics(false);
+    setShowItems(false);
     setMessage('');
   }
 
@@ -225,10 +363,9 @@ export function BattleScreen({
       cancel();
       return;
     }
-    if (dialogueActive) return;
-    if (moving) return;
-    if (battle.phase !== 'player') return;
+    if (dialogueActive || moving || battle.phase !== 'player') return;
 
+    // 1. Move mode (also supports direct 1-click attack on adjacent/in-range enemy!)
     if (mode === 'move' && selected) {
       const isSelfTile = selected.pos.x === cell.x && selected.pos.y === cell.y;
       if (isSelfTile) {
@@ -236,7 +373,20 @@ export function BattleScreen({
         setMessage('');
         return;
       }
+      const clickedEnemy = battle.unitAt(cell);
+      if (
+        clickedEnemy &&
+        clickedEnemy.faction === 'enemy' &&
+        attackTargets.some((t) => t.uid === clickedEnemy.uid)
+      ) {
+        battle.attack(selected, clickedEnemy);
+        commitActionCleanup();
+        bump();
+        return;
+      }
+      const prevPos = { ...selected.pos };
       if (battle.moveUnit(selected, cell)) {
+        setMoveOrigin({ uid: selected.uid, cell: prevPos });
         setMode('idle');
         setMessage('移动中…');
         setMoving(true);
@@ -244,32 +394,37 @@ export function BattleScreen({
         waitForMoveAnimation();
         return;
       }
-      const clicked = battle.unitAt(cell);
-      if (clicked) {
-        selectUnit(clicked);
+      if (clickedEnemy) {
+        selectUnit(clickedEnemy);
       }
       return;
     }
 
-    if (mode === 'attack' && selected) {
+    // 2. Attack mode (or direct post-move click on an enemy in range!)
+    if ((mode === 'attack' || (mode === 'idle' && selected?.moved)) && selected && !selected.acted) {
       const target = battle.unitAt(cell);
-      if (target && battle.attackTargets(selected).some((entry) => entry.uid === target.uid)) {
+      if (target && target.faction === 'enemy' && attackTargets.some((entry) => entry.uid === target.uid)) {
         battle.attack(selected, target);
+        commitActionCleanup();
+        bump();
+        return;
+      }
+      if (mode === 'attack') {
         setMode('idle');
         setMessage('');
-        bump();
-      } else {
-        setMode('idle');
+        return;
       }
-      return;
     }
 
+    // 3. Tactic mode
     if (mode === 'tactic' && selected && pendingTactic) {
       if (tacticCells.some((entry) => entry.x === cell.x && entry.y === cell.y)) {
         battle.castTactic(selected, pendingTactic.id, cell);
+        commitActionCleanup();
         bump();
+      } else {
+        cancel();
       }
-      cancel();
       return;
     }
 
@@ -278,10 +433,68 @@ export function BattleScreen({
       selectUnit(clicked);
     } else {
       setSelectedUid(undefined);
-      cancel();
+      setMoveOrigin(null);
+      setMode('idle');
+      setShowTactics(false);
+      setShowItems(false);
+      setMessage('');
     }
   }
   clickHandlerRef.current = handleCellClick;
+
+  // Keyboard shortcuts
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (dialogueActive || showResult) return;
+      if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) {
+        return;
+      }
+      if (event.key === 'Tab') {
+        event.preventDefault();
+        cycleNextUnit();
+      } else if (event.key === 'Escape') {
+        event.preventDefault();
+        cancel();
+      } else if (event.key === 'e' || event.key === 'E') {
+        setShowThreat((v) => !v);
+        sfx.click();
+      } else if (event.key === 'g' || event.key === 'G') {
+        setShowGrid((v) => !v);
+        sfx.click();
+      } else if (event.key === 'm' || event.key === 'M') {
+        setMuted(sfx.toggleMute());
+      } else if (
+        selected &&
+        selected.faction === 'cao' &&
+        !selected.acted &&
+        !moving &&
+        battle.phase === 'player'
+      ) {
+        if (event.key === '1' && attackTargets.length > 0) {
+          sfx.click();
+          setMode('attack');
+          setShowTactics(false);
+          setShowItems(false);
+          setMessage('点击红框敌人发动攻击');
+        } else if (event.key === '2') {
+          sfx.click();
+          setShowTactics((v) => !v);
+          setShowItems(false);
+        } else if (event.key === '3') {
+          sfx.click();
+          setShowItems((v) => !v);
+          setShowTactics(false);
+        } else if (event.key === '4') {
+          sfx.click();
+          battle.wait(selected);
+          commitActionCleanup();
+          bump();
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [dialogueActive, showResult, cycleNextUnit, cancel, selected, attackTargets, moving, battle, bump]);
 
   function handleDialogueAdvance(choiceIndex?: number): void {
     const line = battle.currentDialogueLine;
@@ -295,7 +508,6 @@ export function BattleScreen({
       battle.clearDialogue();
     }
     bump();
-    // Resume the stepped AI phase once mid-battle dialogue is closed.
     if (
       aiRunningRef.current &&
       !battle.currentDialogueLine &&
@@ -314,18 +526,20 @@ export function BattleScreen({
     if (tactic.target === 'self' || tactic.target === 'allEnemies') {
       const ok = battle.castTactic(selected, tactic.id, selected.pos);
       if (!ok) setMessage('条件不足，无法施放。');
-      else setMessage('');
+      else commitActionCleanup();
       bump();
       return;
     }
     const cells = battle.tacticCells(selected, tactic);
     if (!cells.length) {
-      setMessage('没有可施放的目标。');
+      setMessage('射程或地形条件不满足，没有可施放的目标。');
       return;
     }
+    sfx.click();
     setPendingTacticId(tactic.id);
+    setShowTactics(false);
     setMode('tactic');
-    setMessage(`选择「${tactic.name}」的目标（紫色范围）`);
+    setMessage(`选择「${tactic.name}」施放目标（悬停预览效果范围）`);
   }
 
   function useItem(itemId: string): void {
@@ -334,8 +548,10 @@ export function BattleScreen({
       setMessage('无法使用该道具。');
       return;
     }
+    sfx.tactic('heal');
     const count = campaign.state.inventory[itemId] ?? 0;
     campaign.state.inventory[itemId] = Math.max(0, count - 1);
+    commitActionCleanup();
     bump();
   }
 
@@ -348,19 +564,18 @@ export function BattleScreen({
     }
   }
 
-  function scheduleAiStep(delay = AI_STEP_DELAY_MS): void {
+  function scheduleAiStep(customDelay?: number): void {
     if (aiTimerRef.current !== undefined) {
       window.clearTimeout(aiTimerRef.current);
     }
+    const delay = customDelay ?? speedRef.current.delayMs;
     aiTimerRef.current = window.setTimeout(() => {
       aiTimerRef.current = undefined;
       if (!aiRunningRef.current) return;
       const current = battleRef.current;
-      // Pause while a dialogue window is open; resume after it closes.
       if (current.currentDialogueLine) return;
-      // Never apply the next action while a unit is still walking.
       if (rendererRef.current?.hasActiveMotions()) {
-        scheduleAiStep(90);
+        scheduleAiStep(70);
         return;
       }
       const more = current.stepAi();
@@ -377,12 +592,13 @@ export function BattleScreen({
       setAiPhaseLabel(current.phase === 'ally' ? '友军行动中…' : '敌军行动中…');
       if (more) scheduleAiStep();
       else stopAiLoop();
-    }, AI_STEP_DELAY_MS);
+    }, delay);
   }
 
   function endTurn(): void {
-    if (battle.phase !== 'player') return;
-    cancel();
+    if (battle.phase !== 'player' || moving) return;
+    sfx.click();
+    commitActionCleanup();
     setSelectedUid(undefined);
     battle.endPlayerTurn();
     bump();
@@ -395,52 +611,357 @@ export function BattleScreen({
   }
 
   function saveGame(): void {
+    sfx.click();
     campaign.save();
-    setMessage('进度已保存（localStorage）。');
+    setMessage('进度已保存至本地存档。');
   }
 
   function continueAfterVictory(): void {
     if (finishedRef.current) return;
     finishedRef.current = true;
+    sfx.click();
     const result = campaign.finishBattle(battle);
     onVictory(result, battle);
   }
 
+  // Anchor floating action menu near selected active Wei unit when standing ready
+  const floatingMenuPos = useMemo(() => {
+    if (
+      !selected ||
+      selected.faction !== 'cao' ||
+      selected.acted ||
+      moving ||
+      dialogueActive ||
+      battle.phase !== 'player' ||
+      mode === 'attack' ||
+      mode === 'tactic'
+    ) {
+      return null;
+    }
+    const leftPct = ((selected.pos.x + 0.5) * 100) / battle.grid.cols;
+    const topPct = ((selected.pos.y + 0.5) * 100) / battle.grid.rows;
+    const placeLeft = selected.pos.x > battle.grid.cols * 0.65;
+    const placeUp = selected.pos.y > battle.grid.rows * 0.62;
+    return { leftPct, topPct, placeLeft, placeUp };
+  }, [selected, moving, dialogueActive, battle.phase, battle.grid.cols, battle.grid.rows, mode]);
+
   const cls = selected ? classOf(selected) : undefined;
   const ab = selected ? abilities(selected) : undefined;
+  const allActed = battle.phase === 'player' && unactedWei.length === 0 && !moving;
 
   return (
     <div className="battle-screen">
       <header className="battle-topbar">
         <div className="topbar-title">
-          三國志曹操傳 <span className="topbar-stage">{battle.stage.chapter} · {battle.stage.name}</span>
-          <span className="demo-tag">DEMO</span>
+          三國志曹操傳
+          <span className="topbar-stage">
+            {battle.stage.chapter} · {battle.stage.name}
+          </span>
         </div>
+
         <div className="topbar-stats">
-          <span>第 {battle.turn} 回合</span>
-          <span>天气 {WEATHER_LABEL[battle.weather]}</span>
-          {aiPhaseLabel && <span className="ai-phase">{aiPhaseLabel}</span>}
-          <span>金 {campaign.state.gold}</span>
-          <span>野心 {campaign.state.ambition}</span>
-          <div className="ambition-bar" title="野心值：≤15 蓝线 / 16-84 金线 / ≥85 红线">
-            <div
-              className={`ambition-fill ${campaign.ambitionBand}`}
-              style={{ width: `${campaign.state.ambition}%` }}
-            />
+          <span className="stat-pill">第 {battle.turn} 回合</span>
+          <span className="stat-pill">天气 · {WEATHER_LABEL[battle.weather]}</span>
+          {aiPhaseLabel ? (
+            <span className="ai-phase">{aiPhaseLabel}</span>
+          ) : (
+            <button
+              type="button"
+              className={`topbar-chip ${unactedWei.length > 0 ? 'highlight' : ''}`}
+              onClick={cycleNextUnit}
+              disabled={unactedWei.length === 0 || battle.phase !== 'player'}
+              title="切换至下一名待行动武将（快捷键 Tab）"
+            >
+              待行动 {unactedWei.length}/{totalWei}
+            </button>
+          )}
+          <span className="stat-pill">军资 {campaign.state.gold}</span>
+          <div className="ambition-wrap" title="野心值：≤15 蓝线 / 16-84 金线 / ≥85 红线">
+            <span>野心 {campaign.state.ambition}</span>
+            <div className="ambition-bar">
+              <div
+                className={`ambition-fill ${campaign.ambitionBand}`}
+                style={{ width: `${campaign.state.ambition}%` }}
+              />
+            </div>
           </div>
         </div>
+
         <div className="topbar-actions">
-          <button onClick={endTurn} disabled={battle.phase !== 'player'}>
+          <button
+            type="button"
+            className={`topbar-chip ${showThreat ? 'active-danger' : ''}`}
+            onClick={() => {
+              sfx.click();
+              setShowThreat((v) => !v);
+            }}
+            title="显示敌军下回合威胁范围（快捷键 E）"
+          >
+            威胁
+          </button>
+          <button
+            type="button"
+            className={`topbar-chip ${showGrid ? 'active' : ''}`}
+            onClick={() => {
+              sfx.click();
+              setShowGrid((v) => !v);
+            }}
+            title="显示/隐藏战术网格（快捷键 G）"
+          >
+            网格
+          </button>
+          <button
+            type="button"
+            className="topbar-chip"
+            onClick={() => {
+              sfx.click();
+              setSpeedIdx((i) => (i + 1) % SPEED_OPTIONS.length);
+            }}
+            title="切换战斗演武速度"
+          >
+            速度 {speedCfg.label}
+          </button>
+          <button
+            type="button"
+            className="topbar-chip icon-chip"
+            onClick={() => setMuted(sfx.toggleMute())}
+            title="开关音效（快捷键 M）"
+            aria-label={muted ? '开启音效' : '静音'}
+          >
+            <VolumeIcon muted={muted} />
+          </button>
+          <button
+            type="button"
+            className={allActed ? 'btn-end-turn-ready' : ''}
+            onClick={endTurn}
+            disabled={battle.phase !== 'player' || moving}
+          >
             结束回合
           </button>
-          <button onClick={saveGame}>存档</button>
-          <button onClick={onHelp}>说明</button>
+          <button type="button" onClick={saveGame}>
+            存档
+          </button>
+          <button type="button" onClick={onHelp}>
+            说明
+          </button>
         </div>
       </header>
 
       <div className="battle-layout">
         <div className="canvas-shell">
-          <canvas ref={canvasRef} className="pixel-canvas battle-canvas" />
+          <canvas ref={canvasRef} className="battle-canvas" />
+
+          {/* Floating Contextual Tactical Command Menu next to active unit */}
+          {floatingMenuPos && selected && (
+            <div
+              className={`floating-cmd-menu ${floatingMenuPos.placeLeft ? 'flip-left' : ''} ${
+                floatingMenuPos.placeUp ? 'flip-up' : ''
+              }`}
+              style={{
+                left: `${floatingMenuPos.leftPct}%`,
+                top: `${floatingMenuPos.topPct}%`,
+              }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="floating-cmd-title">{selected.name}</div>
+              <button
+                type="button"
+                disabled={attackTargets.length === 0}
+                onClick={() => {
+                  sfx.click();
+                  setMode('attack');
+                  setShowTactics(false);
+                  setShowItems(false);
+                  setMessage('点击红框敌人发动攻击');
+                }}
+              >
+                <span>攻击{attackTargets.length ? ` (${attackTargets.length})` : ''}</span>
+                <kbd>1</kbd>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  sfx.click();
+                  setShowTactics((v) => !v);
+                  setShowItems(false);
+                }}
+              >
+                <span>策略</span>
+                <kbd>2</kbd>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  sfx.click();
+                  setShowItems((v) => !v);
+                  setShowTactics(false);
+                }}
+              >
+                <span>道具</span>
+                <kbd>3</kbd>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  sfx.click();
+                  battle.wait(selected);
+                  commitActionCleanup();
+                  bump();
+                }}
+              >
+                <span>待机</span>
+                <kbd>4</kbd>
+              </button>
+              {canUndoMove && (
+                <button type="button" className="cmd-undo" onClick={handleUndoMove}>
+                  <span>撤回移动</span>
+                  <kbd>Esc</kbd>
+                </button>
+              )}
+            </div>
+          )}
+
+          {/* Side-by-side Classical Combat Forecast Card */}
+          {combatForecast && (
+            <div className="combat-forecast" aria-live="polite">
+              <div className="forecast-side left">
+                <img
+                  className="forecast-portrait"
+                  src={unitPortraitUrl(combatForecast.attacker)}
+                  alt={combatForecast.attacker.name}
+                />
+                <div className="forecast-info">
+                  <div className="forecast-name">
+                    {combatForecast.attacker.name}
+                    <span className="forecast-terrain">
+                      {combatForecast.atkTerrain.name}
+                      {combatForecast.atkTerrainBonus !== 0 &&
+                        ` ${combatForecast.atkTerrainBonus > 0 ? '+' : ''}${combatForecast.atkTerrainBonus}%`}
+                    </span>
+                  </div>
+                  <div className="forecast-hp-bar">
+                    <div
+                      className="forecast-hp-remain cao"
+                      style={{
+                        width: `${Math.max(
+                          0,
+                          ((combatForecast.attacker.hp -
+                            (combatForecast.preview.canCounter
+                              ? combatForecast.preview.counterDamageMax
+                              : 0)) /
+                            combatForecast.attacker.maxHp) *
+                            100,
+                        )}%`,
+                      }}
+                    />
+                    <div
+                      className="forecast-hp-loss"
+                      style={{
+                        width: `${Math.min(
+                          100,
+                          ((combatForecast.preview.canCounter
+                            ? combatForecast.preview.counterDamageMax
+                            : 0) /
+                            combatForecast.attacker.maxHp) *
+                            100,
+                        )}%`,
+                      }}
+                    />
+                  </div>
+                  <div className="forecast-hp-num">
+                    HP {combatForecast.attacker.hp}
+                    {combatForecast.preview.canCounter
+                      ? ` → ${Math.max(0, combatForecast.attacker.hp - combatForecast.preview.counterDamageMax)}`
+                      : '（无反击）'}
+                  </div>
+                </div>
+              </div>
+
+              <div className="forecast-center">
+                <div className="forecast-dmg">
+                  {combatForecast.preview.damageMin}–{combatForecast.preview.damageMax}
+                </div>
+                <div className="forecast-meta">
+                  <span>命中 {combatForecast.preview.hitChance}%</span>
+                  <span>会心 {combatForecast.preview.critChance}%</span>
+                </div>
+                <div className="forecast-badges">
+                  {combatForecast.advantage > 1.05 && (
+                    <span className="forecast-badge adv">克制 ×{combatForecast.advantage.toFixed(1)}</span>
+                  )}
+                  {combatForecast.advantage < 0.95 && (
+                    <span className="forecast-badge disadv">不利 ×{combatForecast.advantage.toFixed(1)}</span>
+                  )}
+                  {combatForecast.preview.lethal && (
+                    <span className="forecast-badge lethal">可击破</span>
+                  )}
+                </div>
+              </div>
+
+              <div className="forecast-side right">
+                <div className="forecast-info">
+                  <div className="forecast-name">
+                    <span className="forecast-terrain">
+                      {combatForecast.defTerrain.name}
+                      {combatForecast.defTerrainBonus !== 0 &&
+                        ` ${combatForecast.defTerrainBonus > 0 ? '+' : ''}${combatForecast.defTerrainBonus}%`}
+                    </span>
+                    {combatForecast.defender.name}
+                  </div>
+                  <div className="forecast-hp-bar">
+                    <div
+                      className="forecast-hp-remain enemy"
+                      style={{
+                        width: `${Math.max(
+                          0,
+                          ((combatForecast.defender.hp - combatForecast.preview.damageMax) /
+                            combatForecast.defender.maxHp) *
+                            100,
+                        )}%`,
+                      }}
+                    />
+                    <div
+                      className="forecast-hp-loss"
+                      style={{
+                        width: `${Math.min(
+                          (combatForecast.defender.hp / combatForecast.defender.maxHp) * 100,
+                          (combatForecast.preview.damageMax / combatForecast.defender.maxHp) * 100,
+                        )}%`,
+                      }}
+                    />
+                  </div>
+                  <div className="forecast-hp-num">
+                    HP {combatForecast.defender.hp} →{' '}
+                    {Math.max(0, combatForecast.defender.hp - combatForecast.preview.damageMax)}
+                  </div>
+                </div>
+                <img
+                  className="forecast-portrait"
+                  src={unitPortraitUrl(combatForecast.defender)}
+                  alt={combatForecast.defender.name}
+                />
+              </div>
+            </div>
+          )}
+
+          {/* Terrain / Hover Readout Strip (bottom-left) */}
+          {hoveredTerrain && !combatForecast && (
+            <div className="terrain-hud-strip">
+              <strong>{hoveredTerrain.name}</strong>
+              <span>
+                攻×{hoveredTerrain.atkMul.toFixed(2)} · 防×{hoveredTerrain.defMul.toFixed(2)}
+              </span>
+              {hoveredTerrain.healHp ? (
+                <span className="terrain-heal">每回合回复 +{hoveredTerrain.healHp}HP</span>
+              ) : null}
+              {hoveredUnit && (
+                <span className="terrain-unit">
+                  · {hoveredUnit.name} Lv{hoveredUnit.level} ({hoveredUnit.hp}/{hoveredUnit.maxHp})
+                </span>
+              )}
+            </div>
+          )}
+
           {message && <div className="battle-toast">{message}</div>}
         </div>
 
@@ -448,17 +969,31 @@ export function BattleScreen({
           <section className="sidebar-panel unit-section">
             {selected && cls && ab ? (
               <>
-                <div className="unit-head">
-                  <span className={`unit-faction faction-${selected.faction}`}>
-                    {FACTION_LABEL[selected.faction]}
-                  </span>
-                  <span className="unit-name">{selected.name}</span>
-                  <span className="unit-class">{cls.name}</span>
-                </div>
-                <div className="unit-sub">
-                  Lv {selected.level} · 经验 {selected.exp}/100 · 移动 {moveRangeOf(selected)} ·
-                  射程 {attackRangeOf(selected).min}-{attackRangeOf(selected).max}
-                  {selected.acted && <span className="acted-tag">已行动</span>}
+                <div className="unit-profile">
+                  <div className={`portrait-frame faction-border-${selected.faction}`}>
+                    <img
+                      src={unitPortraitUrl(selected)}
+                      alt={selected.name}
+                      className="unit-portrait-img"
+                    />
+                  </div>
+                  <div className="unit-profile-meta">
+                    <div className="unit-head">
+                      <span className={`unit-faction faction-${selected.faction}`}>
+                        {FACTION_LABEL[selected.faction]}
+                      </span>
+                      <span className="unit-name">{selected.name}</span>
+                    </div>
+                    <div className="unit-class-line">
+                      <span>{cls.name}</span>
+                      <span>Lv {selected.level}</span>
+                      {selected.acted && <span className="acted-tag">已行动</span>}
+                    </div>
+                    <div className="unit-sub">
+                      移动 {moveRangeOf(selected)} · 射程 {attackRangeOf(selected).min}–
+                      {attackRangeOf(selected).max} · 经验 {selected.exp}/100
+                    </div>
+                  </div>
                 </div>
 
                 <div className="vital-row">
@@ -478,7 +1013,9 @@ export function BattleScreen({
                   <div className="vital-bar">
                     <div
                       className="vital-fill mp"
-                      style={{ width: `${selected.maxMp ? (selected.mp / selected.maxMp) * 100 : 0}%` }}
+                      style={{
+                        width: `${selected.maxMp ? (selected.mp / selected.maxMp) * 100 : 0}%`,
+                      }}
                     />
                   </div>
                   <span className="vital-number">
@@ -490,8 +1027,8 @@ export function BattleScreen({
                   <thead>
                     <tr>
                       <th>能力</th>
-                      <th>数值</th>
-                      <th>成长</th>
+                      <th>基础</th>
+                      <th>适性</th>
                       <th>面板</th>
                     </tr>
                   </thead>
@@ -512,13 +1049,13 @@ export function BattleScreen({
                 </table>
 
                 <div className="equip-line">
-                  装备：
                   {(['weapon', 'armor', 'accessory'] as const).map((slot) => {
                     const equip = selected.equip[slot];
                     const item = equip ? ITEMS_BY_ID[equip.itemId] : undefined;
                     return (
-                      <span key={slot} className="equip-item">
-                        {item ? `${item.name} Lv${equip!.level}` : '—'}
+                      <span key={slot} className="equip-pill">
+                        <ItemKindIcon kind={slot} weaponType={item?.weaponType} size={13} />
+                        {item ? `${item.name} Lv${equip!.level}` : '未装备'}
                       </span>
                     );
                   })}
@@ -539,62 +1076,83 @@ export function BattleScreen({
                   battle.phase === 'player' &&
                   !selected.acted &&
                   !moving && (
-                  <div className="action-menu">
-                    <button
-                      disabled={selected.moved}
-                      onClick={() => {
-                        setMode('move');
-                        setMessage('点击蓝色格子移动；右键取消');
-                      }}
-                    >
-                      移动
-                    </button>
-                    <button
-                      disabled={attackTargets.length === 0}
-                      onClick={() => {
-                        setMode('attack');
-                        setMessage('点击红色范围内的敌人');
-                      }}
-                    >
-                      攻击{attackTargets.length ? `（${attackTargets.length}）` : ''}
-                    </button>
-                    <button
-                      onClick={() => {
-                        setShowTactics((value) => !value);
-                        setShowItems(false);
-                      }}
-                    >
-                      策略
-                    </button>
-                    <button
-                      onClick={() => {
-                        setShowItems((value) => !value);
-                        setShowTactics(false);
-                      }}
-                    >
-                      道具
-                    </button>
-                    <button
-                      onClick={() => {
-                        battle.wait(selected);
-                        cancel();
-                        bump();
-                      }}
-                    >
-                      待机
-                    </button>
-                    {mode !== 'idle' && <button onClick={cancel}>取消</button>}
-                  </div>
-                )}
+                    <div className="action-menu">
+                      <button
+                        type="button"
+                        disabled={selected.moved}
+                        onClick={() => {
+                          sfx.click();
+                          setMode('move');
+                          setMessage('点击蓝色格子移动；右键取消');
+                        }}
+                      >
+                        移动
+                      </button>
+                      <button
+                        type="button"
+                        disabled={attackTargets.length === 0}
+                        onClick={() => {
+                          sfx.click();
+                          setMode('attack');
+                          setShowTactics(false);
+                          setShowItems(false);
+                          setMessage('点击红框敌人攻击');
+                        }}
+                      >
+                        攻击{attackTargets.length ? `（${attackTargets.length}）` : ''}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          sfx.click();
+                          setShowTactics((value) => !value);
+                          setShowItems(false);
+                        }}
+                      >
+                        策略
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          sfx.click();
+                          setShowItems((value) => !value);
+                          setShowTactics(false);
+                        }}
+                      >
+                        道具
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          sfx.click();
+                          battle.wait(selected);
+                          commitActionCleanup();
+                          bump();
+                        }}
+                      >
+                        待机
+                      </button>
+                      {canUndoMove ? (
+                        <button type="button" className="btn-undo" onClick={handleUndoMove}>
+                          撤回移动
+                        </button>
+                      ) : mode !== 'idle' ? (
+                        <button type="button" onClick={cancel}>
+                          取消
+                        </button>
+                      ) : null}
+                    </div>
+                  )}
 
                 {showTactics && (
                   <div className="submenu">
-                    <div className="submenu-title">策略</div>
+                    <div className="submenu-title">策略（悬停地图预览范围）</div>
                     {unitTactics(selected).length === 0 && (
                       <p className="muted">尚未习得策略。</p>
                     )}
                     {unitTactics(selected).map((tactic) => (
                       <button
+                        type="button"
                         key={tactic.id}
                         className="submenu-item"
                         disabled={!selected || selected.mp < tactic.mp}
@@ -611,11 +1169,12 @@ export function BattleScreen({
 
                 {showItems && (
                   <div className="submenu">
-                    <div className="submenu-title">道具</div>
+                    <div className="submenu-title">消耗道具</div>
                     {Object.entries(campaign.state.inventory)
                       .filter(([id, count]) => count > 0 && ITEMS_BY_ID[id]?.consume)
                       .map(([id, count]) => (
                         <button
+                          type="button"
                           key={id}
                           className="submenu-item"
                           onClick={() => useItem(id)}
@@ -633,16 +1192,16 @@ export function BattleScreen({
             ) : (
               <div className="unit-empty">
                 <h2>战场情报</h2>
-                <p>点击战场上的武将查看详细数据。</p>
+                <p>点击战场上的武将查看详细数据，或按 Tab 切换下一名待行动武将。</p>
                 <p className="muted">
-                  我方回合中，可依次操作每名未行动武将：移动、攻击、策略、道具或待机。
+                  快捷键：Tab 切人 · E 敌军威胁范围 · G 网格 · Esc 取消/撤回移动 · M 音效
                 </p>
               </div>
             )}
           </section>
 
           <section className="sidebar-panel log-section">
-            <h3>战况</h3>
+            <h3>战况记录</h3>
             <ul>
               {battle.log.slice(-8).reverse().map((line, index) => (
                 <li key={`${battle.log.length}-${index}`}>{line}</li>
@@ -659,10 +1218,11 @@ export function BattleScreen({
       {showResult && (
         <div className="modal-backdrop">
           <div className="result-card">
+            <p className="title-kicker">{victory ? 'VICTORY' : 'DEFEAT'}</p>
             <h2>{victory ? '战斗胜利' : '战斗失败'}</h2>
             {victory ? (
               <>
-                <p>{battle.stage.name} · 敌军已被击破。</p>
+                <p>{battle.stage.name} · 敌军已被击破（用时 {battle.turn} 回合）。</p>
                 <p className="muted">
                   战利品：
                   {battle.outcome?.loot.length
@@ -670,8 +1230,12 @@ export function BattleScreen({
                     : '无'}
                 </p>
                 <div className="result-actions">
-                  <button className="menu-button primary" onClick={continueAfterVictory}>
-                    继续
+                  <button
+                    type="button"
+                    className="menu-button primary"
+                    onClick={continueAfterVictory}
+                  >
+                    领取封赏
                   </button>
                 </div>
               </>
@@ -679,10 +1243,10 @@ export function BattleScreen({
               <>
                 <p>曹操撤退，战斗失败。</p>
                 <div className="result-actions">
-                  <button className="menu-button primary" onClick={onRetry}>
+                  <button type="button" className="menu-button primary" onClick={onRetry}>
                     重新挑战
                   </button>
-                  <button className="menu-button" onClick={onTitle}>
+                  <button type="button" className="menu-button" onClick={onTitle}>
                     返回标题
                   </button>
                 </div>

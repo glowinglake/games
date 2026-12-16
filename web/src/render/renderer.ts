@@ -1,80 +1,20 @@
 /**
- * Canvas 2D battle renderer. Pixel-art tiles / sprites are loaded from
- * public/assets; procedural fallbacks keep the game playable if an asset is
- * missing (e.g. before `npm run assets` has been run).
+ * High-DPI Canvas 2D battle renderer for Legend of Cao Cao (三国志曹操传).
+ * Uses original hand-painted seamless ground textures, 2.5D landscape/structure
+ * cutouts, bespoke realistic Three Kingdoms unit miniatures, organic biome
+ * blending, attack lunges, projectiles, elemental tactic VFX, and Web Audio SFX.
  */
 import { cellKey, chebyshev } from '../core/grid';
-import { previewAttack } from '../core/combat';
+import { TACTICS_BY_ID } from '../data';
 import type { Battle } from '../core/battle';
-import type { Cell, TerrainDef, Unit } from '../core/types';
-import { classOf, familyOf, unitEffects } from '../core/unit';
+import type { Cell, CombatResult, TacticDef, Unit } from '../core/types';
+import type { TacticOutcome } from '../core/tactics';
+import { classOf, familyOf } from '../core/unit';
+import { sfx } from './audio';
 
 export const TILE = 64;
-const SPRITE_W = 64;
-const SPRITE_H = 80;
-
-const GROUND_TERRAINS = new Set(['plain', 'grass', 'wasteland']);
-const WATER_TERRAINS = new Set(['river', 'shallow']);
-
-const GROUND_BASE: Record<string, { r: number; g: number; b: number; amp: number }> = {
-  plain: { r: 111, g: 95, b: 58, amp: 16 },
-  grass: { r: 79, g: 122, b: 58, amp: 16 },
-  wasteland: { r: 138, g: 122, b: 90, amp: 20 },
-};
-
-const WATER_BASE: Record<string, { r: number; g: number; b: number }> = {
-  river: { r: 47, g: 95, b: 154 },
-  shallow: { r: 111, g: 176, b: 192 },
-};
-
-function lattice(x: number, y: number, seed: number): number {
-  const value = Math.sin(x * 127.1 + y * 311.7 + seed) * 43758.5453;
-  return value - Math.floor(value);
-}
-
-function smoothNoise(x: number, y: number, scale: number, seed: number): number {
-  const xs = x / scale;
-  const ys = y / scale;
-  const x0 = Math.floor(xs);
-  const y0 = Math.floor(ys);
-  const fx = xs - x0;
-  const fy = ys - y0;
-  const u = fx * fx * (3 - 2 * fx);
-  const v = fy * fy * (3 - 2 * fy);
-  const n00 = lattice(x0, y0, seed);
-  const n10 = lattice(x0 + 1, y0, seed);
-  const n01 = lattice(x0, y0 + 1, seed);
-  const n11 = lattice(x0 + 1, y0 + 1, seed);
-  return (n00 * (1 - u) + n10 * u) * (1 - v) + (n01 * (1 - u) + n11 * u) * v;
-}
-
-/** Terrain ids that have hand-generated variants (-v1/-v2). */
-const VARIANT_TERRAINS = new Set([
-  'plain',
-  'grass',
-  'forest',
-  'wasteland',
-  'mountain',
-]);
-const STRUCTURE_TERRAINS = new Set(['wall', 'house', 'tower', 'mountain', 'forest', 'camp', 'treasure']);
-
-/** Average colour per terrain, used for soft edge blending between terrain types. */
-const TERRAIN_TINT: Record<string, string> = {
-  plain: '#7a6a3e',
-  grass: '#4f7a3a',
-  forest: '#2f5327',
-  mountain: '#6a655b',
-  wasteland: '#8a7a5a',
-  shallow: '#6fb0c0',
-  river: '#2f5f9a',
-  bridge: '#8a6a3f',
-  city: '#7a756b',
-  house: '#8a5a3a',
-  camp: '#96783f',
-  tower: '#6f6a5e',
-  treasure: '#a08033',
-  wall: '#5a5550',
-};
+const UNIT_DRAW_W = 80;
+const UNIT_DRAW_H = 92;
 
 export type ActionMode = 'idle' | 'move' | 'attack' | 'tactic' | 'item';
 
@@ -84,8 +24,13 @@ export interface BattleViewState {
   reachable?: Set<string>;
   attackCells?: Set<string>;
   tacticCells?: Set<string>;
+  tacticFootprintCells?: Set<string>;
+  threatCells?: Set<string>;
+  showThreat?: boolean;
+  showGrid?: boolean;
   pathCells?: Cell[];
   hoverCell?: Cell;
+  speedMultiplier?: number;
 }
 
 interface Popup {
@@ -94,34 +39,68 @@ interface Popup {
   x: number;
   y: number;
   born: number;
+  big?: boolean;
 }
 
-interface Shake {
+interface SlashFx {
+  x: number;
+  y: number;
+  born: number;
+  crit: boolean;
+  angle: number;
+}
+
+interface ProjectileFx {
+  fromX: number;
+  fromY: number;
+  toX: number;
+  toY: number;
+  born: number;
+  duration: number;
+  kind: 'arrow' | 'boulder';
+}
+
+interface TacticBurstFx {
+  cells: Cell[];
+  born: number;
+  duration: number;
+  element: 'fire' | 'water' | 'wind' | 'earth' | 'heal' | 'debuff';
+}
+
+interface LungeFx {
+  dx: number;
+  dy: number;
+  born: number;
+  duration: number;
+}
+
+interface DyingUnitFx {
+  unit: Unit;
+  x: number;
+  y: number;
+  facingLeft: boolean;
   born: number;
 }
 
-const TERRAIN_FALLBACK: Record<string, { fill: string; detail: string }> = {
-  plain: { fill: '#6f8f4a', detail: '#5d7a3d' },
-  grass: { fill: '#5f8342', detail: '#4f7035' },
-  forest: { fill: '#3f6b35', detail: '#2f5228' },
-  mountain: { fill: '#7a7468', detail: '#5f5a50' },
-  wasteland: { fill: '#9a8a6a', detail: '#7f7054' },
-  shallow: { fill: '#7fb8c8', detail: '#659aa8' },
-  river: { fill: '#3f6fa8', detail: '#2f568a' },
-  bridge: { fill: '#a8834f', detail: '#8a683c' },
-  city: { fill: '#8a8377', detail: '#6f695f' },
-  house: { fill: '#b07a4f', detail: '#8a5d3a' },
-  camp: { fill: '#b8975a', detail: '#96783f' },
-  tower: { fill: '#8f8a7c', detail: '#6f6a5e' },
-  treasure: { fill: '#c9a34a', detail: '#a07f33' },
-  wall: { fill: '#5a5550', detail: '#423e3a' },
-};
+const GROUND_KEYS = ['plain', 'grass', 'wasteland', 'city', 'river', 'shallow'] as const;
 
-const FACTION_COLORS: Record<string, string> = {
-  cao: '#4a6fa5',
-  enemy: '#c8a13a',
-  ally: '#4f7a4f',
-};
+const PROP_TERRAINS = new Set([
+  'forest',
+  'mountain',
+  'wall',
+  'house',
+  'camp',
+  'tower',
+  'treasure',
+]);
+
+const MOUNTED_FAMILIES = new Set([
+  'lord',
+  'cavalry',
+  'horseArcher',
+  'horseStrategist',
+  'xiliang',
+]);
 
 function hash2(x: number, y: number): number {
   let h = x * 374761393 + y * 668265263;
@@ -129,21 +108,96 @@ function hash2(x: number, y: number): number {
   return ((h ^ (h >> 16)) >>> 0) / 4294967296;
 }
 
+/** Resolve any Unit to one of our 18 bespoke painted miniature PNGs. */
+function miniatureKeyFor(unit: Unit): string {
+  const family = familyOf(unit);
+  const direct = `${unit.faction}-${family}`;
+  const DIRECT_SET = new Set([
+    'cao-lord',
+    'cao-cavalry',
+    'cao-horseArcher',
+    'cao-infantry',
+    'cao-martial',
+    'cao-strategist',
+    'enemy-lord',
+    'enemy-xiliang',
+    'enemy-cavalry',
+    'enemy-bandit',
+    'enemy-infantry',
+    'enemy-strategist',
+    'ally-cavalry',
+    'ally-infantry',
+  ]);
+  if (DIRECT_SET.has(direct)) return direct;
+
+  if (family === 'archer') return 'archer';
+  if (family === 'siege' || family === 'supply') return 'siege';
+  if (family === 'taoist' || family === 'fengshui' || family === 'wizard' || family === 'civilian') {
+    return 'taoist';
+  }
+  if (family === 'dancer') return 'dancer';
+  if (family === 'xiliang') return unit.faction === 'enemy' ? 'enemy-xiliang' : 'cao-cavalry';
+  if (family === 'lord') return unit.faction === 'ally' ? 'ally-cavalry' : 'cao-lord';
+  if (family === 'horseArcher') return 'cao-horseArcher';
+  if (family === 'horseStrategist') return unit.faction === 'enemy' ? 'enemy-cavalry' : 'cao-lord';
+  if (family === 'cavalry') return 'cao-cavalry';
+  if (family === 'martial' || family === 'beast') return 'cao-martial';
+  if (family === 'bandit') return 'enemy-bandit';
+  if (family === 'strategist' || family === 'emperor') {
+    return unit.faction === 'enemy' ? 'enemy-strategist' : 'cao-strategist';
+  }
+  return unit.faction === 'enemy'
+    ? 'enemy-infantry'
+    : unit.faction === 'ally'
+      ? 'ally-infantry'
+      : 'cao-infantry';
+}
+
+function tacticElementOf(tactic?: TacticDef): TacticBurstFx['element'] {
+  if (!tactic) return 'fire';
+  if (tactic.category === 'fire') return 'fire';
+  if (tactic.category === 'water') return 'water';
+  if (tactic.category === 'wind') return 'wind';
+  if (tactic.category === 'earth') return 'earth';
+  if (
+    tactic.category === 'heal' ||
+    tactic.category === 'buff' ||
+    tactic.target === 'ally' ||
+    tactic.target === 'self'
+  ) {
+    return 'heal';
+  }
+  return 'debuff';
+}
+
 export class BattleRenderer {
   private canvas: HTMLCanvasElement;
   private ctx: CanvasRenderingContext2D;
+  private dpr = 1;
+  private worldW = 0;
+  private worldH = 0;
   private battle: Battle;
-  private view: BattleViewState = { mode: 'idle' };
+  private view: BattleViewState = { mode: 'idle', showGrid: true, speedMultiplier: 1 };
+
   private images = new Map<string, HTMLImageElement>();
   private failed = new Set<string>();
+  private terrainCache: HTMLCanvasElement | null = null;
+  private terrainCacheDirty = true;
+
   private popups: Popup[] = [];
-  private slashes: Array<{ x: number; y: number; born: number }> = [];
-  private shakes = new Map<string, Shake>();
+  private slashes: SlashFx[] = [];
+  private projectiles: ProjectileFx[] = [];
+  private tacticBursts: TacticBurstFx[] = [];
+  private lunges = new Map<string, LungeFx>();
+  private shakes = new Map<string, { born: number; intensity: number }>();
+  private hitFlashes = new Map<string, number>();
+  private dyingUnits: DyingUnitFx[] = [];
+  private screenShakeUntil = 0;
+
   private lastHp = new Map<string, number>();
   private lastMp = new Map<string, number>();
   private lastPos = new Map<string, Cell>();
-  private facing = new Map<string, 'down' | 'up' | 'left' | 'right'>();
-  /** Smooth display position in tile coordinates (float). */
+  private facingLeft = new Map<string, boolean>();
   private displayPos = new Map<string, { x: number; y: number }>();
   private tweens = new Map<
     string,
@@ -152,13 +206,17 @@ export class BattleRenderer {
       start: number;
       duration: number;
       to: { x: number; y: number };
-      facing: 'down' | 'up' | 'left' | 'right';
+      facingLeft: boolean;
     }
   >();
+
+  private processedEvents = 0;
   private batchDelay = 0;
   private hovered: Cell | null = null;
   private lastTurn = 0;
+  private lastPhase = '';
   private turnBannerAt = 0;
+  private turnBannerText = '';
   private raf = 0;
   private lastFrame = 0;
   private time = 0;
@@ -173,11 +231,40 @@ export class BattleRenderer {
     const ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('Canvas 2D not supported');
     this.ctx = ctx;
-    canvas.width = battle.grid.cols * TILE;
-    canvas.height = battle.grid.rows * TILE;
+
+    this.dpr = Math.min(typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1, 2);
+    this.worldW = battle.grid.cols * TILE;
+    this.worldH = battle.grid.rows * TILE;
+    canvas.width = Math.round(this.worldW * this.dpr);
+    canvas.height = Math.round(this.worldH * this.dpr);
+
+    this.preloadAssets();
     this.bindEvents();
     this.bootstrap();
     this.raf = requestAnimationFrame(this.tick);
+  }
+
+  private preloadAssets(): void {
+    for (const g of GROUND_KEYS) {
+      this.ensureImage(`ground:${g}`, this.assetUrl('tiles', `ground-${g}.jpg`), () => {
+        this.terrainCacheDirty = true;
+      });
+    }
+    const props = [
+      'forest',
+      'forest-v1',
+      'mountain',
+      'mountain-v1',
+      'wall',
+      'house',
+      'camp',
+      'tower',
+      'treasure',
+      'bridge',
+    ];
+    for (const p of props) {
+      this.ensureImage(`prop:${p}`, this.assetUrl('tiles', `prop-${p}.png`));
+    }
   }
 
   private bootstrap(): void {
@@ -185,37 +272,36 @@ export class BattleRenderer {
       this.lastHp.set(unit.uid, unit.hp);
       this.lastMp.set(unit.uid, unit.mp);
       this.lastPos.set(unit.uid, { ...unit.pos });
-      this.facing.set(unit.uid, 'down');
+      // Enemies generally face left toward Cao's army; Wei & Allies face right
+      this.facingLeft.set(unit.uid, unit.faction === 'enemy');
       this.displayPos.set(unit.uid, { x: unit.pos.x, y: unit.pos.y });
-      void this.ensureSprite(unit, 0);
+      this.ensureMiniature(unit);
     }
+    this.processedEvents = this.battle.events.length;
     this.lastTurn = this.battle.turn;
-    this.turnBannerAt = performance.now();
-  }
-
-  setBattle(battle: Battle): void {
-    this.battle = battle;
-    this.popups = [];
-    this.slashes = [];
-    this.shakes.clear();
-    this.images.clear();
-    this.failed.clear();
-    this.lastHp.clear();
-    this.lastMp.clear();
-    this.lastPos.clear();
-    this.facing.clear();
-    this.displayPos.clear();
-    this.tweens.clear();
-    this.bootstrap();
+    this.lastPhase = this.battle.phase;
+    this.turnBannerText = `第 ${this.battle.turn} 回合 · 我军行动`;
+    this.turnBannerAt = this.time;
+    this.terrainCacheDirty = true;
   }
 
   setView(view: BattleViewState): void {
-    this.view = view;
+    this.view = {
+      showGrid: true,
+      speedMultiplier: 1,
+      ...view,
+    };
   }
 
-  /** True while any unit is still moving; used to sequence actions after movement. */
+  /** Instant snap used when the player clicks Undo Move. */
+  snapUnitPosition(unit: Unit): void {
+    this.tweens.delete(unit.uid);
+    this.displayPos.set(unit.uid, { x: unit.pos.x, y: unit.pos.y });
+    this.lastPos.set(unit.uid, { ...unit.pos });
+  }
+
   hasActiveMotions(): boolean {
-    return this.tweens.size > 0;
+    return this.tweens.size > 0 || this.projectiles.length > 0;
   }
 
   destroy(): void {
@@ -226,11 +312,19 @@ export class BattleRenderer {
 
   screenToCell(clientX: number, clientY: number): Cell {
     const rect = this.canvas.getBoundingClientRect();
-    const scaleX = this.canvas.width / rect.width;
-    const scaleY = this.canvas.height / rect.height;
+    const scaleX = this.worldW / rect.width;
+    const scaleY = this.worldH / rect.height;
     const x = Math.floor(((clientX - rect.left) * scaleX) / TILE);
     const y = Math.floor(((clientY - rect.top) * scaleY) / TILE);
     return { x, y };
+  }
+
+  /** Convert a tile coordinate to canvas-relative percentage (for floating unit menu). */
+  cellToPercent(cell: Cell): { leftPct: number; topPct: number } {
+    return {
+      leftPct: ((cell.x + 0.5) * TILE * 100) / this.worldW,
+      topPct: ((cell.y + 0.5) * TILE * 100) / this.worldH,
+    };
   }
 
   private handlers = {
@@ -246,10 +340,18 @@ export class BattleRenderer {
     mousemove: (event: MouseEvent) => {
       const cell = this.screenToCell(event.clientX, event.clientY);
       if (
-        !this.hovered ||
-        this.hovered.x !== cell.x ||
-        this.hovered.y !== cell.y
+        cell.x < 0 ||
+        cell.y < 0 ||
+        cell.x >= this.battle.grid.cols ||
+        cell.y >= this.battle.grid.rows
       ) {
+        if (this.hovered !== null) {
+          this.hovered = null;
+          this.onHover?.(null);
+        }
+        return;
+      }
+      if (!this.hovered || this.hovered.x !== cell.x || this.hovered.y !== cell.y) {
         this.hovered = cell;
         this.onHover?.(cell);
       }
@@ -279,69 +381,32 @@ export class BattleRenderer {
     return `${base}assets/${parts.join('/')}`;
   }
 
-  private ensureImage(key: string, url: string): HTMLImageElement | null {
+  private ensureImage(
+    key: string,
+    url: string,
+    onLoaded?: () => void,
+  ): HTMLImageElement | null {
     if (this.failed.has(key)) return null;
     const existing = this.images.get(key);
     if (existing) return existing.complete && existing.naturalWidth > 0 ? existing : null;
     const image = new Image();
-    image.onload = () => this.images.set(key, image);
+    image.onload = () => {
+      this.images.set(key, image);
+      onLoaded?.();
+    };
     image.onerror = () => this.failed.add(key);
     image.src = url;
     this.images.set(key, image);
     return null;
   }
 
-  private idleFrame(unit: Unit): 0 | 1 {
-    let hash = 0;
-    for (let index = 0; index < unit.uid.length; index += 1) {
-      hash = (hash * 31 + unit.uid.charCodeAt(index)) >>> 0;
-    }
-    return Math.floor((this.time + (hash % 700)) / 460) % 2 === 0 ? 0 : 1;
-  }
-
-  private ensureSprite(unit: Unit, frame: 0 | 1): HTMLImageElement | null {
-    const direction = this.facing.get(unit.uid) ?? 'down';
-    const suffix = frame === 1 ? '-b' : '';
-    const image = this.ensureImage(
-      `unit:${unit.spriteKey}:${direction}:${frame}`,
-      this.assetUrl('units', unit.spriteKey, `${direction}${suffix}.png`),
-    );
-    if (image) return image;
-    if (frame === 1) {
-      return this.ensureImage(
-        `unit:${unit.spriteKey}:${direction}:0`,
-        this.assetUrl('units', unit.spriteKey, `${direction}.png`),
-      );
-    }
-    return null;
-  }
-
-  private ensureTileFor(terrain: TerrainDef, x: number, y: number): HTMLImageElement | null {
-    if (terrain.water) {
-      // One global frame for every water tile keeps wave edges seam-free.
-      const frame = Math.floor(this.time / 160) % 4;
-      const animated = this.ensureImage(
-        `tile:${terrain.id}:f${frame}`,
-        this.assetUrl('tiles', `${terrain.id}-f${frame}.png`),
-      );
-      if (animated) return animated;
-    } else if (VARIANT_TERRAINS.has(terrain.id)) {
-      // Low-frequency noise: variants form coherent patches instead of checkerboarding.
-      const wave = Math.sin(x * 1.05 + y * 0.62) + Math.cos(y * 1.37 - x * 0.81);
-      const variant = wave > 0.85 ? 1 : wave < -0.85 ? 2 : 0;
-      if (variant > 0) {
-        const variantImage = this.ensureImage(
-          `tile:${terrain.id}:v${variant}`,
-          this.assetUrl('tiles', `${terrain.id}-v${variant}.png`),
-        );
-        if (variantImage) return variantImage;
-      }
-    }
-    return this.ensureImage(`tile:${terrain.id}`, this.assetUrl('tiles', `${terrain.id}.png`));
+  private ensureMiniature(unit: Unit): HTMLImageElement | null {
+    const key = miniatureKeyFor(unit);
+    return this.ensureImage(`unit:${key}`, this.assetUrl('units', `${key}.png`));
   }
 
   // -------------------------------------------------------------------------
-  // Main loop
+  // Main loop & Event-driven VFX
   // -------------------------------------------------------------------------
 
   private tick = (timestamp: number): void => {
@@ -354,61 +419,241 @@ export class BattleRenderer {
     this.raf = requestAnimationFrame(this.tick);
   };
 
+  private consumeBattleEvents(): void {
+    const events = this.battle.events;
+    while (this.processedEvents < events.length) {
+      const ev = events[this.processedEvents++];
+      if (ev.type === 'attack' && ev.unitUid && ev.targetUid) {
+        const attacker = this.battle.units.find((u) => u.uid === ev.unitUid);
+        const defender = this.battle.units.find((u) => u.uid === ev.targetUid);
+        const res = ev.data as CombatResult | undefined;
+        if (attacker && defender) {
+          this.triggerAttackVfx(attacker, defender, res);
+        }
+      } else if (ev.type === 'tactic' && ev.unitUid) {
+        const caster = this.battle.units.find((u) => u.uid === ev.unitUid);
+        const outcome = ev.data as TacticOutcome | undefined;
+        if (caster && outcome) {
+          this.triggerTacticVfx(caster, outcome);
+        }
+      } else if (ev.type === 'died' && ev.unitUid) {
+        const dead = this.battle.units.find((u) => u.uid === ev.unitUid);
+        if (dead) {
+          const pos = this.displayPos.get(dead.uid) ?? dead.pos;
+          this.dyingUnits.push({
+            unit: dead,
+            x: pos.x,
+            y: pos.y,
+            facingLeft: this.facingLeft.get(dead.uid) ?? false,
+            born: this.time,
+          });
+          this.spawnPopupAt(pos.x * TILE + TILE / 2, pos.y * TILE - 10, '撤退', '#f4c57a', true);
+        }
+      } else if (ev.type === 'victory') {
+        sfx.victory();
+        this.turnBannerText = '战斗胜利';
+        this.turnBannerAt = this.time;
+      } else if (ev.type === 'defeat') {
+        sfx.defeat();
+        this.turnBannerText = '战斗失败';
+        this.turnBannerAt = this.time;
+      }
+    }
+  }
+
+  private triggerAttackVfx(attacker: Unit, defender: Unit, res?: CombatResult): void {
+    const aPos = this.displayPos.get(attacker.uid) ?? attacker.pos;
+    const dPos = this.displayPos.get(defender.uid) ?? defender.pos;
+    const dx = dPos.x - aPos.x;
+    const dy = dPos.y - aPos.y;
+    if (Math.abs(dx) > 0.05) {
+      this.facingLeft.set(attacker.uid, dx < 0);
+      this.facingLeft.set(defender.uid, dx > 0);
+    }
+
+    const cls = classOf(attacker);
+    const isRanged = cls.weapon === 'bow' || cls.weapon === 'cannon' || chebyshev(attacker.pos, defender.pos) > 1;
+    const dist = Math.hypot(dx, dy) || 1;
+
+    // Lunge forward
+    this.lunges.set(attacker.uid, {
+      dx: (dx / dist) * (isRanged ? 8 : 22),
+      dy: (dy / dist) * (isRanged ? 8 : 22),
+      born: this.time,
+      duration: 240,
+    });
+
+    if (isRanged) {
+      this.projectiles.push({
+        fromX: aPos.x * TILE + TILE / 2,
+        fromY: aPos.y * TILE + TILE / 2 - 12,
+        toX: dPos.x * TILE + TILE / 2,
+        toY: dPos.y * TILE + TILE / 2 - 10,
+        born: this.time,
+        duration: 210,
+        kind: cls.weapon === 'cannon' ? 'boulder' : 'arrow',
+      });
+    }
+
+    if (res && !res.hit) {
+      sfx.miss();
+      this.spawnPopupAt(dPos.x * TILE + TILE / 2, dPos.y * TILE - 8, '未命中', '#d6d0c0');
+      return;
+    }
+
+    sfx.attack(!!res?.crit, isRanged);
+    this.slashes.push({
+      x: dPos.x * TILE + TILE / 2,
+      y: dPos.y * TILE + TILE / 2 - 6,
+      born: this.time + (isRanged ? 140 : 40),
+      crit: !!res?.crit,
+      angle: Math.atan2(dy, dx),
+    });
+    this.shakes.set(defender.uid, { born: this.time + (isRanged ? 140 : 40), intensity: res?.crit ? 7 : 4 });
+    this.hitFlashes.set(defender.uid, this.time + (isRanged ? 140 : 40));
+
+    if (res?.crit) {
+      this.screenShakeUntil = this.time + 260;
+      this.spawnPopupAt(
+        dPos.x * TILE + TILE / 2,
+        dPos.y * TILE - 22,
+        `会心 -${res.damage}`,
+        '#ffe27a',
+        true,
+      );
+    } else if (res?.combo) {
+      this.spawnPopupAt(
+        dPos.x * TILE + TILE / 2,
+        dPos.y * TILE - 20,
+        `连击 -${res.damage}`,
+        '#ff9b6a',
+        true,
+      );
+    }
+
+    if (res?.counter && res.counterDamage > 0) {
+      this.lunges.set(defender.uid, {
+        dx: (-dx / dist) * 16,
+        dy: (-dy / dist) * 16,
+        born: this.time + 220,
+        duration: 210,
+      });
+      this.slashes.push({
+        x: aPos.x * TILE + TILE / 2,
+        y: aPos.y * TILE + TILE / 2 - 6,
+        born: this.time + 260,
+        crit: false,
+        angle: Math.atan2(-dy, -dx),
+      });
+      this.shakes.set(attacker.uid, { born: this.time + 260, intensity: 4 });
+      this.hitFlashes.set(attacker.uid, this.time + 260);
+    }
+  }
+
+  private triggerTacticVfx(caster: Unit, outcome: TacticOutcome): void {
+    const tactic = TACTICS_BY_ID[outcome.tacticId];
+    const element = tacticElementOf(tactic);
+    const audioKind = element === 'earth' ? 'wind' : element;
+    sfx.tactic(audioKind);
+
+    const cells = this.battle.tacticFootprint(caster, tactic ?? ({ area: 'single', target: 'enemy' } as TacticDef), outcome.target);
+    this.tacticBursts.push({
+      cells: cells.length ? cells : [outcome.target],
+      born: this.time,
+      duration: 620,
+      element,
+    });
+
+    if (outcome.target.x !== caster.pos.x) {
+      this.facingLeft.set(caster.uid, outcome.target.x < caster.pos.x);
+    }
+    for (const r of outcome.results) {
+      const target = this.battle.units.find((u) => u.uid === r.unitUid);
+      if (!target) continue;
+      if (!r.hit) {
+        this.spawnPopup(target, '抵抗', '#c8c4d8');
+      } else if (r.damage && r.damage > 0) {
+        this.shakes.set(target.uid, { born: this.time + 90, intensity: 5 });
+        this.hitFlashes.set(target.uid, this.time + 90);
+      }
+    }
+  }
+
   private updateFx(): void {
+    this.consumeBattleEvents();
     this.updateMotion(this.time);
+
     for (const unit of this.battle.units) {
       const previousHp = this.lastHp.get(unit.uid);
-      if (previousHp !== undefined && unit.hp !== previousHp && unit.hp > 0 && previousHp > 0) {
+      if (previousHp !== undefined && unit.hp !== previousHp && previousHp > 0) {
         const diff = previousHp - unit.hp;
-        this.spawnPopup(
-          unit,
-          diff > 0 ? `-${diff}` : `+${-diff}`,
-          diff > 0 ? '#ff6b5a' : '#8ee07a',
+        // Skip duplicate normal popup if a big crit/combo popup just spawned for this exact hit
+        const hasRecentBig = this.popups.some(
+          (p) =>
+            p.big &&
+            this.time - p.born < 80 &&
+            Math.abs(p.x - ((this.displayPos.get(unit.uid)?.x ?? unit.pos.x) * TILE + TILE / 2)) < 20,
         );
-        this.shakes.set(unit.uid, { born: this.time });
-        const pos = this.displayPos.get(unit.uid) ?? unit.pos;
-        this.slashes.push({
-          x: pos.x * TILE + TILE / 2,
-          y: pos.y * TILE + TILE / 2,
-          born: this.time,
-        });
+        if (!hasRecentBig) {
+          this.spawnPopup(
+            unit,
+            diff > 0 ? `-${diff}` : `+${-diff}`,
+            diff > 0 ? '#ff6f5e' : '#7ae884',
+          );
+        }
       }
       this.lastHp.set(unit.uid, unit.hp);
+
       const previousMp = this.lastMp.get(unit.uid);
       if (previousMp !== undefined && unit.mp !== previousMp && unit.mp < previousMp) {
-        this.spawnPopup(unit, `-${previousMp - unit.mp} MP`, '#7ab8ff');
+        this.spawnPopup(unit, `-${previousMp - unit.mp} MP`, '#85c1ff');
       }
       this.lastMp.set(unit.uid, unit.mp);
 
       const previousPos = this.lastPos.get(unit.uid);
       if (previousPos && (previousPos.x !== unit.pos.x || previousPos.y !== unit.pos.y)) {
         const dx = unit.pos.x - previousPos.x;
-        const dy = unit.pos.y - previousPos.y;
-        this.facing.set(
-          unit.uid,
-          Math.abs(dx) >= Math.abs(dy) ? (dx >= 0 ? 'right' : 'left') : dy >= 0 ? 'down' : 'up',
-        );
+        if (dx !== 0) this.facingLeft.set(unit.uid, dx < 0);
       }
       this.lastPos.set(unit.uid, { ...unit.pos });
     }
 
-    if (this.battle.turn !== this.lastTurn) {
-      this.lastTurn = this.battle.turn;
-      this.turnBannerAt = this.time;
+    if (this.battle.turn !== this.lastTurn || this.battle.phase !== this.lastPhase) {
+      if (this.battle.turn !== this.lastTurn) {
+        this.lastTurn = this.battle.turn;
+        this.turnBannerText = `第 ${this.battle.turn} 回合 · 我军行动`;
+        this.turnBannerAt = this.time;
+        sfx.turnStart();
+      } else if (this.battle.phase === 'ally') {
+        this.turnBannerText = '友军行动';
+        this.turnBannerAt = this.time;
+      } else if (this.battle.phase === 'enemy') {
+        this.turnBannerText = '敌军行动';
+        this.turnBannerAt = this.time;
+      }
+      this.lastPhase = this.battle.phase;
     }
-    this.popups = this.popups.filter((popup) => this.time - popup.born < 1000);
-    this.slashes = this.slashes.filter((slash) => this.time - slash.born < 260);
+
+    this.popups = this.popups.filter((popup) => this.time - popup.born < 1150);
+    this.slashes = this.slashes.filter((slash) => this.time - slash.born < 340);
+    this.projectiles = this.projectiles.filter((proj) => this.time - proj.born < proj.duration);
+    this.tacticBursts = this.tacticBursts.filter((b) => this.time - b.born < b.duration);
+    this.dyingUnits = this.dyingUnits.filter((d) => this.time - d.born < 650);
+    for (const [uid, lunge] of [...this.lunges]) {
+      if (this.time - lunge.born > lunge.duration) this.lunges.delete(uid);
+    }
+    for (const [uid, born] of [...this.hitFlashes]) {
+      if (this.time - born > 150) this.hitFlashes.delete(uid);
+    }
   }
 
-  private spawnPopup(unit: Unit, text: string, color: string): void {
+  private spawnPopup(unit: Unit, text: string, color: string, big = false): void {
     const pos = this.displayPos.get(unit.uid) ?? unit.pos;
-    this.popups.push({
-      text,
-      color,
-      x: pos.x * TILE + TILE / 2,
-      y: pos.y * TILE - 6,
-      born: this.time,
-    });
+    this.spawnPopupAt(pos.x * TILE + TILE / 2, pos.y * TILE - 10, text, color, big);
+  }
+
+  private spawnPopupAt(x: number, y: number, text: string, color: string, big = false): void {
+    this.popups.push({ text, color, x, y, born: this.time, big });
   }
 
   // -------------------------------------------------------------------------
@@ -416,6 +661,7 @@ export class BattleRenderer {
   // -------------------------------------------------------------------------
 
   private updateMotion(now: number): void {
+    const speed = Math.max(0.5, this.view.speedMultiplier ?? 1);
     this.batchDelay = 0;
     for (const unit of this.battle.units) {
       if (unit.hp <= 0) {
@@ -443,14 +689,17 @@ export class BattleRenderer {
         points.push({ x: unit.pos.x, y: unit.pos.y });
       }
 
-      const delay = Math.min(this.batchDelay, 420);
-      this.batchDelay += 80;
+      const delay = Math.min(this.batchDelay, 280 / speed);
+      this.batchDelay += 60 / speed;
+      const baseDur = Math.max(170, Math.min(620, path.length * 105));
+      sfx.move(MOUNTED_FAMILIES.has(familyOf(unit)));
+
       this.tweens.set(unit.uid, {
         points,
         start: now + delay,
-        duration: Math.max(180, Math.min(680, path.length * 110)),
+        duration: Math.max(85, baseDur / speed),
         to: { x: unit.pos.x, y: unit.pos.y },
-        facing: this.facingFromPoints(points),
+        facingLeft: dx !== 0 ? dx < 0 : (this.facingLeft.get(unit.uid) ?? false),
       });
     }
 
@@ -462,25 +711,17 @@ export class BattleRenderer {
           ? 2 * progress * progress
           : 1 - Math.pow(-2 * progress + 2, 2) / 2;
       const point = this.interpolatePoints(tween.points, eased);
+      const prev = this.displayPos.get(uid);
+      if (prev && Math.abs(point.x - prev.x) > 0.01) {
+        this.facingLeft.set(uid, point.x < prev.x);
+      }
       this.displayPos.set(uid, point);
-      this.facing.set(uid, tween.facing);
       if (progress >= 1) {
         this.displayPos.set(uid, { ...tween.to });
+        this.facingLeft.set(uid, tween.facingLeft);
         this.tweens.delete(uid);
       }
     }
-  }
-
-  private facingFromPoints(
-    points: Array<{ x: number; y: number }>,
-  ): 'down' | 'up' | 'left' | 'right' {
-    if (points.length < 2) return 'down';
-    const a = points[points.length - 2];
-    const b = points[points.length - 1];
-    const dx = b.x - a.x;
-    const dy = b.y - a.y;
-    if (Math.abs(dx) >= Math.abs(dy)) return dx >= 0 ? 'right' : 'left';
-    return dy >= 0 ? 'down' : 'up';
   }
 
   private interpolatePoints(
@@ -498,63 +739,491 @@ export class BattleRenderer {
   }
 
   // -------------------------------------------------------------------------
-  // Draw
+  // Organic Painted Terrain Baking (Offscreen Canvas)
+  // -------------------------------------------------------------------------
+
+  private rebuildTerrainCache(): void {
+    const off = document.createElement('canvas');
+    off.width = this.worldW;
+    off.height = this.worldH;
+    const octx = off.getContext('2d');
+    if (!octx) return;
+
+    octx.imageSmoothingEnabled = true;
+    octx.imageSmoothingQuality = 'high';
+
+    const grid = this.battle.grid;
+    const fillPattern = (
+      target: CanvasRenderingContext2D,
+      imgKey: string,
+      fallback: string,
+    ) => {
+      const img = this.images.get(imgKey);
+      if (img && img.complete && img.naturalWidth > 0) {
+        const pat = target.createPattern(img, 'repeat');
+        if (pat) {
+          target.fillStyle = pat;
+          target.fillRect(0, 0, this.worldW, this.worldH);
+          return;
+        }
+      }
+      target.fillStyle = fallback;
+      target.fillRect(0, 0, this.worldW, this.worldH);
+    };
+
+    // 1. Base seamless Han loess plain across entire battlefield
+    fillPattern(octx, 'ground:plain', '#8f7d57');
+
+    // Helper: composite a seamless world-space ground texture through a soft organic mask
+    const paintBiomeLayer = (
+      predicate: (id: string) => boolean,
+      imgKey: string,
+      fallback: string,
+      featherPx: number,
+      organicRadius: number,
+    ) => {
+      let any = false;
+      for (let y = 0; y < grid.rows && !any; y++) {
+        for (let x = 0; x < grid.cols; x++) {
+          if (predicate(grid.cells[y][x].id)) {
+            any = true;
+            break;
+          }
+        }
+      }
+      if (!any) return;
+
+      const maskCanvas = document.createElement('canvas');
+      maskCanvas.width = this.worldW;
+      maskCanvas.height = this.worldH;
+      const mctx = maskCanvas.getContext('2d');
+      if (!mctx) return;
+
+      if (featherPx > 0) {
+        mctx.filter = `blur(${featherPx}px)`;
+      }
+      mctx.fillStyle = '#ffffff';
+      for (let y = 0; y < grid.rows; y++) {
+        for (let x = 0; x < grid.cols; x++) {
+          if (!predicate(grid.cells[y][x].id)) continue;
+          const cx = x * TILE + TILE / 2;
+          const cy = y * TILE + TILE / 2;
+          if (organicRadius > 0) {
+            // Soft organic footprint + jittered sub-lobes so biome edges look hand-painted
+            mctx.beginPath();
+            mctx.roundRect(x * TILE - 4, y * TILE - 4, TILE + 8, TILE + 8, organicRadius);
+            mctx.fill();
+            const h1 = hash2(x * 11 + 3, y * 17 + 7);
+            const h2 = hash2(x * 23 + 5, y * 13 + 11);
+            mctx.beginPath();
+            mctx.arc(cx + (h1 - 0.5) * 26, cy + (h2 - 0.5) * 26, TILE * 0.48, 0, Math.PI * 2);
+            mctx.fill();
+          } else {
+            mctx.fillRect(x * TILE - 1, y * TILE - 1, TILE + 2, TILE + 2);
+          }
+        }
+      }
+      mctx.filter = 'none';
+      mctx.globalCompositeOperation = 'source-in';
+      fillPattern(mctx, imgKey, fallback);
+      octx.drawImage(maskCanvas, 0, 0);
+    };
+
+    // 2. Lush grass (also grounds forest tiles naturally!)
+    paintBiomeLayer(
+      (id) => id === 'grass' || id === 'forest',
+      'ground:grass',
+      '#587742',
+      8,
+      20,
+    );
+
+    // 3. Rocky wasteland (also grounds mountain tiles!)
+    paintBiomeLayer(
+      (id) => id === 'wasteland' || id === 'mountain',
+      'ground:wasteland',
+      '#8d7657',
+      7,
+      18,
+    );
+
+    // 4. Fortress courtyard flagstones (grounds city, wall, tower, house, treasure)
+    paintBiomeLayer(
+      (id) => id === 'city' || id === 'wall' || id === 'tower' || id === 'house' || id === 'treasure',
+      'ground:city',
+      '#857f74',
+      2,
+      5,
+    );
+
+    // 5. Carved natural riverbanks around water + bridge cells
+    const isWaterOrBridge = (id: string) => id === 'river' || id === 'shallow' || id === 'bridge';
+    const bankCanvas = document.createElement('canvas');
+    bankCanvas.width = this.worldW;
+    bankCanvas.height = this.worldH;
+    const bctx = bankCanvas.getContext('2d');
+    if (bctx) {
+      bctx.filter = 'blur(7px)';
+      bctx.fillStyle = 'rgba(54, 42, 28, 0.58)';
+      for (let y = 0; y < grid.rows; y++) {
+        for (let x = 0; x < grid.cols; x++) {
+          if (!isWaterOrBridge(grid.cells[y][x].id)) continue;
+          bctx.beginPath();
+          bctx.roundRect(x * TILE - 7, y * TILE - 7, TILE + 14, TILE + 14, 18);
+          bctx.fill();
+        }
+      }
+      bctx.filter = 'none';
+      octx.drawImage(bankCanvas, 0, 0);
+    }
+
+    // 6. Shallow ford water (also underpins bridges)
+    paintBiomeLayer(
+      (id) => id === 'shallow' || id === 'bridge' || id === 'river',
+      'ground:shallow',
+      '#689b9d',
+      5,
+      16,
+    );
+
+    // 7. Deep river channel centered inside shallow banks
+    paintBiomeLayer(
+      (id) => id === 'river' || id === 'bridge',
+      'ground:river',
+      '#284e73',
+      7,
+      18,
+    );
+
+    // 8. Macro painterly sunlight wash across the whole map (warm NW -> cool SE)
+    const sunWash = octx.createLinearGradient(0, 0, this.worldW, this.worldH);
+    sunWash.addColorStop(0, 'rgba(255, 224, 168, 0.11)');
+    sunWash.addColorStop(0.5, 'rgba(255, 236, 200, 0.02)');
+    sunWash.addColorStop(1, 'rgba(18, 28, 44, 0.13)');
+    octx.fillStyle = sunWash;
+    octx.fillRect(0, 0, this.worldW, this.worldH);
+
+    this.terrainCache = off;
+    this.terrainCacheDirty = false;
+  }
+
+  // -------------------------------------------------------------------------
+  // Draw Pipeline
   // -------------------------------------------------------------------------
 
   private draw(): void {
     const ctx = this.ctx;
-    ctx.imageSmoothingEnabled = false;
-    ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-    this.drawTerrain();
-    this.drawTerrainBlending();
-    this.drawGroundDecals();
-    this.drawGroundProps();
-    this.drawTerrainAmbience();
-    this.drawAtmosphere();
-    this.drawTerrainPatches();
+    ctx.save();
+    ctx.scale(this.dpr, this.dpr);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.clearRect(0, 0, this.worldW, this.worldH);
+
+    // Micro screen-shake on critical hits
+    if (this.time < this.screenShakeUntil) {
+      const amt = ((this.screenShakeUntil - this.time) / 260) * 4.5;
+      ctx.translate(
+        Math.sin(this.time * 0.09) * amt,
+        Math.cos(this.time * 0.11) * amt,
+      );
+    }
+
+    if (this.terrainCacheDirty || !this.terrainCache) {
+      this.rebuildTerrainCache();
+    }
+    if (this.terrainCache) {
+      ctx.drawImage(this.terrainCache, 0, 0);
+    }
+
+    this.drawWaterShimmer();
+    if (this.view.showGrid !== false) {
+      this.drawTacticalGrid();
+    }
+    this.drawBridges();
+    this.drawTerrainProps();
     this.drawOverlays();
     this.drawUnits();
+    this.drawDyingUnits();
     this.drawCursor();
+    this.drawProjectiles();
+    this.drawTacticBursts();
     this.drawPopups();
-    this.drawVignette();
+    this.drawAtmosphere();
     this.drawWeather();
-    this.drawHud();
+    this.drawVignette();
     this.drawTurnBanner();
+
+    ctx.restore();
   }
 
-  private tileSet(): Set<string> {
-    return new Set(this.view.reachable ?? []);
+  private drawWaterShimmer(): void {
+    const ctx = this.ctx;
+    const grid = this.battle.grid;
+    for (let y = 0; y < grid.rows; y++) {
+      for (let x = 0; x < grid.cols; x++) {
+        const id = grid.cells[y][x].id;
+        if (id !== 'river' && id !== 'shallow') continue;
+        const px = x * TILE;
+        const py = y * TILE;
+        const phase = this.time / 950 + x * 0.7 + y * 1.1;
+        const glint = 0.08 + 0.09 * Math.sin(phase);
+        ctx.strokeStyle =
+          id === 'river'
+            ? `rgba(210, 232, 248, ${glint.toFixed(3)})`
+            : `rgba(255, 248, 220, ${(glint * 1.1).toFixed(3)})`;
+        ctx.lineWidth = 1.4;
+        const offset = Math.sin(phase * 0.8) * 5;
+        ctx.beginPath();
+        ctx.moveTo(px + 12 + offset, py + 22);
+        ctx.quadraticCurveTo(px + 32 + offset, py + 17, px + 50 + offset, py + 22);
+        ctx.moveTo(px + 16 - offset, py + 44);
+        ctx.quadraticCurveTo(px + 34 - offset, py + 40, px + 52 - offset, py + 44);
+        ctx.stroke();
+      }
+    }
+  }
+
+  private drawTacticalGrid(): void {
+    const ctx = this.ctx;
+    ctx.strokeStyle = 'rgba(255, 240, 204, 0.085)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let x = 1; x < this.battle.grid.cols; x++) {
+      const px = x * TILE + 0.5;
+      ctx.moveTo(px, 0);
+      ctx.lineTo(px, this.worldH);
+    }
+    for (let y = 1; y < this.battle.grid.rows; y++) {
+      const py = y * TILE + 0.5;
+      ctx.moveTo(0, py);
+      ctx.lineTo(this.worldW, py);
+    }
+    ctx.stroke();
+  }
+
+  private drawBridges(): void {
+    const ctx = this.ctx;
+    const grid = this.battle.grid;
+    const bridgeImg = this.images.get('prop:bridge');
+    for (let y = 0; y < grid.rows; y++) {
+      for (let x = 0; x < grid.cols; x++) {
+        if (grid.cells[y][x].id !== 'bridge') continue;
+        const px = x * TILE;
+        const py = y * TILE;
+        const waterNorthSouth =
+          Boolean(grid.cells[y - 1]?.[x]?.water) || Boolean(grid.cells[y + 1]?.[x]?.water);
+        const waterEastWest =
+          Boolean(grid.cells[y]?.[x - 1]?.water) || Boolean(grid.cells[y]?.[x + 1]?.water);
+        const verticalBridge = waterEastWest && !waterNorthSouth;
+
+        ctx.save();
+        ctx.translate(px + TILE / 2, py + TILE / 2);
+        if (verticalBridge) ctx.rotate(Math.PI / 2);
+        // Subtle water shadow beneath planks
+        ctx.fillStyle = 'rgba(10, 14, 22, 0.42)';
+        ctx.fillRect(-TILE * 0.64, -TILE * 0.28 + 6, TILE * 1.28, TILE * 0.62);
+        if (bridgeImg && bridgeImg.complete && bridgeImg.naturalWidth > 0) {
+          ctx.drawImage(bridgeImg, -TILE * 0.68, -TILE * 0.62, TILE * 1.36, TILE * 1.24);
+        }
+        ctx.restore();
+      }
+    }
+  }
+
+  private drawTerrainProps(): void {
+    const ctx = this.ctx;
+    const grid = this.battle.grid;
+    for (let y = 0; y < grid.rows; y++) {
+      for (let x = 0; x < grid.cols; x++) {
+        const terrain = grid.cells[y][x];
+        if (!PROP_TERRAINS.has(terrain.id)) continue;
+
+        const px = x * TILE;
+        const py = y * TILE;
+        const seed = hash2(x * 19 + 3, y * 29 + 7);
+        let propKey = `prop:${terrain.id}`;
+        if ((terrain.id === 'forest' || terrain.id === 'mountain') && seed > 0.58) {
+          propKey = `prop:${terrain.id}-v1`;
+        }
+        const img = this.images.get(propKey) ?? this.images.get(`prop:${terrain.id}`);
+        if (!img || !img.complete || img.naturalWidth === 0) continue;
+
+        const occupied = Boolean(this.battle.unitAt({ x, y }));
+        const flip = (terrain.id === 'forest' || terrain.id === 'mountain') && seed < 0.35;
+
+        // Cast ground shadow toward south-east
+        ctx.save();
+        ctx.fillStyle = 'rgba(12, 10, 8, 0.28)';
+        ctx.beginPath();
+        ctx.ellipse(px + TILE * 0.56, py + TILE * 0.84, TILE * 0.44, TILE * 0.19, 0.1, 0, Math.PI * 2);
+        ctx.fill();
+
+        const size = terrain.id === 'tower' || terrain.id === 'mountain' ? 84 : 78;
+        const drawX = px + (TILE - size) / 2;
+        const drawY = py + TILE - size + 4;
+
+        // Slightly soften prop opacity if a unit occupies this tile so the unit stays crystal clear
+        if (occupied) ctx.globalAlpha = 0.72;
+
+        if (flip) {
+          ctx.translate(px + TILE / 2, 0);
+          ctx.scale(-1, 1);
+          ctx.drawImage(img, -size / 2, drawY, size, size);
+        } else {
+          ctx.drawImage(img, drawX, drawY, size, size);
+        }
+        ctx.restore();
+      }
+    }
   }
 
   private drawOverlays(): void {
     const ctx = this.ctx;
-    const reachable = this.tileSet();
-    const attack = this.view.attackCells ?? new Set<string>();
-    const tactic = this.view.tacticCells ?? new Set<string>();
+    const pulse = 0.5 + 0.5 * Math.sin(this.time / 240);
 
-    const paint = (keys: Set<string>, fill: string, stroke: string) => {
-      for (const key of keys) {
+    // 1. Enemy Danger Zone (toggleable crimson hazard hatching)
+    if (this.view.showThreat && this.view.threatCells?.size) {
+      for (const key of this.view.threatCells) {
         const [x, y] = key.split(',').map(Number);
-        ctx.fillStyle = fill;
-        ctx.fillRect(x * TILE, y * TILE, TILE, TILE);
-        ctx.strokeStyle = stroke;
-        ctx.lineWidth = 1.5;
-        ctx.strokeRect(x * TILE + 1.5, y * TILE + 1.5, TILE - 3, TILE - 3);
-      }
-    };
-    paint(reachable, 'rgba(80,130,230,0.24)', 'rgba(130,180,255,0.55)');
-    paint(attack, 'rgba(220,70,60,0.22)', 'rgba(255,120,100,0.6)');
-    paint(tactic, 'rgba(160,90,220,0.22)', 'rgba(200,140,255,0.6)');
-
-    if (this.view.pathCells?.length) {
-      ctx.fillStyle = 'rgba(255,220,120,0.85)';
-      for (const cell of this.view.pathCells) {
+        const px = x * TILE;
+        const py = y * TILE;
+        ctx.fillStyle = 'rgba(185, 42, 34, 0.16)';
+        ctx.fillRect(px + 1, py + 1, TILE - 2, TILE - 2);
+        ctx.save();
         ctx.beginPath();
-        ctx.arc(cell.x * TILE + TILE / 2, cell.y * TILE + TILE / 2, 4, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.rect(px + 2, py + 2, TILE - 4, TILE - 4);
+        ctx.clip();
+        ctx.strokeStyle = 'rgba(235, 86, 72, 0.28)';
+        ctx.lineWidth = 1.2;
+        for (let d = -TILE; d < TILE * 2; d += 12) {
+          ctx.beginPath();
+          ctx.moveTo(px + d, py);
+          ctx.lineTo(px + d + TILE, py + TILE);
+          ctx.stroke();
+        }
+        ctx.restore();
       }
     }
+
+    // 2. Reachable movement cells (lapis blue illuminated tiles)
+    const reachable = this.view.reachable ?? new Set<string>();
+    for (const key of reachable) {
+      const [x, y] = key.split(',').map(Number);
+      const px = x * TILE;
+      const py = y * TILE;
+      ctx.fillStyle = `rgba(54, 118, 224, ${(0.22 + pulse * 0.06).toFixed(3)})`;
+      ctx.fillRect(px + 2, py + 2, TILE - 4, TILE - 4);
+      ctx.strokeStyle = `rgba(148, 202, 255, ${(0.55 + pulse * 0.2).toFixed(3)})`;
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(px + 2.5, py + 2.5, TILE - 5, TILE - 5);
+    }
+
+    // 3. Attack target cells (pulsing ruby tactical brackets)
+    const attack = this.view.attackCells ?? new Set<string>();
+    for (const key of attack) {
+      const [x, y] = key.split(',').map(Number);
+      const px = x * TILE;
+      const py = y * TILE;
+      ctx.fillStyle = `rgba(218, 56, 46, ${(0.24 + pulse * 0.12).toFixed(3)})`;
+      ctx.fillRect(px + 2, py + 2, TILE - 4, TILE - 4);
+      this.drawCornerBrackets(px + 4, py + 4, TILE - 8, TILE - 8, '#ff8d78', 2.2);
+    }
+
+    // 4. Tactic castable range (violet glow)
+    const tactic = this.view.tacticCells ?? new Set<string>();
+    for (const key of tactic) {
+      const [x, y] = key.split(',').map(Number);
+      const px = x * TILE;
+      const py = y * TILE;
+      ctx.fillStyle = `rgba(154, 84, 220, ${(0.22 + pulse * 0.08).toFixed(3)})`;
+      ctx.fillRect(px + 2, py + 2, TILE - 4, TILE - 4);
+      ctx.strokeStyle = 'rgba(214, 166, 255, 0.72)';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(px + 2.5, py + 2.5, TILE - 5, TILE - 5);
+    }
+
+    // 5. Tactic AoE footprint preview on hover (luminous amber-violet blast zone!)
+    const footprint = this.view.tacticFootprintCells ?? new Set<string>();
+    for (const key of footprint) {
+      const [x, y] = key.split(',').map(Number);
+      const px = x * TILE;
+      const py = y * TILE;
+      ctx.fillStyle = `rgba(255, 194, 78, ${(0.28 + pulse * 0.14).toFixed(3)})`;
+      ctx.fillRect(px + 2, py + 2, TILE - 4, TILE - 4);
+      this.drawCornerBrackets(px + 3, py + 3, TILE - 6, TILE - 6, '#ffe28a', 2.4);
+    }
+
+    // 6. Smooth golden tactical movement path arrow
+    if (this.view.pathCells && this.view.pathCells.length > 1) {
+      const pts = this.view.pathCells.map((c) => ({
+        x: c.x * TILE + TILE / 2,
+        y: c.y * TILE + TILE / 2,
+      }));
+      ctx.save();
+      ctx.strokeStyle = 'rgba(20, 14, 6, 0.65)';
+      ctx.lineWidth = 8;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      pts.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+      ctx.stroke();
+
+      ctx.strokeStyle = '#ffd978';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      pts.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+      ctx.stroke();
+
+      // Arrowhead chevron at destination
+      const prev = pts[pts.length - 2];
+      const tip = pts[pts.length - 1];
+      const ang = Math.atan2(tip.y - prev.y, tip.x - prev.x);
+      ctx.fillStyle = '#ffe9a6';
+      ctx.beginPath();
+      ctx.moveTo(tip.x + Math.cos(ang) * 7, tip.y + Math.sin(ang) * 7);
+      ctx.lineTo(tip.x + Math.cos(ang + 2.4) * 11, tip.y + Math.sin(ang + 2.4) * 11);
+      ctx.lineTo(tip.x + Math.cos(ang - 2.4) * 11, tip.y + Math.sin(ang - 2.4) * 11);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
   }
+
+  private drawCornerBrackets(
+    x: number,
+    y: number,
+    w: number,
+    h: number,
+    color: string,
+    lineWidth: number,
+  ): void {
+    const ctx = this.ctx;
+    const len = 11;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = lineWidth;
+    ctx.beginPath();
+    // TL
+    ctx.moveTo(x, y + len);
+    ctx.lineTo(x, y);
+    ctx.lineTo(x + len, y);
+    // TR
+    ctx.moveTo(x + w - len, y);
+    ctx.lineTo(x + w, y);
+    ctx.lineTo(x + w, y + len);
+    // BR
+    ctx.moveTo(x + w, y + h - len);
+    ctx.lineTo(x + w, y + h);
+    ctx.lineTo(x + w - len, y + h);
+    // BL
+    ctx.moveTo(x + len, y + h);
+    ctx.lineTo(x, y + h);
+    ctx.lineTo(x, y + h - len);
+    ctx.stroke();
+  }
+
+  // -------------------------------------------------------------------------
+  // Units & Combat Visuals
+  // -------------------------------------------------------------------------
 
   private drawUnits(): void {
     const ctx = this.ctx;
@@ -570,675 +1239,584 @@ export class BattleRenderer {
       const pos = this.displayPos.get(unit.uid) ?? unit.pos;
       const px = pos.x * TILE;
       const py = pos.y * TILE;
+      const isSelected = this.view.selectedUid === unit.uid;
+      const isHovered =
+        this.hovered !== null && this.hovered.x === unit.pos.x && this.hovered.y === unit.pos.y;
+      const isMoving = this.tweens.has(unit.uid);
+
+      // Hit shake & attack lunge offsets
       const shake = this.shakes.get(unit.uid);
-      const shaking = shake && this.time - shake.born < 180;
-      const offsetX = shaking ? Math.sin(this.time / 20) * 3 : 0;
+      const shaking = shake && this.time >= shake.born && this.time - shake.born < 200;
+      const shakeX = shaking ? Math.sin((this.time - shake.born) * 0.14) * shake.intensity : 0;
 
+      const lunge = this.lunges.get(unit.uid);
+      let lungeX = 0;
+      let lungeY = 0;
+      if (lunge && this.time >= lunge.born) {
+        const p = Math.min(1, (this.time - lunge.born) / lunge.duration);
+        const arc = Math.sin(p * Math.PI);
+        lungeX = lunge.dx * arc;
+        lungeY = lunge.dy * arc;
+      }
+
+      // Subtle living breathing / stride motion
+      const uidHash = unit.uid.charCodeAt(unit.uid.length - 1) * 137;
+      const breath = Math.sin((this.time + uidHash) / 420);
+      const strideBob = isMoving ? Math.abs(Math.sin(this.time / 75)) * 5 : 0;
+      const scaleY = 1 + breath * 0.014;
+      const scaleX = 1 - breath * 0.008;
+
+      const cx = px + TILE / 2 + shakeX + lungeX;
+      const baseY = py + TILE - 6 + lungeY;
+
+      // Ground shadow + faction ring
+      this.drawUnitGroundRing(unit, cx, baseY, isSelected);
+
+      ctx.save();
       if (unit.acted && unit.faction === 'cao') {
-        ctx.globalAlpha = 0.65;
+        ctx.filter = 'saturate(0.35) brightness(0.75)';
+      } else if (this.hitFlashes.has(unit.uid) && this.time >= (this.hitFlashes.get(unit.uid) ?? 0)) {
+        ctx.filter = 'brightness(2.2) contrast(1.1)';
       }
 
-      this.drawUnitShadow(px, py);
-      const sprite = this.ensureSprite(unit, this.idleFrame(unit));
-      const drawX = px + offsetX;
-      const drawY = py + TILE - SPRITE_H;
+      const flipLeft = this.facingLeft.get(unit.uid) ?? false;
+      ctx.translate(cx, baseY - strideBob);
+      ctx.scale((flipLeft ? -1 : 1) * scaleX, scaleY);
+
+      const sprite = this.ensureMiniature(unit);
       if (sprite) {
-        ctx.drawImage(sprite, drawX, drawY, SPRITE_W, SPRITE_H);
+        ctx.drawImage(sprite, -UNIT_DRAW_W / 2, -UNIT_DRAW_H + 8, UNIT_DRAW_W, UNIT_DRAW_H);
       } else {
-        this.drawFallbackUnit(unit, drawX, drawY);
+        ctx.fillStyle = unit.faction === 'cao' ? '#3a68a8' : unit.faction === 'ally' ? '#3b7c54' : '#a84432';
+        ctx.beginPath();
+        ctx.arc(0, -28, 18, 0, Math.PI * 2);
+        ctx.fill();
       }
-      ctx.globalAlpha = 1;
+      ctx.restore();
 
-      const ringColor =
-        unit.faction === 'cao' ? '#7fc4ff' : unit.faction === 'ally' ? '#5fd39a' : '#e0b85a';
-      ctx.strokeStyle = ringColor;
-      ctx.lineWidth = unit.faction === 'cao' ? 2.5 : 2;
-      ctx.setLineDash(unit.faction === 'ally' ? [5, 3] : []);
-      ctx.beginPath();
-      ctx.ellipse(px + TILE / 2, py + TILE - 7, 22, 8, 0, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      this.drawFactionBadge(unit, px, py);
-      this.drawBars(unit, px, py);
+      // Unit HUD: HP/MP bar, faction seal, boss crown, statuses, nameplate
+      this.drawBars(unit, px + shakeX, py);
+      this.drawFactionSeal(unit, px + shakeX, py);
       this.drawStatuses(unit, px, py);
 
-      if (this.view.selectedUid === unit.uid) {
-        ctx.strokeStyle = '#ffd75a';
-        ctx.lineWidth = 2.5;
-        ctx.strokeRect(px + 2, py + 2, TILE - 4, TILE - 4);
+      if (isSelected) {
+        this.drawCornerBrackets(px + 2, py + 2, TILE - 4, TILE - 4, '#ffe17a', 2.4);
+        const bob = Math.sin(this.time / 180) * 3;
+        ctx.fillStyle = '#ffe17a';
+        ctx.strokeStyle = 'rgba(20, 12, 4, 0.85)';
+        ctx.lineWidth = 1.5;
         ctx.beginPath();
-        ctx.moveTo(px + TILE / 2 - 8, py - 9);
-        ctx.lineTo(px + TILE / 2 + 8, py - 9);
-        ctx.lineTo(px + TILE / 2, py - 1);
+        ctx.moveTo(px + TILE / 2 - 7, py - 24 + bob);
+        ctx.lineTo(px + TILE / 2 + 7, py - 24 + bob);
+        ctx.lineTo(px + TILE / 2, py - 15 + bob);
         ctx.closePath();
-        ctx.fillStyle = '#ffd75a';
         ctx.fill();
+        ctx.stroke();
+      }
+
+      if (isSelected || isHovered || unit.commander || unit.ai === 'boss') {
+        this.drawUnitNameplate(unit, px + TILE / 2, py + TILE + 1);
       }
     }
   }
 
-  private drawUnitShadow(px: number, py: number): void {
+  private drawDyingUnits(): void {
     const ctx = this.ctx;
-    ctx.fillStyle = 'rgba(0,0,0,0.22)';
-    ctx.beginPath();
-    ctx.ellipse(px + TILE / 2, py + TILE - 8, 26, 9, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = 'rgba(0,0,0,0.18)';
-    ctx.beginPath();
-    ctx.ellipse(px + TILE / 2, py + TILE - 7, 18, 6, 0, 0, Math.PI * 2);
-    ctx.fill();
+    for (const d of this.dyingUnits) {
+      const p = Math.min(1, (this.time - d.born) / 650);
+      const cx = d.x * TILE + TILE / 2;
+      const baseY = d.y * TILE + TILE - 6;
+      const sprite = this.ensureMiniature(d.unit);
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, 1 - p);
+      ctx.translate(cx, baseY + p * 8);
+      ctx.scale((d.facingLeft ? -1 : 1) * (1 - p * 0.15), 1 - p * 0.2);
+      if (sprite) {
+        ctx.filter = 'grayscale(0.8) brightness(0.7)';
+        ctx.drawImage(sprite, -UNIT_DRAW_W / 2, -UNIT_DRAW_H + 8, UNIT_DRAW_W, UNIT_DRAW_H);
+      }
+      ctx.restore();
+
+      // Rising ink smoke puffs
+      ctx.save();
+      ctx.fillStyle = `rgba(30, 26, 22, ${((1 - p) * 0.45).toFixed(3)})`;
+      for (let i = 0; i < 4; i++) {
+        const ang = i * 1.57 + p * 1.5;
+        ctx.beginPath();
+        ctx.arc(cx + Math.cos(ang) * (10 + p * 16), baseY - 20 - p * 22, 9 + p * 8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
   }
 
-  private drawFactionBadge(unit: Unit, px: number, py: number): void {
+  private drawUnitGroundRing(unit: Unit, cx: number, baseY: number, selected: boolean): void {
     const ctx = this.ctx;
-    const config =
-      unit.faction === 'cao'
-        ? { bg: '#2d5f9e', text: '我', border: '#b6dcff' }
+    // Soft multi-layer elliptical contact shadow
+    ctx.fillStyle = 'rgba(8, 6, 4, 0.34)';
+    ctx.beginPath();
+    ctx.ellipse(cx + 2, baseY, 26, 9, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(8, 6, 4, 0.26)';
+    ctx.beginPath();
+    ctx.ellipse(cx, baseY, 17, 6, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    const ringColor = selected
+      ? '#ffe17a'
+      : unit.faction === 'cao'
+        ? '#6bb8ff'
         : unit.faction === 'ally'
-          ? { bg: '#2f6b45', text: '友', border: '#b0f2cb' }
-          : { bg: '#7a4a22', text: '敌', border: '#f0c88a' };
-    const bx = px + TILE - 21;
-    const by = py - 31;
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(bx - 1, by - 1, 20, 18);
-    ctx.fillStyle = config.bg;
-    ctx.fillRect(bx, by, 18, 16);
-    ctx.strokeStyle = config.border;
+          ? '#65d69a'
+          : '#e59a4a';
+    ctx.strokeStyle = ringColor;
+    ctx.lineWidth = selected ? 2.6 : 1.8;
+    ctx.setLineDash(unit.faction === 'ally' ? [5, 3] : []);
+    ctx.beginPath();
+    ctx.ellipse(cx, baseY, 23, 7.5, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  private drawFactionSeal(unit: Unit, px: number, py: number): void {
+    const ctx = this.ctx;
+    const cfg =
+      unit.faction === 'cao'
+        ? { bg: '#1e4a82', text: '我', border: '#a8d4ff' }
+        : unit.faction === 'ally'
+          ? { bg: '#215c3d', text: '友', border: '#9ee8be' }
+          : { bg: '#7d2a20', text: '敌', border: '#f2b885' };
+    const bx = px + TILE - 18;
+    const by = py - 15;
+    ctx.fillStyle = 'rgba(0,0,0,0.65)';
+    ctx.fillRect(bx - 1, by - 1, 17, 15);
+    ctx.fillStyle = cfg.bg;
+    ctx.fillRect(bx, by, 15, 13);
+    ctx.strokeStyle = cfg.border;
     ctx.lineWidth = 1;
-    ctx.strokeRect(bx + 0.5, by + 0.5, 17, 15);
-    ctx.font = 'bold 11px sans-serif';
+    ctx.strokeRect(bx + 0.5, by + 0.5, 14, 12);
+    ctx.font = 'bold 10px "Songti SC", serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#ffffff';
-    ctx.fillText(config.text, bx + 9, by + 9);
+    ctx.fillStyle = '#fff9eb';
+    ctx.fillText(cfg.text, bx + 7.5, by + 7);
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
-  }
 
-  private drawFallbackUnit(unit: Unit, x: number, y: number): void {
-    const ctx = this.ctx;
-    const color = FACTION_COLORS[unit.faction] ?? '#999';
-    ctx.fillStyle = '#1c1712';
-    ctx.beginPath();
-    ctx.ellipse(x + 32, y + 72, 15, 5, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = color;
-    ctx.fillRect(x + 18, y + 36, 28, 26);
-    ctx.fillStyle = 'rgba(255,255,255,0.18)';
-    ctx.fillRect(x + 18, y + 36, 28, 5);
-    ctx.fillStyle = '#e8d6b0';
-    ctx.beginPath();
-    ctx.arc(x + 32, y + 27, 11, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = color;
-    ctx.fillRect(x + 20, y + 12, 24, 9);
-    ctx.fillStyle = '#2b231c';
-    ctx.fillRect(x + 12, y + 58, 6, 14);
-    ctx.fillRect(x + 46, y + 58, 6, 14);
-    if (familyOf(unit) === 'cavalry' || familyOf(unit) === 'horseArcher') {
-      ctx.fillStyle = '#6b4f33';
-      ctx.fillRect(x + 4, y + 50, 10, 22);
-      ctx.fillRect(x + 50, y + 50, 10, 22);
-      ctx.fillRect(x + 12, y + 48, 40, 10);
+    // Gold boss/commander emblem
+    if (unit.commander || unit.ai === 'boss') {
+      ctx.fillStyle = '#f5ce69';
+      ctx.strokeStyle = '#241808';
+      ctx.lineWidth = 1;
+      const gx = px + 6;
+      const gy = py - 9;
+      ctx.beginPath();
+      ctx.moveTo(gx, gy + 4);
+      ctx.lineTo(gx + 1, gy - 2);
+      ctx.lineTo(gx + 4, gy + 1);
+      ctx.lineTo(gx + 6, gy - 4);
+      ctx.lineTo(gx + 8, gy + 1);
+      ctx.lineTo(gx + 11, gy - 2);
+      ctx.lineTo(gx + 12, gy + 4);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
     }
   }
 
   private drawBars(unit: Unit, px: number, py: number): void {
     const ctx = this.ctx;
-    const width = 46;
-    const hpRatio = Math.max(0, unit.hp / unit.maxHp);
-    const mpRatio = unit.maxMp > 0 ? Math.max(0, unit.mp / unit.maxMp) : 0;
-    const barX = px + (TILE - width) / 2;
-    const barY = py - 19;
-    ctx.fillStyle = 'rgba(0,0,0,0.7)';
-    ctx.fillRect(barX - 1, barY - 1, width + 2, 9);
+    const width = 44;
+    const hpRatio = Math.max(0, Math.min(1, unit.hp / unit.maxHp));
+    const mpRatio = unit.maxMp > 0 ? Math.max(0, Math.min(1, unit.mp / unit.maxMp)) : 0;
+    const barX = px + 4;
+    const barY = py - 13;
+    const totalH = unit.faction === 'cao' && unit.maxMp > 0 ? 9 : 6;
+
+    ctx.fillStyle = 'rgba(12, 9, 6, 0.85)';
+    ctx.fillRect(barX - 1, barY - 1, width + 2, totalH + 2);
+    ctx.strokeStyle = 'rgba(180, 146, 86, 0.65)';
+    ctx.lineWidth = 0.8;
+    ctx.strokeRect(barX - 1, barY - 1, width + 2, totalH + 2);
+
     ctx.fillStyle =
-      unit.faction === 'enemy' ? '#d05a4a' : unit.faction === 'ally' ? '#3fc0a0' : '#5fd06f';
+      unit.faction === 'enemy'
+        ? '#d95343'
+        : unit.faction === 'ally'
+          ? '#43c497'
+          : hpRatio < 0.3
+            ? '#e89d42'
+            : '#5fd46e';
     ctx.fillRect(barX, barY, Math.round(width * hpRatio), 5);
+
     if (unit.faction === 'cao' && unit.maxMp > 0) {
-      ctx.fillStyle = '#4a7fd0';
+      ctx.fillStyle = '#4c8be0';
       ctx.fillRect(barX, barY + 6, Math.round(width * mpRatio), 3);
     }
   }
 
-  private drawStatuses(unit: Unit, px: number, py: number): void {
+  private drawUnitNameplate(unit: Unit, cx: number, y: number): void {
     const ctx = this.ctx;
-    const colors: Record<string, string> = {
-      poison: '#7bc043',
-      confuse: '#d0a03a',
-      paralyze: '#b07ad0',
-      seal: '#6a9ad0',
+    ctx.font = '600 11px "Songti SC", "Noto Serif CJK SC", serif';
+    const text = unit.name;
+    const w = ctx.measureText(text).width + 12;
+    const x = Math.max(2, Math.min(this.worldW - w - 2, cx - w / 2));
+    const clampedY = Math.min(this.worldH - 16, y - 4);
+    ctx.fillStyle = 'rgba(14, 10, 7, 0.82)';
+    ctx.fillRect(x, clampedY, w, 15);
+    ctx.strokeStyle =
+      unit.faction === 'cao'
+        ? 'rgba(120, 176, 240, 0.7)'
+        : unit.faction === 'ally'
+          ? 'rgba(110, 210, 150, 0.7)'
+          : 'rgba(224, 146, 86, 0.75)';
+    ctx.lineWidth = 0.9;
+    ctx.strokeRect(x + 0.5, clampedY + 0.5, w - 1, 14);
+    ctx.fillStyle = '#f5e9ce';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, x + w / 2, clampedY + 8);
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+  }
+
+  private drawStatuses(unit: Unit, px: number, py: number): void {
+    if (!unit.statuses.length) return;
+    const ctx = this.ctx;
+    const cfg: Record<string, { color: string; label: string }> = {
+      poison: { color: '#78c94b', label: '毒' },
+      confuse: { color: '#e3b242', label: '乱' },
+      paralyze: { color: '#b57ee0', label: '痹' },
+      seal: { color: '#6ca4e0', label: '封' },
     };
     let offset = 0;
-    for (const status of unit.statuses) {
-      ctx.fillStyle = 'rgba(0,0,0,0.6)';
-      ctx.fillRect(px + 3 + offset, py + 3, 8, 8);
-      ctx.fillStyle = colors[status] ?? '#999';
-      ctx.fillRect(px + 4 + offset, py + 4, 6, 6);
-      offset += 10;
+    for (const st of unit.statuses) {
+      const info = cfg[st] ?? { color: '#bbb', label: '!' };
+      ctx.fillStyle = 'rgba(12, 9, 6, 0.82)';
+      ctx.fillRect(px + 2 + offset, py + 2, 13, 13);
+      ctx.strokeStyle = info.color;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(px + 2.5 + offset, py + 2.5, 12, 12);
+      ctx.font = 'bold 9px sans-serif';
+      ctx.fillStyle = info.color;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(info.label, px + 8.5 + offset, py + 9);
+      offset += 15;
     }
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
   }
 
   private drawCursor(): void {
     if (!this.hovered) return;
+    const px = this.hovered.x * TILE;
+    const py = this.hovered.y * TILE;
+    this.drawCornerBrackets(px + 2, py + 2, TILE - 4, TILE - 4, 'rgba(255, 240, 185, 0.9)', 1.8);
+  }
+
+  private drawProjectiles(): void {
     const ctx = this.ctx;
-    ctx.strokeStyle = 'rgba(255,240,180,0.8)';
-    ctx.lineWidth = 1.5;
-    ctx.strokeRect(
-      this.hovered.x * TILE + 1,
-      this.hovered.y * TILE + 1,
-      TILE - 2,
-      TILE - 2,
-    );
+    for (const p of this.projectiles) {
+      const t = Math.max(0, Math.min(1, (this.time - p.born) / p.duration));
+      const x = p.fromX + (p.toX - p.fromX) * t;
+      const arcH = p.kind === 'boulder' ? 56 : 26;
+      const y = p.fromY + (p.toY - p.fromY) * t - Math.sin(t * Math.PI) * arcH;
+      const ang = Math.atan2(
+        p.toY - p.fromY - Math.cos(t * Math.PI) * arcH * Math.PI,
+        p.toX - p.fromX,
+      );
+
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(ang);
+      if (p.kind === 'arrow') {
+        ctx.strokeStyle = '#ffe9b2';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(-14, 0);
+        ctx.lineTo(10, 0);
+        ctx.stroke();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.moveTo(13, 0);
+        ctx.lineTo(7, -3.5);
+        ctx.lineTo(7, 3.5);
+        ctx.closePath();
+        ctx.fill();
+      } else {
+        // Flaming catapult boulder
+        ctx.fillStyle = 'rgba(255, 120, 40, 0.55)';
+        ctx.beginPath();
+        ctx.arc(-4, 0, 11, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#5a5048';
+        ctx.beginPath();
+        ctx.arc(0, 0, 7, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+  }
+
+  private drawTacticBursts(): void {
+    const ctx = this.ctx;
+    for (const burst of this.tacticBursts) {
+      const p = Math.max(0, Math.min(1, (this.time - burst.born) / burst.duration));
+      const alpha = p < 0.2 ? p / 0.2 : Math.max(0, 1 - (p - 0.2) / 0.8);
+
+      for (const cell of burst.cells) {
+        const cx = cell.x * TILE + TILE / 2;
+        const cy = cell.y * TILE + TILE / 2;
+        ctx.save();
+        ctx.globalAlpha = alpha;
+
+        if (burst.element === 'fire') {
+          const grad = ctx.createRadialGradient(cx, cy, 4, cx, cy, 34);
+          grad.addColorStop(0, 'rgba(255, 244, 175, 0.95)');
+          grad.addColorStop(0.45, 'rgba(245, 110, 32, 0.82)');
+          grad.addColorStop(1, 'rgba(160, 20, 10, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(cx, cy - p * 14, 24 + p * 14, 0, Math.PI * 2);
+          ctx.fill();
+          for (let i = 0; i < 6; i++) {
+            const ang = i * 1.05 + p * 4;
+            ctx.fillStyle = '#ffd56a';
+            ctx.beginPath();
+            ctx.arc(cx + Math.cos(ang) * (10 + p * 18), cy - p * 28 - i * 3, 2.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        } else if (burst.element === 'water') {
+          ctx.strokeStyle = '#9ee2ff';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, 10 + p * 28, 6 + p * 14, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.fillStyle = 'rgba(84, 182, 240, 0.42)';
+          ctx.beginPath();
+          ctx.arc(cx, cy - Math.sin(p * Math.PI) * 18, 16, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (burst.element === 'wind' || burst.element === 'earth') {
+          ctx.strokeStyle = burst.element === 'wind' ? '#a6f0d0' : '#d8b786';
+          ctx.lineWidth = 2.6;
+          for (let i = 0; i < 3; i++) {
+            ctx.beginPath();
+            ctx.arc(cx, cy - i * 8, 12 + p * 22, p * 6 + i * 2, p * 6 + i * 2 + 2.4);
+            ctx.stroke();
+          }
+        } else if (burst.element === 'heal') {
+          const grad = ctx.createRadialGradient(cx, cy, 4, cx, cy, 34);
+          grad.addColorStop(0, 'rgba(245, 255, 210, 0.9)');
+          grad.addColorStop(0.55, 'rgba(110, 224, 140, 0.5)');
+          grad.addColorStop(1, 'rgba(110, 224, 140, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 28, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#e8ffbe';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.ellipse(cx, cy + 12 - p * 34, 20, 7, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        } else {
+          ctx.strokeStyle = '#c880ff';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 10 + p * 22, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.fillStyle = 'rgba(140, 56, 200, 0.35)';
+          ctx.beginPath();
+          ctx.arc(cx, cy, 18, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
   }
 
   private drawSlashes(): void {
     const ctx = this.ctx;
     for (const slash of this.slashes) {
-      const progress = (this.time - slash.born) / 260;
-      ctx.globalAlpha = Math.max(0, 1 - progress);
-      ctx.strokeStyle = '#fff2c8';
-      ctx.lineWidth = 3;
+      if (this.time < slash.born) continue;
+      const p = (this.time - slash.born) / 300;
+      if (p < 0 || p > 1) continue;
+      ctx.save();
+      ctx.translate(slash.x, slash.y);
+      ctx.rotate(slash.angle);
+      ctx.globalAlpha = Math.max(0, 1 - p);
+
+      ctx.strokeStyle = slash.crit ? '#ffe680' : '#fff7e0';
+      ctx.lineWidth = slash.crit ? 5 : 3.2;
       ctx.beginPath();
-      ctx.arc(slash.x, slash.y - 8, 22, -0.9 + progress * 0.5, 0.9 + progress * 0.5);
+      ctx.arc(0, 0, slash.crit ? 30 : 22, -1.1 + p * 0.6, 0.9 + p * 0.6);
       ctx.stroke();
-      ctx.strokeStyle = '#ffcf6a';
-      ctx.lineWidth = 1.5;
+
+      ctx.strokeStyle = slash.crit ? '#ff6a3c' : '#ffcf70';
+      ctx.lineWidth = slash.crit ? 2.6 : 1.6;
       ctx.beginPath();
-      ctx.arc(slash.x, slash.y - 8, 26, -0.7 + progress * 0.5, 0.7 + progress * 0.5);
+      ctx.arc(0, 0, slash.crit ? 36 : 27, -0.8 + p * 0.6, 0.7 + p * 0.6);
       ctx.stroke();
+
+      if (slash.crit) {
+        // Golden starburst sparks
+        ctx.strokeStyle = '#fff3b8';
+        ctx.lineWidth = 2;
+        for (let i = 0; i < 8; i++) {
+          const a = (i * Math.PI) / 4 + p * 0.5;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(a) * (8 + p * 12), Math.sin(a) * (8 + p * 12));
+          ctx.lineTo(Math.cos(a) * (18 + p * 24), Math.sin(a) * (18 + p * 24));
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
     }
-    ctx.globalAlpha = 1;
   }
 
   private drawPopups(): void {
     this.drawSlashes();
     const ctx = this.ctx;
-    ctx.font = 'bold 16px monospace';
     ctx.textAlign = 'center';
     for (const popup of this.popups) {
-      const progress = (this.time - popup.born) / 1000;
-      ctx.globalAlpha = 1 - progress;
+      const p = (this.time - popup.born) / 1150;
+      const alpha = p < 0.15 ? p / 0.15 : Math.max(0, 1 - (p - 0.15) / 0.85);
+      const scale = popup.big && p < 0.2 ? 1.25 - p * 1.25 : 1;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(popup.x, popup.y - p * 28);
+      ctx.scale(scale, scale);
+      ctx.font = popup.big
+        ? 'bold 20px "Songti SC", "Noto Serif CJK SC", serif'
+        : 'bold 16px "Songti SC", "Noto Serif CJK SC", serif';
+      ctx.strokeStyle = 'rgba(12, 8, 4, 0.92)';
+      ctx.lineWidth = 4.5;
+      ctx.strokeText(popup.text, 0, 0);
       ctx.fillStyle = popup.color;
-      ctx.strokeStyle = 'rgba(0,0,0,0.8)';
-      ctx.lineWidth = 4;
-      const y = popup.y - progress * 22;
-      ctx.strokeText(popup.text, popup.x, y);
-      ctx.fillText(popup.text, popup.x, y);
+      ctx.fillText(popup.text, 0, 0);
+      ctx.restore();
     }
-    ctx.globalAlpha = 1;
     ctx.textAlign = 'left';
-  }
-
-  private drawHud(): void {
-    const ctx = this.ctx;
-    if (!this.hovered) return;
-    const hoveredUnit = this.battle.unitAt(this.hovered);
-    const selected = this.view.selectedUid
-      ? this.battle.units.find((unit) => unit.uid === this.view.selectedUid)
-      : undefined;
-
-    let text: string;
-    if (this.view.mode === 'attack' && selected && hoveredUnit && hoveredUnit.faction !== 'cao') {
-      const preview = previewAttack(selected, hoveredUnit, {
-        rng: this.battle.rng,
-        terrainAt: (cell) => this.battle.terrainAt(cell),
-      });
-      text =
-        `${selected.name} → ${hoveredUnit.name}  ` +
-        `命中 ${preview.hitChance}% · 伤害 ${preview.damageMin}-${preview.damageMax}` +
-        (preview.critChance > 0 ? ` · 会心 ${preview.critChance}%` : '') +
-        (preview.canCounter ? ` · 反击 ${preview.counterDamageMin}-${preview.counterDamageMax}` : '') +
-        (preview.lethal ? ' · 可击破' : '');
-    } else if (hoveredUnit) {
-      const terrain = this.battle.terrainAt(this.hovered);
-      text = `${hoveredUnit.name} Lv${hoveredUnit.level}  HP ${hoveredUnit.hp}/${hoveredUnit.maxHp} · ${terrain.name}`;
-    } else {
-      const terrain = this.battle.terrainAt(this.hovered);
-      text = `${terrain.name}  攻×${terrain.atkMul.toFixed(2)} 防×${terrain.defMul.toFixed(2)}`;
-    }
-    ctx.font = '13px monospace';
-    const width = ctx.measureText(text).width + 16;
-    ctx.fillStyle = 'rgba(10,8,6,0.78)';
-    ctx.fillRect(8, this.canvas.height - 30, width, 22);
-    ctx.strokeStyle = 'rgba(150,120,70,0.8)';
-    ctx.strokeRect(8.5, this.canvas.height - 29.5, width, 21);
-    ctx.fillStyle = '#e8dcc0';
-    ctx.fillText(text, 16, this.canvas.height - 14);
-  }
-
-  private drawTerrain(): void {
-    const ctx = this.ctx;
-    for (let y = 0; y < this.battle.grid.rows; y += 1) {
-      for (let x = 0; x < this.battle.grid.cols; x += 1) {
-        const terrain = this.battle.grid.cells[y][x];
-        const px = x * TILE;
-        const py = y * TILE;
-        const image = this.ensureTileFor(terrain, x, y);
-        if (image) {
-          ctx.drawImage(image, px, py, TILE, TILE);
-        } else {
-          const fallback = TERRAIN_FALLBACK[terrain.id] ?? { fill: '#777', detail: '#555' };
-          ctx.fillStyle = fallback.fill;
-          ctx.fillRect(px, py, TILE, TILE);
-          ctx.fillStyle = fallback.detail;
-          const seed = hash2(x, y);
-          for (let i = 0; i < 8; i += 1) {
-            const dx = ((seed * (i + 3) * 97) % 1) * 48 + 6;
-            const dy = ((seed * (i + 7) * 61) % 1) * 48 + 6;
-            ctx.fillRect(px + dx, py + dy, 3, 3);
-          }
-          if (terrain.id === 'forest') {
-            ctx.fillStyle = '#24401f';
-            ctx.beginPath();
-            ctx.moveTo(px + 16, py + 48);
-            ctx.lineTo(px + 32, py + 12);
-            ctx.lineTo(px + 48, py + 48);
-            ctx.closePath();
-            ctx.fill();
-          }
-          if (terrain.id === 'mountain') {
-            ctx.fillStyle = '#8d877a';
-            ctx.beginPath();
-            ctx.moveTo(px + 8, py + 52);
-            ctx.lineTo(px + 32, py + 12);
-            ctx.lineTo(px + 56, py + 52);
-            ctx.closePath();
-            ctx.fill();
-          }
-        }
-      }
-    }
-  }
-
-  private drawTerrainBlending(): void {
-    const ctx = this.ctx;
-    const grid = this.battle.grid;
-    const strip = 10;
-    for (let y = 0; y < grid.rows; y += 1) {
-      for (let x = 0; x < grid.cols; x += 1) {
-        const terrain = grid.cells[y][x];
-        const px = x * TILE;
-        const py = y * TILE;
-        const tint = TERRAIN_TINT[terrain.id] ?? '#000000';
-
-        // Macro tonal variation breaks up same-terrain tiling.
-        const macro = Math.sin(x * 0.31 + y * 0.17) + Math.cos(x * 0.13 - y * 0.29);
-        if (Math.abs(macro) > 0.2) {
-          ctx.fillStyle =
-            macro > 0
-              ? `rgba(255, 240, 200, ${Math.min(0.055, macro * 0.025)})`
-              : `rgba(12, 20, 30, ${Math.min(0.06, -macro * 0.028)})`;
-          ctx.fillRect(px, py, TILE, TILE);
-        }
-
-        const edges: Array<{
-          dx: number;
-          dy: number;
-          rx: number;
-          ry: number;
-          rw: number;
-          rh: number;
-          horizontal: boolean;
-          inverted: boolean;
-        }> = [
-          { dx: -1, dy: 0, rx: px, ry: py, rw: strip, rh: TILE, horizontal: false, inverted: false },
-          { dx: 1, dy: 0, rx: px + TILE - strip, ry: py, rw: strip, rh: TILE, horizontal: false, inverted: true },
-          { dx: 0, dy: -1, rx: px, ry: py, rw: TILE, rh: strip, horizontal: true, inverted: false },
-          { dx: 0, dy: 1, rx: px, ry: py + TILE - strip, rw: TILE, rh: strip, horizontal: true, inverted: true },
-        ];
-
-        for (const edge of edges) {
-          const neighbor = grid.cells[y + edge.dy]?.[x + edge.dx];
-          if (!neighbor || neighbor.id === terrain.id) continue;
-          const neighborTint = TERRAIN_TINT[neighbor.id];
-          if (!neighborTint) continue;
-          const gradient = edge.horizontal
-            ? ctx.createLinearGradient(
-                edge.rx,
-                edge.inverted ? edge.ry + edge.rh : edge.ry,
-                edge.rx,
-                edge.inverted ? edge.ry : edge.ry + edge.rh,
-              )
-            : ctx.createLinearGradient(
-                edge.inverted ? edge.rx + edge.rw : edge.rx,
-                edge.ry,
-                edge.inverted ? edge.rx : edge.rx + edge.rw,
-                edge.ry,
-              );
-          const strength = edge.inverted ? 0.26 : 0.3;
-          gradient.addColorStop(0, `${neighborTint}${Math.round(strength * 255).toString(16).padStart(2, '0')}`);
-          gradient.addColorStop(1, `${neighborTint}00`);
-          ctx.fillStyle = gradient;
-          ctx.fillRect(edge.rx, edge.ry, edge.rw, edge.rh);
-        }
-
-        if (tint) {
-          // no-op; keep tint referenced for potential per-terrain tinting
-        }
-      }
-    }
-  }
-
-  private drawGroundDecals(): void {
-    const ctx = this.ctx;
-    const grid = this.battle.grid;
-    for (let ty = 0; ty < grid.rows; ty += 1) {
-      for (let tx = 0; tx < grid.cols; tx += 1) {
-        const terrain = grid.cells[ty][tx];
-        if (!GROUND_TERRAINS.has(terrain.id)) continue;
-        const px = tx * TILE;
-        const py = ty * TILE;
-        const baseSeed = hash2(tx * 13 + 7, ty * 17 + 3);
-        const count = 5 + Math.floor(baseSeed * 5);
-        for (let index = 0; index < count; index += 1) {
-          const sx = px + 6 + hash2(tx * 7 + index * 13, ty * 11 + index * 5) * (TILE - 12);
-          const sy = py + 6 + hash2(tx * 3 + index * 29, ty * 23 + index * 7) * (TILE - 12);
-          const kind = hash2(tx * 5 + index * 31, ty * 19 + index * 11);
-          if (terrain.id === 'grass') {
-            const blades = 5 + Math.floor(kind * 4);
-            for (let blade = 0; blade < blades; blade += 1) {
-              ctx.strokeStyle = blade % 3 === 0 ? 'rgba(86, 122, 56, 0.9)' : blade % 3 === 1 ? 'rgba(58, 102, 44, 0.95)' : 'rgba(128, 164, 84, 0.7)';
-              ctx.lineWidth = 1;
-              ctx.beginPath();
-              ctx.moveTo(sx + blade * 2.1, sy + 8);
-              ctx.lineTo(sx + blade * 2.1 + (blade % 2 === 0 ? 2 : -2), sy - 6 - (blade % 3));
-              ctx.stroke();
-            }
-            if (kind > 0.9) {
-              ctx.fillStyle = 'rgba(74, 96, 52, 0.75)';
-              ctx.beginPath();
-              ctx.ellipse(sx + 2, sy + 1, 5, 3, 0, 0, Math.PI * 2);
-              ctx.fill();
-            }
-            if (kind > 0.82) {
-              ctx.fillStyle = 'rgba(240, 232, 160, 0.95)';
-              ctx.fillRect(sx + 2, sy - 1, 2, 2);
-              ctx.fillStyle = 'rgba(250, 246, 210, 0.9)';
-              ctx.fillRect(sx + 5, sy + 1, 1, 1);
-            }
-          } else if (terrain.id === 'plain') {
-            if (kind > 0.72) {
-              ctx.fillStyle = 'rgba(120, 106, 76, 0.85)';
-              ctx.fillRect(sx, sy, 4, 3);
-              ctx.fillStyle = 'rgba(80, 70, 50, 0.5)';
-              ctx.fillRect(sx, sy + 3, 3, 1);
-            } else if (kind > 0.45) {
-              for (let blade = 0; blade < 4; blade += 1) {
-                ctx.strokeStyle = 'rgba(104, 120, 66, 0.75)';
-                ctx.beginPath();
-                ctx.moveTo(sx + blade * 2, sy + 5);
-                ctx.lineTo(sx + blade * 2 + 1, sy - 4);
-                ctx.stroke();
-              }
-            } else {
-              ctx.fillStyle = 'rgba(86, 72, 48, 0.28)';
-              ctx.beginPath();
-              ctx.ellipse(sx + 2, sy + 2, 7, 4, 0, 0, Math.PI * 2);
-              ctx.fill();
-            }
-          } else {
-            ctx.fillStyle = 'rgba(96, 84, 62, 0.7)';
-            ctx.fillRect(sx, sy, 2, 2);
-            if (kind > 0.7) {
-              ctx.strokeStyle = 'rgba(72, 62, 46, 0.5)';
-              ctx.beginPath();
-              ctx.moveTo(sx + 3, sy);
-              ctx.lineTo(sx + 7, sy + 2);
-              ctx.stroke();
-            }
-          }
-        }
-      }
-    }
-  }
-
-  private drawTerrainPatches(): void {
-    const ctx = this.ctx;
-    const { width, height } = this.canvas;
-    const count = 14;
-    for (let index = 0; index < count; index += 1) {
-      const seed = hash2(index * 37 + 11, index * 53 + 7);
-      const x = (seed * width + index * 137) % width;
-      const y = ((seed * 733) % height + index * 71) % height;
-      const radius = 70 + ((index * 53) % 130);
-      const warm = hash2(index * 7, index * 13) > 0.5;
-      const gradient = ctx.createRadialGradient(x, y, radius * 0.1, x, y, radius);
-      gradient.addColorStop(0, warm ? 'rgba(196, 172, 96, 0.07)' : 'rgba(56, 84, 44, 0.07)');
-      gradient.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = gradient;
-      ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
-    }
-  }
-
-  private drawGroundProps(): void {
-    const ctx = this.ctx;
-    const { width, height } = this.canvas;
-    const grid = this.battle.grid;
-    for (let index = 0; index < 46; index += 1) {
-      const seed = hash2(index * 73 + 5, index * 41 + 19);
-      const x = 20 + ((seed * width + index * 211) % (width - 40));
-      const y = 20 + (((seed * 619) % height + index * 97) % (height - 40));
-      const tx = Math.floor(x / TILE);
-      const ty = Math.floor(y / TILE);
-      const terrain = grid.cells[ty]?.[tx];
-      if (!terrain || !GROUND_TERRAINS.has(terrain.id)) continue;
-
-      const kind = hash2(index * 17 + 3, index * 29 + 11);
-      if (kind > 0.72) {
-        // small bush cluster with soft shadow
-        ctx.fillStyle = 'rgba(0,0,0,0.18)';
-        ctx.beginPath();
-        ctx.ellipse(x, y + 5, 9, 3.5, 0, 0, Math.PI * 2);
-        ctx.fill();
-        const greens = ['#3f6b30', '#4f7d3a', '#5f8f46'];
-        for (let leaf = 0; leaf < 5; leaf += 1) {
-          const lx = x + Math.cos(leaf * 1.7) * 5;
-          const ly = y + Math.sin(leaf * 1.3) * 3 - 3;
-          ctx.fillStyle = greens[leaf % greens.length];
-          ctx.beginPath();
-          ctx.arc(lx, ly, 4.5, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.fillStyle = 'rgba(150, 190, 110, 0.35)';
-        ctx.fillRect(x - 2, y - 7, 2, 2);
-      } else if (kind > 0.46) {
-        // grass tuft cluster
-        for (let blade = 0; blade < 9; blade += 1) {
-          ctx.strokeStyle = blade % 2 === 0 ? 'rgba(58, 98, 42, 0.85)' : 'rgba(104, 138, 66, 0.7)';
-          ctx.lineWidth = 1.2;
-          ctx.beginPath();
-          ctx.moveTo(x + blade * 1.6, y + 5);
-          ctx.lineTo(x + blade * 1.6 + (blade % 2 === 0 ? 2 : -2), y - 7 - (blade % 3) * 2);
-          ctx.stroke();
-        }
-      } else if (kind > 0.24) {
-        // rock
-        ctx.fillStyle = 'rgba(0,0,0,0.16)';
-        ctx.beginPath();
-        ctx.ellipse(x, y + 4, 7, 2.5, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#8a8377';
-        ctx.beginPath();
-        ctx.ellipse(x, y, 6, 4, 0.2, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = 'rgba(210, 205, 190, 0.4)';
-        ctx.fillRect(x - 3, y - 3, 2, 1);
-      } else {
-        // flower cluster
-        for (let flower = 0; flower < 4; flower += 1) {
-          const fx = x + (flower % 2 === 0 ? -3 : 3);
-          const fy = y + (flower < 2 ? -3 : 3);
-          ctx.fillStyle = flower % 2 === 0 ? 'rgba(240, 232, 160, 0.9)' : 'rgba(230, 190, 160, 0.85)';
-          ctx.fillRect(fx, fy, 2, 2);
-        }
-      }
-    }
-  }
-
-  private drawTerrainAmbience(): void {
-    const ctx = this.ctx;
-    // Soft contact shadows at the bottom of tall objects.
-    for (let y = 0; y < this.battle.grid.rows; y++) {
-      for (let x = 0; x < this.battle.grid.cols; x++) {
-        const terrain = this.battle.grid.cells[y][x];
-        if (!STRUCTURE_TERRAINS.has(terrain.id)) continue;
-        const px = x * TILE;
-        const py = y * TILE;
-        const gradient = ctx.createLinearGradient(0, py + TILE - 16, 0, py + TILE);
-        gradient.addColorStop(0, 'rgba(0,0,0,0)');
-        gradient.addColorStop(1, 'rgba(0,0,0,0.22)');
-        ctx.fillStyle = gradient;
-        ctx.fillRect(px, py + TILE - 16, TILE, 16);
-      }
-    }
-
-    // Waterline shading on land tiles that touch water.
-    ctx.fillStyle = 'rgba(8,18,28,0.28)';
-    for (let y = 0; y < this.battle.grid.rows; y++) {
-      for (let x = 0; x < this.battle.grid.cols; x++) {
-        const terrain = this.battle.grid.cells[y][x];
-        if (terrain.water) continue;
-        const px = x * TILE;
-        const py = y * TILE;
-        const neighbors: Array<[number, number, number, number, number, number]> = [
-          [x - 1, y, px, py, 3, TILE],
-          [x + 1, y, px + TILE - 3, py, 3, TILE],
-          [x, y - 1, px, py, TILE, 3],
-          [x, y + 1, px, py + TILE - 3, TILE, 3],
-        ];
-        for (const [nx, ny, rx, ry, rw, rh] of neighbors) {
-          const neighbor = this.battle.grid.cells[ny]?.[nx];
-          if (!neighbor?.water) continue;
-          ctx.fillRect(rx, ry, rw, rh);
-        }
-      }
-    }
   }
 
   private drawAtmosphere(): void {
     const ctx = this.ctx;
-    const { width, height } = this.canvas;
-
-    // Slow drifting cloud shadows break up tiling repetition and add depth.
-    for (let index = 0; index < 5; index += 1) {
-      const seed = (index * 7919 + 13) % 1000;
-      const phase = this.time / 14000 + index * 1.7;
-      const x = ((seed / 1000) * width + Math.sin(phase) * 180 + width) % width;
-      const y = ((seed * 0.37) % height + Math.cos(phase * 0.8) * 90 + height) % height;
-      const radius = 150 + (seed % 120);
-      const gradient = ctx.createRadialGradient(x, y, radius * 0.15, x, y, radius);
-      gradient.addColorStop(0, 'rgba(8, 12, 18, 0.085)');
-      gradient.addColorStop(1, 'rgba(8, 12, 18, 0)');
-      ctx.fillStyle = gradient;
-      ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+    for (let i = 0; i < 4; i++) {
+      const seed = (i * 7919 + 13) % 1000;
+      const phase = this.time / 18000 + i * 1.9;
+      const x = ((seed / 1000) * this.worldW + Math.sin(phase) * 160 + this.worldW) % this.worldW;
+      const y = ((seed * 0.37) % this.worldH + Math.cos(phase * 0.7) * 80 + this.worldH) % this.worldH;
+      const r = 160 + (seed % 110);
+      const g = ctx.createRadialGradient(x, y, r * 0.15, x, y, r);
+      g.addColorStop(0, 'rgba(12, 16, 22, 0.065)');
+      g.addColorStop(1, 'rgba(12, 16, 22, 0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(x - r, y - r, r * 2, r * 2);
     }
-
-    // Warm key light from the north-west, cool fill from the south-east.
-    const warm = ctx.createLinearGradient(0, 0, width, height);
-    warm.addColorStop(0, 'rgba(255, 214, 150, 0.07)');
-    warm.addColorStop(0.45, 'rgba(255, 230, 190, 0.02)');
-    warm.addColorStop(1, 'rgba(22, 34, 56, 0.055)');
-    ctx.fillStyle = warm;
-    ctx.fillRect(0, 0, width, height);
-  }
-
-  private drawVignette(): void {
-    const ctx = this.ctx;
-    const { width, height } = this.canvas;
-    const gradient = ctx.createRadialGradient(
-      width / 2,
-      height / 2,
-      Math.min(width, height) * 0.36,
-      width / 2,
-      height / 2,
-      Math.max(width, height) * 0.78,
-    );
-    gradient.addColorStop(0, 'rgba(0,0,0,0)');
-    gradient.addColorStop(1, 'rgba(0,0,0,0.3)');
-    ctx.fillStyle = gradient;
-    ctx.fillRect(0, 0, width, height);
-    ctx.fillStyle = 'rgba(255,214,150,0.03)';
-    ctx.fillRect(0, 0, width, height);
   }
 
   private drawWeather(): void {
     const ctx = this.ctx;
-    const { width, height } = this.canvas;
     const weather = this.battle.weather;
     if (weather === 'sunny') return;
 
     if (weather === 'cloudy') {
-      ctx.fillStyle = 'rgba(24, 34, 52, 0.12)';
-      ctx.fillRect(0, 0, width, height);
+      ctx.fillStyle = 'rgba(20, 30, 46, 0.12)';
+      ctx.fillRect(0, 0, this.worldW, this.worldH);
       return;
     }
 
     if (weather === 'rain') {
-      ctx.fillStyle = 'rgba(18, 28, 44, 0.12)';
-      ctx.fillRect(0, 0, width, height);
-      ctx.strokeStyle = 'rgba(190, 215, 240, 0.45)';
-      ctx.lineWidth = 1;
-      for (let i = 0; i < 110; i += 1) {
+      ctx.fillStyle = 'rgba(14, 24, 40, 0.14)';
+      ctx.fillRect(0, 0, this.worldW, this.worldH);
+      ctx.strokeStyle = 'rgba(195, 220, 245, 0.45)';
+      ctx.lineWidth = 1.1;
+      for (let i = 0; i < 120; i++) {
         const seed = (i * 2654435761) >>> 0;
         const speed = 0.55 + (seed % 100) / 180;
-        const x = ((seed % width) + this.time * 0.22) % width;
-        const y = ((seed % height) + this.time * speed * 0.8) % height;
+        const x = ((seed % this.worldW) + this.time * 0.24) % this.worldW;
+        const y = ((seed % this.worldH) + this.time * speed * 0.85) % this.worldH;
         ctx.beginPath();
         ctx.moveTo(x, y);
-        ctx.lineTo(x - 5, y + 16);
+        ctx.lineTo(x - 5, y + 17);
         ctx.stroke();
       }
       return;
     }
 
     if (weather === 'snow') {
-      ctx.fillStyle = 'rgba(210, 224, 240, 0.08)';
-      ctx.fillRect(0, 0, width, height);
-      ctx.fillStyle = 'rgba(240, 248, 255, 0.8)';
-      for (let i = 0; i < 90; i += 1) {
+      ctx.fillStyle = 'rgba(210, 226, 244, 0.08)';
+      ctx.fillRect(0, 0, this.worldW, this.worldH);
+      ctx.fillStyle = 'rgba(244, 250, 255, 0.85)';
+      for (let i = 0; i < 95; i++) {
         const seed = (i * 40503 + 17) >>> 0;
-        const drift = Math.sin(this.time / 900 + i) * 14;
-        const x = ((seed % width) + drift + width) % width;
-        const y = ((seed % height) + this.time * (0.08 + (seed % 40) / 500)) % height;
-        const size = 1.5 + (seed % 3);
+        const drift = Math.sin(this.time / 900 + i) * 16;
+        const x = ((seed % this.worldW) + drift + this.worldW) % this.worldW;
+        const y = ((seed % this.worldH) + this.time * (0.08 + (seed % 40) / 500)) % this.worldH;
         ctx.beginPath();
-        ctx.arc(x, y, size, 0, Math.PI * 2);
+        ctx.arc(x, y, 1.5 + (seed % 3), 0, Math.PI * 2);
         ctx.fill();
       }
     }
   }
 
-  private drawTurnBanner(): void {
-    const elapsed = this.time - this.turnBannerAt;
-    if (elapsed > 1400) return;
+  private drawVignette(): void {
     const ctx = this.ctx;
-    const alpha = elapsed < 200 ? elapsed / 200 : elapsed > 1100 ? (1400 - elapsed) / 300 : 1;
-    ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
-    const text =
-      this.battle.phase === 'victory'
-        ? '战斗胜利'
-        : this.battle.phase === 'defeat'
-          ? '战斗失败'
-          : `第 ${this.battle.turn} 回合`;
-    ctx.font = 'bold 34px serif';
-    ctx.textAlign = 'center';
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(0, this.canvas.height / 2 - 42, this.canvas.width, 76);
-    ctx.strokeStyle = 'rgba(212,169,76,0.9)';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(this.canvas.width * 0.2, this.canvas.height / 2 - 42);
-    ctx.lineTo(this.canvas.width * 0.8, this.canvas.height / 2 - 42);
-    ctx.stroke();
-    ctx.fillStyle = '#ffe9b0';
-    ctx.fillText(text, this.canvas.width / 2, this.canvas.height / 2 + 8);
-    ctx.textAlign = 'left';
-    ctx.globalAlpha = 1;
+    const g = ctx.createRadialGradient(
+      this.worldW / 2,
+      this.worldH / 2,
+      Math.min(this.worldW, this.worldH) * 0.4,
+      this.worldW / 2,
+      this.worldH / 2,
+      Math.max(this.worldW, this.worldH) * 0.78,
+    );
+    g.addColorStop(0, 'rgba(0,0,0,0)');
+    g.addColorStop(1, 'rgba(6, 4, 2, 0.34)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, this.worldW, this.worldH);
   }
 
-  /** Utility used by the UI for tooltips: distance in tiles. */
+  private drawTurnBanner(): void {
+    const elapsed = this.time - this.turnBannerAt;
+    if (!this.turnBannerText || elapsed > 1450) return;
+    const ctx = this.ctx;
+    const alpha =
+      elapsed < 220 ? elapsed / 220 : elapsed > 1100 ? (1450 - elapsed) / 350 : 1;
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+    const cy = this.worldH / 2;
+
+    const bg = ctx.createLinearGradient(0, cy - 42, this.worldW, cy - 42);
+    bg.addColorStop(0, 'rgba(14, 10, 7, 0)');
+    bg.addColorStop(0.2, 'rgba(20, 14, 9, 0.82)');
+    bg.addColorStop(0.8, 'rgba(20, 14, 9, 0.82)');
+    bg.addColorStop(1, 'rgba(14, 10, 7, 0)');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, cy - 38, this.worldW, 76);
+
+    const rule = ctx.createLinearGradient(this.worldW * 0.15, 0, this.worldW * 0.85, 0);
+    rule.addColorStop(0, 'rgba(212, 169, 76, 0)');
+    rule.addColorStop(0.5, 'rgba(235, 195, 108, 0.95)');
+    rule.addColorStop(1, 'rgba(212, 169, 76, 0)');
+    ctx.strokeStyle = rule;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(this.worldW * 0.15, cy - 38);
+    ctx.lineTo(this.worldW * 0.85, cy - 38);
+    ctx.moveTo(this.worldW * 0.15, cy + 38);
+    ctx.lineTo(this.worldW * 0.85, cy + 38);
+    ctx.stroke();
+
+    ctx.font = 'bold 34px "Songti SC", "Noto Serif CJK SC", serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.8)';
+    ctx.shadowBlur = 12;
+    ctx.fillStyle = '#f6dc99';
+    ctx.fillText(this.turnBannerText, this.worldW / 2, cy + 2);
+    ctx.restore();
+  }
+
   static distance(a: Cell, b: Cell): number {
     return chebyshev(a, b);
   }

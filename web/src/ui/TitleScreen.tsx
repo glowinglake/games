@@ -1,3 +1,5 @@
+import { sfx } from '../render/audio';
+
 interface TitleScreenProps {
   hasSave: boolean;
   onStart: () => void;
@@ -9,30 +11,56 @@ export function TitleScreen({ hasSave, onStart, onContinue, onHelp }: TitleScree
   return (
     <div className="title-screen">
       <img
-        className="title-bg"
-        src={`${import.meta.env.BASE_URL}assets/preview-battlefield.png`}
+        className="title-keyart"
+        src={`${import.meta.env.BASE_URL}assets/title-keyart.jpg`}
         alt=""
         aria-hidden="true"
+        fetchPriority="high"
       />
-      <div className="title-ink" aria-hidden="true" />
+      <div className="title-scrim" aria-hidden="true" />
       <div className="title-content">
-        <p className="title-kicker">SANGOKUSHI SŌSŌDEN · REMAKE</p>
-        <h1 className="title-main">三国志曹操传</h1>
-        <p className="title-sub">复刻版 · 第一关「颍川之战」</p>
+        <div className="title-seal" aria-hidden="true">
+          魏武
+        </div>
+        <p className="title-kicker">SANGOKUSHI SŌSŌDEN · HD REMAKE</p>
+        <h1 className="title-main">三國志曹操傳</h1>
+        <p className="title-sub">第一章 · 霸王诞生（六关战役）</p>
         <div className="title-divider" />
         <div className="title-menu">
-          <button className="menu-button primary" onClick={onStart}>
-            开始新游戏
+          <button
+            type="button"
+            className="menu-button primary"
+            onClick={() => {
+              sfx.select();
+              onStart();
+            }}
+          >
+            开始新征程
           </button>
-          <button className="menu-button" onClick={onContinue} disabled={!hasSave}>
-            继续游戏{hasSave ? '' : '（无存档）'}
+          <button
+            type="button"
+            className="menu-button"
+            onClick={() => {
+              sfx.select();
+              onContinue();
+            }}
+            disabled={!hasSave}
+          >
+            继续征战{hasSave ? '' : '（无存档）'}
           </button>
-          <button className="menu-button" onClick={onHelp}>
+          <button
+            type="button"
+            className="menu-button"
+            onClick={() => {
+              sfx.click();
+              onHelp();
+            }}
+          >
             操作与系统说明
           </button>
         </div>
         <p className="title-note">
-          同人复刻 · 自制美术 · 原创重述剧本 · 数值参考原版 1998
+          原创重绘美术 · 忠实复刻战棋核心 · 数值参考 1998 原版
         </p>
       </div>
     </div>

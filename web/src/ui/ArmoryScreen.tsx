@@ -11,6 +11,9 @@ import {
 import { abilities, canPromote, classOf } from '../core/unit';
 import { CLASSES_BY_ID, ITEMS_BY_ID } from '../data';
 import type { ItemDef, Unit } from '../core/types';
+import { sfx } from '../render/audio';
+import { ItemKindIcon } from './Icons';
+import { unitPortraitUrl } from './portraits';
 
 const WEAPON_LABEL: Record<string, string> = {
   sword: '剑',
@@ -28,20 +31,29 @@ const SLOT_LABEL: Record<EquipSlot, string> = {
   accessory: '饰品',
 };
 
-const FRUIT_LABEL: Record<string, string> = {
-  str: '武力',
-  int: '智力',
-  lead: '统率',
-  agi: '敏捷',
-  luck: '运气',
-};
-
 type Tab = 'shop' | 'equip' | 'promote' | 'fruit';
 
 interface ArmoryScreenProps {
   campaign: Campaign;
   onExit: () => void;
   onHelp: () => void;
+}
+
+function itemStatSummary(item: ItemDef): string {
+  const parts: string[] = [];
+  if (item.bonus?.atk) parts.push(`攻+${item.bonus.atk}`);
+  if (item.bonus?.mag) parts.push(`精+${item.bonus.mag}`);
+  if (item.bonus?.def) parts.push(`防+${item.bonus.def}`);
+  if (item.bonus?.spd) parts.push(`爆+${item.bonus.spd}`);
+  if (item.bonus?.mor) parts.push(`士+${item.bonus.mor}`);
+  if (item.bonus?.hp) parts.push(`HP+${item.bonus.hp}`);
+  if (item.bonus?.mp) parts.push(`MP+${item.bonus.mp}`);
+  if (item.consume?.hp) parts.push(`回复HP+${item.consume.hp}`);
+  if (item.consume?.mp) parts.push(`回复MP+${item.consume.mp}`);
+  if (item.consume?.cureAll) parts.push('解除异常');
+  if (item.fruit) parts.push(`永久提升基础能力+${item.fruit.amount}`);
+  if (item.kind === 'promotion') parts.push('Lv15/30 兵种晋升');
+  return parts.join(' · ') || '军备物资';
 }
 
 export function ArmoryScreen({ campaign, onExit, onHelp }: ArmoryScreenProps) {
@@ -57,6 +69,8 @@ export function ArmoryScreen({ campaign, onExit, onHelp }: ArmoryScreenProps) {
     campaign.roster.find((unit) => unit.defId === selectedUnitId) ?? campaign.roster[0];
 
   function notify(result: { ok: boolean; message: string }): void {
+    if (result.ok) sfx.select();
+    else sfx.cancel();
     setMessage(result.message);
     refresh();
   }
@@ -76,70 +90,31 @@ export function ArmoryScreen({ campaign, onExit, onHelp }: ArmoryScreenProps) {
 
   const yinShou = campaign.state.inventory['yin-shou'] ?? 0;
 
-  function buy(item: ItemDef): void {
-    notify(campaign.buyItem(item.id));
-  }
-
-  function sell(item: ItemDef): void {
-    notify(campaign.sellItem(item.id));
-  }
-
-  function equip(item: ItemDef): void {
-    if (!selectedUnit) return;
-    notify(campaign.equipItem(selectedUnit.defId, item.id));
-  }
-
-  function unequip(slot: EquipSlot): void {
-    if (!selectedUnit) return;
-    notify(campaign.unequipItem(selectedUnit.defId, slot));
-  }
-
-  function useFruit(item: ItemDef): void {
-    if (!selectedUnit) return;
-    notify(campaign.useStatFruit(selectedUnit.defId, item.id));
-  }
-
-  function promote(): void {
-    if (!selectedUnit) return;
-    notify(campaign.promoteWithSeal(selectedUnit.defId));
-  }
-
   const unitInventoryFor = (unit: Unit, slot: EquipSlot): ItemDef[] =>
     Object.entries(campaign.state.inventory)
       .filter(([id, count]) => count > 0 && ITEMS_BY_ID[id])
       .map(([id]) => ITEMS_BY_ID[id])
-      .filter((item) => {
-        if (equipmentSlotFor(item) !== slot) return false;
-        return canEquip(unit, item);
-      });
+      .filter((item) => equipmentSlotFor(item) === slot && canEquip(unit, item));
 
   const fruits = Object.entries(campaign.state.inventory)
     .filter(([id, count]) => count > 0 && ITEMS_BY_ID[id]?.fruit)
     .map(([id, count]) => ({ item: ITEMS_BY_ID[id], count }));
 
-  const nextClass = selectedUnit
-    ? Object.values(CLASSES_BY_ID).find(
-        (candidate) =>
-          candidate.lineId === classOf(selectedUnit).lineId &&
-          candidate.tier === classOf(selectedUnit).tier + 1,
-      )
-    : undefined;
-
   return (
     <div className="armory-screen">
       <header className="battle-topbar">
         <div className="topbar-title">
-          整备 <span className="topbar-stage">{campaign.stage.name}</span>
+          军备整备 <span className="topbar-stage">{campaign.stage.name}</span>
         </div>
         <div className="topbar-stats">
-          <span>金 {campaign.state.gold}</span>
-          <span>印绶 {yinShou}</span>
-          <span>武将 {campaign.roster.length}</span>
-          <span>野心 {campaign.state.ambition}</span>
+          <span className="stat-pill">军资 {campaign.state.gold} 金</span>
+          <span className="stat-pill">印绶 {yinShou}</span>
+          <span className="stat-pill">武将 {campaign.roster.length}</span>
+          <span className="stat-pill">野心 {campaign.state.ambition}</span>
         </div>
         <div className="topbar-actions">
-          <button onClick={onHelp}>说明</button>
-          <button onClick={onExit}>返回</button>
+          <button type="button" onClick={onHelp}>说明</button>
+          <button type="button" onClick={onExit}>返回出阵</button>
         </div>
       </header>
 
@@ -147,16 +122,18 @@ export function ArmoryScreen({ campaign, onExit, onHelp }: ArmoryScreenProps) {
         <nav className="armory-tabs">
           {(
             [
-              ['shop', '商店'],
-              ['equip', '装备'],
-              ['promote', '转职'],
-              ['fruit', '果子'],
+              ['shop', '商店买卖'],
+              ['equip', '武将装备'],
+              ['promote', '印绶转职'],
+              ['fruit', '能力果子'],
             ] as Array<[Tab, string]>
           ).map(([key, label]) => (
             <button
+              type="button"
               key={key}
               className={`armory-tab ${tab === key ? 'active' : ''}`}
               onClick={() => {
+                sfx.click();
                 setTab(key);
                 setMessage('');
               }}
@@ -171,10 +148,8 @@ export function ArmoryScreen({ campaign, onExit, onHelp }: ArmoryScreenProps) {
           {tab === 'shop' && (
             <div className="armory-columns">
               <section className="armory-panel">
-                <h2>商店 · 购买</h2>
-                <p className="muted">
-                  随章节推进解锁更高阶装备。价格为近似值（原版价目未公开）。
-                </p>
+                <h2>军需商店 · 购入</h2>
+                <p className="muted">随章节推进解锁更高阶兵刃、铠甲与补给品。</p>
                 <div className="shop-list">
                   {catalog.map((id) => {
                     const item = ITEMS_BY_ID[id];
@@ -183,23 +158,17 @@ export function ArmoryScreen({ campaign, onExit, onHelp }: ArmoryScreenProps) {
                     return (
                       <div key={id} className="shop-row">
                         <div className="shop-name">
-                          <span>{item.name}</span>
-                          <span className="muted">
-                            {item.kind === 'weapon' && item.weaponType
-                              ? WEAPON_LABEL[item.weaponType]
-                              : item.kind === 'armor'
-                                ? '防具'
-                                : item.kind === 'accessory'
-                                  ? '饰品'
-                                  : item.kind === 'promotion'
-                                    ? '转职'
-                                    : '消耗品'}
+                          <span className="shop-item-title">
+                            <ItemKindIcon kind={item.kind} weaponType={item.weaponType} />
+                            {item.name}
                           </span>
+                          <span className="muted shop-item-desc">{itemStatSummary(item)}</span>
                         </div>
                         <span className="shop-price">{price} 金</span>
                         <button
+                          type="button"
                           disabled={campaign.state.gold < price}
-                          onClick={() => buy(item)}
+                          onClick={() => notify(campaign.buyItem(item.id))}
                         >
                           购买
                         </button>
@@ -210,18 +179,23 @@ export function ArmoryScreen({ campaign, onExit, onHelp }: ArmoryScreenProps) {
               </section>
 
               <section className="armory-panel">
-                <h2>仓库 · 出售</h2>
-                <p className="muted">出售价为买入价的一半；宝物不可出售。</p>
-                {sellables.length === 0 && <p className="muted">仓库为空。</p>}
+                <h2>军需仓库 · 变卖</h2>
+                <p className="muted">出售价为购入价的一半；传世宝物不可出售。</p>
+                {sellables.length === 0 && <p className="muted">仓库中暂无可出售物资。</p>}
                 <div className="shop-list">
                   {sellables.map(({ item, count }) => (
                     <div key={item.id} className="shop-row">
                       <div className="shop-name">
-                        <span>{item.name}</span>
-                        <span className="muted">×{count}</span>
+                        <span className="shop-item-title">
+                          <ItemKindIcon kind={item.kind} weaponType={item.weaponType} />
+                          {item.name} <em className="muted">×{count}</em>
+                        </span>
+                        <span className="muted shop-item-desc">{itemStatSummary(item)}</span>
                       </div>
                       <span className="shop-price">{sellPrice(item)} 金</span>
-                      <button onClick={() => sell(item)}>卖出</button>
+                      <button type="button" onClick={() => notify(campaign.sellItem(item.id))}>
+                        卖出
+                      </button>
                     </div>
                   ))}
                 </div>
@@ -236,10 +210,15 @@ export function ArmoryScreen({ campaign, onExit, onHelp }: ArmoryScreenProps) {
                 <div className="unit-pick-list">
                   {campaign.roster.map((unit) => (
                     <button
+                      type="button"
                       key={unit.defId}
                       className={`unit-pick ${unit.defId === selectedUnit?.defId ? 'active' : ''}`}
-                      onClick={() => setSelectedUnitId(unit.defId)}
+                      onClick={() => {
+                        sfx.click();
+                        setSelectedUnitId(unit.defId);
+                      }}
                     >
+                      <img src={unitPortraitUrl(unit)} alt="" className="unit-pick-portrait" />
                       <span className="unit-pick-name">{unit.name}</span>
                       <span className="muted">
                         {classOf(unit).name} · Lv {unit.level}
@@ -252,29 +231,54 @@ export function ArmoryScreen({ campaign, onExit, onHelp }: ArmoryScreenProps) {
               <section className="armory-panel">
                 {selectedUnit && (
                   <>
-                    <h2>
-                      {selectedUnit.name}
-                      <span className="muted"> · {classOf(selectedUnit).name} Lv {selectedUnit.level}</span>
-                    </h2>
+                    <div className="armory-unit-hero">
+                      <img
+                        src={unitPortraitUrl(selectedUnit)}
+                        alt={selectedUnit.name}
+                        className="armory-hero-portrait"
+                      />
+                      <div>
+                        <h2>
+                          {selectedUnit.name}
+                          <span className="muted">
+                            {' '}· {classOf(selectedUnit).name} Lv {selectedUnit.level}
+                          </span>
+                        </h2>
+                        <p className="muted">
+                          攻 {abilities(selectedUnit).atk} / 精 {abilities(selectedUnit).mag} / 防{' '}
+                          {abilities(selectedUnit).def} / 爆 {abilities(selectedUnit).spd} / 士{' '}
+                          {abilities(selectedUnit).mor}
+                        </p>
+                      </div>
+                    </div>
+
                     <div className="equip-slots">
                       {(['weapon', 'armor', 'accessory'] as EquipSlot[]).map((slot) => {
                         const equipped = selectedUnit.equip[slot];
                         const item = equipped ? ITEMS_BY_ID[equipped.itemId] : undefined;
                         return (
                           <div key={slot} className="equip-slot">
-                            <span className="equip-slot-label">{SLOT_LABEL[slot]}</span>
+                            <span className="equip-slot-label">
+                              <ItemKindIcon kind={slot} weaponType={item?.weaponType} size={13} />
+                              {SLOT_LABEL[slot]}
+                            </span>
                             <span className="equip-slot-item">
-                              {item ? `${item.name} Lv${equipped!.level}` : '—'}
+                              {item ? `${item.name} Lv${equipped!.level}` : '未装备'}
                             </span>
                             {item && (
-                              <button onClick={() => unequip(slot)}>卸下</button>
+                              <button
+                                type="button"
+                                onClick={() => notify(campaign.unequipItem(selectedUnit.defId, slot))}
+                              >
+                                卸下
+                              </button>
                             )}
                           </div>
                         );
                       })}
                     </div>
                     <p className="muted">
-                      可用武器类型：{WEAPON_LABEL[classOf(selectedUnit).weapon] ?? '—'}；防具/饰品无限制。
+                      适用兵刃：{WEAPON_LABEL[classOf(selectedUnit).weapon] ?? '—'}；防具与饰品全兵种通用。
                     </p>
 
                     {(['weapon', 'armor', 'accessory'] as EquipSlot[]).map((slot) => {
@@ -282,15 +286,26 @@ export function ArmoryScreen({ campaign, onExit, onHelp }: ArmoryScreenProps) {
                       return (
                         <div key={slot} className="inventory-group">
                           <h3>可装备的{SLOT_LABEL[slot]}</h3>
-                          {candidates.length === 0 && <p className="muted">无。</p>}
+                          {candidates.length === 0 && <p className="muted">仓库中暂无可用{SLOT_LABEL[slot]}。</p>}
                           <div className="inventory-list">
                             {candidates.map((item) => (
                               <div key={item.id} className="inventory-row">
-                                <span>{item.name}</span>
+                                <div className="shop-name">
+                                  <span className="shop-item-title">
+                                    <ItemKindIcon kind={item.kind} weaponType={item.weaponType} />
+                                    {item.name}
+                                  </span>
+                                  <span className="muted shop-item-desc">{itemStatSummary(item)}</span>
+                                </div>
                                 <span className="muted">
                                   持有 {campaign.state.inventory[item.id] ?? 0}
                                 </span>
-                                <button onClick={() => equip(item)}>装备</button>
+                                <button
+                                  type="button"
+                                  onClick={() => notify(campaign.equipItem(selectedUnit.defId, item.id))}
+                                >
+                                  装备
+                                </button>
                               </div>
                             ))}
                           </div>
@@ -305,9 +320,9 @@ export function ArmoryScreen({ campaign, onExit, onHelp }: ArmoryScreenProps) {
 
           {tab === 'promote' && (
             <section className="armory-panel wide">
-              <h2>转职 · 印绶</h2>
+              <h2>印绶转职</h2>
               <p className="muted">
-                等级 ≥15 可用印绶转第 2 阶段，≥30 转第 3 阶段（上限 Lv50）。现有印绶 {yinShou} 枚。
+                武将等级 ≥15 可消耗印绶晋升二阶，≥30 晋升三阶（上限 Lv50）。现有印绶 {yinShou} 枚。
               </p>
               <div className="inventory-list">
                 {campaign.roster.map((unit) => {
@@ -319,12 +334,16 @@ export function ArmoryScreen({ campaign, onExit, onHelp }: ArmoryScreenProps) {
                   );
                   return (
                     <div key={unit.defId} className="inventory-row">
-                      <span className="unit-pick-name">{unit.name}</span>
+                      <span className="unit-pick-name with-avatar">
+                        <img src={unitPortraitUrl(unit)} alt="" className="unit-pick-portrait" />
+                        {unit.name}
+                      </span>
                       <span>
                         {cls.name} Lv {unit.level}
-                        {target ? ` → ${target.name}` : '（最终形态）'}
+                        {target ? ` → ${target.name}` : '（已达最终形态）'}
                       </span>
                       <button
+                        type="button"
                         disabled={!eligible || yinShou <= 0}
                         onClick={() => {
                           setSelectedUnitId(unit.defId);
@@ -337,11 +356,6 @@ export function ArmoryScreen({ campaign, onExit, onHelp }: ArmoryScreenProps) {
                   );
                 })}
               </div>
-              {nextClass && selectedUnit && (
-                <p className="muted">
-                  当前选中：{selectedUnit.name} → {nextClass.name}
-                </p>
-              )}
             </section>
           )}
 
@@ -352,10 +366,15 @@ export function ArmoryScreen({ campaign, onExit, onHelp }: ArmoryScreenProps) {
                 <div className="unit-pick-list">
                   {campaign.roster.map((unit) => (
                     <button
+                      type="button"
                       key={unit.defId}
                       className={`unit-pick ${unit.defId === selectedUnit?.defId ? 'active' : ''}`}
-                      onClick={() => setSelectedUnitId(unit.defId)}
+                      onClick={() => {
+                        sfx.click();
+                        setSelectedUnitId(unit.defId);
+                      }}
                     >
+                      <img src={unitPortraitUrl(unit)} alt="" className="unit-pick-portrait" />
                       <span className="unit-pick-name">{unit.name}</span>
                       <span className="muted">
                         {classOf(unit).name} · Lv {unit.level}
@@ -365,55 +384,44 @@ export function ArmoryScreen({ campaign, onExit, onHelp }: ArmoryScreenProps) {
                 </div>
               </section>
               <section className="armory-panel">
-                <h2>果子</h2>
-                {!fruits.length && <p className="muted">仓库中没有果子。</p>}
+                <h2>能力果子</h2>
+                {!fruits.length && <p className="muted">仓库中暂无果子。</p>}
                 <div className="inventory-list">
                   {fruits.map(({ item, count }) => (
                     <div key={item.id} className="inventory-row">
                       <span>{item.name}</span>
                       <span className="muted">×{count}</span>
-                      <button onClick={() => useFruit(item)}>使用</button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          selectedUnit && notify(campaign.useStatFruit(selectedUnit.defId, item.id))
+                        }
+                      >
+                        使用
+                      </button>
                     </div>
                   ))}
                 </div>
                 {selectedUnit && (
                   <>
-                    <h3>{selectedUnit.name} 的能力</h3>
+                    <h3>{selectedUnit.name} 的基础能力</h3>
                     <table className="stat-table">
                       <thead>
                         <tr>
                           <th>能力</th>
-                          <th>数值</th>
+                          <th>基础值</th>
                         </tr>
                       </thead>
                       <tbody>
-                        <tr>
-                          <td>武力</td>
-                          <td>{selectedUnit.stats.str}</td>
-                        </tr>
-                        <tr>
-                          <td>智力</td>
-                          <td>{selectedUnit.stats.int}</td>
-                        </tr>
-                        <tr>
-                          <td>统率</td>
-                          <td>{selectedUnit.stats.lead}</td>
-                        </tr>
-                        <tr>
-                          <td>敏捷</td>
-                          <td>{selectedUnit.stats.agi}</td>
-                        </tr>
-                        <tr>
-                          <td>运气</td>
-                          <td>{selectedUnit.stats.luck}</td>
-                        </tr>
+                        <tr><td>武力</td><td>{selectedUnit.stats.str}</td></tr>
+                        <tr><td>智力</td><td>{selectedUnit.stats.int}</td></tr>
+                        <tr><td>统率</td><td>{selectedUnit.stats.lead}</td></tr>
+                        <tr><td>敏捷</td><td>{selectedUnit.stats.agi}</td></tr>
+                        <tr><td>运气</td><td>{selectedUnit.stats.luck}</td></tr>
                       </tbody>
                     </table>
                     <p className="muted">
-                      果子 +{FRUIT_LABEL.str === '武力' ? 2 : 2} 基础值，可跨过 90/70/50 成长阈值。
-                      当前面板：攻 {abilities(selectedUnit).atk} / 精 {abilities(selectedUnit).mag} / 防{' '}
-                      {abilities(selectedUnit).def} / 爆 {abilities(selectedUnit).spd} / 士{' '}
-                      {abilities(selectedUnit).mor}
+                      每颗果子永久提升 +2 基础能力值，跨过 90 / 70 / 50 门槛可提升升级成长适性。
                     </p>
                   </>
                 )}
