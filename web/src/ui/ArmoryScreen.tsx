@@ -101,7 +101,14 @@ export function ArmoryScreen({ campaign, onExit, onHelp }: ArmoryScreenProps) {
     .map(([id, count]) => ({ item: ITEMS_BY_ID[id], count }));
 
   return (
-    <div className="armory-screen">
+    <div className="armory-screen with-scene-bg">
+      <img
+        className="scene-bg-img"
+        src={`${import.meta.env.BASE_URL}assets/war-tent-bg.jpg`}
+        alt=""
+        aria-hidden="true"
+      />
+      <div className="scene-bg-scrim" aria-hidden="true" />
       <header className="battle-topbar">
         <div className="topbar-title">
           军备整备 <span className="topbar-stage">{campaign.stage.name}</span>
@@ -159,7 +166,13 @@ export function ArmoryScreen({ campaign, onExit, onHelp }: ArmoryScreenProps) {
                       <div key={id} className="shop-row">
                         <div className="shop-name">
                           <span className="shop-item-title">
-                            <ItemKindIcon kind={item.kind} weaponType={item.weaponType} />
+                            <ItemKindIcon
+                              kind={item.kind}
+                              weaponType={item.weaponType}
+                              isFruit={!!item.fruit}
+                              isTreasure={item.treasure}
+                              size={26}
+                            />
                             {item.name}
                           </span>
                           <span className="muted shop-item-desc">{itemStatSummary(item)}</span>
@@ -256,15 +269,32 @@ export function ArmoryScreen({ campaign, onExit, onHelp }: ArmoryScreenProps) {
                       {(['weapon', 'armor', 'accessory'] as EquipSlot[]).map((slot) => {
                         const equipped = selectedUnit.equip[slot];
                         const item = equipped ? ITEMS_BY_ID[equipped.itemId] : undefined;
+                        const maxExp = item?.treasure ? 200 : 100;
                         return (
                           <div key={slot} className="equip-slot">
                             <span className="equip-slot-label">
-                              <ItemKindIcon kind={slot} weaponType={item?.weaponType} size={13} />
+                              <ItemKindIcon
+                                kind={slot}
+                                weaponType={item?.weaponType}
+                                isTreasure={item?.treasure}
+                                size={24}
+                              />
                               {SLOT_LABEL[slot]}
                             </span>
-                            <span className="equip-slot-item">
-                              {item ? `${item.name} Lv${equipped!.level}` : '未装备'}
-                            </span>
+                            <div className="equip-slot-item">
+                              <div>{item ? `${item.name} Lv${equipped!.level}` : '未装备'}</div>
+                              {item && equipped && slot !== 'accessory' && equipped.level < item.maxLevel && (
+                                <div className="equip-xp-row">
+                                  <div className="equip-xp-bar">
+                                    <div
+                                      className="equip-xp-fill"
+                                      style={{ width: `${Math.min(100, (equipped.exp / maxExp) * 100)}%` }}
+                                    />
+                                  </div>
+                                  <span className="muted">熟练 {equipped.exp}/{maxExp}</span>
+                                </div>
+                              )}
+                            </div>
                             {item && (
                               <button
                                 type="button"

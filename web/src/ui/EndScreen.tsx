@@ -18,7 +18,14 @@ export function EndScreen({ campaign, endData, onRestart, onTitle }: EndScreenPr
   const stageName = endData?.stageName ?? '第一章';
 
   return (
-    <div className="end-screen">
+    <div className="end-screen with-scene-bg">
+      <img
+        className="scene-bg-img"
+        src={`${import.meta.env.BASE_URL}assets/victory-hall-bg.jpg`}
+        alt=""
+        aria-hidden="true"
+      />
+      <div className="scene-bg-scrim" aria-hidden="true" />
       <div className="end-card">
         <p className="title-kicker">CHAPTER 1 CLEAR</p>
         <h1>{stageName} · 凯旋</h1>

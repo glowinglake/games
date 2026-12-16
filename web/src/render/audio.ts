@@ -4,18 +4,28 @@
  */
 
 const MUTE_KEY = 'caocao-legend-muted-v1';
+const BGM_KEY = 'caocao-legend-bgm-v1';
+
+// Classical Chinese D-major pentatonic scale (D4, E4, F#4, A4, B4, D5, E5, F#5, A5)
+const PENTATONIC = [293.66, 329.63, 369.99, 440.0, 493.88, 587.33, 659.25, 739.99, 880.0];
+const BATTLE_PHRASE = [0, 3, 4, 5, 3, 2, 0, 1, 3, 5, 6, 5, 4, 3, 2, 0];
 
 class SoundEngine {
   private ctx: AudioContext | null = null;
   private muted = false;
+  private bgmOn = false;
+  private bgmTimer: number | undefined;
+  private bgmStep = 0;
 
   constructor() {
     try {
       if (typeof window !== 'undefined') {
         this.muted = window.localStorage.getItem(MUTE_KEY) === '1';
+        this.bgmOn = window.localStorage.getItem(BGM_KEY) === '1';
       }
     } catch {
       this.muted = false;
+      this.bgmOn = false;
     }
   }
 
@@ -23,8 +33,64 @@ class SoundEngine {
     return this.muted;
   }
 
+  get isBgmPlaying(): boolean {
+    return this.bgmOn && !this.muted;
+  }
+
+  toggleBgm(): boolean {
+    this.bgmOn = !this.bgmOn;
+    try {
+      if (typeof window !== 'undefined') {
+        window.localStorage.setItem(BGM_KEY, this.bgmOn ? '1' : '0');
+      }
+    } catch {
+      // ignore
+    }
+    if (this.bgmOn && !this.muted) {
+      this.startBgmLoop();
+    } else {
+      this.stopBgmLoop();
+    }
+    return this.isBgmPlaying;
+  }
+
+  startBgmIfEnabled(): void {
+    if (this.bgmOn && !this.muted && this.bgmTimer === undefined) {
+      this.startBgmLoop();
+    }
+  }
+
+  private startBgmLoop(): void {
+    if (typeof window === 'undefined' || this.bgmTimer !== undefined) return;
+    const playStep = () => {
+      if (!this.bgmOn || this.muted) {
+        this.stopBgmLoop();
+        return;
+      }
+      const note = PENTATONIC[BATTLE_PHRASE[this.bgmStep % BATTLE_PHRASE.length]];
+      // Plucked guzheng-style pentatonic note
+      this.tone(note, 0.65, { type: 'triangle', gain: 0.028, endFreq: note * 0.996 });
+      // Subtle low war-drum pulse on downbeats
+      if (this.bgmStep % 4 === 0) {
+        this.tone(73.4, 0.22, { type: 'sine', gain: 0.038, endFreq: 48 });
+      }
+      this.bgmStep += 1;
+    };
+    playStep();
+    this.bgmTimer = window.setInterval(playStep, 520);
+  }
+
+  private stopBgmLoop(): void {
+    if (this.bgmTimer !== undefined && typeof window !== 'undefined') {
+      window.clearInterval(this.bgmTimer);
+      this.bgmTimer = undefined;
+    }
+  }
+
   setMuted(value: boolean): void {
     this.muted = value;
+    if (value) this.stopBgmLoop();
+    else if (this.bgmOn) this.startBgmLoop();
     try {
       if (typeof window !== 'undefined') {
         window.localStorage.setItem(MUTE_KEY, value ? '1' : '0');
@@ -32,6 +98,14 @@ class SoundEngine {
     } catch {
       // ignore storage errors
     }
+  }
+
+  duelClash(): void {
+    // Dramatic bronze gong + steel clash for historical duels
+    this.noise(0.18, { gain: 0.12, cutoff: 2800 });
+    this.tone(146.8, 0.6, { type: 'triangle', gain: 0.11, endFreq: 140 });
+    this.tone(440, 0.45, { type: 'sawtooth', gain: 0.055, endFreq: 415, delay: 0.05 });
+    this.tone(587.3, 0.5, { type: 'sine', gain: 0.06, endFreq: 554, delay: 0.1 });
   }
 
   toggleMute(): boolean {

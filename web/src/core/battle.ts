@@ -3,6 +3,7 @@
  * AI phases, stage events, victory/defeat.
  */
 import { CLASSES_BY_ID, ITEMS_BY_ID, TERRAIN_BY_CHAR, TACTICS_BY_ID } from '../data';
+import { findStageDuel, type DuelDef } from '../data/duels';
 import { planAiTurn, type AiAction } from './ai';
 import {
   applyDamage,
@@ -36,6 +37,7 @@ import type {
   CombatPreview,
   CombatResult,
   DialogueLine,
+  Difficulty,
   StageDef,
   StageEvent,
   StatusId,
@@ -74,6 +76,20 @@ export interface BattleOptions {
   deployments: BattleDeployment[];
   seed?: number;
   ambition?: number;
+  difficulty?: Difficulty;
+}
+
+export interface BattleStarSummary {
+  stars: number;
+  parTurns: number;
+  fastClear: boolean;
+  zeroRetreats: boolean;
+}
+
+export interface ActiveDuel {
+  duel: DuelDef;
+  weiUnit: Unit;
+  enemyUnit: Unit;
 }
 
 export interface BattleOutcome {
@@ -91,6 +107,11 @@ export class Battle {
   readonly loot: string[] = [];
   readonly log: string[] = [];
   readonly ambition: number;
+  readonly difficulty: Difficulty;
+  bonusGold = 0;
+  pendingDuel: ActiveDuel | null = null;
+  private readonly treasureSpots = new Map<string, { itemId?: string; gold?: number; label: string }>();
+  private readonly firedDuels = new Set<string>();
 
   turn = 1;
   phase: BattleStatus = 'player';
@@ -113,6 +134,29 @@ export class Battle {
     this.rng = new Rng(options.seed ?? 0x51a0c0de);
     this.weather = options.stage.weather ?? 'sunny';
     this.ambition = options.ambition ?? 50;
+    this.difficulty = options.difficulty ?? 'normal';
+
+    // Populate searchable battlefield supply/treasure spots on treasure/camp/house tiles
+    const lootCycle: Array<{ itemId?: string; gold?: number; label: string }> = [
+      { itemId: 'restore-bean', label: '恢复用豆' },
+      { gold: 80, label: '军资 80 金' },
+      { itemId: 'mystery-water', label: '神秘水' },
+      { itemId: 'restore-rice', label: '恢复用米' },
+      { itemId: 'str-fruit', label: '武力果' },
+    ];
+    let spotIdx = 0;
+    for (let y = 0; y < this.grid.rows; y += 1) {
+      for (let x = 0; x < this.grid.cols; x += 1) {
+        const tid = this.grid.cells[y][x].id;
+        if (tid === 'treasure') {
+          this.treasureSpots.set(cellKey({ x, y }), { itemId: 'str-fruit', label: '武力果' });
+        } else if (tid === 'camp' || tid === 'house') {
+          const reward = lootCycle[spotIdx % lootCycle.length];
+          spotIdx += 1;
+          this.treasureSpots.set(cellKey({ x, y }), reward);
+        }
+      }
+    }
 
     // Player deployment.
     for (const deployment of options.deployments) {
@@ -124,10 +168,12 @@ export class Battle {
       this.addUnit(unit, deployment.cell);
     }
 
-    // Enemies.
+    // Enemies (scaled by difficulty tier: normal +0, hard +1, nightmare +2).
+    const diffBonus = this.difficulty === 'nightmare' ? 2 : this.difficulty === 'hard' ? 1 : 0;
     for (const spawn of options.stage.enemies) {
+      const baseLevel = spawn.level ?? 3;
       this.spawnUnit(spawn.unitId, spawn.cell, {
-        level: spawn.level,
+        level: baseLevel + diffBonus,
         faction: 'enemy',
         ai: spawn.ai,
       });
@@ -349,6 +395,57 @@ export class Battle {
     return this.eventHistory;
   }
 
+  /** Unclaimed searchable battlefield supply/treasure tile keys. */
+  unclaimedTreasureCells(): Set<string> {
+    return new Set(this.treasureSpots.keys());
+  }
+
+  /** Claim hidden loot if a Wei unit finishes an action on an unclaimed spot. */
+  private claimTreasureIfAny(unit: Unit): void {
+    if (unit.faction !== 'cao' || unit.hp <= 0) return;
+    const key = cellKey(unit.pos);
+    const spot = this.treasureSpots.get(key);
+    if (!spot) return;
+    this.treasureSpots.delete(key);
+    if (spot.itemId) this.loot.push(spot.itemId);
+    if (spot.gold) this.bonusGold += spot.gold;
+    const msg = `【寻宝】${unit.name} 寻获 ${spot.label}！`;
+    this.log.push(msg);
+    if (this.log.length > 200) this.log.shift();
+    this.emit({ type: 'log', unitUid: unit.uid, message: msg });
+  }
+
+  /** Check & resolve a one-time historical officer duel when iconic rivals fight. */
+  private maybeTriggerDuel(attacker: Unit, defender: Unit): void {
+    const duel = findStageDuel(this.stage.id, attacker, defender);
+    if (!duel || this.firedDuels.has(duel.id)) return;
+    const weiUnit = attacker.faction === 'cao' ? attacker : defender;
+    const enemyUnit = attacker.faction === 'enemy' ? attacker : defender;
+    if (weiUnit.hp <= 0 || enemyUnit.hp <= 0) return;
+    this.firedDuels.add(duel.id);
+    applyDamage(enemyUnit, duel.bonusDamage);
+    gainExp(weiUnit, duel.bonusExp);
+    this.pendingDuel = { duel, weiUnit, enemyUnit };
+    this.pushLog(`【单挑】${duel.title}：${weiUnit.name} 力压 ${enemyUnit.name}（额外 ${duel.bonusDamage} 伤害）！`);
+  }
+
+  clearDuel(): void {
+    this.pendingDuel = null;
+    this.version += 1;
+  }
+
+  /** 3-star challenge rating for the current stage. */
+  starSummary(): BattleStarSummary {
+    const parTurns = 10;
+    const fastClear = this.turn <= parTurns;
+    const zeroRetreats = this.units
+      .filter((u) => u.faction === 'cao')
+      .every((u) => u.hp > 0);
+    const won = this.phase === 'victory';
+    const stars = won ? 1 + (fastClear ? 1 : 0) + (zeroRetreats ? 1 : 0) : 0;
+    return { stars, parTurns, fastClear, zeroRetreats };
+  }
+
   preview(attacker: Unit, defender: Unit): CombatPreview {
     return previewAttack(attacker, defender, this.combatContext);
   }
@@ -411,6 +508,8 @@ export class Battle {
     );
 
     this.emit({ type: 'attack', unitUid: attacker.uid, targetUid: defender.uid, data: result });
+    this.maybeTriggerDuel(attacker, defender);
+    this.claimTreasureIfAny(attacker);
     this.processDeaths();
     this.checkOutcome();
     return result;
@@ -454,6 +553,7 @@ export class Battle {
       unitUid: caster.uid,
       data: outcome,
     });
+    this.claimTreasureIfAny(caster);
     this.processDeaths();
     this.checkOutcome();
     return true;
@@ -474,12 +574,14 @@ export class Battle {
       }
     }
     unit.acted = true;
+    this.claimTreasureIfAny(unit);
     this.emit({ type: 'unitActed', unitUid: unit.uid });
     return true;
   }
 
   wait(unit: Unit): void {
     unit.acted = true;
+    this.claimTreasureIfAny(unit);
     this.emit({ type: 'unitActed', unitUid: unit.uid });
   }
 

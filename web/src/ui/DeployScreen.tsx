@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Campaign } from '../core/campaign';
-import type { StageDef } from '../core/types';
+import type { Difficulty, StageDef } from '../core/types';
 import { abilities, classOf, moveRangeOf } from '../core/unit';
 import { UNITS_BY_ID } from '../data';
 import { sfx } from '../render/audio';
@@ -140,6 +140,13 @@ export function DeployScreen({ campaign, onStart, onArmory, onTitle, onHelp }: D
   const stage = campaign.stage;
   const slots = stage.deploy.length;
   const [selected, setSelected] = useState<string[]>(() => campaign.defaultDeployment(stage));
+  const [difficulty, setDifficulty] = useState<Difficulty>(() => campaign.difficulty);
+
+  function chooseDifficulty(next: Difficulty): void {
+    sfx.click();
+    campaign.setDifficulty(next);
+    setDifficulty(next);
+  }
 
   const enemySummary = useMemo(() => {
     const counts = new Map<string, { unitId: string; name: string; count: number }>();
@@ -162,7 +169,14 @@ export function DeployScreen({ campaign, onStart, onArmory, onTitle, onHelp }: D
   }
 
   return (
-    <div className="deploy-screen">
+    <div className="deploy-screen with-scene-bg">
+      <img
+        className="scene-bg-img"
+        src={`${import.meta.env.BASE_URL}assets/war-tent-bg.jpg`}
+        alt=""
+        aria-hidden="true"
+      />
+      <div className="scene-bg-scrim" aria-hidden="true" />
       <header className="battle-topbar">
         <div className="topbar-title">
           三國志曹操傳
@@ -226,11 +240,31 @@ export function DeployScreen({ campaign, onStart, onArmory, onTitle, onHelp }: D
                 </span>
               ))}
             </div>
+            <h3>战场难度与挑战</h3>
+            <div className="difficulty-pills" role="group" aria-label="选择难度">
+              {(
+                [
+                  ['normal', '普通'],
+                  ['hard', '困难 (敌Lv+1 · 金×1.25)'],
+                  ['nightmare', '噩梦 (敌Lv+2 · 金×1.5)'],
+                ] as Array<[Difficulty, string]>
+              ).map(([key, label]) => (
+                <button
+                  type="button"
+                  key={key}
+                  className={`diff-pill ${difficulty === key ? 'active' : ''}`}
+                  onClick={() => chooseDifficulty(key)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
             <h3>军令状</h3>
             <ul className="stage-facts">
               <li>胜利条件：{victoryText(stage)}</li>
               <li>失败条件：曹操撤退</li>
-              <li>胜利赏金：{stage.rewardGold ?? 0} 金</li>
+              <li>胜利赏金：{stage.rewardGold ?? 0} 金（另含战场宝物格探索奖励）</li>
+              <li>三星挑战：通关胜利 · 10 回合内速胜 · 我军零撤退</li>
               {stage.branch && <li>本战后将根据剧情抉择影响进军路线。</li>}
             </ul>
           </div>

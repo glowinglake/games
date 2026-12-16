@@ -23,7 +23,8 @@ import {
   unitTactics,
 } from '../core/unit';
 import { DialogueBox } from './DialogueBox';
-import { ItemKindIcon, VolumeIcon } from './Icons';
+import { DuelOverlay } from './DuelOverlay';
+import { ItemKindIcon, TacticIcon, VolumeIcon } from './Icons';
 import { unitPortraitUrl } from './portraits';
 
 const SPEED_OPTIONS = [
@@ -99,6 +100,7 @@ export function BattleScreen({
   const [showGrid, setShowGrid] = useState(true);
   const [speedIdx, setSpeedIdx] = useState(0);
   const [muted, setMuted] = useState(() => sfx.isMuted);
+  const [bgmOn, setBgmOn] = useState(() => sfx.isBgmPlaying);
   const [moveOrigin, setMoveOrigin] = useState<{ uid: string; cell: Cell } | null>(null);
 
   const speedCfg = SPEED_OPTIONS[speedIdx];
@@ -162,9 +164,10 @@ export function BattleScreen({
 
   const dialogueLine: DialogueLine | undefined = battle.currentDialogueLine;
   const dialogueActive = !!dialogueLine;
+  const activeDuel = battle.pendingDuel;
   const victory = battle.phase === 'victory';
   const defeat = battle.phase === 'defeat';
-  const showResult = (victory || defeat) && !dialogueActive && !!battle.outcome;
+  const showResult = (victory || defeat) && !dialogueActive && !activeDuel && !!battle.outcome;
 
   const canUndoMove =
     !!selected &&
@@ -259,6 +262,7 @@ export function BattleScreen({
       tacticCells: new Set(tacticCells.map((cell) => cellKey(cell))),
       tacticFootprintCells: new Set(tacticFootprint.map((cell) => cellKey(cell))),
       threatCells,
+      treasureCells: battle.unclaimedTreasureCells(),
       showThreat,
       showGrid,
       pathCells,
@@ -363,7 +367,7 @@ export function BattleScreen({
       cancel();
       return;
     }
-    if (dialogueActive || moving || battle.phase !== 'player') return;
+    if (dialogueActive || activeDuel || moving || battle.phase !== 'player') return;
 
     // 1. Move mode (also supports direct 1-click attack on adjacent/in-range enemy!)
     if (mode === 'move' && selected) {
@@ -445,7 +449,7 @@ export function BattleScreen({
   // Keyboard shortcuts
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (dialogueActive || showResult) return;
+      if (dialogueActive || activeDuel || showResult) return;
       if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) {
         return;
       }
@@ -573,7 +577,7 @@ export function BattleScreen({
       aiTimerRef.current = undefined;
       if (!aiRunningRef.current) return;
       const current = battleRef.current;
-      if (current.currentDialogueLine) return;
+      if (current.currentDialogueLine || current.pendingDuel) return;
       if (rendererRef.current?.hasActiveMotions()) {
         scheduleAiStep(70);
         return;
@@ -723,8 +727,20 @@ export function BattleScreen({
           </button>
           <button
             type="button"
+            className={`topbar-chip ${bgmOn ? 'active' : ''}`}
+            onClick={() => setBgmOn(sfx.toggleBgm())}
+            title="开关古风五声背景音乐"
+          >
+            乐
+          </button>
+          <button
+            type="button"
             className="topbar-chip icon-chip"
-            onClick={() => setMuted(sfx.toggleMute())}
+            onClick={() => {
+              const m = sfx.toggleMute();
+              setMuted(m);
+              setBgmOn(sfx.isBgmPlaying);
+            }}
             title="开关音效（快捷键 M）"
             aria-label={muted ? '开启音效' : '静音'}
           >
@@ -1052,11 +1068,28 @@ export function BattleScreen({
                   {(['weapon', 'armor', 'accessory'] as const).map((slot) => {
                     const equip = selected.equip[slot];
                     const item = equip ? ITEMS_BY_ID[equip.itemId] : undefined;
+                    const maxExp = item?.treasure ? 200 : 100;
+                    const showXp = equip && item && slot !== 'accessory' && equip.level < item.maxLevel;
                     return (
-                      <span key={slot} className="equip-pill">
-                        <ItemKindIcon kind={slot} weaponType={item?.weaponType} size={13} />
-                        {item ? `${item.name} Lv${equip!.level}` : '未装备'}
-                      </span>
+                      <div key={slot} className="equip-pill-card">
+                        <ItemKindIcon
+                          kind={slot}
+                          weaponType={item?.weaponType}
+                          isTreasure={item?.treasure}
+                          size={22}
+                        />
+                        <div className="equip-pill-text">
+                          <span>{item ? `${item.name} Lv${equip!.level}` : '未装备'}</span>
+                          {showXp && (
+                            <div className="equip-xp-bar" title={`装备熟练度 ${equip.exp}/${maxExp}`}>
+                              <div
+                                className="equip-xp-fill"
+                                style={{ width: `${Math.min(100, (equip.exp / maxExp) * 100)}%` }}
+                              />
+                            </div>
+                          )}
+                        </div>
+                      </div>
                     );
                   })}
                 </div>
@@ -1158,7 +1191,10 @@ export function BattleScreen({
                         disabled={!selected || selected.mp < tactic.mp}
                         onClick={() => startTactic(tactic)}
                       >
-                        <span>{tactic.name}</span>
+                        <span className="submenu-item-main">
+                          <TacticIcon category={tactic.category} size={22} />
+                          <span>{tactic.name}</span>
+                        </span>
                         <span className="muted">
                           MP {tactic.mp} · 射程 {tactic.range}
                         </span>
@@ -1179,7 +1215,14 @@ export function BattleScreen({
                           className="submenu-item"
                           onClick={() => useItem(id)}
                         >
-                          <span>{ITEMS_BY_ID[id]?.name ?? id}</span>
+                          <span className="submenu-item-main">
+                            <ItemKindIcon
+                              kind={ITEMS_BY_ID[id]?.kind ?? 'consumable'}
+                              isFruit={!!ITEMS_BY_ID[id]?.fruit}
+                              size={22}
+                            />
+                            <span>{ITEMS_BY_ID[id]?.name ?? id}</span>
+                          </span>
                           <span className="muted">×{count}</span>
                         </button>
                       ))}
@@ -1211,7 +1254,24 @@ export function BattleScreen({
         </aside>
       </div>
 
-      {dialogueActive && dialogueLine && (
+      {activeDuel && (
+        <DuelOverlay
+          activeDuel={activeDuel}
+          onClose={() => {
+            battle.clearDuel();
+            bump();
+            if (
+              aiRunningRef.current &&
+              !battle.currentDialogueLine &&
+              (battle.phase === 'ally' || battle.phase === 'enemy')
+            ) {
+              scheduleAiStep();
+            }
+          }}
+        />
+      )}
+
+      {dialogueActive && dialogueLine && !activeDuel && (
         <DialogueBox line={dialogueLine} onAdvance={handleDialogueAdvance} />
       )}
 

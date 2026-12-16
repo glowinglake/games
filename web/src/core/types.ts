@@ -530,6 +530,8 @@ export interface BattleEvent {
 // Campaign
 // ---------------------------------------------------------------------------
 
+export type Difficulty = 'normal' | 'hard' | 'nightmare';
+
 export interface CampaignState {
   ambition: number;
   roster: string[];
@@ -538,6 +540,8 @@ export interface CampaignState {
   stageIndex: number;
   stageId?: string;
   flags: string[];
+  difficulty?: Difficulty;
+  stageStars?: Record<string, number>;
   /** Deployment chosen by the player for the next stage. */
   deployment?: Record<string, Cell>;
   weather?: Weather;

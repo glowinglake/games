@@ -275,4 +275,30 @@ describe('tile occupancy invariants', () => {
     const footprint = battle.tacticFootprint(cao, crossTactic, { x: 5, y: 5 });
     expect(footprint.length).toBe(5);
   });
+
+  it('claims hidden battlefield supply tiles once and triggers Chapter 1 duels once', () => {
+    const { battle } = freshBattle();
+    const spots = battle.unclaimedTreasureCells();
+    expect(spots.size).toBeGreaterThan(0);
+
+    const [firstKey] = [...spots];
+    const [tx, ty] = firstKey.split(',').map(Number);
+    const cao = battle.unitsOf('cao')[0];
+    const beforeLoot = battle.loot.length + battle.bonusGold;
+    cao.pos = { x: tx, y: ty };
+    battle.wait(cao);
+    expect(battle.unclaimedTreasureCells().has(firstKey)).toBe(false);
+    expect(battle.loot.length + battle.bonusGold).toBeGreaterThan(beforeLoot);
+
+    // Historical duel: Cao Cao vs Zhang Liang in Yingchuan
+    const zhangLiang = battle.units.find((u) => u.defId === 'zhang-liang')!;
+    cao.acted = false;
+    cao.pos = { x: zhangLiang.pos.x, y: zhangLiang.pos.y + 1 };
+    const hpBefore = zhangLiang.hp;
+    battle.attack(cao, zhangLiang);
+    expect(battle.pendingDuel?.duel.id).toBe('yingchuan-zhangliang');
+    expect(zhangLiang.hp).toBeLessThan(hpBefore);
+    battle.clearDuel();
+    expect(battle.pendingDuel).toBeNull();
+  });
 });

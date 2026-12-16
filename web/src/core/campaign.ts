@@ -5,7 +5,7 @@ import {
   promoteUnit,
   recomputeVitals,
 } from './unit';
-import { Battle } from './battle';
+import { Battle, type BattleStarSummary } from './battle';
 import { ITEMS_BY_ID } from '../data';
 import {
   canEquip,
@@ -16,7 +16,7 @@ import {
   type ActionResult,
   type EquipSlot,
 } from './armory';
-import type { CampaignState, SaveSlot, StageDef, Unit } from './types';
+import type { CampaignState, Difficulty, SaveSlot, StageDef, Unit } from './types';
 import { getStage } from '../data/stages';
 
 const SAVE_KEY = 'caocao-legend-save-v1';
@@ -27,6 +27,7 @@ export interface CampaignResult {
   loot: string[];
   gold: number;
   nextStage?: string;
+  stars?: BattleStarSummary;
 }
 
 function storageAvailable(): boolean {
@@ -42,7 +43,7 @@ export class Campaign {
     this.roster = roster;
   }
 
-  static newGame(): Campaign {
+  static newGame(difficulty: Difficulty = 'normal'): Campaign {
     const roster = [
       materializeUnit('cao-cao', { level: 3, faction: 'cao' }),
       materializeUnit('xiahou-dun', { level: 3, faction: 'cao' }),
@@ -57,9 +58,19 @@ export class Campaign {
         stageIndex: 0,
         stageId: 'yingchuan',
         flags: [],
+        difficulty,
+        stageStars: {},
       },
       roster,
     );
+  }
+
+  get difficulty(): Difficulty {
+    return this.state.difficulty ?? 'normal';
+  }
+
+  setDifficulty(difficulty: Difficulty): void {
+    this.state.difficulty = difficulty;
   }
 
   get stage(): StageDef {
@@ -127,6 +138,7 @@ export class Campaign {
       deployments,
       seed,
       ambition: this.state.ambition,
+      difficulty: this.difficulty,
     });
   }
 
@@ -163,8 +175,17 @@ export class Campaign {
     for (const item of loot) {
       this.state.inventory[item] = (this.state.inventory[item] ?? 0) + 1;
     }
-    const gold = battle.stage.rewardGold ?? 0;
+    const diffGoldMul =
+      this.difficulty === 'nightmare' ? 1.5 : this.difficulty === 'hard' ? 1.25 : 1;
+    const gold = Math.round((battle.stage.rewardGold ?? 0) * diffGoldMul) + battle.bonusGold;
     this.state.gold += gold;
+
+    const stars = battle.starSummary();
+    if (!this.state.stageStars) this.state.stageStars = {};
+    this.state.stageStars[battle.stage.id] = Math.max(
+      this.state.stageStars[battle.stage.id] ?? 0,
+      stars.stars,
+    );
 
     const recruits: string[] = [];
     for (const defId of battle.stage.recruits ?? []) {
@@ -183,7 +204,7 @@ export class Campaign {
     this.state.stageId = nextStage;
     this.state.stageIndex += 1;
     this.save();
-    return { levelUps, recruits, loot, gold, nextStage };
+    return { levelUps, recruits, loot, gold, nextStage, stars };
   }
 
 

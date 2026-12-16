@@ -34,6 +34,15 @@ const SOURCES = {
   unitsWei: 'wei_faction_sprite_sheet_1797401100012.jpg',
   unitsEnemy: 'three_kingdoms_enemy_sprites_1797401099019.jpg',
   unitsAllyExtra: 'three_kingdoms_allied_sprites_sheet_1797401098840.jpg',
+  warTentBg: 'three_kingdoms_command_tent_backdrop_v2_1797404036926.jpg',
+  victoryHallBg: 'three_kingdoms_victory_hall_bg_v2_1797404033244.jpg',
+  iconSheet: 'three_kingdoms_icon_sheet_1797403996007.jpg',
+  mapYingchuan: 'yingchuan_battlefield_v3_1797404052655.jpg',
+  mapSishui: 'sishui_pass_battlefield_v2_1797403975977.jpg',
+  mapHulao: 'hulao_pass_battlefield_final_1797404001469.jpg',
+  mapDongzhuo: 'dongzhuo_chase_battlefield_final_1797404019088.jpg',
+  mapQingzhou: 'qingzhou_battlefield_map_final_1797404012003.jpg',
+  mapXuzhou: 'xuzhou_battlefield_v2_1797403988429.jpg',
 };
 
 function srcPath(key) {
@@ -266,6 +275,8 @@ async function main() {
   ensureDir(path.join(OUT_DIR, 'portraits'));
   ensureDir(path.join(OUT_DIR, 'tiles'));
   ensureDir(path.join(OUT_DIR, 'units'));
+  ensureDir(path.join(OUT_DIR, 'maps'));
+  ensureDir(path.join(OUT_DIR, 'icons'));
 
   // Clean units & tiles before writing
   for (const dir of ['units', 'tiles']) {
@@ -284,6 +295,58 @@ async function main() {
     .resize(1600, 900, { fit: 'cover', kernel: 'lanczos3' })
     .jpeg({ quality: 90, mozjpeg: true })
     .toFile(path.join(OUT_DIR, 'prologue-bg.jpg'));
+
+  await sharp(srcPath('warTentBg'))
+    .resize(1600, 900, { fit: 'cover', kernel: 'lanczos3' })
+    .jpeg({ quality: 88, mozjpeg: true })
+    .toFile(path.join(OUT_DIR, 'war-tent-bg.jpg'));
+
+  await sharp(srcPath('victoryHallBg'))
+    .resize(1600, 900, { fit: 'cover', kernel: 'lanczos3' })
+    .jpeg({ quality: 88, mozjpeg: true })
+    .toFile(path.join(OUT_DIR, 'victory-hall-bg.jpg'));
+
+  // 1b. Whole-Stage Overhead Painted Battlefield Maps (HM-style, exact 1152x832 = 18x13 grid)
+  const stageMaps = [
+    ['mapYingchuan', 'yingchuan'],
+    ['mapSishui', 'sishui'],
+    ['mapHulao', 'hulao'],
+    ['mapDongzhuo', 'dongzhuo-chase'],
+    ['mapQingzhou', 'qingzhou'],
+    ['mapXuzhou', 'xuzhou'],
+  ];
+  for (const [srcKey, stageId] of stageMaps) {
+    await sharp(srcPath(srcKey))
+      .resize(1152, 832, { fit: 'fill', kernel: 'lanczos3' })
+      .jpeg({ quality: 90, mozjpeg: true })
+      .toFile(path.join(OUT_DIR, 'maps', `${stageId}.jpg`));
+  }
+
+  // 1c. 16 Painted Equipment & Tactic Icons (4x4 -> 96x96)
+  const iconIds = [
+    'sword', 'spear', 'bow', 'fan',
+    'armor', 'robe', 'accessory', 'seal',
+    'consumable', 'fruit', 'treasure', 'scroll',
+    'fire', 'water', 'wind', 'heal',
+  ];
+  const iconFile = srcPath('iconSheet');
+  const iconMeta = await sharp(iconFile).metadata();
+  const icw = Math.floor(iconMeta.width / 4);
+  const ich = Math.floor(iconMeta.height / 4);
+  for (let idx = 0; idx < iconIds.length; idx++) {
+    const col = idx % 4;
+    const row = Math.floor(idx / 4);
+    await sharp(iconFile)
+      .extract({
+        left: col * icw + 4,
+        top: row * ich + 4,
+        width: icw - 8,
+        height: ich - 8,
+      })
+      .resize(96, 96, { kernel: 'lanczos3' })
+      .jpeg({ quality: 90, mozjpeg: true })
+      .toFile(path.join(OUT_DIR, 'icons', `${iconIds[idx]}.jpg`));
+  }
 
   // 2. 27 Character Portraits
   const portraitSheets = [

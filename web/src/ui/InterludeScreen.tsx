@@ -23,10 +23,39 @@ export function InterludeScreen({
   const nextStage = campaign.state.stageId ? campaign.stage : undefined;
 
   return (
-    <div className="interlude-screen">
+    <div className="interlude-screen with-scene-bg">
+      <img
+        className="scene-bg-img"
+        src={`${import.meta.env.BASE_URL}assets/victory-hall-bg.jpg`}
+        alt=""
+        aria-hidden="true"
+      />
+      <div className="scene-bg-scrim" aria-hidden="true" />
       <div className="interlude-card">
         <p className="title-kicker">BATTLE CLEAR</p>
-        <h1>{stageName} · 平定</h1>
+        <div className="clear-heading-row">
+          <h1>{stageName} · 平定</h1>
+          {result.stars && (
+            <div className="star-rating" aria-label={`获得 ${result.stars.stars} 星评价`}>
+              {[1, 2, 3].map((n) => (
+                <span key={n} className={n <= result.stars!.stars ? 'star lit' : 'star'}>
+                  ★
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+        {result.stars && (
+          <div className="star-criteria">
+            <span className="met">✓ 通关胜利</span>
+            <span className={result.stars.fastClear ? 'met' : ''}>
+              {result.stars.fastClear ? '✓' : '○'} {result.stars.parTurns} 回合内速胜
+            </span>
+            <span className={result.stars.zeroRetreats ? 'met' : ''}>
+              {result.stars.zeroRetreats ? '✓' : '○'} 我军零撤退
+            </span>
+          </div>
+        )}
         <p className="end-sub">战后封赏已毕，可前往军备整备强化部队，或直接进军下一关。</p>
 
         <div className="end-grid">

@@ -1,8 +1,9 @@
 /**
  * High-DPI Canvas 2D battle renderer for Legend of Cao Cao (三国志曹操传).
- * Uses original hand-painted seamless ground textures, 2.5D landscape/structure
- * cutouts, bespoke realistic Three Kingdoms unit miniatures, organic biome
- * blending, attack lunges, projectiles, elemental tactic VFX, and Web Audio SFX.
+ * Supports whole-stage hand-painted overhead battlefield maps (HM-style) with
+ * automatic seamless procedural fallback, animated water shimmer, treasure
+ * sparkles, classic unit animation states (move / attack wind-up & arc /
+ * strategy cast aura / parry / low-HP fatigue), projectiles, and elemental VFX.
  */
 import { cellKey, chebyshev } from '../core/grid';
 import { TACTICS_BY_ID } from '../data';
@@ -26,6 +27,7 @@ export interface BattleViewState {
   tacticCells?: Set<string>;
   tacticFootprintCells?: Set<string>;
   threatCells?: Set<string>;
+  treasureCells?: Set<string>;
   showThreat?: boolean;
   showGrid?: boolean;
   pathCells?: Cell[];
@@ -48,6 +50,7 @@ interface SlashFx {
   born: number;
   crit: boolean;
   angle: number;
+  parry?: boolean;
 }
 
 interface ProjectileFx {
@@ -65,6 +68,13 @@ interface TacticBurstFx {
   born: number;
   duration: number;
   element: 'fire' | 'water' | 'wind' | 'earth' | 'heal' | 'debuff';
+}
+
+interface CastAuraFx {
+  unitUid: string;
+  born: number;
+  duration: number;
+  color: string;
 }
 
 interface LungeFx {
@@ -108,7 +118,6 @@ function hash2(x: number, y: number): number {
   return ((h ^ (h >> 16)) >>> 0) / 4294967296;
 }
 
-/** Resolve any Unit to one of our 18 bespoke painted miniature PNGs. */
 function miniatureKeyFor(unit: Unit): string {
   const family = familyOf(unit);
   const direct = `${unit.faction}-${family}`;
@@ -170,6 +179,15 @@ function tacticElementOf(tactic?: TacticDef): TacticBurstFx['element'] {
   return 'debuff';
 }
 
+const ELEMENT_AURA_COLOR: Record<TacticBurstFx['element'], string> = {
+  fire: '#ff9642',
+  water: '#68c8ff',
+  wind: '#7ef0c2',
+  earth: '#d8b478',
+  heal: '#a8f594',
+  debuff: '#c87cff',
+};
+
 export class BattleRenderer {
   private canvas: HTMLCanvasElement;
   private ctx: CanvasRenderingContext2D;
@@ -188,6 +206,7 @@ export class BattleRenderer {
   private slashes: SlashFx[] = [];
   private projectiles: ProjectileFx[] = [];
   private tacticBursts: TacticBurstFx[] = [];
+  private castAuras: CastAuraFx[] = [];
   private lunges = new Map<string, LungeFx>();
   private shakes = new Map<string, { born: number; intensity: number }>();
   private hitFlashes = new Map<string, number>();
@@ -244,23 +263,31 @@ export class BattleRenderer {
     this.raf = requestAnimationFrame(this.tick);
   }
 
+  private stageMapKey(): string {
+    return `stageMap:${this.battle.stage.id}`;
+  }
+
+  private loadedStageMap(): HTMLImageElement | null {
+    const img = this.images.get(this.stageMapKey());
+    return img && img.complete && img.naturalWidth > 0 ? img : null;
+  }
+
   private preloadAssets(): void {
+    // Primary whole-stage hand-painted HM battlefield map
+    this.ensureImage(
+      this.stageMapKey(),
+      this.assetUrl('maps', `${this.battle.stage.id}.jpg`),
+    );
+
+    // Seamless fallback ground textures & 2.5D props for any custom stages
     for (const g of GROUND_KEYS) {
       this.ensureImage(`ground:${g}`, this.assetUrl('tiles', `ground-${g}.jpg`), () => {
         this.terrainCacheDirty = true;
       });
     }
     const props = [
-      'forest',
-      'forest-v1',
-      'mountain',
-      'mountain-v1',
-      'wall',
-      'house',
-      'camp',
-      'tower',
-      'treasure',
-      'bridge',
+      'forest', 'forest-v1', 'mountain', 'mountain-v1',
+      'wall', 'house', 'camp', 'tower', 'treasure', 'bridge',
     ];
     for (const p of props) {
       this.ensureImage(`prop:${p}`, this.assetUrl('tiles', `prop-${p}.png`));
@@ -272,7 +299,6 @@ export class BattleRenderer {
       this.lastHp.set(unit.uid, unit.hp);
       this.lastMp.set(unit.uid, unit.mp);
       this.lastPos.set(unit.uid, { ...unit.pos });
-      // Enemies generally face left toward Cao's army; Wei & Allies face right
       this.facingLeft.set(unit.uid, unit.faction === 'enemy');
       this.displayPos.set(unit.uid, { x: unit.pos.x, y: unit.pos.y });
       this.ensureMiniature(unit);
@@ -293,7 +319,6 @@ export class BattleRenderer {
     };
   }
 
-  /** Instant snap used when the player clicks Undo Move. */
   snapUnitPosition(unit: Unit): void {
     this.tweens.delete(unit.uid);
     this.displayPos.set(unit.uid, { x: unit.pos.x, y: unit.pos.y });
@@ -317,14 +342,6 @@ export class BattleRenderer {
     const x = Math.floor(((clientX - rect.left) * scaleX) / TILE);
     const y = Math.floor(((clientY - rect.top) * scaleY) / TILE);
     return { x, y };
-  }
-
-  /** Convert a tile coordinate to canvas-relative percentage (for floating unit menu). */
-  cellToPercent(cell: Cell): { leftPct: number; topPct: number } {
-    return {
-      leftPct: ((cell.x + 0.5) * TILE * 100) / this.worldW,
-      topPct: ((cell.y + 0.5) * TILE * 100) / this.worldH,
-    };
   }
 
   private handlers = {
@@ -449,6 +466,19 @@ export class BattleRenderer {
           });
           this.spawnPopupAt(pos.x * TILE + TILE / 2, pos.y * TILE - 10, '撤退', '#f4c57a', true);
         }
+      } else if (ev.type === 'log' && ev.message?.startsWith('【寻宝】')) {
+        const unit = ev.unitUid ? this.battle.units.find((u) => u.uid === ev.unitUid) : undefined;
+        if (unit) {
+          const pos = this.displayPos.get(unit.uid) ?? unit.pos;
+          this.spawnPopupAt(
+            pos.x * TILE + TILE / 2,
+            pos.y * TILE - 16,
+            ev.message.replace('【寻宝】', ''),
+            '#ffe585',
+            true,
+          );
+          sfx.tactic('heal');
+        }
       } else if (ev.type === 'victory') {
         sfx.victory();
         this.turnBannerText = '战斗胜利';
@@ -475,12 +505,12 @@ export class BattleRenderer {
     const isRanged = cls.weapon === 'bow' || cls.weapon === 'cannon' || chebyshev(attacker.pos, defender.pos) > 1;
     const dist = Math.hypot(dx, dy) || 1;
 
-    // Lunge forward
+    // Two-phase wind-up & forward lunge
     this.lunges.set(attacker.uid, {
-      dx: (dx / dist) * (isRanged ? 8 : 22),
-      dy: (dy / dist) * (isRanged ? 8 : 22),
+      dx: (dx / dist) * (isRanged ? 10 : 26),
+      dy: (dy / dist) * (isRanged ? 10 : 26),
       born: this.time,
-      duration: 240,
+      duration: 280,
     });
 
     if (isRanged) {
@@ -496,8 +526,23 @@ export class BattleRenderer {
     }
 
     if (res && !res.hit) {
+      // Classic SRPG parry/dodge flash + defender step-back
       sfx.miss();
-      this.spawnPopupAt(dPos.x * TILE + TILE / 2, dPos.y * TILE - 8, '未命中', '#d6d0c0');
+      this.slashes.push({
+        x: dPos.x * TILE + TILE / 2,
+        y: dPos.y * TILE + TILE / 2 - 8,
+        born: this.time + (isRanged ? 140 : 60),
+        crit: false,
+        angle: Math.atan2(dy, dx),
+        parry: true,
+      });
+      this.lunges.set(defender.uid, {
+        dx: (dx / dist) * 10,
+        dy: (dy / dist) * 10,
+        born: this.time + 50,
+        duration: 180,
+      });
+      this.spawnPopupAt(dPos.x * TILE + TILE / 2, dPos.y * TILE - 8, '格挡', '#d8e6f5', true);
       return;
     }
 
@@ -505,15 +550,18 @@ export class BattleRenderer {
     this.slashes.push({
       x: dPos.x * TILE + TILE / 2,
       y: dPos.y * TILE + TILE / 2 - 6,
-      born: this.time + (isRanged ? 140 : 40),
+      born: this.time + (isRanged ? 140 : 60),
       crit: !!res?.crit,
       angle: Math.atan2(dy, dx),
     });
-    this.shakes.set(defender.uid, { born: this.time + (isRanged ? 140 : 40), intensity: res?.crit ? 7 : 4 });
-    this.hitFlashes.set(defender.uid, this.time + (isRanged ? 140 : 40));
+    this.shakes.set(defender.uid, {
+      born: this.time + (isRanged ? 140 : 60),
+      intensity: res?.crit ? 7.5 : 4.2,
+    });
+    this.hitFlashes.set(defender.uid, this.time + (isRanged ? 140 : 60));
 
     if (res?.crit) {
-      this.screenShakeUntil = this.time + 260;
+      this.screenShakeUntil = this.time + 280;
       this.spawnPopupAt(
         dPos.x * TILE + TILE / 2,
         dPos.y * TILE - 22,
@@ -533,20 +581,20 @@ export class BattleRenderer {
 
     if (res?.counter && res.counterDamage > 0) {
       this.lunges.set(defender.uid, {
-        dx: (-dx / dist) * 16,
-        dy: (-dy / dist) * 16,
-        born: this.time + 220,
-        duration: 210,
+        dx: (-dx / dist) * 18,
+        dy: (-dy / dist) * 18,
+        born: this.time + 230,
+        duration: 220,
       });
       this.slashes.push({
         x: aPos.x * TILE + TILE / 2,
         y: aPos.y * TILE + TILE / 2 - 6,
-        born: this.time + 260,
+        born: this.time + 275,
         crit: false,
         angle: Math.atan2(-dy, -dx),
       });
-      this.shakes.set(attacker.uid, { born: this.time + 260, intensity: 4 });
-      this.hitFlashes.set(attacker.uid, this.time + 260);
+      this.shakes.set(attacker.uid, { born: this.time + 275, intensity: 4 });
+      this.hitFlashes.set(attacker.uid, this.time + 275);
     }
   }
 
@@ -556,11 +604,23 @@ export class BattleRenderer {
     const audioKind = element === 'earth' ? 'wind' : element;
     sfx.tactic(audioKind);
 
-    const cells = this.battle.tacticFootprint(caster, tactic ?? ({ area: 'single', target: 'enemy' } as TacticDef), outcome.target);
+    // Strategy channeling aura (`spc` animation state!) around caster
+    this.castAuras.push({
+      unitUid: caster.uid,
+      born: this.time,
+      duration: 500,
+      color: ELEMENT_AURA_COLOR[element],
+    });
+
+    const cells = this.battle.tacticFootprint(
+      caster,
+      tactic ?? ({ area: 'single', target: 'enemy' } as TacticDef),
+      outcome.target,
+    );
     this.tacticBursts.push({
       cells: cells.length ? cells : [outcome.target],
-      born: this.time,
-      duration: 620,
+      born: this.time + 80,
+      duration: 640,
       element,
     });
 
@@ -573,8 +633,8 @@ export class BattleRenderer {
       if (!r.hit) {
         this.spawnPopup(target, '抵抗', '#c8c4d8');
       } else if (r.damage && r.damage > 0) {
-        this.shakes.set(target.uid, { born: this.time + 90, intensity: 5 });
-        this.hitFlashes.set(target.uid, this.time + 90);
+        this.shakes.set(target.uid, { born: this.time + 130, intensity: 5 });
+        this.hitFlashes.set(target.uid, this.time + 130);
       }
     }
   }
@@ -587,7 +647,6 @@ export class BattleRenderer {
       const previousHp = this.lastHp.get(unit.uid);
       if (previousHp !== undefined && unit.hp !== previousHp && previousHp > 0) {
         const diff = previousHp - unit.hp;
-        // Skip duplicate normal popup if a big crit/combo popup just spawned for this exact hit
         const hasRecentBig = this.popups.some(
           (p) =>
             p.big &&
@@ -634,10 +693,11 @@ export class BattleRenderer {
       this.lastPhase = this.battle.phase;
     }
 
-    this.popups = this.popups.filter((popup) => this.time - popup.born < 1150);
-    this.slashes = this.slashes.filter((slash) => this.time - slash.born < 340);
+    this.popups = this.popups.filter((popup) => this.time - popup.born < 1200);
+    this.slashes = this.slashes.filter((slash) => this.time - slash.born < 360);
     this.projectiles = this.projectiles.filter((proj) => this.time - proj.born < proj.duration);
     this.tacticBursts = this.tacticBursts.filter((b) => this.time - b.born < b.duration);
+    this.castAuras = this.castAuras.filter((a) => this.time - a.born < a.duration);
     this.dyingUnits = this.dyingUnits.filter((d) => this.time - d.born < 650);
     for (const [uid, lunge] of [...this.lunges]) {
       if (this.time - lunge.born > lunge.duration) this.lunges.delete(uid);
@@ -689,8 +749,8 @@ export class BattleRenderer {
         points.push({ x: unit.pos.x, y: unit.pos.y });
       }
 
-      const delay = Math.min(this.batchDelay, 280 / speed);
-      this.batchDelay += 60 / speed;
+      const delay = Math.min(this.batchDelay, 260 / speed);
+      this.batchDelay += 55 / speed;
       const baseDur = Math.max(170, Math.min(620, path.length * 105));
       sfx.move(MOUNTED_FAMILIES.has(familyOf(unit)));
 
@@ -739,7 +799,7 @@ export class BattleRenderer {
   }
 
   // -------------------------------------------------------------------------
-  // Organic Painted Terrain Baking (Offscreen Canvas)
+  // Fallback Organic Terrain Baking (used only when no HM painted map exists)
   // -------------------------------------------------------------------------
 
   private rebuildTerrainCache(): void {
@@ -753,11 +813,7 @@ export class BattleRenderer {
     octx.imageSmoothingQuality = 'high';
 
     const grid = this.battle.grid;
-    const fillPattern = (
-      target: CanvasRenderingContext2D,
-      imgKey: string,
-      fallback: string,
-    ) => {
+    const fillPattern = (target: CanvasRenderingContext2D, imgKey: string, fallback: string) => {
       const img = this.images.get(imgKey);
       if (img && img.complete && img.naturalWidth > 0) {
         const pat = target.createPattern(img, 'repeat');
@@ -771,10 +827,8 @@ export class BattleRenderer {
       target.fillRect(0, 0, this.worldW, this.worldH);
     };
 
-    // 1. Base seamless Han loess plain across entire battlefield
     fillPattern(octx, 'ground:plain', '#8f7d57');
 
-    // Helper: composite a seamless world-space ground texture through a soft organic mask
     const paintBiomeLayer = (
       predicate: (id: string) => boolean,
       imgKey: string,
@@ -792,35 +846,19 @@ export class BattleRenderer {
         }
       }
       if (!any) return;
-
       const maskCanvas = document.createElement('canvas');
       maskCanvas.width = this.worldW;
       maskCanvas.height = this.worldH;
       const mctx = maskCanvas.getContext('2d');
       if (!mctx) return;
-
-      if (featherPx > 0) {
-        mctx.filter = `blur(${featherPx}px)`;
-      }
+      if (featherPx > 0) mctx.filter = `blur(${featherPx}px)`;
       mctx.fillStyle = '#ffffff';
       for (let y = 0; y < grid.rows; y++) {
         for (let x = 0; x < grid.cols; x++) {
           if (!predicate(grid.cells[y][x].id)) continue;
-          const cx = x * TILE + TILE / 2;
-          const cy = y * TILE + TILE / 2;
-          if (organicRadius > 0) {
-            // Soft organic footprint + jittered sub-lobes so biome edges look hand-painted
-            mctx.beginPath();
-            mctx.roundRect(x * TILE - 4, y * TILE - 4, TILE + 8, TILE + 8, organicRadius);
-            mctx.fill();
-            const h1 = hash2(x * 11 + 3, y * 17 + 7);
-            const h2 = hash2(x * 23 + 5, y * 13 + 11);
-            mctx.beginPath();
-            mctx.arc(cx + (h1 - 0.5) * 26, cy + (h2 - 0.5) * 26, TILE * 0.48, 0, Math.PI * 2);
-            mctx.fill();
-          } else {
-            mctx.fillRect(x * TILE - 1, y * TILE - 1, TILE + 2, TILE + 2);
-          }
+          mctx.beginPath();
+          mctx.roundRect(x * TILE - 4, y * TILE - 4, TILE + 8, TILE + 8, organicRadius);
+          mctx.fill();
         }
       }
       mctx.filter = 'none';
@@ -829,79 +867,11 @@ export class BattleRenderer {
       octx.drawImage(maskCanvas, 0, 0);
     };
 
-    // 2. Lush grass (also grounds forest tiles naturally!)
-    paintBiomeLayer(
-      (id) => id === 'grass' || id === 'forest',
-      'ground:grass',
-      '#587742',
-      8,
-      20,
-    );
-
-    // 3. Rocky wasteland (also grounds mountain tiles!)
-    paintBiomeLayer(
-      (id) => id === 'wasteland' || id === 'mountain',
-      'ground:wasteland',
-      '#8d7657',
-      7,
-      18,
-    );
-
-    // 4. Fortress courtyard flagstones (grounds city, wall, tower, house, treasure)
-    paintBiomeLayer(
-      (id) => id === 'city' || id === 'wall' || id === 'tower' || id === 'house' || id === 'treasure',
-      'ground:city',
-      '#857f74',
-      2,
-      5,
-    );
-
-    // 5. Carved natural riverbanks around water + bridge cells
-    const isWaterOrBridge = (id: string) => id === 'river' || id === 'shallow' || id === 'bridge';
-    const bankCanvas = document.createElement('canvas');
-    bankCanvas.width = this.worldW;
-    bankCanvas.height = this.worldH;
-    const bctx = bankCanvas.getContext('2d');
-    if (bctx) {
-      bctx.filter = 'blur(7px)';
-      bctx.fillStyle = 'rgba(54, 42, 28, 0.58)';
-      for (let y = 0; y < grid.rows; y++) {
-        for (let x = 0; x < grid.cols; x++) {
-          if (!isWaterOrBridge(grid.cells[y][x].id)) continue;
-          bctx.beginPath();
-          bctx.roundRect(x * TILE - 7, y * TILE - 7, TILE + 14, TILE + 14, 18);
-          bctx.fill();
-        }
-      }
-      bctx.filter = 'none';
-      octx.drawImage(bankCanvas, 0, 0);
-    }
-
-    // 6. Shallow ford water (also underpins bridges)
-    paintBiomeLayer(
-      (id) => id === 'shallow' || id === 'bridge' || id === 'river',
-      'ground:shallow',
-      '#689b9d',
-      5,
-      16,
-    );
-
-    // 7. Deep river channel centered inside shallow banks
-    paintBiomeLayer(
-      (id) => id === 'river' || id === 'bridge',
-      'ground:river',
-      '#284e73',
-      7,
-      18,
-    );
-
-    // 8. Macro painterly sunlight wash across the whole map (warm NW -> cool SE)
-    const sunWash = octx.createLinearGradient(0, 0, this.worldW, this.worldH);
-    sunWash.addColorStop(0, 'rgba(255, 224, 168, 0.11)');
-    sunWash.addColorStop(0.5, 'rgba(255, 236, 200, 0.02)');
-    sunWash.addColorStop(1, 'rgba(18, 28, 44, 0.13)');
-    octx.fillStyle = sunWash;
-    octx.fillRect(0, 0, this.worldW, this.worldH);
+    paintBiomeLayer((id) => id === 'grass' || id === 'forest', 'ground:grass', '#587742', 8, 20);
+    paintBiomeLayer((id) => id === 'wasteland' || id === 'mountain', 'ground:wasteland', '#8d7657', 7, 18);
+    paintBiomeLayer((id) => id === 'city' || id === 'wall' || id === 'tower' || id === 'house' || id === 'treasure', 'ground:city', '#857f74', 2, 5);
+    paintBiomeLayer((id) => id === 'shallow' || id === 'bridge' || id === 'river', 'ground:shallow', '#689b9d', 5, 16);
+    paintBiomeLayer((id) => id === 'river' || id === 'bridge', 'ground:river', '#284e73', 7, 18);
 
     this.terrainCache = off;
     this.terrainCacheDirty = false;
@@ -919,29 +889,41 @@ export class BattleRenderer {
     ctx.imageSmoothingQuality = 'high';
     ctx.clearRect(0, 0, this.worldW, this.worldH);
 
-    // Micro screen-shake on critical hits
     if (this.time < this.screenShakeUntil) {
-      const amt = ((this.screenShakeUntil - this.time) / 260) * 4.5;
+      const amt = ((this.screenShakeUntil - this.time) / 280) * 4.8;
       ctx.translate(
         Math.sin(this.time * 0.09) * amt,
         Math.cos(this.time * 0.11) * amt,
       );
     }
 
-    if (this.terrainCacheDirty || !this.terrainCache) {
-      this.rebuildTerrainCache();
-    }
-    if (this.terrainCache) {
-      ctx.drawImage(this.terrainCache, 0, 0);
+    const stageMap = this.loadedStageMap();
+    if (stageMap) {
+      // Whole-stage hand-painted overhead battlefield landscape (HM-style!)
+      ctx.drawImage(stageMap, 0, 0, this.worldW, this.worldH);
+      this.drawWaterShimmer();
+      if (this.view.showGrid !== false) {
+        this.drawTacticalGrid();
+      }
+    } else {
+      // Automatic fallback procedural terrain + 2.5D props
+      if (this.terrainCacheDirty || !this.terrainCache) {
+        this.rebuildTerrainCache();
+      }
+      if (this.terrainCache) {
+        ctx.drawImage(this.terrainCache, 0, 0);
+      }
+      this.drawWaterShimmer();
+      if (this.view.showGrid !== false) {
+        this.drawTacticalGrid();
+      }
+      this.drawBridges();
+      this.drawTerrainProps();
     }
 
-    this.drawWaterShimmer();
-    if (this.view.showGrid !== false) {
-      this.drawTacticalGrid();
-    }
-    this.drawBridges();
-    this.drawTerrainProps();
+    this.drawTreasureSparkles();
     this.drawOverlays();
+    this.drawCastAuras();
     this.drawUnits();
     this.drawDyingUnits();
     this.drawCursor();
@@ -966,18 +948,16 @@ export class BattleRenderer {
         const px = x * TILE;
         const py = y * TILE;
         const phase = this.time / 950 + x * 0.7 + y * 1.1;
-        const glint = 0.08 + 0.09 * Math.sin(phase);
+        const glint = 0.07 + 0.08 * Math.sin(phase);
         ctx.strokeStyle =
           id === 'river'
-            ? `rgba(210, 232, 248, ${glint.toFixed(3)})`
-            : `rgba(255, 248, 220, ${(glint * 1.1).toFixed(3)})`;
-        ctx.lineWidth = 1.4;
+            ? `rgba(218, 238, 255, ${glint.toFixed(3)})`
+            : `rgba(255, 248, 220, ${glint.toFixed(3)})`;
+        ctx.lineWidth = 1.3;
         const offset = Math.sin(phase * 0.8) * 5;
         ctx.beginPath();
-        ctx.moveTo(px + 12 + offset, py + 22);
-        ctx.quadraticCurveTo(px + 32 + offset, py + 17, px + 50 + offset, py + 22);
-        ctx.moveTo(px + 16 - offset, py + 44);
-        ctx.quadraticCurveTo(px + 34 - offset, py + 40, px + 52 - offset, py + 44);
+        ctx.moveTo(px + 14 + offset, py + 24);
+        ctx.quadraticCurveTo(px + 32 + offset, py + 19, px + 48 + offset, py + 24);
         ctx.stroke();
       }
     }
@@ -985,7 +965,7 @@ export class BattleRenderer {
 
   private drawTacticalGrid(): void {
     const ctx = this.ctx;
-    ctx.strokeStyle = 'rgba(255, 240, 204, 0.085)';
+    ctx.strokeStyle = 'rgba(255, 244, 214, 0.08)';
     ctx.lineWidth = 1;
     ctx.beginPath();
     for (let x = 1; x < this.battle.grid.cols; x++) {
@@ -1001,6 +981,45 @@ export class BattleRenderer {
     ctx.stroke();
   }
 
+  private drawTreasureSparkles(): void {
+    const cells = this.view.treasureCells;
+    if (!cells?.size) return;
+    const ctx = this.ctx;
+    for (const key of cells) {
+      const [x, y] = key.split(',').map(Number);
+      const cx = x * TILE + TILE / 2;
+      const cy = y * TILE + TILE / 2;
+      const phase = this.time / 480 + x * 1.3 + y * 0.9;
+      const pulse = 0.45 + 0.55 * Math.sin(phase);
+
+      ctx.save();
+      ctx.globalAlpha = 0.35 + pulse * 0.45;
+      const g = ctx.createRadialGradient(cx, cy, 2, cx, cy, 18);
+      g.addColorStop(0, 'rgba(255, 238, 150, 0.95)');
+      g.addColorStop(1, 'rgba(255, 200, 70, 0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 18, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 4-point golden star glint
+      const r = 6 + pulse * 4;
+      ctx.fillStyle = '#fff5c2';
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - r);
+      ctx.lineTo(cx + 2, cy - 2);
+      ctx.lineTo(cx + r, cy);
+      ctx.lineTo(cx + 2, cy + 2);
+      ctx.lineTo(cx, cy + r);
+      ctx.lineTo(cx - 2, cy + 2);
+      ctx.lineTo(cx - r, cy);
+      ctx.lineTo(cx - 2, cy - 2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
   private drawBridges(): void {
     const ctx = this.ctx;
     const grid = this.battle.grid;
@@ -1010,18 +1029,11 @@ export class BattleRenderer {
         if (grid.cells[y][x].id !== 'bridge') continue;
         const px = x * TILE;
         const py = y * TILE;
-        const waterNorthSouth =
-          Boolean(grid.cells[y - 1]?.[x]?.water) || Boolean(grid.cells[y + 1]?.[x]?.water);
-        const waterEastWest =
-          Boolean(grid.cells[y]?.[x - 1]?.water) || Boolean(grid.cells[y]?.[x + 1]?.water);
-        const verticalBridge = waterEastWest && !waterNorthSouth;
-
+        const waterNS = Boolean(grid.cells[y - 1]?.[x]?.water) || Boolean(grid.cells[y + 1]?.[x]?.water);
+        const waterEW = Boolean(grid.cells[y]?.[x - 1]?.water) || Boolean(grid.cells[y]?.[x + 1]?.water);
         ctx.save();
         ctx.translate(px + TILE / 2, py + TILE / 2);
-        if (verticalBridge) ctx.rotate(Math.PI / 2);
-        // Subtle water shadow beneath planks
-        ctx.fillStyle = 'rgba(10, 14, 22, 0.42)';
-        ctx.fillRect(-TILE * 0.64, -TILE * 0.28 + 6, TILE * 1.28, TILE * 0.62);
+        if (waterEW && !waterNS) ctx.rotate(Math.PI / 2);
         if (bridgeImg && bridgeImg.complete && bridgeImg.naturalWidth > 0) {
           ctx.drawImage(bridgeImg, -TILE * 0.68, -TILE * 0.62, TILE * 1.36, TILE * 1.24);
         }
@@ -1037,42 +1049,17 @@ export class BattleRenderer {
       for (let x = 0; x < grid.cols; x++) {
         const terrain = grid.cells[y][x];
         if (!PROP_TERRAINS.has(terrain.id)) continue;
-
         const px = x * TILE;
         const py = y * TILE;
         const seed = hash2(x * 19 + 3, y * 29 + 7);
-        let propKey = `prop:${terrain.id}`;
-        if ((terrain.id === 'forest' || terrain.id === 'mountain') && seed > 0.58) {
-          propKey = `prop:${terrain.id}-v1`;
-        }
+        const propKey =
+          (terrain.id === 'forest' || terrain.id === 'mountain') && seed > 0.58
+            ? `prop:${terrain.id}-v1`
+            : `prop:${terrain.id}`;
         const img = this.images.get(propKey) ?? this.images.get(`prop:${terrain.id}`);
         if (!img || !img.complete || img.naturalWidth === 0) continue;
-
-        const occupied = Boolean(this.battle.unitAt({ x, y }));
-        const flip = (terrain.id === 'forest' || terrain.id === 'mountain') && seed < 0.35;
-
-        // Cast ground shadow toward south-east
-        ctx.save();
-        ctx.fillStyle = 'rgba(12, 10, 8, 0.28)';
-        ctx.beginPath();
-        ctx.ellipse(px + TILE * 0.56, py + TILE * 0.84, TILE * 0.44, TILE * 0.19, 0.1, 0, Math.PI * 2);
-        ctx.fill();
-
         const size = terrain.id === 'tower' || terrain.id === 'mountain' ? 84 : 78;
-        const drawX = px + (TILE - size) / 2;
-        const drawY = py + TILE - size + 4;
-
-        // Slightly soften prop opacity if a unit occupies this tile so the unit stays crystal clear
-        if (occupied) ctx.globalAlpha = 0.72;
-
-        if (flip) {
-          ctx.translate(px + TILE / 2, 0);
-          ctx.scale(-1, 1);
-          ctx.drawImage(img, -size / 2, drawY, size, size);
-        } else {
-          ctx.drawImage(img, drawX, drawY, size, size);
-        }
-        ctx.restore();
+        ctx.drawImage(img, px + (TILE - size) / 2, py + TILE - size + 4, size, size);
       }
     }
   }
@@ -1081,19 +1068,18 @@ export class BattleRenderer {
     const ctx = this.ctx;
     const pulse = 0.5 + 0.5 * Math.sin(this.time / 240);
 
-    // 1. Enemy Danger Zone (toggleable crimson hazard hatching)
     if (this.view.showThreat && this.view.threatCells?.size) {
       for (const key of this.view.threatCells) {
         const [x, y] = key.split(',').map(Number);
         const px = x * TILE;
         const py = y * TILE;
-        ctx.fillStyle = 'rgba(185, 42, 34, 0.16)';
+        ctx.fillStyle = 'rgba(185, 42, 34, 0.17)';
         ctx.fillRect(px + 1, py + 1, TILE - 2, TILE - 2);
         ctx.save();
         ctx.beginPath();
         ctx.rect(px + 2, py + 2, TILE - 4, TILE - 4);
         ctx.clip();
-        ctx.strokeStyle = 'rgba(235, 86, 72, 0.28)';
+        ctx.strokeStyle = 'rgba(235, 86, 72, 0.32)';
         ctx.lineWidth = 1.2;
         for (let d = -TILE; d < TILE * 2; d += 12) {
           ctx.beginPath();
@@ -1105,62 +1091,57 @@ export class BattleRenderer {
       }
     }
 
-    // 2. Reachable movement cells (lapis blue illuminated tiles)
     const reachable = this.view.reachable ?? new Set<string>();
     for (const key of reachable) {
       const [x, y] = key.split(',').map(Number);
       const px = x * TILE;
       const py = y * TILE;
-      ctx.fillStyle = `rgba(54, 118, 224, ${(0.22 + pulse * 0.06).toFixed(3)})`;
+      ctx.fillStyle = `rgba(54, 118, 224, ${(0.24 + pulse * 0.07).toFixed(3)})`;
       ctx.fillRect(px + 2, py + 2, TILE - 4, TILE - 4);
-      ctx.strokeStyle = `rgba(148, 202, 255, ${(0.55 + pulse * 0.2).toFixed(3)})`;
+      ctx.strokeStyle = `rgba(156, 208, 255, ${(0.58 + pulse * 0.22).toFixed(3)})`;
       ctx.lineWidth = 1.5;
       ctx.strokeRect(px + 2.5, py + 2.5, TILE - 5, TILE - 5);
     }
 
-    // 3. Attack target cells (pulsing ruby tactical brackets)
     const attack = this.view.attackCells ?? new Set<string>();
     for (const key of attack) {
       const [x, y] = key.split(',').map(Number);
       const px = x * TILE;
       const py = y * TILE;
-      ctx.fillStyle = `rgba(218, 56, 46, ${(0.24 + pulse * 0.12).toFixed(3)})`;
+      ctx.fillStyle = `rgba(218, 56, 46, ${(0.25 + pulse * 0.12).toFixed(3)})`;
       ctx.fillRect(px + 2, py + 2, TILE - 4, TILE - 4);
       this.drawCornerBrackets(px + 4, py + 4, TILE - 8, TILE - 8, '#ff8d78', 2.2);
     }
 
-    // 4. Tactic castable range (violet glow)
     const tactic = this.view.tacticCells ?? new Set<string>();
     for (const key of tactic) {
       const [x, y] = key.split(',').map(Number);
       const px = x * TILE;
       const py = y * TILE;
-      ctx.fillStyle = `rgba(154, 84, 220, ${(0.22 + pulse * 0.08).toFixed(3)})`;
+      ctx.fillStyle = `rgba(154, 84, 220, ${(0.23 + pulse * 0.08).toFixed(3)})`;
       ctx.fillRect(px + 2, py + 2, TILE - 4, TILE - 4);
-      ctx.strokeStyle = 'rgba(214, 166, 255, 0.72)';
+      ctx.strokeStyle = 'rgba(214, 166, 255, 0.75)';
       ctx.lineWidth = 1.5;
       ctx.strokeRect(px + 2.5, py + 2.5, TILE - 5, TILE - 5);
     }
 
-    // 5. Tactic AoE footprint preview on hover (luminous amber-violet blast zone!)
     const footprint = this.view.tacticFootprintCells ?? new Set<string>();
     for (const key of footprint) {
       const [x, y] = key.split(',').map(Number);
       const px = x * TILE;
       const py = y * TILE;
-      ctx.fillStyle = `rgba(255, 194, 78, ${(0.28 + pulse * 0.14).toFixed(3)})`;
+      ctx.fillStyle = `rgba(255, 194, 78, ${(0.3 + pulse * 0.14).toFixed(3)})`;
       ctx.fillRect(px + 2, py + 2, TILE - 4, TILE - 4);
       this.drawCornerBrackets(px + 3, py + 3, TILE - 6, TILE - 6, '#ffe28a', 2.4);
     }
 
-    // 6. Smooth golden tactical movement path arrow
     if (this.view.pathCells && this.view.pathCells.length > 1) {
       const pts = this.view.pathCells.map((c) => ({
         x: c.x * TILE + TILE / 2,
         y: c.y * TILE + TILE / 2,
       }));
       ctx.save();
-      ctx.strokeStyle = 'rgba(20, 14, 6, 0.65)';
+      ctx.strokeStyle = 'rgba(20, 14, 6, 0.68)';
       ctx.lineWidth = 8;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
@@ -1174,7 +1155,6 @@ export class BattleRenderer {
       pts.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
       ctx.stroke();
 
-      // Arrowhead chevron at destination
       const prev = pts[pts.length - 2];
       const tip = pts[pts.length - 1];
       const ang = Math.atan2(tip.y - prev.y, tip.x - prev.x);
@@ -1185,6 +1165,29 @@ export class BattleRenderer {
       ctx.lineTo(tip.x + Math.cos(ang - 2.4) * 11, tip.y + Math.sin(ang - 2.4) * 11);
       ctx.closePath();
       ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  private drawCastAuras(): void {
+    const ctx = this.ctx;
+    for (const aura of this.castAuras) {
+      const unit = this.battle.units.find((u) => u.uid === aura.unitUid && u.hp > 0);
+      if (!unit) continue;
+      const pos = this.displayPos.get(unit.uid) ?? unit.pos;
+      const cx = pos.x * TILE + TILE / 2;
+      const cy = pos.y * TILE + TILE - 8;
+      const p = Math.min(1, (this.time - aura.born) / aura.duration);
+      ctx.save();
+      ctx.globalAlpha = Math.sin(p * Math.PI) * 0.85;
+      ctx.strokeStyle = aura.color;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, 24 + p * 12, 9 + p * 5, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.ellipse(cx, cy - p * 26, 20, 7, 0, 0, Math.PI * 2);
+      ctx.stroke();
       ctx.restore();
     }
   }
@@ -1202,19 +1205,15 @@ export class BattleRenderer {
     ctx.strokeStyle = color;
     ctx.lineWidth = lineWidth;
     ctx.beginPath();
-    // TL
     ctx.moveTo(x, y + len);
     ctx.lineTo(x, y);
     ctx.lineTo(x + len, y);
-    // TR
     ctx.moveTo(x + w - len, y);
     ctx.lineTo(x + w, y);
     ctx.lineTo(x + w, y + len);
-    // BR
     ctx.moveTo(x + w, y + h - len);
     ctx.lineTo(x + w, y + h);
     ctx.lineTo(x + w - len, y + h);
-    // BL
     ctx.moveTo(x + len, y + h);
     ctx.lineTo(x, y + h);
     ctx.lineTo(x, y + h - len);
@@ -1222,7 +1221,7 @@ export class BattleRenderer {
   }
 
   // -------------------------------------------------------------------------
-  // Units & Combat Visuals
+  // Units & Multi-State Animation (`mov / atk / spc / low-HP`)
   // -------------------------------------------------------------------------
 
   private drawUnits(): void {
@@ -1243,44 +1242,53 @@ export class BattleRenderer {
       const isHovered =
         this.hovered !== null && this.hovered.x === unit.pos.x && this.hovered.y === unit.pos.y;
       const isMoving = this.tweens.has(unit.uid);
+      const isLowHp = unit.hp / unit.maxHp < 0.3;
+      const isCasting = this.castAuras.some((a) => a.unitUid === unit.uid);
 
-      // Hit shake & attack lunge offsets
       const shake = this.shakes.get(unit.uid);
       const shaking = shake && this.time >= shake.born && this.time - shake.born < 200;
       const shakeX = shaking ? Math.sin((this.time - shake.born) * 0.14) * shake.intensity : 0;
 
+      // Two-phase attack lunge: brief wind-up pullback (-0.25), then sharp forward strike
       const lunge = this.lunges.get(unit.uid);
       let lungeX = 0;
       let lungeY = 0;
+      let attackTilt = 0;
       if (lunge && this.time >= lunge.born) {
         const p = Math.min(1, (this.time - lunge.born) / lunge.duration);
-        const arc = Math.sin(p * Math.PI);
-        lungeX = lunge.dx * arc;
-        lungeY = lunge.dy * arc;
+        const curve = p < 0.22 ? -(p / 0.22) * 0.28 : Math.sin(((p - 0.22) / 0.78) * Math.PI);
+        lungeX = lunge.dx * curve;
+        lungeY = lunge.dy * curve;
+        attackTilt = curve * 0.12;
       }
 
-      // Subtle living breathing / stride motion
       const uidHash = unit.uid.charCodeAt(unit.uid.length - 1) * 137;
-      const breath = Math.sin((this.time + uidHash) / 420);
-      const strideBob = isMoving ? Math.abs(Math.sin(this.time / 75)) * 5 : 0;
-      const scaleY = 1 + breath * 0.014;
-      const scaleX = 1 - breath * 0.008;
+      const breathSpeed = isLowHp ? 240 : 420;
+      const breath = Math.sin((this.time + uidHash) / breathSpeed);
+      const strideBob = isMoving ? Math.abs(Math.sin(this.time / 72)) * 5.5 : 0;
+      const castFloat = isCasting ? 5 + Math.sin(this.time / 80) * 2 : 0;
+
+      // Classic 曹操传 low-HP fatigue: slightly slumped panting posture
+      const scaleY = (isLowHp ? 0.93 : 1) + breath * (isLowHp ? 0.032 : 0.014);
+      const scaleX = (isLowHp ? 1.03 : 1) - breath * 0.009;
 
       const cx = px + TILE / 2 + shakeX + lungeX;
       const baseY = py + TILE - 6 + lungeY;
 
-      // Ground shadow + faction ring
-      this.drawUnitGroundRing(unit, cx, baseY, isSelected);
+      this.drawUnitGroundRing(unit, cx, baseY, isSelected, isLowHp);
 
       ctx.save();
       if (unit.acted && unit.faction === 'cao') {
         ctx.filter = 'saturate(0.35) brightness(0.75)';
       } else if (this.hitFlashes.has(unit.uid) && this.time >= (this.hitFlashes.get(unit.uid) ?? 0)) {
         ctx.filter = 'brightness(2.2) contrast(1.1)';
+      } else if (isCasting) {
+        ctx.filter = 'brightness(1.22) drop-shadow(0 0 6px rgba(255, 220, 120, 0.7))';
       }
 
       const flipLeft = this.facingLeft.get(unit.uid) ?? false;
-      ctx.translate(cx, baseY - strideBob);
+      ctx.translate(cx, baseY - strideBob - castFloat);
+      ctx.rotate(flipLeft ? -attackTilt : attackTilt);
       ctx.scale((flipLeft ? -1 : 1) * scaleX, scaleY);
 
       const sprite = this.ensureMiniature(unit);
@@ -1294,7 +1302,15 @@ export class BattleRenderer {
       }
       ctx.restore();
 
-      // Unit HUD: HP/MP bar, faction seal, boss crown, statuses, nameplate
+      // Classic low-HP panting/danger indicator
+      if (isLowHp) {
+        const dropY = py + 2 + ((this.time / 35) % 8);
+        ctx.fillStyle = 'rgba(255, 110, 90, 0.85)';
+        ctx.beginPath();
+        ctx.arc(px + 10, dropY, 2.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
       this.drawBars(unit, px + shakeX, py);
       this.drawFactionSeal(unit, px + shakeX, py);
       this.drawStatuses(unit, px, py);
@@ -1337,7 +1353,6 @@ export class BattleRenderer {
       }
       ctx.restore();
 
-      // Rising ink smoke puffs
       ctx.save();
       ctx.fillStyle = `rgba(30, 26, 22, ${((1 - p) * 0.45).toFixed(3)})`;
       for (let i = 0; i < 4; i++) {
@@ -1350,10 +1365,15 @@ export class BattleRenderer {
     }
   }
 
-  private drawUnitGroundRing(unit: Unit, cx: number, baseY: number, selected: boolean): void {
+  private drawUnitGroundRing(
+    unit: Unit,
+    cx: number,
+    baseY: number,
+    selected: boolean,
+    isLowHp: boolean,
+  ): void {
     const ctx = this.ctx;
-    // Soft multi-layer elliptical contact shadow
-    ctx.fillStyle = 'rgba(8, 6, 4, 0.34)';
+    ctx.fillStyle = 'rgba(8, 6, 4, 0.36)';
     ctx.beginPath();
     ctx.ellipse(cx + 2, baseY, 26, 9, 0, 0, Math.PI * 2);
     ctx.fill();
@@ -1362,13 +1382,16 @@ export class BattleRenderer {
     ctx.ellipse(cx, baseY, 17, 6, 0, 0, Math.PI * 2);
     ctx.fill();
 
+    const lowPulse = isLowHp && Math.sin(this.time / 160) > 0;
     const ringColor = selected
       ? '#ffe17a'
-      : unit.faction === 'cao'
-        ? '#6bb8ff'
-        : unit.faction === 'ally'
-          ? '#65d69a'
-          : '#e59a4a';
+      : lowPulse
+        ? '#ff5a4a'
+        : unit.faction === 'cao'
+          ? '#6bb8ff'
+          : unit.faction === 'ally'
+            ? '#65d69a'
+            : '#e59a4a';
     ctx.strokeStyle = ringColor;
     ctx.lineWidth = selected ? 2.6 : 1.8;
     ctx.setLineDash(unit.faction === 'ally' ? [5, 3] : []);
@@ -1403,7 +1426,6 @@ export class BattleRenderer {
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
 
-    // Gold boss/commander emblem
     if (unit.commander || unit.ai === 'boss') {
       ctx.fillStyle = '#f5ce69';
       ctx.strokeStyle = '#241808';
@@ -1462,13 +1484,13 @@ export class BattleRenderer {
     const w = ctx.measureText(text).width + 12;
     const x = Math.max(2, Math.min(this.worldW - w - 2, cx - w / 2));
     const clampedY = Math.min(this.worldH - 16, y - 4);
-    ctx.fillStyle = 'rgba(14, 10, 7, 0.82)';
+    ctx.fillStyle = 'rgba(14, 10, 7, 0.84)';
     ctx.fillRect(x, clampedY, w, 15);
     ctx.strokeStyle =
       unit.faction === 'cao'
-        ? 'rgba(120, 176, 240, 0.7)'
+        ? 'rgba(120, 176, 240, 0.72)'
         : unit.faction === 'ally'
-          ? 'rgba(110, 210, 150, 0.7)'
+          ? 'rgba(110, 210, 150, 0.72)'
           : 'rgba(224, 146, 86, 0.75)';
     ctx.lineWidth = 0.9;
     ctx.strokeRect(x + 0.5, clampedY + 0.5, w - 1, 14);
@@ -1545,7 +1567,6 @@ export class BattleRenderer {
         ctx.closePath();
         ctx.fill();
       } else {
-        // Flaming catapult boulder
         ctx.fillStyle = 'rgba(255, 120, 40, 0.55)';
         ctx.beginPath();
         ctx.arc(-4, 0, 11, 0, Math.PI * 2);
@@ -1562,6 +1583,7 @@ export class BattleRenderer {
   private drawTacticBursts(): void {
     const ctx = this.ctx;
     for (const burst of this.tacticBursts) {
+      if (this.time < burst.born) continue;
       const p = Math.max(0, Math.min(1, (this.time - burst.born) / burst.duration));
       const alpha = p < 0.2 ? p / 0.2 : Math.max(0, 1 - (p - 0.2) / 0.8);
 
@@ -1572,13 +1594,13 @@ export class BattleRenderer {
         ctx.globalAlpha = alpha;
 
         if (burst.element === 'fire') {
-          const grad = ctx.createRadialGradient(cx, cy, 4, cx, cy, 34);
+          const grad = ctx.createRadialGradient(cx, cy, 4, cx, cy, 36);
           grad.addColorStop(0, 'rgba(255, 244, 175, 0.95)');
           grad.addColorStop(0.45, 'rgba(245, 110, 32, 0.82)');
           grad.addColorStop(1, 'rgba(160, 20, 10, 0)');
           ctx.fillStyle = grad;
           ctx.beginPath();
-          ctx.arc(cx, cy - p * 14, 24 + p * 14, 0, Math.PI * 2);
+          ctx.arc(cx, cy - p * 16, 24 + p * 14, 0, Math.PI * 2);
           ctx.fill();
           for (let i = 0; i < 6; i++) {
             const ang = i * 1.05 + p * 4;
@@ -1639,35 +1661,49 @@ export class BattleRenderer {
     const ctx = this.ctx;
     for (const slash of this.slashes) {
       if (this.time < slash.born) continue;
-      const p = (this.time - slash.born) / 300;
+      const p = (this.time - slash.born) / 310;
       if (p < 0 || p > 1) continue;
       ctx.save();
       ctx.translate(slash.x, slash.y);
       ctx.rotate(slash.angle);
       ctx.globalAlpha = Math.max(0, 1 - p);
 
-      ctx.strokeStyle = slash.crit ? '#ffe680' : '#fff7e0';
-      ctx.lineWidth = slash.crit ? 5 : 3.2;
-      ctx.beginPath();
-      ctx.arc(0, 0, slash.crit ? 30 : 22, -1.1 + p * 0.6, 0.9 + p * 0.6);
-      ctx.stroke();
-
-      ctx.strokeStyle = slash.crit ? '#ff6a3c' : '#ffcf70';
-      ctx.lineWidth = slash.crit ? 2.6 : 1.6;
-      ctx.beginPath();
-      ctx.arc(0, 0, slash.crit ? 36 : 27, -0.8 + p * 0.6, 0.7 + p * 0.6);
-      ctx.stroke();
-
-      if (slash.crit) {
-        // Golden starburst sparks
-        ctx.strokeStyle = '#fff3b8';
-        ctx.lineWidth = 2;
-        for (let i = 0; i < 8; i++) {
-          const a = (i * Math.PI) / 4 + p * 0.5;
+      if (slash.parry) {
+        // Silver metallic shield-deflection spark
+        ctx.strokeStyle = '#e6f4ff';
+        ctx.lineWidth = 2.6;
+        for (let i = 0; i < 6; i++) {
+          const a = (i * Math.PI) / 3 + p * 0.4;
           ctx.beginPath();
-          ctx.moveTo(Math.cos(a) * (8 + p * 12), Math.sin(a) * (8 + p * 12));
-          ctx.lineTo(Math.cos(a) * (18 + p * 24), Math.sin(a) * (18 + p * 24));
+          ctx.moveTo(Math.cos(a) * 5, Math.sin(a) * 5);
+          ctx.lineTo(Math.cos(a) * (14 + p * 14), Math.sin(a) * (14 + p * 14));
           ctx.stroke();
+        }
+      } else {
+        // Sweeping classical S-sprite crescent weapon arc
+        ctx.strokeStyle = slash.crit ? '#ffe680' : '#fff7e0';
+        ctx.lineWidth = slash.crit ? 6 : 3.8;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.arc(0, 0, slash.crit ? 32 : 24, -1.2 + p * 0.7, 1.0 + p * 0.7);
+        ctx.stroke();
+
+        ctx.strokeStyle = slash.crit ? '#ff6a3c' : '#ffcf70';
+        ctx.lineWidth = slash.crit ? 2.8 : 1.8;
+        ctx.beginPath();
+        ctx.arc(0, 0, slash.crit ? 38 : 29, -0.9 + p * 0.7, 0.8 + p * 0.7);
+        ctx.stroke();
+
+        if (slash.crit) {
+          ctx.strokeStyle = '#fff3b8';
+          ctx.lineWidth = 2;
+          for (let i = 0; i < 8; i++) {
+            const a = (i * Math.PI) / 4 + p * 0.5;
+            ctx.beginPath();
+            ctx.moveTo(Math.cos(a) * (8 + p * 12), Math.sin(a) * (8 + p * 12));
+            ctx.lineTo(Math.cos(a) * (20 + p * 24), Math.sin(a) * (20 + p * 24));
+            ctx.stroke();
+          }
         }
       }
       ctx.restore();
@@ -1679,12 +1715,12 @@ export class BattleRenderer {
     const ctx = this.ctx;
     ctx.textAlign = 'center';
     for (const popup of this.popups) {
-      const p = (this.time - popup.born) / 1150;
+      const p = (this.time - popup.born) / 1200;
       const alpha = p < 0.15 ? p / 0.15 : Math.max(0, 1 - (p - 0.15) / 0.85);
       const scale = popup.big && p < 0.2 ? 1.25 - p * 1.25 : 1;
       ctx.save();
       ctx.globalAlpha = alpha;
-      ctx.translate(popup.x, popup.y - p * 28);
+      ctx.translate(popup.x, popup.y - p * 30);
       ctx.scale(scale, scale);
       ctx.font = popup.big
         ? 'bold 20px "Songti SC", "Noto Serif CJK SC", serif'
@@ -1701,14 +1737,14 @@ export class BattleRenderer {
 
   private drawAtmosphere(): void {
     const ctx = this.ctx;
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 3; i++) {
       const seed = (i * 7919 + 13) % 1000;
       const phase = this.time / 18000 + i * 1.9;
       const x = ((seed / 1000) * this.worldW + Math.sin(phase) * 160 + this.worldW) % this.worldW;
       const y = ((seed * 0.37) % this.worldH + Math.cos(phase * 0.7) * 80 + this.worldH) % this.worldH;
       const r = 160 + (seed % 110);
       const g = ctx.createRadialGradient(x, y, r * 0.15, x, y, r);
-      g.addColorStop(0, 'rgba(12, 16, 22, 0.065)');
+      g.addColorStop(0, 'rgba(12, 16, 22, 0.05)');
       g.addColorStop(1, 'rgba(12, 16, 22, 0)');
       ctx.fillStyle = g;
       ctx.fillRect(x - r, y - r, r * 2, r * 2);
@@ -1765,13 +1801,13 @@ export class BattleRenderer {
     const g = ctx.createRadialGradient(
       this.worldW / 2,
       this.worldH / 2,
-      Math.min(this.worldW, this.worldH) * 0.4,
+      Math.min(this.worldW, this.worldH) * 0.42,
       this.worldW / 2,
       this.worldH / 2,
       Math.max(this.worldW, this.worldH) * 0.78,
     );
     g.addColorStop(0, 'rgba(0,0,0,0)');
-    g.addColorStop(1, 'rgba(6, 4, 2, 0.34)');
+    g.addColorStop(1, 'rgba(6, 4, 2, 0.3)');
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, this.worldW, this.worldH);
   }
@@ -1788,8 +1824,8 @@ export class BattleRenderer {
 
     const bg = ctx.createLinearGradient(0, cy - 42, this.worldW, cy - 42);
     bg.addColorStop(0, 'rgba(14, 10, 7, 0)');
-    bg.addColorStop(0.2, 'rgba(20, 14, 9, 0.82)');
-    bg.addColorStop(0.8, 'rgba(20, 14, 9, 0.82)');
+    bg.addColorStop(0.2, 'rgba(20, 14, 9, 0.84)');
+    bg.addColorStop(0.8, 'rgba(20, 14, 9, 0.84)');
     bg.addColorStop(1, 'rgba(14, 10, 7, 0)');
     ctx.fillStyle = bg;
     ctx.fillRect(0, cy - 38, this.worldW, 76);
