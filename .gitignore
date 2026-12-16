@@ -1,6 +1,24 @@
+# OS / Editor
+.DS_Store
+*.local
+
+# Node / Web
+node_modules/
+dist/
+dist-ssr/
+coverage/
+playwright-report/
+test-results/
+
+# Python / Legacy Pygame
+__pycache__/
+*.pyc
+.pytest_cache/
+path/
+.venv/
+venv/
 bin/
 include/
 pyvenv.cfg
-gameEngine/__pycache__/
-path/
 .savedState/
+python/savedStates/
