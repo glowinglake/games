@@ -2,6 +2,11 @@ import type { GameEvent } from './Event';
 import type { MapData } from './Map';
 import type { Unit } from './Unit';
 
+export interface ChapterUnitPlacement {
+    unitId: string;
+    position: [number, number];
+}
+
 export type GameMode = 'menu' | 'play' | 'save' | 'grid';
 export type TurnPhase = 'player' | 'enemy';
 export type UnitCommand = 'attack' | 'cast' | 'stay' | 'cancel';
@@ -9,8 +14,8 @@ export type UnitCommand = 'attack' | 'cast' | 'stay' | 'cancel';
 export interface GridConfig {
     map: MapData;
     maxTurns: number;
-    playerUnits: Unit[];
-    enemyUnits: Unit[];
+    friendUnits: ChapterUnitPlacement[];
+    enemyUnits: ChapterUnitPlacement[];
 }
 
 export interface Chapter {

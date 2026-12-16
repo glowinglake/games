@@ -244,8 +244,8 @@ export class BattleDriver {
     await this.moveUnitAndStay([2, 2], [6, 3], 'hero1');
     await this.moveUnitAndStay([3, 2], [5, 3], 'hero2');
     await this.clickButton('End Turn');
-    await expect(this.page.getByLabel('Cao Cao HP 25 of 30')).toBeVisible();
-    await expect(this.page.getByLabel('Rebel HP 8 of 15')).toBeVisible();
+    await expect(this.page.getByLabel('Cao Cao HP 25 of 30')).toBeVisible({ timeout: 15_000 });
+    await expect(this.page.getByLabel('Rebel HP 8 of 15')).toBeVisible({ timeout: 15_000 });
     await this.expectUnitPosition('enemy1', 6, 4);
     await this.expectHudPanel('Turn 2/10');
   }

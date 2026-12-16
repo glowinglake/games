@@ -177,6 +177,9 @@ export const GameUI = () => {
         const y = Math.floor(index / currentMap.width);
         return [x, y] as [number, number];
     });
+    const boardWidth = currentMap.width * TILE_SIZE;
+    const boardHeight = currentMap.height * TILE_SIZE;
+    const boardUnits = mode === 'grid' ? renderedUnits : allUnits;
 
     useEffect(() => {
         const timer = window.setTimeout(() => {
@@ -278,25 +281,58 @@ export const GameUI = () => {
             )}
 
             {mode === 'play' && (
-                <main className="screen status-screen">
-                    <section className="panel status-panel">
-                        <p className="eyebrow">Chapter Status</p>
-                        <h1>{currentChapter?.title ?? currentChapterId}</h1>
-                        <p>{currentChapter?.description}</p>
-                        <div className="status-grid">
-                            <span>Coins</span><strong>{coins}</strong>
-                            <span>Visited</span><strong>{visitedChapters.length}</strong>
-                            <span>Unlocked</span><strong>{unlockedChapters.length}</strong>
-                            <span>Units</span><strong>{playerUnits.length}</strong>
-                        </div>
-                        <p className="message">{message}</p>
-                        <div className="button-row">
-                            <button type="button" onClick={enterGrid}>Enter Grid</button>
-                            <button type="button" onClick={() => useGameStore.setState({ mode: 'save' })}>Save</button>
-                            <button type="button" onClick={() => useGameStore.setState({ mode: 'menu' })}>Main Menu</button>
-                        </div>
-                    </section>
-                </main>
+                <>
+                    {currentMap.backgroundImage && (
+                        <div
+                            className="battlefield-art-layer"
+                            aria-hidden="true"
+                            style={{
+                                width: `${boardWidth}px`,
+                                height: `${boardHeight}px`,
+                                backgroundImage: `url("${currentMap.backgroundImage}")`,
+                            }}
+                        />
+                    )}
+
+                    <div
+                        className="unit-piece-layer"
+                        style={{
+                            width: `${boardWidth}px`,
+                            height: `${boardHeight}px`,
+                        }}
+                    >
+                        {boardUnits.map((unit) => (
+                            <UnitPiece
+                                key={unit.id}
+                                unit={unit}
+                                selectedUnitId={selectedUnitId}
+                                movementAnimation={null}
+                                attackAnimation={null}
+                                isDying={false}
+                            />
+                        ))}
+                    </div>
+
+                    <main className="screen status-screen">
+                        <section className="panel status-panel">
+                            <p className="eyebrow">Chapter Status</p>
+                            <h1>{currentChapter?.title ?? currentChapterId}</h1>
+                            <p>{currentChapter?.description}</p>
+                            <div className="status-grid">
+                                <span>Coins</span><strong>{coins}</strong>
+                                <span>Visited</span><strong>{visitedChapters.length}</strong>
+                                <span>Unlocked</span><strong>{unlockedChapters.length}</strong>
+                                <span>Units</span><strong>{playerUnits.length}</strong>
+                            </div>
+                            <p className="message">{message}</p>
+                            <div className="button-row">
+                                <button type="button" onClick={enterGrid}>Enter Grid</button>
+                                <button type="button" onClick={() => useGameStore.setState({ mode: 'save' })}>Save</button>
+                                <button type="button" onClick={() => useGameStore.setState({ mode: 'menu' })}>Main Menu</button>
+                            </div>
+                        </section>
+                    </main>
+                </>
             )}
 
             {mode === 'save' && (
@@ -336,11 +372,23 @@ export const GameUI = () => {
 
             {mode === 'grid' && (
                 <>
+                    {currentMap.backgroundImage && (
+                        <div
+                            className="battlefield-art-layer"
+                            aria-hidden="true"
+                            style={{
+                                width: `${currentMap.width * TILE_SIZE}px`,
+                                height: `${currentMap.height * TILE_SIZE}px`,
+                                backgroundImage: `url("${currentMap.backgroundImage}")`,
+                            }}
+                        />
+                    )}
+
                     <div
                         className="grid-hit-layer"
                         style={{
-                            gridTemplateColumns: `repeat(${currentMap.width}, 50px)`,
-                            gridTemplateRows: `repeat(${currentMap.height}, 50px)`,
+                            gridTemplateColumns: `repeat(${currentMap.width}, ${TILE_SIZE}px)`,
+                            gridTemplateRows: `repeat(${currentMap.height}, ${TILE_SIZE}px)`,
                         }}
                     >
                         {gridTiles.map(([x, y]) => (
@@ -366,18 +414,18 @@ export const GameUI = () => {
                     <div
                         className="unit-piece-layer"
                         style={{
-                            width: `${currentMap.width * 50}px`,
-                            height: `${currentMap.height * 50}px`,
+                            width: `${boardWidth}px`,
+                            height: `${boardHeight}px`,
                         }}
                     >
-                        {renderedUnits.map((unit) => (
+                        {boardUnits.map((unit) => (
                             <UnitPiece
                                 key={unit.id}
                                 unit={unit}
                                 selectedUnitId={selectedUnitId}
                                 movementAnimation={movementAnimation}
                                 attackAnimation={attackAnimation}
-                                isDying={unit.isDying}
+                                isDying={'isDying' in unit ? Boolean(unit.isDying) : false}
                             />
                         ))}
                         {attackAnimation && (

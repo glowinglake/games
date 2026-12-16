@@ -46,10 +46,39 @@ test('main menu starts a new game and enters the tactical grid', async () => {
 
   await user.click(screen.getByRole('button', { name: 'Enter Grid' }));
   assert.equal(screen.getAllByRole('button', { name: /^Tile / }).length, 64);
+  const battlefieldLayer = document.querySelector<HTMLElement>('.battlefield-art-layer');
+  assert.equal(battlefieldLayer?.style.backgroundImage, 'url("/assets/chapters/prologue/prologue-river-field.png")');
+  assert.equal(battlefieldLayer?.style.width, '400px');
+  assert.equal(battlefieldLayer?.style.height, '400px');
   const xiahouHpBar = screen.getByLabelText('Xiahou HP 24 of 24');
   assert.ok(xiahouHpBar);
   assert.equal(xiahouHpBar.querySelector('.unit-hp-bar-current')?.getAttribute('style'), 'width: 100%;');
   assert.equal(screen.queryByLabelText('Xiahou MP 8 of 8'), null);
+});
+
+test('chapter status renders the battlefield preview with generated unit sprites', async () => {
+  const user = userEvent.setup();
+  render(<GameUI />);
+
+  await user.click(screen.getByRole('button', { name: 'New Game' }));
+
+  const battlefieldLayer = document.querySelector<HTMLElement>('.battlefield-art-layer');
+  assert.equal(battlefieldLayer?.style.backgroundImage, 'url("/assets/chapters/prologue/prologue-river-field.png")');
+  assert.equal(battlefieldLayer?.style.width, '400px');
+  assert.equal(battlefieldLayer?.style.height, '400px');
+  assert.equal(document.querySelectorAll('.unit-piece').length, 3);
+  assert.equal(
+    screen.getByTestId('unit-hero1').style.getPropertyValue('--unit-sprite-image'),
+    'url("/assets/units/generated-sanguo/cao-cao/down.png")',
+  );
+  assert.equal(
+    screen.getByTestId('unit-hero2').style.getPropertyValue('--unit-sprite-image'),
+    'url("/assets/units/generated-sanguo/xiahou-dun/down.png")',
+  );
+  assert.equal(
+    screen.getByTestId('unit-enemy1').style.getPropertyValue('--unit-sprite-image'),
+    'url("/assets/units/generated-sanguo/zhang-liao/left.png")',
+  );
 });
 
 test('selecting a unit highlights reachable tiles', async () => {

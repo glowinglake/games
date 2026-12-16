@@ -1,0 +1,42 @@
+{
+    "hero1": {
+        "id": "hero1",
+        "name": "Cao Cao",
+        "classType": "Cavalry",
+        "stats": { "hp": 30, "mp": 10, "attack": 10, "defense": 2, "move": 5, "spirit": 1 },
+        "level": 1,
+        "exp": 0,
+        "equipment": [],
+        "loyalty": 100,
+        "skills": []
+    },
+    "hero2": {
+        "id": "hero2",
+        "name": "Xiahou",
+        "classType": "Infantry",
+        "stats": { "hp": 24, "mp": 8, "attack": 8, "defense": 3, "move": 3, "spirit": 1 },
+        "level": 1,
+        "exp": 0,
+        "equipment": [],
+        "loyalty": 90,
+        "skills": []
+    },
+    "enemy1": {
+        "id": "enemy1",
+        "name": "Rebel",
+        "classType": "Infantry",
+        "stats": { "hp": 15, "mp": 0, "attack": 5, "defense": 2, "move": 3, "spirit": 1 },
+        "level": 1,
+        "exp": 0,
+        "equipment": []
+    },
+    "gateGuard": {
+        "id": "gateGuard",
+        "name": "Gate Guard",
+        "classType": "Infantry",
+        "stats": { "hp": 20, "mp": 0, "attack": 6, "defense": 3, "move": 3, "spirit": 1 },
+        "level": 2,
+        "exp": 0,
+        "equipment": []
+    }
+}

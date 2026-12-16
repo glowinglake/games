@@ -32,3 +32,5 @@ export interface Unit {
     loyalty?: number;
     skills?: string[];
 }
+
+export type UnitTraits = Omit<Unit, 'position' | 'owner' | 'actionState'>;
