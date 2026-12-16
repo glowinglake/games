@@ -4,7 +4,7 @@ import type { Campaign, CampaignResult } from '../core/campaign';
 import { cellKey } from '../core/grid';
 import { counterMultiplier, effectiveGrade } from '../core/formulas';
 import { terrainMods } from '../core/terrain';
-import { BattleRenderer, type ActionMode } from '../render/renderer';
+import { BattleRenderer, type ActionMode, type Facing } from '../render/renderer';
 import { sfx } from '../render/audio';
 import type { Battle } from '../core/battle';
 import type {
@@ -101,7 +101,7 @@ export function BattleScreen({
   const [speedIdx, setSpeedIdx] = useState(0);
   const [muted, setMuted] = useState(() => sfx.isMuted);
   const [bgmOn, setBgmOn] = useState(() => sfx.isBgmPlaying);
-  const [moveOrigin, setMoveOrigin] = useState<{ uid: string; cell: Cell } | null>(null);
+  const [moveOrigin, setMoveOrigin] = useState<{ uid: string; cell: Cell; facing?: Facing } | null>(null);
 
   const speedCfg = SPEED_OPTIONS[speedIdx];
   const speedRef = useRef(speedCfg);
@@ -242,7 +242,7 @@ export function BattleScreen({
     const path = reachable.get(cellKey(hoverCell))?.path ?? [];
     if (!path.length || !selected) return [];
     return [selected.pos, ...path];
-  }, [mode, hoverCell, reachable, selected]);
+  }, [mode, hoverCell, reachable, selected, battle.version]);
 
   // Highlight enemies in attack range both in explicit attack mode AND after moving (1-click attack!)
   const highlightedAttackTargets = useMemo(() => {
@@ -250,7 +250,7 @@ export function BattleScreen({
     if (mode === 'attack') return attackTargets;
     if (mode === 'idle' && selected.moved) return attackTargets;
     return [];
-  }, [selected, mode, attackTargets, moving]);
+  }, [selected, mode, attackTargets, moving, battle.version]);
 
   const reachableSet = useMemo(() => new Set<string>(reachable.keys()), [reachable]);
   const attackCellSet = useMemo(
@@ -357,7 +357,7 @@ export function BattleScreen({
     if (!selected || !moveOrigin || moveOrigin.uid !== selected.uid) return;
     if (battle.undoMove(selected, moveOrigin.cell)) {
       sfx.cancel();
-      rendererRef.current?.snapUnitPosition(selected);
+      rendererRef.current?.snapUnitPosition(selected, moveOrigin.facing);
       setMoveOrigin(null);
       setShowTactics(false);
       setShowItems(false);
@@ -367,6 +367,23 @@ export function BattleScreen({
       bump();
     }
   }, [battle, selected, moveOrigin, bump]);
+
+  const handleStandby = useCallback((): void => {
+    if (
+      !selected ||
+      selected.faction !== 'cao' ||
+      selected.acted ||
+      moving ||
+      battle.phase !== 'player'
+    ) {
+      return;
+    }
+    sfx.click();
+    battle.wait(selected);
+    commitActionCleanup();
+    setSelectedUid(undefined);
+    bump();
+  }, [battle, selected, moving, bump]);
 
   const cancel = useCallback((): void => {
     if (mode !== 'idle' || showTactics || showItems) {
@@ -422,8 +439,9 @@ export function BattleScreen({
         return;
       }
       const prevPos = { ...selected.pos };
+      const prevFacing = rendererRef.current?.getUnitFacing(selected.uid);
       if (battle.moveUnit(selected, cell)) {
-        setMoveOrigin({ uid: selected.uid, cell: prevPos });
+        setMoveOrigin({ uid: selected.uid, cell: prevPos, facing: prevFacing });
         setMode('idle');
         setMessage('移动中…');
         setMoving(true);
@@ -522,16 +540,24 @@ export function BattleScreen({
           setShowItems((v) => !v);
           setShowTactics(false);
         } else if (event.key === '4') {
-          sfx.click();
-          battle.wait(selected);
-          commitActionCleanup();
-          bump();
+          handleStandby();
         }
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [dialogueActive, showResult, cycleNextUnit, cancel, selected, attackTargets, moving, battle, bump]);
+  }, [
+    dialogueActive,
+    activeDuel,
+    showResult,
+    cycleNextUnit,
+    cancel,
+    handleStandby,
+    selected,
+    attackTargets,
+    moving,
+    battle,
+  ]);
 
   function handleDialogueAdvance(choiceIndex?: number): void {
     const line = battle.currentDialogueLine;
@@ -661,26 +687,25 @@ export function BattleScreen({
     onVictory(result, battle);
   }
 
-  // Anchor floating action menu near selected active Wei unit when standing ready
-  const floatingMenuPos = useMemo(() => {
-    if (
-      !selected ||
-      selected.faction !== 'cao' ||
-      selected.acted ||
-      moving ||
-      dialogueActive ||
-      battle.phase !== 'player' ||
-      mode === 'attack' ||
-      mode === 'tactic'
-    ) {
-      return null;
-    }
-    const leftPct = ((selected.pos.x + 0.5) * 100) / battle.grid.cols;
-    const topPct = ((selected.pos.y + 0.5) * 100) / battle.grid.rows;
-    const placeLeft = selected.pos.x > battle.grid.cols * 0.65;
-    const placeUp = selected.pos.y > battle.grid.rows * 0.62;
-    return { leftPct, topPct, placeLeft, placeUp };
-  }, [selected, moving, dialogueActive, battle.phase, battle.grid.cols, battle.grid.rows, mode]);
+  // Anchor floating action menu near selected active Wei unit when standing ready.
+  // Computed directly (no stale useMemo over mutable Unit fields like selected.acted / selected.pos).
+  const floatingMenuPos =
+    !selected ||
+    selected.faction !== 'cao' ||
+    selected.acted ||
+    moving ||
+    dialogueActive ||
+    activeDuel ||
+    battle.phase !== 'player' ||
+    mode === 'attack' ||
+    mode === 'tactic'
+      ? null
+      : {
+          leftPct: ((selected.pos.x + 0.5) * 100) / battle.grid.cols,
+          topPct: ((selected.pos.y + 0.5) * 100) / battle.grid.rows,
+          placeLeft: selected.pos.x > battle.grid.cols * 0.65,
+          placeUp: selected.pos.y > battle.grid.rows * 0.62,
+        };
 
   const cls = selected ? classOf(selected) : undefined;
   const ab = selected ? abilities(selected) : undefined;
@@ -849,15 +874,7 @@ export function BattleScreen({
                 <span>道具</span>
                 <kbd>3</kbd>
               </button>
-              <button
-                type="button"
-                onClick={() => {
-                  sfx.click();
-                  battle.wait(selected);
-                  commitActionCleanup();
-                  bump();
-                }}
-              >
+              <button type="button" onClick={handleStandby}>
                 <span>待机</span>
                 <kbd>4</kbd>
               </button>
@@ -1187,15 +1204,7 @@ export function BattleScreen({
                       >
                         道具
                       </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          sfx.click();
-                          battle.wait(selected);
-                          commitActionCleanup();
-                          bump();
-                        }}
-                      >
+                      <button type="button" onClick={handleStandby}>
                         待机
                       </button>
                       {canUndoMove ? (

@@ -94,11 +94,21 @@ interface LungeFx {
   duration: number;
 }
 
+export type Facing = 'down' | 'up' | 'left' | 'right';
+
+function directionOf(dx: number, dy: number, fallback: Facing): Facing {
+  if (Math.abs(dx) < 0.001 && Math.abs(dy) < 0.001) return fallback;
+  if (Math.abs(dx) >= Math.abs(dy)) {
+    return dx < 0 ? 'left' : 'right';
+  }
+  return dy < 0 ? 'up' : 'down';
+}
+
 interface DyingUnitFx {
   unit: Unit;
   x: number;
   y: number;
-  facingLeft: boolean;
+  facing: Facing;
   born: number;
 }
 
@@ -106,6 +116,13 @@ interface CachedSpriteSet {
   normal: HTMLCanvasElement;
   acted: HTMLCanvasElement;
   flash: HTMLCanvasElement;
+}
+
+interface DirectionalSprites {
+  right?: CachedSpriteSet;
+  left?: CachedSpriteSet;
+  up?: CachedSpriteSet;
+  down?: CachedSpriteSet;
 }
 
 const GROUND_KEYS = ['plain', 'grass', 'wasteland', 'city', 'river', 'shallow'] as const;
@@ -205,7 +222,7 @@ const ELEMENT_AURA_COLOR: Record<TacticBurstFx['element'], string> = {
 };
 
 /** Pre-bake 80x92 normal, acted (desaturated/dimmed), and hit-flash bitmaps once. */
-function bakeUnitSprites(img: HTMLImageElement): CachedSpriteSet {
+function bakeUnitSprites(img: HTMLImageElement, flipX = false): CachedSpriteSet {
   const make = (mode: 'normal' | 'acted' | 'flash'): HTMLCanvasElement => {
     const c = document.createElement('canvas');
     c.width = UNIT_DRAW_W;
@@ -214,7 +231,14 @@ function bakeUnitSprites(img: HTMLImageElement): CachedSpriteSet {
     if (!g) return c;
     g.imageSmoothingEnabled = true;
     g.imageSmoothingQuality = 'high';
+    if (flipX) {
+      g.translate(UNIT_DRAW_W, 0);
+      g.scale(-1, 1);
+    }
     g.drawImage(img, 0, 0, UNIT_DRAW_W, UNIT_DRAW_H);
+    if (flipX) {
+      g.setTransform(1, 0, 0, 1, 0, 0);
+    }
 
     if (mode === 'acted') {
       const id = g.getImageData(0, 0, UNIT_DRAW_W, UNIT_DRAW_H);
@@ -251,7 +275,7 @@ export class BattleRenderer {
 
   private images = new Map<string, HTMLImageElement>();
   private failed = new Set<string>();
-  private spriteCache = new Map<string, CachedSpriteSet>();
+  private spriteCache = new Map<string, DirectionalSprites>();
   private nameplateWidths = new Map<string, number>();
 
   /** Pre-baked static battlefield (HM map or fallback terrain + vignette + grid). */
@@ -280,7 +304,7 @@ export class BattleRenderer {
   private lastHp = new Map<string, number>();
   private lastMp = new Map<string, number>();
   private lastPos = new Map<string, Cell>();
-  private facingLeft = new Map<string, boolean>();
+  private facing = new Map<string, Facing>();
   private displayPos = new Map<string, { x: number; y: number }>();
   private tweens = new Map<
     string,
@@ -289,7 +313,7 @@ export class BattleRenderer {
       start: number;
       duration: number;
       to: { x: number; y: number };
-      facingLeft: boolean;
+      finalFacing: Facing;
     }
   >();
 
@@ -418,13 +442,33 @@ export class BattleRenderer {
   }
 
   private bootstrap(): void {
+    const enemies = this.battle.units.filter((u) => u.faction === 'enemy' && u.hp > 0);
+    const friendlies = this.battle.units.filter((u) => u.faction !== 'enemy' && u.hp > 0);
+    const centroid = (list: Unit[]): { x: number; y: number } | null => {
+      if (!list.length) return null;
+      let sx = 0;
+      let sy = 0;
+      for (const u of list) {
+        sx += u.pos.x;
+        sy += u.pos.y;
+      }
+      return { x: sx / list.length, y: sy / list.length };
+    };
+    const enemyCenter = centroid(enemies);
+    const friendlyCenter = centroid(friendlies);
+
     for (const unit of this.battle.units) {
       this.lastHp.set(unit.uid, unit.hp);
       this.lastMp.set(unit.uid, unit.mp);
       this.lastPos.set(unit.uid, { ...unit.pos });
-      this.facingLeft.set(unit.uid, unit.faction === 'enemy');
+      const targetCenter = unit.faction === 'enemy' ? friendlyCenter : enemyCenter;
+      const fallback: Facing = unit.faction === 'enemy' ? 'left' : 'right';
+      const initialFacing = targetCenter
+        ? directionOf(targetCenter.x - unit.pos.x, targetCenter.y - unit.pos.y, fallback)
+        : fallback;
+      this.facing.set(unit.uid, initialFacing);
       this.displayPos.set(unit.uid, { x: unit.pos.x, y: unit.pos.y });
-      this.ensureUnitSpriteSet(unit);
+      this.ensureUnitSpriteSet(unit, initialFacing);
     }
     this.processedEvents = this.battle.events.length;
     this.lastTurn = this.battle.turn;
@@ -449,10 +493,15 @@ export class BattleRenderer {
     this.forceNextDraw = true;
   }
 
-  snapUnitPosition(unit: Unit): void {
+  getUnitFacing(uid: string): Facing {
+    return this.facing.get(uid) ?? 'right';
+  }
+
+  snapUnitPosition(unit: Unit, facing?: Facing): void {
     this.tweens.delete(unit.uid);
     this.displayPos.set(unit.uid, { x: unit.pos.x, y: unit.pos.y });
     this.lastPos.set(unit.uid, { ...unit.pos });
+    if (facing) this.facing.set(unit.uid, facing);
     this.forceNextDraw = true;
   }
 
@@ -577,23 +626,56 @@ export class BattleRenderer {
     return null;
   }
 
-  private ensureUnitSpriteSet(unit: Unit): CachedSpriteSet | null {
+  private ensureUnitSpriteSet(unit: Unit, dir: Facing = 'right'): CachedSpriteSet | null {
     const key = miniatureKeyFor(unit);
-    const cached = this.spriteCache.get(key);
-    if (cached) return cached;
-    const img = this.ensureImage(`unit:${key}`, this.assetUrl('units', `${key}.png`), () => {
-      const loaded = this.images.get(`unit:${key}`);
-      if (loaded && loaded.naturalWidth > 0) {
-        this.spriteCache.set(key, bakeUnitSprites(loaded));
-        this.forceNextDraw = true;
-      }
-    });
-    if (img) {
-      const baked = bakeUnitSprites(img);
-      this.spriteCache.set(key, baked);
-      return baked;
+    let entry = this.spriteCache.get(key);
+    if (!entry) {
+      entry = {};
+      this.spriteCache.set(key, entry);
     }
-    return null;
+
+    if (!entry.right) {
+      const img = this.ensureImage(`unit:${key}`, this.assetUrl('units', `${key}.png`), () => {
+        const loaded = this.images.get(`unit:${key}`);
+        if (loaded && loaded.naturalWidth > 0) {
+          entry!.right = bakeUnitSprites(loaded, false);
+          entry!.left = bakeUnitSprites(loaded, true);
+          this.forceNextDraw = true;
+        }
+      });
+      if (img) {
+        entry.right = bakeUnitSprites(img, false);
+        entry.left = bakeUnitSprites(img, true);
+      }
+    }
+
+    if (!entry.up) {
+      const imgUp = this.ensureImage(`unit:${key}-up`, this.assetUrl('units', `${key}-up.png`), () => {
+        const loaded = this.images.get(`unit:${key}-up`);
+        if (loaded && loaded.naturalWidth > 0) {
+          entry!.up = bakeUnitSprites(loaded, false);
+          this.forceNextDraw = true;
+        }
+      });
+      if (imgUp) entry.up = bakeUnitSprites(imgUp, false);
+    }
+
+    if (!entry.down) {
+      const imgDown = this.ensureImage(
+        `unit:${key}-down`,
+        this.assetUrl('units', `${key}-down.png`),
+        () => {
+          const loaded = this.images.get(`unit:${key}-down`);
+          if (loaded && loaded.naturalWidth > 0) {
+            entry!.down = bakeUnitSprites(loaded, false);
+            this.forceNextDraw = true;
+          }
+        },
+      );
+      if (imgDown) entry.down = bakeUnitSprites(imgDown, false);
+    }
+
+    return entry[dir] ?? (dir === 'left' ? entry.left : entry.right) ?? entry.right ?? null;
   }
 
   // -------------------------------------------------------------------------
@@ -638,6 +720,10 @@ export class BattleRenderer {
       this.canvas.dataset.fps = fps.toFixed(1);
       this.canvas.dataset.avgDrawMs = this.avgDrawMs.toFixed(2);
       this.canvas.dataset.lastDrawMs = this.lastDrawMs.toFixed(2);
+      this.canvas.dataset.facings = this.battle.units
+        .filter((u) => u.hp > 0)
+        .map((u) => `${u.uid}:${this.facing.get(u.uid) ?? 'right'}`)
+        .join(',');
       this.lastTelemetryAt = timestamp;
       this.lastTelemetryDraws = this.drawsCount;
     }
@@ -669,7 +755,7 @@ export class BattleRenderer {
             unit: dead,
             x: pos.x,
             y: pos.y,
-            facingLeft: this.facingLeft.get(dead.uid) ?? false,
+            facing: this.facing.get(dead.uid) ?? (dead.faction === 'enemy' ? 'left' : 'right'),
             born: this.time,
           });
           this.spawnPopupAt(pos.x * TILE + TILE / 2, pos.y * TILE - 10, '撤退', '#f4c57a', true);
@@ -702,11 +788,17 @@ export class BattleRenderer {
   private triggerAttackVfx(attacker: Unit, defender: Unit, res?: CombatResult): void {
     const aPos = this.displayPos.get(attacker.uid) ?? attacker.pos;
     const dPos = this.displayPos.get(defender.uid) ?? defender.pos;
-    const dx = dPos.x - aPos.x;
-    const dy = dPos.y - aPos.y;
-    if (Math.abs(dx) > 0.05) {
-      this.facingLeft.set(attacker.uid, dx < 0);
-      this.facingLeft.set(defender.uid, dx > 0);
+    const dx = defender.pos.x - attacker.pos.x;
+    const dy = defender.pos.y - attacker.pos.y;
+    if (dx !== 0 || dy !== 0) {
+      this.facing.set(
+        attacker.uid,
+        directionOf(dx, dy, this.facing.get(attacker.uid) ?? 'right'),
+      );
+      this.facing.set(
+        defender.uid,
+        directionOf(-dx, -dy, this.facing.get(defender.uid) ?? 'left'),
+      );
     }
 
     const cls = classOf(attacker);
@@ -830,8 +922,13 @@ export class BattleRenderer {
       element,
     });
 
-    if (outcome.target.x !== caster.pos.x) {
-      this.facingLeft.set(caster.uid, outcome.target.x < caster.pos.x);
+    const tdx = outcome.target.x - caster.pos.x;
+    const tdy = outcome.target.y - caster.pos.y;
+    if (tdx !== 0 || tdy !== 0) {
+      this.facing.set(
+        caster.uid,
+        directionOf(tdx, tdy, this.facing.get(caster.uid) ?? 'right'),
+      );
     }
     for (const r of outcome.results) {
       const target = this.battle.units.find((u) => u.uid === r.unitUid);
@@ -882,8 +979,14 @@ export class BattleRenderer {
       if (!previousPos) {
         this.lastPos.set(unit.uid, { x: unit.pos.x, y: unit.pos.y });
       } else if (previousPos.x !== unit.pos.x || previousPos.y !== unit.pos.y) {
-        const dx = unit.pos.x - previousPos.x;
-        if (dx !== 0) this.facingLeft.set(unit.uid, dx < 0);
+        if (!this.tweens.has(unit.uid)) {
+          const dx = unit.pos.x - previousPos.x;
+          const dy = unit.pos.y - previousPos.y;
+          this.facing.set(
+            unit.uid,
+            directionOf(dx, dy, this.facing.get(unit.uid) ?? 'right'),
+          );
+        }
         previousPos.x = unit.pos.x;
         previousPos.y = unit.pos.y;
         this.forceNextDraw = true;
@@ -983,12 +1086,32 @@ export class BattleRenderer {
       const baseDur = Math.max(170, Math.min(620, path.length * 105));
       sfx.move(MOUNTED_FAMILIES.has(familyOf(unit)));
 
+      // Determine final facing from the LAST non-zero movement segment along the path
+      const fallbackFacing = this.facing.get(unit.uid) ?? (unit.faction === 'enemy' ? 'left' : 'right');
+      let finalFacing = directionOf(dx, dy, fallbackFacing);
+      for (let i = points.length - 1; i >= 1; i--) {
+        const sdx = points[i].x - points[i - 1].x;
+        const sdy = points[i].y - points[i - 1].y;
+        if (Math.abs(sdx) > 0.001 || Math.abs(sdy) > 0.001) {
+          finalFacing = directionOf(sdx, sdy, fallbackFacing);
+          break;
+        }
+      }
+
+      // Immediately orient toward first step when move begins
+      if (points.length >= 2) {
+        this.facing.set(
+          unit.uid,
+          directionOf(points[1].x - points[0].x, points[1].y - points[0].y, fallbackFacing),
+        );
+      }
+
       this.tweens.set(unit.uid, {
         points,
         start: now + delay,
         duration: Math.max(85, baseDur / speed),
         to: { x: unit.pos.x, y: unit.pos.y },
-        facingLeft: dx !== 0 ? dx < 0 : (this.facingLeft.get(unit.uid) ?? false),
+        finalFacing,
       });
     }
 
@@ -999,15 +1122,15 @@ export class BattleRenderer {
         progress < 0.5
           ? 2 * progress * progress
           : 1 - Math.pow(-2 * progress + 2, 2) / 2;
-      const point = this.interpolatePoints(tween.points, eased);
-      const prev = this.displayPos.get(uid);
-      if (prev && Math.abs(point.x - prev.x) > 0.01) {
-        this.facingLeft.set(uid, point.x < prev.x);
+      const sample = this.interpolatePoints(tween.points, eased);
+      const curFacing = this.facing.get(uid) ?? tween.finalFacing;
+      if (Math.abs(sample.dx) > 0.001 || Math.abs(sample.dy) > 0.001) {
+        this.facing.set(uid, directionOf(sample.dx, sample.dy, curFacing));
       }
-      this.displayPos.set(uid, point);
+      this.displayPos.set(uid, { x: sample.x, y: sample.y });
       if (progress >= 1) {
         this.displayPos.set(uid, { ...tween.to });
-        this.facingLeft.set(uid, tween.facingLeft);
+        this.facing.set(uid, tween.finalFacing);
         this.tweens.delete(uid);
       }
     }
@@ -1016,15 +1139,20 @@ export class BattleRenderer {
   private interpolatePoints(
     points: Array<{ x: number; y: number }>,
     t: number,
-  ): { x: number; y: number } {
+  ): { x: number; y: number; dx: number; dy: number } {
     const segments = points.length - 1;
-    if (segments <= 0) return { ...points[0] };
+    if (segments <= 0) return { x: points[0].x, y: points[0].y, dx: 0, dy: 0 };
     const value = Math.max(0, Math.min(segments, t * segments));
     const index = Math.min(segments - 1, Math.floor(value));
     const local = value - index;
     const a = points[index];
     const b = points[index + 1];
-    return { x: a.x + (b.x - a.x) * local, y: a.y + (b.y - a.y) * local };
+    return {
+      x: a.x + (b.x - a.x) * local,
+      y: a.y + (b.y - a.y) * local,
+      dx: b.x - a.x,
+      dy: b.y - a.y,
+    };
   }
 
   // -------------------------------------------------------------------------
@@ -1426,8 +1554,8 @@ export class BattleRenderer {
 
       this.drawUnitGroundRing(unit, cx, baseY, isSelected, isLowHp);
 
-      const flipLeft = this.facingLeft.get(unit.uid) ?? false;
-      const spriteSet = this.ensureUnitSpriteSet(unit);
+      const dir = this.facing.get(unit.uid) ?? (unit.faction === 'enemy' ? 'left' : 'right');
+      const spriteSet = this.ensureUnitSpriteSet(unit, dir);
       const isFlashing =
         this.hitFlashes.has(unit.uid) && this.time >= (this.hitFlashes.get(unit.uid) ?? 0);
 
@@ -1438,8 +1566,8 @@ export class BattleRenderer {
             ? spriteSet.acted
             : spriteSet.normal;
 
-        if (!flipLeft && !attackTilt && !isLowHp) {
-          // Ultra-fast direct integer blit (common path!)
+        if (!attackTilt && !isLowHp) {
+          // Ultra-fast direct integer blit for ALL 4 directions (left is pre-baked!)
           ctx.drawImage(
             bitmap,
             cx - UNIT_DRAW_W / 2,
@@ -1448,8 +1576,8 @@ export class BattleRenderer {
         } else {
           ctx.save();
           ctx.translate(cx, Math.round(baseY - strideBob - castFloat - idleBob));
-          if (attackTilt) ctx.rotate(flipLeft ? -attackTilt : attackTilt);
-          ctx.scale(flipLeft ? -1 : 1, isLowHp ? 0.94 : 1);
+          if (attackTilt) ctx.rotate(dir === 'left' ? -attackTilt : attackTilt);
+          if (isLowHp) ctx.scale(1, 0.94);
           ctx.drawImage(bitmap, -UNIT_DRAW_W / 2, -UNIT_DRAW_H + 8);
           ctx.restore();
         }
@@ -1500,11 +1628,11 @@ export class BattleRenderer {
       const p = Math.min(1, (this.time - d.born) / 650);
       const cx = d.x * TILE + TILE / 2;
       const baseY = d.y * TILE + TILE - 6;
-      const set = this.ensureUnitSpriteSet(d.unit);
+      const set = this.ensureUnitSpriteSet(d.unit, d.facing);
       ctx.save();
       ctx.globalAlpha = Math.max(0, 1 - p);
       ctx.translate(cx, baseY + p * 8);
-      ctx.scale((d.facingLeft ? -1 : 1) * (1 - p * 0.15), 1 - p * 0.2);
+      ctx.scale(1 - p * 0.15, 1 - p * 0.2);
       if (set) ctx.drawImage(set.acted, -UNIT_DRAW_W / 2, -UNIT_DRAW_H + 8);
       ctx.restore();
 

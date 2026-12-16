@@ -32,8 +32,14 @@ const SOURCES = {
   propsNature: 'three_kingdoms_terrain_props_2x2_v2_1797400982224.jpg',
   propsArch: 'three_kingdoms_architectural_prop_sheet_v2_1797401002912.jpg',
   unitsWei: 'wei_faction_sprite_sheet_1797401100012.jpg',
+  unitsWeiUp: 'wei_faction_sprite_sheet_back_view_v3_1797406083035.jpg',
+  unitsWeiDown: 'wei_faction_front_sprite_sheet_1797406012482.jpg',
   unitsEnemy: 'three_kingdoms_enemy_sprites_1797401099019.jpg',
+  unitsEnemyUp: 'three_kingdoms_enemy_sprites_back_view_1797406009480.jpg',
+  unitsEnemyDown: 'three_kingdoms_enemy_sprites_front_v2_1797406036370.jpg',
   unitsAllyExtra: 'three_kingdoms_allied_sprites_sheet_1797401098840.jpg',
+  unitsAllyExtraUp: 'three_kingdoms_allied_sprites_back_sheet_v3_1797406077364.jpg',
+  unitsAllyExtraDown: 'three_kingdoms_allied_sprites_front_sheet_v3_1797406084426.jpg',
   warTentBg: 'three_kingdoms_command_tent_backdrop_v2_1797404036926.jpg',
   victoryHallBg: 'three_kingdoms_victory_hall_bg_v2_1797404033244.jpg',
   iconSheet: 'three_kingdoms_icon_sheet_1797403996007.jpg',
@@ -431,36 +437,43 @@ async function main() {
     fs.writeFileSync(path.join(OUT_DIR, 'tiles', `${spec.name}.png`), buf);
   }
 
-  // 5. 18 Bespoke High-DPI Painted Unit Miniatures (160x184 RGBA PNG, flipped in Canvas 2D)
+  // 5. 18 Bespoke High-DPI Painted Unit Miniatures x 3 Views (Side, Back/Up, Front/Down = 54 PNGs)
   const MASTERS = {
-    'cao-lord':         { file: srcPath('unitsWei'), col: 0, row: 0, mounted: true },
-    'cao-cavalry':      { file: srcPath('unitsWei'), col: 1, row: 0, mounted: true },
-    'cao-horseArcher':  { file: srcPath('unitsWei'), col: 2, row: 0, mounted: true },
-    'cao-infantry':     { file: srcPath('unitsWei'), col: 0, row: 1, mounted: false },
-    'cao-martial':      { file: srcPath('unitsWei'), col: 1, row: 1, mounted: false },
-    'cao-strategist':   { file: srcPath('unitsWei'), col: 2, row: 1, mounted: false },
+    'cao-lord':         { sheet: 'unitsWei', col: 0, row: 0, mounted: true },
+    'cao-cavalry':      { sheet: 'unitsWei', col: 1, row: 0, mounted: true },
+    'cao-horseArcher':  { sheet: 'unitsWei', col: 2, row: 0, mounted: true },
+    'cao-infantry':     { sheet: 'unitsWei', col: 0, row: 1, mounted: false },
+    'cao-martial':      { sheet: 'unitsWei', col: 1, row: 1, mounted: false },
+    'cao-strategist':   { sheet: 'unitsWei', col: 2, row: 1, mounted: false },
 
-    'enemy-lord':       { file: srcPath('unitsEnemy'), col: 0, row: 0, mounted: true },
-    'enemy-xiliang':    { file: srcPath('unitsEnemy'), col: 1, row: 0, mounted: true },
-    'enemy-cavalry':    { file: srcPath('unitsEnemy'), col: 2, row: 0, mounted: true },
-    'enemy-bandit':     { file: srcPath('unitsEnemy'), col: 0, row: 1, mounted: false },
-    'enemy-infantry':   { file: srcPath('unitsEnemy'), col: 1, row: 1, mounted: false },
-    'enemy-strategist': { file: srcPath('unitsEnemy'), col: 2, row: 1, mounted: false },
+    'enemy-lord':       { sheet: 'unitsEnemy', col: 0, row: 0, mounted: true },
+    'enemy-xiliang':    { sheet: 'unitsEnemy', col: 1, row: 0, mounted: true },
+    'enemy-cavalry':    { sheet: 'unitsEnemy', col: 2, row: 0, mounted: true },
+    'enemy-bandit':     { sheet: 'unitsEnemy', col: 0, row: 1, mounted: false },
+    'enemy-infantry':   { sheet: 'unitsEnemy', col: 1, row: 1, mounted: false },
+    'enemy-strategist': { sheet: 'unitsEnemy', col: 2, row: 1, mounted: false },
 
-    'ally-cavalry':     { file: srcPath('unitsAllyExtra'), col: 0, row: 0, mounted: true },
-    'ally-infantry':    { file: srcPath('unitsAllyExtra'), col: 1, row: 0, mounted: false },
-    'archer':           { file: srcPath('unitsAllyExtra'), col: 2, row: 0, mounted: false },
-    'siege':            { file: srcPath('unitsAllyExtra'), col: 0, row: 1, mounted: true },
-    'taoist':           { file: srcPath('unitsAllyExtra'), col: 1, row: 1, mounted: false },
-    'dancer':           { file: srcPath('unitsAllyExtra'), col: 2, row: 1, mounted: false },
+    'ally-cavalry':     { sheet: 'unitsAllyExtra', col: 0, row: 0, mounted: true },
+    'ally-infantry':    { sheet: 'unitsAllyExtra', col: 1, row: 0, mounted: false },
+    'archer':           { sheet: 'unitsAllyExtra', col: 2, row: 0, mounted: false },
+    'siege':            { sheet: 'unitsAllyExtra', col: 0, row: 1, mounted: true },
+    'taoist':           { sheet: 'unitsAllyExtra', col: 1, row: 1, mounted: false },
+    'dancer':           { sheet: 'unitsAllyExtra', col: 2, row: 1, mounted: false },
   };
 
   for (const [key, m] of Object.entries(MASTERS)) {
     const dims = m.mounted
       ? { outW: 160, outH: 184, maxW: 152, maxH: 168, bottomPad: 8 }
       : { outW: 160, outH: 184, maxW: 132, maxH: 156, bottomPad: 10 };
-    const buf = await extractCutout(m.file, 3, 2, m.col, m.row, dims);
-    fs.writeFileSync(path.join(OUT_DIR, 'units', `${key}.png`), buf);
+
+    const sideBuf = await extractCutout(srcPath(m.sheet), 3, 2, m.col, m.row, dims);
+    fs.writeFileSync(path.join(OUT_DIR, 'units', `${key}.png`), sideBuf);
+
+    const upBuf = await extractCutout(srcPath(`${m.sheet}Up`), 3, 2, m.col, m.row, dims);
+    fs.writeFileSync(path.join(OUT_DIR, 'units', `${key}-up.png`), upBuf);
+
+    const downBuf = await extractCutout(srcPath(`${m.sheet}Down`), 3, 2, m.col, m.row, dims);
+    fs.writeFileSync(path.join(OUT_DIR, 'units', `${key}-down.png`), downBuf);
   }
 
   console.log('✓ All original art assets built cleanly into public/assets/');
