@@ -301,4 +301,16 @@ describe('tile occupancy invariants', () => {
     battle.clearDuel();
     expect(battle.pendingDuel).toBeNull();
   });
+
+  it('launches debug quick-battles directly with skipDialogue enabled across stages', () => {
+    for (const stageId of ['yingchuan', 'sishui', 'hulao', 'dongzhuo-chase', 'qingzhou', 'xuzhou']) {
+      const campaign = Campaign.newDebugBattle(stageId);
+      const battle = campaign.startBattle(undefined, 123, { skipDialogue: true });
+      expect(battle.stage.id).toBe(stageId);
+      expect(battle.currentDialogueLine).toBeUndefined();
+      expect(battle.pendingDialogue).toHaveLength(0);
+      expect(battle.unitsOf('cao').length).toBeGreaterThanOrEqual(2);
+      expect(battle.phase).toBe('player');
+    }
+  });
 });

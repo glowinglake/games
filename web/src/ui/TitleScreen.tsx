@@ -1,13 +1,24 @@
+import { useState } from 'react';
+import { STAGES } from '../data/stages';
 import { sfx } from '../render/audio';
 
 interface TitleScreenProps {
   hasSave: boolean;
   onStart: () => void;
   onContinue: () => void;
+  onDebugBattle: (stageId: string) => void;
   onHelp: () => void;
 }
 
-export function TitleScreen({ hasSave, onStart, onContinue, onHelp }: TitleScreenProps) {
+export function TitleScreen({
+  hasSave,
+  onStart,
+  onContinue,
+  onDebugBattle,
+  onHelp,
+}: TitleScreenProps) {
+  const [debugStageId, setDebugStageId] = useState(STAGES[0]?.id ?? 'yingchuan');
+
   return (
     <div className="title-screen">
       <img
@@ -48,6 +59,31 @@ export function TitleScreen({ hasSave, onStart, onContinue, onHelp }: TitleScree
           >
             继续征战{hasSave ? '' : '（无存档）'}
           </button>
+          <div className="title-debug-row">
+            <button
+              type="button"
+              className="menu-button debug-button"
+              onClick={() => {
+                sfx.select();
+                onDebugBattle(debugStageId);
+              }}
+              title="跳过序章、出阵与全部剧情对话，直接进入战斗"
+            >
+              调试模式 · 直接开战
+            </button>
+            <select
+              className="title-stage-select"
+              aria-label="选择调试关卡"
+              value={debugStageId}
+              onChange={(event) => setDebugStageId(event.target.value)}
+            >
+              {STAGES.map((stage, idx) => (
+                <option key={stage.id} value={stage.id}>
+                  {idx + 1}. {stage.name}
+                </option>
+              ))}
+            </select>
+          </div>
           <button
             type="button"
             className="menu-button"

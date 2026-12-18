@@ -17,7 +17,7 @@ import {
   type EquipSlot,
 } from './armory';
 import type { CampaignState, Difficulty, SaveSlot, StageDef, Unit } from './types';
-import { getStage } from '../data/stages';
+import { getStage, getStageIndex } from '../data/stages';
 
 const SAVE_KEY = 'caocao-legend-save-v1';
 
@@ -57,6 +57,36 @@ export class Campaign {
         gold: 0,
         stageIndex: 0,
         stageId: 'yingchuan',
+        flags: [],
+        difficulty,
+        stageStars: {},
+      },
+      roster,
+    );
+  }
+
+  /** Build a ready-to-play campaign positioned directly at `stageId` for debug quick-battle. */
+  static newDebugBattle(stageId = 'yingchuan', difficulty: Difficulty = 'normal'): Campaign {
+    const stage = getStage(stageId);
+    const stageIndex = Math.max(0, getStageIndex(stage.id));
+    const level = 3 + stageIndex * 2;
+    const ids = new Set<string>(['cao-cao', 'xiahou-dun']);
+    for (const slot of stage.deploy) {
+      if (slot.unitId) ids.add(slot.unitId);
+    }
+    const roster = [...ids].map((defId) => {
+      const unit = materializeUnit(defId, { level, faction: 'cao' });
+      if (defId === 'cao-cao') unit.commander = true;
+      return unit;
+    });
+    return new Campaign(
+      {
+        ambition: 50,
+        roster: roster.map((unit) => unit.defId),
+        inventory: { 'restore-bean': 5, 'mystery-water': 3 },
+        gold: 1000,
+        stageIndex,
+        stageId: stage.id,
         flags: [],
         difficulty,
         stageStars: {},
@@ -111,7 +141,11 @@ export class Campaign {
     return result.slice(0, slots);
   }
 
-  startBattle(selectedUnitIds?: string[], seed?: number): Battle {
+  startBattle(
+    selectedUnitIds?: string[],
+    seed?: number,
+    options?: { skipDialogue?: boolean },
+  ): Battle {
     const stage = this.stage;
     const slots = stage.deploy;
     const ids = selectedUnitIds?.length ? selectedUnitIds : this.defaultDeployment(stage);
@@ -139,6 +173,7 @@ export class Campaign {
       seed,
       ambition: this.state.ambition,
       difficulty: this.difficulty,
+      skipDialogue: options?.skipDialogue,
     });
   }
 

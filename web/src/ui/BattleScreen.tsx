@@ -69,6 +69,7 @@ const STAT_ROWS: Array<{
 interface BattleScreenProps {
   campaign: Campaign;
   deployIds?: string[];
+  skipDialogue?: boolean;
   onVictory: (result: CampaignResult, battle: Battle) => void;
   onRetry: () => void;
   onTitle: () => void;
@@ -78,12 +79,15 @@ interface BattleScreenProps {
 export function BattleScreen({
   campaign,
   deployIds,
+  skipDialogue = false,
   onVictory,
   onRetry,
   onTitle,
   onHelp,
 }: BattleScreenProps) {
-  const [battle] = useState<Battle>(() => campaign.startBattle(deployIds));
+  const [battle] = useState<Battle>(() =>
+    campaign.startBattle(deployIds, undefined, { skipDialogue }),
+  );
   const battleRef = useRef(battle);
   battleRef.current = battle;
   const [, setVersion] = useState(0);

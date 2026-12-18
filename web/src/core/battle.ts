@@ -77,6 +77,8 @@ export interface BattleOptions {
   seed?: number;
   ambition?: number;
   difficulty?: Difficulty;
+  /** Skip intro, in-battle event, and outro dialogues (used by debug quick-battle mode). */
+  skipDialogue?: boolean;
 }
 
 export interface BattleStarSummary {
@@ -108,6 +110,7 @@ export class Battle {
   readonly log: string[] = [];
   readonly ambition: number;
   readonly difficulty: Difficulty;
+  readonly skipDialogue: boolean;
   bonusGold = 0;
   pendingDuel: ActiveDuel | null = null;
   private readonly treasureSpots = new Map<string, { itemId?: string; gold?: number; label: string }>();
@@ -135,6 +138,7 @@ export class Battle {
     this.weather = options.stage.weather ?? 'sunny';
     this.ambition = options.ambition ?? 50;
     this.difficulty = options.difficulty ?? 'normal';
+    this.skipDialogue = !!options.skipDialogue;
 
     // Populate searchable battlefield supply/treasure spots on treasure/camp/house tiles
     const lootCycle: Array<{ itemId?: string; gold?: number; label: string }> = [
@@ -189,7 +193,7 @@ export class Battle {
     }
 
     // Story intro plays before the in-battle event dialogue.
-    if (options.stage.intro?.length) {
+    if (!this.skipDialogue && options.stage.intro?.length) {
       this.pendingDialogue.push(...options.stage.intro);
     }
 
@@ -808,7 +812,7 @@ export class Battle {
         continue;
       }
       this.firedEvents.add(event.id);
-      if (event.dialogue?.length) {
+      if (!this.skipDialogue && event.dialogue?.length) {
         this.pendingDialogue.push(...event.dialogue);
         this.emit({ type: 'dialogue' });
       }
@@ -874,7 +878,7 @@ export class Battle {
     this.outcome = { kind, turns: this.turn, loot: [...this.loot], reason };
     this.pushLog(kind === 'victory' ? '战斗胜利！' : `战斗失败：${reason ?? ''}`);
     this.emit({ type: kind });
-    if (this.stage.outro?.length) {
+    if (!this.skipDialogue && this.stage.outro?.length) {
       this.pendingDialogue.push(...this.stage.outro);
       this.emit({ type: 'dialogue' });
     }

@@ -63,10 +63,10 @@ interface InterludeData {
   stageName: string;
 }
 
-const DEBUG_MODE =
-  typeof window !== 'undefined'
-    ? new URLSearchParams(window.location.search).get('debug')
-    : null;
+const DEBUG_PARAMS =
+  typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+const DEBUG_MODE = DEBUG_PARAMS?.get('debug') ?? null;
+const DEBUG_STAGE = DEBUG_PARAMS?.get('stage') ?? 'yingchuan';
 
 export function App() {
   const [screen, setScreen] = useState<Screen>(
@@ -77,11 +77,16 @@ export function App() {
         : 'title',
   );
   const [campaign, setCampaign] = useState<Campaign | null>(() =>
-    DEBUG_MODE ? Campaign.newGame() : null,
+    DEBUG_MODE === 'battle'
+      ? Campaign.newDebugBattle(DEBUG_STAGE)
+      : DEBUG_MODE
+        ? Campaign.newGame()
+        : null,
   );
   const [prologueIndex, setPrologueIndex] = useState(0);
   const [battleKey, setBattleKey] = useState(0);
   const [deployIds, setDeployIds] = useState<string[] | undefined>(undefined);
+  const [skipDialogue, setSkipDialogue] = useState(DEBUG_MODE === 'battle');
   const [interlude, setInterlude] = useState<InterludeData | null>(null);
   const [endData, setEndData] = useState<EndData | null>(null);
   const [helpOpen, setHelpOpen] = useState(false);
@@ -100,6 +105,7 @@ export function App() {
     setCampaign(fresh);
     setPrologueIndex(0);
     setDeployIds(undefined);
+    setSkipDialogue(false);
     setInterlude(null);
     setEndData(null);
     setScreen('prologue');
@@ -110,10 +116,22 @@ export function App() {
     if (!loaded) return;
     setCampaign(loaded);
     setDeployIds(undefined);
+    setSkipDialogue(false);
     setInterlude(null);
     setEndData(null);
     setBattleKey((key) => key + 1);
     setScreen(loaded.state.stageId ? 'deploy' : 'end');
+  }
+
+  function startDebugBattle(stageId: string): void {
+    const fresh = Campaign.newDebugBattle(stageId);
+    setCampaign(fresh);
+    setDeployIds(undefined);
+    setSkipDialogue(true);
+    setInterlude(null);
+    setEndData(null);
+    setBattleKey((key) => key + 1);
+    setScreen('battle');
   }
 
   function advancePrologue(choiceIndex?: number): void {
@@ -162,6 +180,7 @@ export function App() {
           hasSave={Campaign.hasSave()}
           onStart={startNewGame}
           onContinue={continueGame}
+          onDebugBattle={startDebugBattle}
           onHelp={() => setHelpOpen(true)}
         />
       )}
@@ -199,6 +218,7 @@ export function App() {
           key={battleKey}
           campaign={campaign}
           deployIds={deployIds}
+          skipDialogue={skipDialogue}
           onVictory={handleVictory}
           onRetry={handleRetry}
           onTitle={() => setScreen('title')}
