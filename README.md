@@ -1,42 +1,65 @@
-# CCZ — Legend of Cao Cao (三国志曹操传)
+# Game Development Monorepo
 
-Unified repository for the *Legend of Cao Cao* (KOEI, 1998) tactical SRPG remake.
+Personal repository for game development projects across engines, genres, and platforms.
 
-## Repository Layout
+## Projects
 
-- **`web/` (Active)** — Browser-based remake built with TypeScript, React 19, Vite, and Canvas 2D (Chapter 1 / 6 playable stages, decoupled core engine, armory, procedural 64px tiles & 64×80 units). All future development happens here. See [`web/README.md`](web/README.md) for full details.
-- **`python/` (Legacy)** — Original Python + Pygame prototype preserved for reference. See [`python/README.md`](python/README.md).
-- **`docs/research/`** — Deep-dive research notes on the 1998 KOEI original (*Sangokushi Sōsōden*): overview, gameplay formulas, story/routes, and historical context.
+| Folder | Game | Genre / Engine | Status |
+| --- | --- | --- | --- |
+| [`ccz/`](ccz/README.md) | **Legend of Cao Cao (三国志曹操传)** | Tactical SRPG remake — TypeScript, React 19, Vite, Canvas 2D (+ legacy Python/Pygame prototype) | Active |
+| [`changban-musou/`](changban-musou/README.md) | **Banners of Han (長坂無雙)** | 3D Three Kingdoms musou action — Godot 4.8 (Forward+) | Active |
 
-### Archived Prototype Branch
+## Repository Structure
 
-- **`archive/web-phaser`** (tagged `archive/web-phaser-2026-05`) — Earlier React + Phaser 3 + Zustand web port with Playwright E2E/visual test setup, preserved off `main` for reference.
+```text
+.
+├── ccz/                # Legend of Cao Cao (SRPG remake: web/, python/, docs/)
+├── changban-musou/     # Banners of Han (Godot 4.8 3D musou: game/, tools/, docs/, run.sh)
+├── AGENTS.md           # Agent & verification guidelines per project
+└── README.md           # This overview
+```
+
+Each game lives in its own top-level subfolder with its own README, build/run scripts, assets, and tests.
 
 ## Quick Start
 
-### Browser Remake (Active)
+### Legend of Cao Cao (`ccz/`)
 
 ```bash
-cd web
+cd ccz/web
 pnpm install
 pnpm dev
 ```
 
-Run checks:
+Checks:
 
 ```bash
-cd web
-pnpm typecheck
-pnpm test
-pnpm build
+cd ccz/web
+pnpm typecheck && pnpm test && pnpm build
 ```
 
-### Legacy Python Prototype
+See [`ccz/README.md`](ccz/README.md) and [`ccz/web/README.md`](ccz/web/README.md) for full details.
+
+### Banners of Han (`changban-musou/`)
 
 ```bash
-cd python
-python3 -m venv .venv
-source .venv/bin/activate
-pip install pygame
-python3 main.py
+cd changban-musou
+./run.sh
 ```
+
+On macOS, `run.sh` automatically detects Godot 4.8 or downloads and verifies the official Godot `4.8-stable` app into `changban-musou/player/Godot.app` on first launch.
+
+Checks:
+
+```bash
+cd changban-musou
+python3 tools/check/gdcheck.py game
+python3 tools/check/shadercheck.py game
+python3 tools/ui/run_tests.py
+```
+
+See [`changban-musou/README.md`](changban-musou/README.md) for controls, editor setup, and headless Godot tests.
+
+## Archived Branches
+
+- **`archive/web-phaser`** (tagged `archive/web-phaser-2026-05`) — Earlier React + Phaser 3 + Zustand prototype for `ccz`, preserved off `main` for reference.
