@@ -1,0 +1,184 @@
+{
+  "id": "hua_xiong",
+  "hero": "hua_xiong",
+  "name": "Ghost-Head Cleaver",
+  "name_cn": "鬼頭刀",
+  "type": "dao",
+  "grip": "one",
+  "lore": "A broad one-handed cleaver, a little over a metre long, with a blade as wide as a man's two hands. A demon face is notched into the spine near the tip, and a rust-red cord hangs from the ring pommel. Hua Xiong swings it one-handed and lifts it in both hands to break a gate. Its iron is so old that the rust on it looks like dried blood.",
+  "length": 1.12,
+  "dual": false,
+  "model": {
+    "type": "dao",
+    "seed": 11,
+    "blade": {
+      "style": "cleaver",
+      "length": 0.8,
+      "width": 0.1,
+      "back": 0.2,
+      "shape": [
+        [
+          0,
+          0.52
+        ],
+        [
+          0.25,
+          0.72
+        ],
+        [
+          0.55,
+          0.92
+        ],
+        [
+          0.8,
+          1.0
+        ],
+        [
+          1,
+          1.0
+        ]
+      ],
+      "curve": 0.035,
+      "curve_at": 0.3,
+      "tip": "angle",
+      "tip_len": 0.14,
+      "thick": 0.0085,
+      "ridge": 0.5,
+      "flat": 0.3,
+      "teeth": {
+        "n": 2,
+        "depth": 0.045,
+        "from": 0.62,
+        "to": 0.93,
+        "shape": "fin",
+        "side": "back"
+      },
+      "fullers": [
+        {
+          "from": 0.1,
+          "to": 0.66,
+          "width": 0.08,
+          "depth": 0.5,
+          "at": 0.72,
+          "glow": true
+        },
+        {
+          "from": 0.68,
+          "to": 0.83,
+          "width": 0.06,
+          "depth": 0.7,
+          "at": 0.9,
+          "glow": true
+        }
+      ]
+    },
+    "guard": {
+      "type": "bar",
+      "span": 0.14,
+      "depth": 0.016,
+      "thick": 0.012,
+      "ends": "spike",
+      "boss": "none",
+      "curve": 0.045,
+      "material": "iron"
+    },
+    "pommel": {
+      "type": "ring",
+      "size": 0.022,
+      "ring_radius": 0.028,
+      "material": "iron"
+    },
+    "grip": {
+      "length": 0.3,
+      "radius": 0.016,
+      "shape": "swell",
+      "wrap": "spiral",
+      "material": "leather",
+      "wrap_material": "wrap",
+      "end_material": "iron",
+      "pitch": 0.02,
+      "palm_at": 0.07,
+      "reach": 0.16
+    },
+    "collar": {
+      "type": "habaki",
+      "length": 0.04,
+      "material": "iron"
+    },
+    "tassel": {
+      "at": "pommel",
+      "length": 0.34,
+      "size": 1.3,
+      "material": "tassel",
+      "width": [
+        0.014,
+        0.07
+      ]
+    },
+    "colors": {
+      "wrap": "#8a3a1c",
+      "tassel": "#8a3a1c",
+      "leather": "#3a2418",
+      "trim": "#b06a3a",
+      "iron": "#3c3a3c",
+      "glow": "#c8502a"
+    },
+    "materials": {
+      "iron": {
+        "tint": "#3c3a3c",
+        "rough": 0.9
+      }
+    }
+  },
+  "tiers": [
+    {
+      "name": "Xiliang Cleaver",
+      "name_cn": "西涼刀",
+      "atk": 1.0,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "none",
+      "glow": 0.0,
+      "cost": 0,
+      "tint": "#5e5a56"
+    },
+    {
+      "name": "Ghost-Head Cleaver",
+      "name_cn": "鬼頭刀",
+      "atk": 1.12,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "armor",
+      "glow": 0.15,
+      "cost": 750,
+      "tint": "#706a64"
+    },
+    {
+      "name": "Gate-Breaker Cleaver",
+      "name_cn": "破門刀",
+      "atk": 1.25,
+      "reach": 1.05,
+      "speed": 1.03,
+      "element": "none",
+      "skill": "guard_break",
+      "glow": 0.4,
+      "cost": 2100,
+      "tint": "#8a6048"
+    },
+    {
+      "name": "Ghost-Head Cleaver, Blood-Rust",
+      "name_cn": "鬼頭刀·血鏽",
+      "atk": 1.4,
+      "reach": 1.1,
+      "speed": 1.06,
+      "element": "none",
+      "skill": "lifesteal",
+      "glow": 0.75,
+      "cost": 4900,
+      "tint": "#a8452a"
+    }
+  ],
+  "lore_cn": "尺餘寬刃單手大砍刀，刀面寬逾雙掌，近尖處刀背刻鬼面缺口，環首繫鐵鏽紅繩。華雄單手揮斬、雙手破門，古老鐵身鏽跡斑斑如凝血。"
+}

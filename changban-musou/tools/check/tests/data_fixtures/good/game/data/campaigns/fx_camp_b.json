@@ -1,0 +1,152 @@
+{
+ "id": "fx_camp_b",
+ "order": 2,
+ "title": "Fixture Pass",
+ "title_cn": "測試關",
+ "year": 205,
+ "place": "Test Pass",
+ "kingdom": "wei",
+ "default_heroes": [
+  "fx_wei",
+  "fx_wu"
+ ],
+ "intro": [
+  "A narrow pass lies ahead.",
+  "The enemy holds the heights.",
+  "Break through before dark."
+ ],
+ "outro_win": [
+  "The pass is open."
+ ],
+ "outro_lose": [
+  "The pass is lost."
+ ],
+ "map": {
+  "theme": "fortress",
+  "size": [
+   160,
+   200
+  ],
+  "seed": 3,
+  "time": "morning",
+  "sky": "fortress",
+  "weather": "clear",
+  "music": "battle_02",
+  "ambience": "amb_fortress"
+ },
+ "start": {
+  "pos": [
+   0,
+   80
+  ],
+  "yaw": 180
+ },
+ "soldiers": {
+  "enemy": 100,
+  "ally": 20,
+  "mix": {
+   "spear": 0.5,
+   "sword": 0.3,
+   "archer": 0.15,
+   "captain": 0.05
+  }
+ },
+ "bases": [
+  {
+   "id": "pass_gate",
+   "name": "Pass Gate",
+   "pos": [
+    0,
+    -60
+   ],
+   "radius": 10,
+   "owner": "enemy",
+   "captain": true
+  }
+ ],
+ "officers": [
+  {
+   "id": "warden",
+   "hero": null,
+   "generic": {
+    "name": "Pass Warden",
+    "look": "heavy_blue",
+    "weapon": "halberd"
+   },
+   "team": "enemy",
+   "pos": [
+    0,
+    -70
+   ],
+   "level": 1.3,
+   "ai": "guardian",
+   "boss": true,
+   "arrive": "start",
+   "lines": {
+    "taunt": "Turn back.",
+    "low": "Not yet!",
+    "defeat": "The pass falls."
+   }
+  }
+ ],
+ "objectives": [
+  {
+   "id": "p1",
+   "text": "Capture the Pass Gate",
+   "type": "capture",
+   "target": "pass_gate",
+   "main": true,
+   "after": []
+  },
+  {
+   "id": "p2",
+   "text": "Reach the far end",
+   "type": "reach",
+   "target": [
+    0,
+    -85,
+    8
+   ],
+   "main": true,
+   "after": [
+    "p1"
+   ]
+  }
+ ],
+ "lose": [
+  {
+   "type": "player_dead"
+  },
+  {
+   "type": "timer",
+   "time": 800
+  }
+ ],
+ "events": [
+  {
+   "id": "pe_start",
+   "when": {
+    "type": "start"
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "Break through the pass.",
+     "kind": "info"
+    }
+   ]
+  }
+ ],
+ "rewards": {
+  "gold": 600,
+  "xp": 350,
+  "unlock_heroes": [
+   "fx_wu"
+  ],
+  "unlock_campaigns": []
+ },
+ "par": {
+  "time": 420,
+  "kos": 120
+ }
+}

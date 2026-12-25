@@ -1,0 +1,129 @@
+{
+ "id": "officer_shu_heavy",
+ "name": "Shu heavy officer",
+ "kingdom": "shu",
+ "gender": "m",
+ "height": 1.08,
+ "palette": {
+  "main": "#2f8a3c",
+  "accent": "#e6e0cc",
+  "metal": "#c8d0d4",
+  "trim": "#c8a24a",
+  "fx": "#7fe08a",
+  "fx2": "#ffffff"
+ },
+ "appearance": {
+  "body": {
+   "avatar": "Male_Adult_07",
+   "bulk": 1.2,
+   "belly": 0.1,
+   "sleeves": "cloth",
+   "trousers": "cloth",
+   "boots": "boot",
+   "sleeve_color": "#d8d2bc",
+   "trousers_color": "#b8b09a",
+   "boot_color": "#2a2018"
+  },
+  "face": {
+   "expression": "stern",
+   "shape": "square broad",
+   "jaw": "square heavy",
+   "eyes": "narrow",
+   "brows": "thick straight",
+   "nose": "strong",
+   "age": 42,
+   "weathered": 0.5,
+   "skin": "#b98a60"
+  },
+  "hair": {
+   "style": "topknot",
+   "color": "#16120f"
+  },
+  "beard": {
+   "style": "full_square",
+   "color": "#16120f",
+   "length": 0.18,
+   "moustache": "thick"
+  },
+  "headgear": {
+   "style": "general_helm",
+   "color": "#b8c4c8",
+   "trim": "#c8a24a",
+   "plume": "#2f9a3a",
+   "plume_kind": "fall",
+   "plume_len": 0.4,
+   "wings": "none",
+   "flaps": "down",
+   "curtain": true,
+   "crest": "plate"
+  },
+  "torso": {
+   "style": "lamellar_heavy",
+   "color": "#c0c8cc",
+   "trim": "#c8a24a",
+   "cord": "#2f8a3c",
+   "belt": "#3a2a1a",
+   "under": "#2f8a3c",
+   "collar": "#e6e0cc"
+  },
+  "skirt": {
+   "style": "soldier_tassets",
+   "length": 0.42,
+   "robe": "#2f8a3c",
+   "plate": "#b0bcc0",
+   "trim": "#c8a24a"
+  },
+  "shoulders": {
+   "style": "lames",
+   "lames": 3,
+   "length": 0.15,
+   "color": "#b8c4c8",
+   "trim": "#c8a24a"
+  },
+  "arms": {
+   "style": "heavy_vambraces",
+   "metal": "steel",
+   "color": "#b8c4c8",
+   "trim": "#c8a24a"
+  },
+  "legs": {
+   "style": "greaves",
+   "color": "#b0bcc0",
+   "trim": "#c8a24a",
+   "boot": "#2a2018"
+  },
+  "cloak": {
+   "style": "cape",
+   "color": "#2f8a3c",
+   "lining": "#e6e0cc",
+   "length": "knee"
+  },
+  "extras": [
+   {
+    "style": "sash_tails",
+    "color": "#2f8a3c"
+   }
+  ],
+  "materials": {
+   "torso_collar": {
+    "tint": "#e6e0cc"
+   },
+   "torso_cord": {
+    "tint": "#2f8a3c"
+   },
+   "torso_robe": {
+    "tint": "#2f8a3c"
+   },
+   "sleeve": {
+    "tex": "cotton_fine",
+    "tint": "#d8d2bc"
+   },
+   "skirt_robe": {
+    "tex": "cotton_fine",
+    "tint": "#2f8a3c"
+   }
+  }
+ },
+ "type": "heavy",
+ "body_only": true
+}

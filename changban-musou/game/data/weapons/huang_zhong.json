@@ -1,0 +1,95 @@
+{
+  "id": "huang_zhong",
+  "hero": "huang_zhong",
+  "name": "War Bow",
+  "name_cn": "鐵胎弓",
+  "type": "bow",
+  "grip": "bow",
+  "lore": "A three-stone composite longbow with an iron core, horn tips curled forward and a grip wrapped in red cord. Huang Zhong draws it without effort at sixty. The old tales say he never misses, and the bow has a faded red tassel on the lower limb to remind him why.",
+  "length": 1.7,
+  "dual": false,
+  "model": {
+    "type": "bow",
+    "bow": {
+      "style": "war",
+      "length": 1.7,
+      "depth": 0.26,
+      "width": 0.04,
+      "thick": 0.024,
+      "recurve": 0.18,
+      "material": "wood",
+      "belly_material": "horn",
+      "bindings": [
+        0.3,
+        0.55,
+        0.78
+      ],
+      "binding_material": "wrap"
+    },
+    "arrow": {
+      "on": false
+    },
+    "tassel": {
+      "at": "grip",
+      "length": 0.3,
+      "material": "tassel"
+    },
+    "colors": {
+      "wrap": "#8c2f2a",
+      "tassel": "#7a3a33",
+      "trim": "#c8d0d4",
+      "wood": "#6b4a2e"
+    }
+  },
+  "tiers": [
+    {
+      "name": "Old Hanzhong Bow",
+      "name_cn": "漢中舊弓",
+      "atk": 1.0,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "none",
+      "glow": 0.0,
+      "cost": 0,
+      "tint": "#8a6a3f"
+    },
+    {
+      "name": "Willow-Leaf Bow",
+      "name_cn": "柳葉弓",
+      "atk": 1.1,
+      "reach": 1.15,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "range",
+      "glow": 0.15,
+      "cost": 600,
+      "tint": "#a98a55"
+    },
+    {
+      "name": "Iron-Core Warbow",
+      "name_cn": "鐵胎戰弓",
+      "atk": 1.25,
+      "reach": 1.2,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "guard_break",
+      "glow": 0.3,
+      "cost": 1500,
+      "tint": "#b9c0c6"
+    },
+    {
+      "name": "Dingjun Dragon-Tendon Bow",
+      "name_cn": "定軍龍筋弓",
+      "atk": 1.45,
+      "reach": 1.35,
+      "speed": 1.05,
+      "element": "none",
+      "skill": "critical_ko",
+      "glow": 0.7,
+      "cost": 3200,
+      "tint": "#f0e3b0"
+    }
+  ],
+  "lore_cn": "三石鐵胎複合長弓，角弭前翹，握把纏紅繩。年逾六旬的黃忠仍可信手拉滿，傳說百發百中；下弓臂繫一截褪色紅穗，誌其威名。"
+}

@@ -1,0 +1,80 @@
+{
+	"id": "dong_zhuo",
+	"name": "Dong Zhuo",
+	"name_cn": "董卓",
+	"courtesy": "Zhongying",
+	"kingdom": "other",
+	"gender": "m",
+	"title": "The Tyrant of Luoyang",
+	"bio": "Dong Zhuo, a warlord from Longxi, marched on Luoyang in 189 and set the child Emperor Xian on the throne. In 190 he burned the looted capital and moved the court to Chang'an. His own guard Lu Bu killed him in 192, and crowds are said to have cheered.",
+	"quote_start": "The empire is mine! Bring wine and meat!",
+	"quote_win": "Kneel before the court, or burn with it.",
+	"quote_defeat": "Fengxian... my own son... you?",
+	"stats": {
+		"hp": 138,
+		"atk": 1.2,
+		"def": 1.25,
+		"speed": 5.8,
+		"musou": 0.9
+	},
+	"difficulty": 3,
+	"height": 1.12,
+	"weapon": "dong_zhuo",
+	"stance": "two",
+	"element": "fire",
+	"palette": {
+		"main": "#3a2a3a",
+		"accent": "#6a2f58",
+		"metal": "#7c7480",
+		"trim": "#a8803c",
+		"fx": "#b24cff",
+		"fx2": "#ead0ff"
+	},
+	"moves": {
+		"L1": {
+			"name": "Gluttonous Swing"
+		},
+		"L2": {
+			"name": "Feast Chop"
+		},
+		"L3": {
+			"name": "Tyrant's Heave"
+		},
+		"L4": {
+			"name": "Table Flip"
+		},
+		"L5": {
+			"name": "Palace Crusher"
+		},
+		"H1": {
+			"name": "Heavy Tax"
+		},
+		"H2": {
+			"name": "Cruel Wheel"
+		},
+		"H3": {
+			"name": "Ruinous Cleave"
+		},
+		"H4": {
+			"name": "Ashen Crown"
+		},
+		"H5": {
+			"name": "Bloated Rage"
+		},
+		"JL": {
+			"name": "Belly Drop"
+		},
+		"JH": {
+			"name": "Roof Collapse"
+		},
+		"DA": {
+			"name": "Looter's Rush"
+		},
+		"MU": {
+			"name": "Burning Luoyang"
+		},
+		"MF": {
+			"name": "Tyrant's Court"
+		}
+	}
+}

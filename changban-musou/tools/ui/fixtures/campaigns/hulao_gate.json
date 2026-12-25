@@ -1,0 +1,90 @@
+{
+	"id": "hulao_gate",
+	"order": 2,
+	"title": "The Siege of Hulao Gate",
+	"title_cn": "虎牢關之戰",
+	"year": 190,
+	"place": "Hulao Pass, Xingyang",
+	"kingdom": "shu",
+	"default_heroes": [
+		"guan_yu",
+		"zhang_fei",
+		"liu_bei"
+	],
+	"intro": [
+		"In 190 the warlords of the east joined to destroy Dong Zhuo, who held the child emperor in Luoyang. Yuan Shao led the coalition, and its army gathered along the Yellow River.",
+		"Dong Zhuo burned Luoyang and moved the court west, but he left strong guards at the pass of Hulao, the key to the old capital. Hua Xiong and then Lu Bu rode out to meet every challenger.",
+		"Liu Bei and his two sworn brothers hold no great rank here, only courage. Break the gate defenders, face Lu Bu in the field, and open the road to Luoyang."
+	],
+	"outro_win": [
+		"Lu Bu falls back behind the walls, and the gate is open. The coalition cheers, yet its leaders still wait for each other to move first.",
+		"The three brothers leave with a name that every camp now speaks."
+	],
+	"outro_lose": [
+		"The brothers fall back from the gate, and Lu Bu's riders cut down the stragglers. The coalition loses heart and begins to break apart."
+	],
+	"objectives": [
+		{
+			"id": "o1",
+			"text": "Defeat Hua Xiong at the gate",
+			"type": "defeat",
+			"main": true,
+			"target": "hua_xiong",
+			"count": 0,
+			"time": 0
+		},
+		{
+			"id": "o2",
+			"text": "Defeat Lu Bu in the field",
+			"type": "defeat",
+			"main": true,
+			"target": "lu_bu",
+			"count": 0,
+			"time": 0
+		},
+		{
+			"id": "o3",
+			"text": "Capture the gate towers",
+			"type": "capture",
+			"main": false,
+			"target": "gate_towers",
+			"count": 0,
+			"time": 0
+		},
+		{
+			"id": "o4",
+			"text": "Defeat 250 soldiers",
+			"type": "kos",
+			"main": false,
+			"target": "",
+			"count": 250,
+			"time": 0
+		}
+	],
+	"rewards": {
+		"gold": 650,
+		"xp": 400,
+		"unlock_heroes": [
+			"zhang_liao",
+			"dian_wei"
+		],
+		"unlock_campaigns": [
+			"guandu"
+		]
+	},
+	"par": {
+		"time": 540,
+		"kos": 320
+	},
+	"map": {
+		"theme": "fortress",
+		"size": [
+			220,
+			170
+		],
+		"seed": 190,
+		"time": "dawn",
+		"weather": "clear",
+		"music": "battle_02"
+	}
+}

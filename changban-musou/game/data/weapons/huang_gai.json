@@ -1,0 +1,117 @@
+{
+  "id": "huang_gai",
+  "hero": "huang_gai",
+  "name": "Iron Whip",
+  "name_cn": "鐵鞭",
+  "type": "rod",
+  "grip": "one",
+  "lore": "A short square bar of black iron, one hand's length and a little more. Six raised rings mark the head and a cap of ship nails crowns the striking end, in memory of the prows of the fire ships. A leather grip, a flared guard and a wrist lanyard hold it fast. Huang Gai carried it from the days of Sun Jian and swung it as he lived: slowly, and with the whole of his weight.",
+  "length": 1.1,
+  "dual": false,
+  "model": {
+    "type": "rod",
+    "rod": {
+      "section": "square",
+      "length": 0.8,
+      "radius": 0.024,
+      "tip_radius": 0.031,
+      "ridges": 6,
+      "material": "iron",
+      "ridge_material": "steel",
+      "tip": "pyramid",
+      "tip_material": "steel"
+    },
+    "grip": {
+      "length": 0.25,
+      "radius": 0.0158,
+      "shape": "swell",
+      "wrap": "spiral",
+      "material": "leather",
+      "wrap_material": "leather"
+    },
+    "guard": {
+      "type": "lotus",
+      "radius": 0.048,
+      "depth": 0.012,
+      "material": "iron",
+      "petals": 6
+    },
+    "pommel": {
+      "type": "ring",
+      "size": 0.02,
+      "material": "iron"
+    },
+    "tassel": {
+      "at": "pommel",
+      "length": 0.16,
+      "material": "cloth",
+      "mode": "socket"
+    },
+    "colors": {
+      "iron": "#34373d",
+      "steel": "#7b828b",
+      "leather": "#4a3426",
+      "cloth": "#a8381c",
+      "trim": "#8a6c36",
+      "wrap": "#4a3426",
+      "tassel": "#a8381c",
+      "glow": "#7b828b"
+    },
+    "tier_roles": {
+      "steel": "tint",
+      "glow": "glow",
+      "trim": "glow"
+    }
+  },
+  "tiers": [
+    {
+      "name": "Plain Iron Whip",
+      "name_cn": "鐵鞭",
+      "atk": 1.0,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "none",
+      "glow": 0.0,
+      "cost": 0,
+      "tint": "#6b7078"
+    },
+    {
+      "name": "Nail-Prow Whip",
+      "name_cn": "釘首鞭",
+      "atk": 1.08,
+      "reach": 1.0,
+      "speed": 0.97,
+      "element": "none",
+      "skill": "armor",
+      "glow": 0.1,
+      "cost": 700,
+      "tint": "#7a6a58"
+    },
+    {
+      "name": "Three-Lords Whip",
+      "name_cn": "三主鞭",
+      "atk": 1.18,
+      "reach": 1.05,
+      "speed": 0.97,
+      "element": "none",
+      "skill": "guard_break",
+      "glow": 0.25,
+      "cost": 1800,
+      "tint": "#8c5a3a"
+    },
+    {
+      "name": "Red Cliffs Fire-Whip",
+      "name_cn": "赤壁火鞭",
+      "atk": 1.3,
+      "reach": 1.1,
+      "speed": 1.0,
+      "element": "fire",
+      "skill": "fire",
+      "glow": 0.8,
+      "cost": 4200,
+      "tint": "#ff7a2a"
+    }
+  ],
+  "lore_cn": "短方黑鐵重鞭，僅尺餘長，鞭首鑄六道突起鐵環並鑲船釘，以誌赤壁火船之功。黃蓋自孫堅舊部便佩此鞭，揮動雖緩，卻挟全身千鈞之力。"
+}

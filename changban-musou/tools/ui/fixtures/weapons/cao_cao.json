@@ -1,0 +1,57 @@
+{
+	"id": "cao_cao",
+	"hero": "cao_cao",
+	"name": "Yitian Sword",
+	"name_cn": "倚天劍",
+	"type": "sword",
+	"grip": "one",
+	"lore": "A sword said to cut iron as if it were cloth, kept by a ruler who trusted no one fully. Its name means leaning on heaven, which was meant as a boast.",
+	"length": 1.1,
+	"dual": false,
+	"tiers": [
+		{
+			"name": "Officer's Sword",
+			"atk": 1.0,
+			"reach": 1.0,
+			"speed": 1.0,
+			"element": "none",
+			"skill": "none",
+			"glow": 0.0,
+			"cost": 0,
+			"tint": "#c8d0dc"
+		},
+		{
+			"name": "Qinggang Sword",
+			"atk": 1.13,
+			"reach": 1.06,
+			"speed": 1.035,
+			"element": "none",
+			"skill": "lifesteal",
+			"glow": 0.1,
+			"cost": 600,
+			"tint": "#b0c8e6"
+		},
+		{
+			"name": "Yitian Sword",
+			"atk": 1.3,
+			"reach": 1.15,
+			"speed": 1.085,
+			"element": "lightning",
+			"skill": "musou_gain",
+			"glow": 0.4,
+			"cost": 1500,
+			"tint": "#94bef3"
+		},
+		{
+			"name": "Imperial Yitian Sword",
+			"atk": 1.53,
+			"reach": 1.26,
+			"speed": 1.135,
+			"element": "lightning",
+			"skill": "lightning",
+			"glow": 0.9,
+			"cost": 3200,
+			"tint": "#78b4ff"
+		}
+	]
+}

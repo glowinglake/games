@@ -1,0 +1,80 @@
+{
+	"id": "zhang_jiao",
+	"name": "Zhang Jiao",
+	"name_cn": "張角",
+	"courtesy": "",
+	"kingdom": "other",
+	"gender": "m",
+	"title": "General of Heaven",
+	"bio": "Zhang Jiao founded the Way of Great Peace and healed the poor with charmed water, drawing hundreds of thousands to his side. In 184 his followers rose in yellow headcloths across the empire. He died of illness that year, and Huangfu Song crushed the movement.",
+	"quote_start": "The yellow sky rises! The blue sky is dead!",
+	"quote_win": "The Way of Great Peace shall not be hidden.",
+	"quote_defeat": "I fall, but the yellow cloth will outlive me.",
+	"stats": {
+		"hp": 88,
+		"atk": 0.9,
+		"def": 0.85,
+		"speed": 6.2,
+		"musou": 1.4
+	},
+	"difficulty": 4,
+	"height": 1.0,
+	"weapon": "zhang_jiao",
+	"stance": "caster",
+	"element": "lightning",
+	"palette": {
+		"main": "#d4b23a",
+		"accent": "#7a5a1c",
+		"metal": "#c4b88a",
+		"trim": "#8a6a22",
+		"fx": "#ffe24a",
+		"fx2": "#fff7c2"
+	},
+	"moves": {
+		"L1": {
+			"name": "Yellow Talisman"
+		},
+		"L2": {
+			"name": "Holy Water"
+		},
+		"L3": {
+			"name": "Charm Strip"
+		},
+		"L4": {
+			"name": "Sky Tally"
+		},
+		"L5": {
+			"name": "Chanted Spark"
+		},
+		"H1": {
+			"name": "Peace Staff"
+		},
+		"H2": {
+			"name": "Heaven's Gourd"
+		},
+		"H3": {
+			"name": "Rite of Rain"
+		},
+		"H4": {
+			"name": "Sealed Sigil"
+		},
+		"H5": {
+			"name": "Nine Rings Fall"
+		},
+		"JL": {
+			"name": "Floating Charm"
+		},
+		"JH": {
+			"name": "Thunder Drop"
+		},
+		"DA": {
+			"name": "Incense Dash"
+		},
+		"MU": {
+			"name": "Blessing Storm"
+		},
+		"MF": {
+			"name": "Yellow Heaven Rises"
+		}
+	}
+}

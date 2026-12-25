@@ -1,0 +1,57 @@
+{
+	"id": "xiahou_dun",
+	"hero": "xiahou_dun",
+	"name": "Hard Edge Saber",
+	"name_cn": "剛烈刀",
+	"type": "blade",
+	"grip": "one",
+	"lore": "A broad single-edged saber with a thick back and a short grip, built for chopping at close range. Its owner lost an eye but never his temper.",
+	"length": 1.2,
+	"dual": false,
+	"tiers": [
+		{
+			"name": "Plain Saber",
+			"atk": 1.0,
+			"reach": 1.0,
+			"speed": 1.0,
+			"element": "none",
+			"skill": "none",
+			"glow": 0.0,
+			"cost": 0,
+			"tint": "#aab4c4"
+		},
+		{
+			"name": "Northern Saber",
+			"atk": 1.15,
+			"reach": 1.06,
+			"speed": 1.03,
+			"element": "none",
+			"skill": "lifesteal",
+			"glow": 0.1,
+			"cost": 600,
+			"tint": "#93add6"
+		},
+		{
+			"name": "Hard Edge Saber",
+			"atk": 1.32,
+			"reach": 1.15,
+			"speed": 1.08,
+			"element": "none",
+			"skill": "armor",
+			"glow": 0.4,
+			"cost": 1500,
+			"tint": "#77a4ea"
+		},
+		{
+			"name": "Unflinching One-Eye Saber",
+			"atk": 1.55,
+			"reach": 1.26,
+			"speed": 1.13,
+			"element": "none",
+			"skill": "critical_ko",
+			"glow": 0.9,
+			"cost": 3200,
+			"tint": "#5c9cff"
+		}
+	]
+}

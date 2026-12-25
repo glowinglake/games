@@ -1,0 +1,111 @@
+{
+ "id": "officer_wu_strategist",
+ "name": "Wu strategist",
+ "kingdom": "wu",
+ "gender": "m",
+ "height": 1.0,
+ "palette": {
+  "main": "#c02a1c",
+  "accent": "#e8d8c0",
+  "metal": "#b8793a",
+  "trim": "#d8a84a",
+  "fx": "#ff8a6a",
+  "fx2": "#ffe0a0"
+ },
+ "appearance": {
+  "body": {
+   "avatar": "Male_Adult_02",
+   "bulk": 0.92,
+   "sleeves": "cloth",
+   "trousers": "cloth",
+   "boots": "boot",
+   "sleeve_color": "#e8d8c0",
+   "trousers_color": "#d8c8b0",
+   "boot_color": "#1c1814"
+  },
+  "face": {
+   "expression": "calm",
+   "shape": "round",
+   "jaw": "weak",
+   "eyes": "shrewd",
+   "brows": "thin arched",
+   "age": 44,
+   "skin": "#d2ae88"
+  },
+  "hair": {
+   "style": "topknot",
+   "color": "#15120f",
+   "grey": 0.15
+  },
+  "beard": {
+   "style": "three_tufts",
+   "color": "#15120f",
+   "length": 0.18,
+   "moustache": "thin"
+  },
+  "headgear": {
+   "style": "guan_crown",
+   "metal": "#d8a84a",
+   "plate": "flame",
+   "cord": "#c02a1c"
+  },
+  "torso": {
+   "style": "scholar_robe",
+   "color": "#e8d8c0",
+   "trim": "#d8a84a",
+   "under": "#c02a1c",
+   "collar": "#c02a1c",
+   "belt": "#c02a1c",
+   "layers": 2
+  },
+  "skirt": {
+   "style": "long_robe",
+   "length": "calf",
+   "color": "#e8d8c0",
+   "lining": "#c02a1c",
+   "trim": "#d8a84a"
+  },
+  "shoulders": {
+   "style": "cloud_collar",
+   "color": "#c02a1c",
+   "trim": "#d8a84a"
+  },
+  "arms": {
+   "style": "wide_sleeves",
+   "color": "#e8d8c0",
+   "lining": "#c02a1c",
+   "trim": "#d8a84a",
+   "sleeve_width": 1.4
+  },
+  "legs": {
+   "style": "boots_upturned",
+   "color": "#1c1814"
+  },
+  "cloak": {
+   "style": "none"
+  },
+  "extras": [
+   {
+    "style": "belt_fan"
+   },
+   {
+    "style": "jade_pendant"
+   }
+  ],
+  "materials": {
+   "torso_collar": {
+    "tint": "#c02a1c"
+   },
+   "sleeve": {
+    "tex": "cotton_fine",
+    "tint": "#e8d8c0"
+   },
+   "skirt_robe": {
+    "tex": "cotton_fine",
+    "tint": "#e8d8c0"
+   }
+  }
+ },
+ "type": "strategist",
+ "body_only": true
+}

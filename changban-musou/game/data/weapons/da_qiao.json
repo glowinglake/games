@@ -1,0 +1,165 @@
+{
+  "id": "da_qiao",
+  "hero": "da_qiao",
+  "name": "Silk War-Parasol",
+  "name_cn": "絹傘",
+  "type": "parasol",
+  "grip": "one",
+  "lore": "An oil-paper parasol made like a weapon: sixteen bamboo ribs braced with iron wire, a canopy of tung-oiled paper over silk painted with peach blossoms, a pale-green lacquered handle, and a steel needle for a ferrule. Open, it turns a volley aside and returns it as petals. Closed, it is a thrusting spear one metre long.",
+  "length": 1.0,
+  "dual": false,
+  "model": {
+    "type": "parasol",
+    "length": 1.0,
+    "open": 0.5,
+    "states": {
+      "closed": 0.0,
+      "open": 1.0
+    },
+    "canopy": {
+      "rib_closed": 0.58,
+      "rib_open": 0.74,
+      "blossoms": 13,
+      "blossom_size": 0.04,
+      "rib_width": 0.0036
+    },
+    "handle": {
+      "radius": 0.0165,
+      "material": "lacquer",
+      "nodes": [
+        -0.12,
+        -0.035,
+        0.035
+      ]
+    },
+    "shaft": {
+      "radius": 0.0105
+    },
+    "ferrule": {
+      "length": 0.15
+    },
+    "tassel": {
+      "length": 0.26,
+      "width": [
+        0.014,
+        0.055
+      ],
+      "mode": "socket",
+      "material": "tassel"
+    },
+    "colors": {
+      "lacquer": "#a8cfae",
+      "bamboo": "#c9b57a",
+      "iron": "#5a4a42",
+      "jade": "#cfe8dc",
+      "wrap": "#8b3a52",
+      "tassel": "#ffb7c9",
+      "glow": "#ffb7c9"
+    },
+    "materials": {
+      "cloth": {
+        "preset": "feather",
+        "tint": [
+          1.5,
+          1.22,
+          1.3
+        ],
+        "uv": [
+          4,
+          4
+        ],
+        "sway": 0.15
+      },
+      "cloth_trim": {
+        "preset": "feather",
+        "tint": [
+          1.6,
+          0.62,
+          0.9
+        ],
+        "uv": [
+          4,
+          4
+        ],
+        "sway": 0.15
+      },
+      "lacquer": {
+        "preset": "bone",
+        "rough": 0.35,
+        "uv": [
+          3,
+          3
+        ]
+      },
+      "bamboo": {
+        "preset": "bone",
+        "rough": 0.5,
+        "uv": [
+          3,
+          3
+        ]
+      }
+    },
+    "tier_roles": {
+      "cloth": "tint",
+      "glow": "glow"
+    },
+    "tier_min": {
+      "steel": 1,
+      "trim": 2,
+      "wrap": 2,
+      "glow": 3
+    }
+  },
+  "tiers": [
+    {
+      "name": "Oil-Paper Parasol",
+      "name_cn": "油紙傘",
+      "atk": 1.0,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "none",
+      "glow": 0.0,
+      "cost": 0,
+      "tint": "#e8c9a0"
+    },
+    {
+      "name": "Iron-Rib Parasol",
+      "name_cn": "鐵骨傘",
+      "atk": 1.04,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "armor",
+      "glow": 0.1,
+      "cost": 800,
+      "tint": "#8a7a72"
+    },
+    {
+      "name": "Peach-Silk Parasol",
+      "name_cn": "桃絲傘",
+      "atk": 1.1,
+      "reach": 1.05,
+      "speed": 1.02,
+      "element": "none",
+      "skill": "musou_gain",
+      "glow": 0.3,
+      "cost": 2200,
+      "tint": "#e07a9a"
+    },
+    {
+      "name": "Southeast-Wind Parasol",
+      "name_cn": "東南風傘",
+      "atk": 1.22,
+      "reach": 1.1,
+      "speed": 1.05,
+      "element": "wind",
+      "skill": "wind",
+      "glow": 0.75,
+      "cost": 5200,
+      "tint": "#ffb7c9"
+    }
+  ],
+  "lore_cn": "以兵器法度製成之油紙傘，十六根鐵絲加固竹骨，桐油絹面繪滿桃花，淡綠漆柄配精鋼傘尖。張開可格開箭雨、散作飛花；合攏便是長達一公尺的利槍。"
+}

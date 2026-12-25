@@ -1,0 +1,6 @@
+[
+ {"name": "kit_demo_1920x1080", "script": "demo/demo_screen.gd", "size": [1920, 1080], "t": 1.5, "focus": "btn1"},
+ {"name": "kit_demo_2580x1080", "script": "demo/demo_screen.gd", "size": [2580, 1080], "t": 1.5, "focus": "btn0", "pad_mode": true},
+ {"name": "kit_demo_modal", "script": "demo/demo_screen.gd", "size": [1920, 1080], "t": 1.0, "focus": "btn3",
+  "calls": [["show_modal", ["quit", "Quit?", "Return to the title screen? Unsaved progress in this battle is lost.", "Yes", "No"]]]}
+]

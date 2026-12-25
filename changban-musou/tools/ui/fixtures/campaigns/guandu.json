@@ -1,0 +1,90 @@
+{
+	"id": "guandu",
+	"order": 3,
+	"title": "The Battle of Guandu",
+	"title_cn": "官渡之戰",
+	"year": 200,
+	"place": "Guandu, on the Yellow River",
+	"kingdom": "wei",
+	"default_heroes": [
+		"cao_cao",
+		"xiahou_dun"
+	],
+	"intro": [
+		"In 200 Yuan Shao marched south from Hebei with an army many times larger than Cao Cao's. Cao Cao dug in at Guandu, near the Yellow River, and held the line for months as his grain ran short.",
+		"Yuan Shao's men built earth mounds and towers that rained arrows into the camp. Cao Cao answered with stone throwers and a patient defense, and he waited for one side to break.",
+		"Then Xu You, a defector from Yuan's camp, revealed where the great army stored its grain at Wuchao. Ride by night with five thousand picked men, burn the stores, and the host will starve."
+	],
+	"outro_win": [
+		"The Wuchao granaries burn, and Yuan Shao's host breaks apart at dawn. In the years that follow, Cao Cao takes the whole of the north.",
+		"Letters from his own officers to Yuan Shao are found in the captured camp, and Cao Cao burns them unread."
+	],
+	"outro_lose": [
+		"The night raid fails and the granaries stay whole. Yuan Shao's great army pushes on, and Cao Cao's thin line gives way."
+	],
+	"objectives": [
+		{
+			"id": "o1",
+			"text": "Capture the Wuchao granary",
+			"type": "capture",
+			"main": true,
+			"target": "wuchao_granary",
+			"count": 0,
+			"time": 0
+		},
+		{
+			"id": "o2",
+			"text": "Defeat Chunyu Qiong, guard of Wuchao",
+			"type": "defeat",
+			"main": true,
+			"target": "chunyu_qiong",
+			"count": 0,
+			"time": 0
+		},
+		{
+			"id": "o3",
+			"text": "Hold the main camp at Guandu",
+			"type": "defend_base",
+			"main": false,
+			"target": "main_camp",
+			"count": 0,
+			"time": 0
+		},
+		{
+			"id": "o4",
+			"text": "Defeat 400 soldiers",
+			"type": "kos",
+			"main": false,
+			"target": "",
+			"count": 400,
+			"time": 0
+		}
+	],
+	"rewards": {
+		"gold": 800,
+		"xp": 520,
+		"unlock_heroes": [
+			"xu_chu",
+			"xu_huang",
+			"cao_ren"
+		],
+		"unlock_campaigns": [
+			"changban"
+		]
+	},
+	"par": {
+		"time": 600,
+		"kos": 420
+	},
+	"map": {
+		"theme": "autumn_plateau",
+		"size": [
+			240,
+			180
+		],
+		"seed": 200,
+		"time": "dusk",
+		"weather": "leaves",
+		"music": "battle_03"
+	}
+}

@@ -1,0 +1,57 @@
+{
+	"id": "taishi_ci",
+	"hero": "taishi_ci",
+	"name": "Donglai Longbow",
+	"name_cn": "東萊長弓",
+	"type": "bow",
+	"grip": "bow",
+	"lore": "A tall longbow strung with twisted sinew, strong enough to pin a rider's banner to a post. Its owner could shoot with either hand.",
+	"length": 1.7,
+	"dual": false,
+	"tiers": [
+		{
+			"name": "Donglai Hunting Bow",
+			"atk": 1.0,
+			"reach": 1.0,
+			"speed": 1.0,
+			"element": "none",
+			"skill": "none",
+			"glow": 0.0,
+			"cost": 0,
+			"tint": "#a98863"
+		},
+		{
+			"name": "Donglai Longbow",
+			"atk": 1.14,
+			"reach": 1.06,
+			"speed": 1.03,
+			"element": "none",
+			"skill": "range",
+			"glow": 0.1,
+			"cost": 600,
+			"tint": "#c38f62"
+		},
+		{
+			"name": "Shenting Longbow",
+			"atk": 1.31,
+			"reach": 1.15,
+			"speed": 1.08,
+			"element": "wind",
+			"skill": "attack_speed",
+			"glow": 0.4,
+			"cost": 1500,
+			"tint": "#e19861"
+		},
+		{
+			"name": "Hundred Feathers Longbow",
+			"atk": 1.54,
+			"reach": 1.26,
+			"speed": 1.13,
+			"element": "wind",
+			"skill": "critical_ko",
+			"glow": 0.9,
+			"cost": 3200,
+			"tint": "#ffa060"
+		}
+	]
+}

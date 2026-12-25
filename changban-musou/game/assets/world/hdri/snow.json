@@ -1,0 +1,25 @@
+{
+ "sun_dir": [
+  0.58338,
+  0.14353,
+  -0.79942
+ ],
+ "sun_color": [
+  1.0,
+  0.9209,
+  0.8288
+ ],
+ "sun_irradiance": 0.4436,
+ "ambient_color": [
+  1.0,
+  0.9825,
+  0.9786
+ ],
+ "has_sun": false,
+ "ambient_luminance": 0.82062,
+ "sun_peak_radiance": 2.832,
+ "sun_elev_deg": 8.25,
+ "sun_azim_deg": 143.88,
+ "cone_half_angle_deg": 20.0,
+ "source": "snow_field_2_puresky"
+}

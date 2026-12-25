@@ -1,0 +1,914 @@
+{
+ "map": {
+  "theme": "canyon",
+  "size": [
+   260,
+   170
+  ],
+  "seed": 9309,
+  "time": "afternoon",
+  "sky": "canyon",
+  "weather": "fog",
+  "ground": {
+   "base": "loess",
+   "trample": "gravel",
+   "patch": "rock",
+   "wet": 0.0,
+   "snow": 0.0
+  },
+  "terrain": [
+   {
+    "type": "hills",
+    "amp": 0.5
+   },
+   {
+    "type": "cliffs",
+    "side": "n",
+    "height": 60,
+    "inset": 32,
+    "terraces": 4
+   },
+   {
+    "type": "cliffs",
+    "side": "s",
+    "height": 60,
+    "inset": 32,
+    "terraces": 4
+   },
+   {
+    "type": "ridge",
+    "side": "n",
+    "height": 90,
+    "dist": 50
+   },
+   {
+    "type": "ridge",
+    "side": "s",
+    "height": 90,
+    "dist": 50
+   },
+   {
+    "type": "mound",
+    "pos": [
+     -45,
+     -34
+    ],
+    "radius": 9,
+    "height": 4
+   },
+   {
+    "type": "mound",
+    "pos": [
+     -45,
+     34
+    ],
+    "radius": 9,
+    "height": 4
+   },
+   {
+    "type": "mound",
+    "pos": [
+     66,
+     -34
+    ],
+    "radius": 10,
+    "height": 5
+   }
+  ],
+  "roads": [
+   {
+    "path": [
+     [
+      -132,
+      4
+     ],
+     [
+      -100,
+      4
+     ],
+     [
+      -60,
+      2
+     ],
+     [
+      -45,
+      0
+     ],
+     [
+      -20,
+      -4
+     ],
+     [
+      20,
+      -4
+     ],
+     [
+      60,
+      2
+     ],
+     [
+      100,
+      -6
+     ],
+     [
+      130,
+      -6
+     ]
+    ],
+    "width": 6,
+    "ruts": true,
+    "paved": false
+   },
+   {
+    "path": [
+     [
+      26,
+      -4
+     ],
+     [
+      26,
+      10
+     ]
+    ],
+    "width": 3.2,
+    "ruts": true,
+    "paved": false
+   },
+   {
+    "path": [
+     [
+      100,
+      -6
+     ],
+     [
+      104,
+      -32
+     ]
+    ],
+    "width": 3.2,
+    "ruts": true,
+    "paved": false
+   }
+  ],
+  "water": [
+   {
+    "kind": "river",
+    "path": [
+     [
+      -136,
+      -22
+     ],
+     [
+      -70,
+      -14
+     ],
+     [
+      -10,
+      -22
+     ],
+     [
+      50,
+      -12
+     ],
+     [
+      136,
+      -24
+     ]
+    ],
+    "width": 5,
+    "depth": 0.6,
+    "flow": [
+     1,
+     0
+    ],
+    "shallow": true,
+    "ways": []
+   }
+  ],
+  "walls": [
+   {
+    "id": "fort_wall",
+    "path": [
+     [
+      -10,
+      8
+     ],
+     [
+      36,
+      8
+     ],
+     [
+      36,
+      40
+     ],
+     [
+      -10,
+      40
+     ],
+     [
+      -10,
+      8
+     ]
+    ],
+    "style": "rammed",
+    "height": 7,
+    "thick": 3.0,
+    "towers": {
+     "every": 46,
+     "kind": "corner",
+     "ids": [
+      "ft_1",
+      "ft_2",
+      "ft_3",
+      "ft_4"
+     ]
+    },
+    "gates": [
+     {
+      "id": "gate_fort",
+      "at": 0.1474,
+      "kind": "town",
+      "open": true
+     }
+    ],
+    "stairs": [
+     0.4
+    ],
+    "seed": 8
+   },
+   {
+    "id": "choke_w",
+    "path": [
+     [
+      -45,
+      -52
+     ],
+     [
+      -45,
+      -43
+     ]
+    ],
+    "style": "palisade",
+    "height": 3.6
+   },
+   {
+    "id": "choke_e",
+    "path": [
+     [
+      -45,
+      43
+     ],
+     [
+      -45,
+      52
+     ]
+    ],
+    "style": "palisade",
+    "height": 3.6
+   },
+   {
+    "id": "ruin_e",
+    "path": [
+     [
+      78,
+      40
+     ],
+     [
+      96,
+      40
+     ]
+    ],
+    "style": "ruin",
+    "height": 4.4,
+    "thick": 3.0,
+    "broken": [
+     [
+      0.4,
+      0.55
+     ]
+    ]
+   }
+  ],
+  "landmarks": [
+   {
+    "id": "camp_mouth",
+    "type": "camp",
+    "pos": [
+     -112,
+     6
+    ],
+    "yaw": 90,
+    "seed": 61,
+    "params": {
+     "size": 28,
+     "tents": 8,
+     "palisade": false,
+     "color": "blue"
+    }
+   },
+   {
+    "id": "barr_c1",
+    "type": "barricade",
+    "pos": [
+     -45,
+     -22
+    ],
+    "yaw": 0,
+    "params": {
+     "length": 8,
+     "style": "cheval"
+    }
+   },
+   {
+    "id": "barr_c2",
+    "type": "barricade",
+    "pos": [
+     -45,
+     18
+    ],
+    "yaw": 0,
+    "params": {
+     "length": 8,
+     "style": "cheval"
+    }
+   },
+   {
+    "id": "wag_c",
+    "type": "wagon",
+    "pos": [
+     -52,
+     0
+    ],
+    "yaw": 70,
+    "params": {
+     "broken": true
+    }
+   },
+   {
+    "id": "cart_c",
+    "type": "cart",
+    "pos": [
+     -38,
+     8
+    ],
+    "yaw": 110,
+    "params": {
+     "loaded": true
+    }
+   },
+   {
+    "id": "hay_c",
+    "type": "haystack",
+    "pos": [
+     -54,
+     -14
+    ],
+    "yaw": 0
+   },
+   {
+    "id": "tent_f",
+    "type": "tent",
+    "pos": [
+     2,
+     18
+    ],
+    "yaw": 90,
+    "team": 1
+   },
+   {
+    "id": "tent_f2",
+    "type": "tent",
+    "pos": [
+     2,
+     26
+    ],
+    "yaw": 90,
+    "team": 1
+   },
+   {
+    "id": "tent_f3",
+    "type": "tent_round",
+    "pos": [
+     24,
+     20
+    ],
+    "yaw": 0
+   },
+   {
+    "id": "well_f",
+    "type": "well",
+    "pos": [
+     24,
+     32
+    ],
+    "yaw": 0
+   },
+   {
+    "id": "hs_f1",
+    "type": "house",
+    "pos": [
+     14,
+     30
+    ],
+    "yaw": 180,
+    "seed": 2,
+    "params": {
+     "variant": 0
+    }
+   },
+   {
+    "id": "stele_f",
+    "type": "stele",
+    "pos": [
+     -4,
+     34
+    ],
+    "yaw": 90
+   },
+   {
+    "id": "beacon",
+    "type": "beacon",
+    "pos": [
+     108,
+     -34
+    ],
+    "yaw": 0
+   },
+   {
+    "id": "wt_b",
+    "type": "watchtower",
+    "pos": [
+     90,
+     -30
+    ],
+    "yaw": 0,
+    "params": {
+     "height": 12
+    }
+   },
+   {
+    "id": "hay_b",
+    "type": "haystack",
+    "pos": [
+     98,
+     -24
+    ],
+    "yaw": 0
+   },
+   {
+    "id": "tent_b",
+    "type": "tent_big",
+    "pos": [
+     104,
+     2
+    ],
+    "yaw": 180,
+    "team": 1
+   },
+   {
+    "id": "camp_b",
+    "type": "camp",
+    "pos": [
+     100,
+     24
+    ],
+    "yaw": 270,
+    "seed": 62,
+    "params": {
+     "size": 24,
+     "tents": 6,
+     "palisade": false,
+     "color": "red"
+    }
+   },
+   {
+    "id": "wt_m",
+    "type": "watchtower",
+    "pos": [
+     40,
+     -24
+    ],
+    "yaw": 0,
+    "params": {
+     "height": 12
+    }
+   },
+   {
+    "id": "barr_m",
+    "type": "barricade",
+    "pos": [
+     56,
+     -4
+    ],
+    "yaw": 90,
+    "params": {
+     "length": 10,
+     "style": "stakes"
+    }
+   },
+   {
+    "id": "wag_m",
+    "type": "wagon",
+    "pos": [
+     60,
+     14
+    ],
+    "yaw": 20,
+    "params": {
+     "loaded": true
+    }
+   }
+  ],
+  "props": [
+   {
+    "type": "scatter",
+    "kind": "rock_spire",
+    "count": 22,
+    "in": {
+     "rect": [
+      -126,
+      -52,
+      126,
+      -40
+     ]
+    },
+    "avoid": [
+     "roads",
+     "water",
+     "walls",
+     "landmarks"
+    ],
+    "scale": [
+     0.8,
+     1.4
+    ],
+    "min_dist": 14,
+    "seed": 1
+   },
+   {
+    "type": "scatter",
+    "kind": "rock_spire",
+    "count": 22,
+    "in": {
+     "rect": [
+      -126,
+      40,
+      126,
+      52
+     ]
+    },
+    "avoid": [
+     "roads",
+     "water",
+     "walls",
+     "landmarks"
+    ],
+    "scale": [
+     0.8,
+     1.4
+    ],
+    "min_dist": 14,
+    "seed": 2
+   },
+   {
+    "type": "scatter",
+    "kind": "boulder",
+    "count": 60,
+    "in": {
+     "rect": [
+      -126,
+      -54,
+      126,
+      54
+     ]
+    },
+    "avoid": [
+     "roads",
+     "water",
+     "walls",
+     "landmarks",
+     "center"
+    ],
+    "scale": [
+     0.6,
+     1.5
+    ],
+    "min_dist": 7,
+    "seed": 3
+   },
+   {
+    "type": "scatter",
+    "kind": "rock_cluster",
+    "count": 10,
+    "in": {
+     "rect": [
+      -126,
+      -54,
+      126,
+      54
+     ]
+    },
+    "avoid": [
+     "roads",
+     "water",
+     "walls",
+     "landmarks",
+     "center"
+    ],
+    "scale": [
+     0.9,
+     1.5
+    ],
+    "min_dist": 20,
+    "seed": 4
+   },
+   {
+    "type": "scatter",
+    "kind": "dead",
+    "count": 20,
+    "in": {
+     "rect": [
+      -126,
+      -54,
+      126,
+      54
+     ]
+    },
+    "avoid": [
+     "roads",
+     "water",
+     "walls",
+     "landmarks",
+     "center"
+    ],
+    "scale": [
+     0.8,
+     1.3
+    ],
+    "min_dist": 14,
+    "seed": 5
+   },
+   {
+    "type": "scatter",
+    "kind": "bush",
+    "count": 90,
+    "in": {
+     "rect": [
+      -126,
+      -54,
+      126,
+      54
+     ]
+    },
+    "avoid": [
+     "roads",
+     "water",
+     "walls",
+     "landmarks",
+     "center"
+    ],
+    "scale": [
+     0.8,
+     1.3
+    ],
+    "min_dist": 4,
+    "seed": 6
+   },
+   {
+    "type": "banner_pole",
+    "pos": [
+     -100,
+     -8
+    ],
+    "yaw": 0,
+    "params": {
+     "team": 0
+    }
+   },
+   {
+    "type": "banner_pole",
+    "pos": [
+     -100,
+     20
+    ],
+    "yaw": 0,
+    "params": {
+     "team": 0
+    }
+   },
+   {
+    "type": "banner_pole",
+    "pos": [
+     -45,
+     0
+    ],
+    "yaw": 0,
+    "params": {
+     "team": 1
+    }
+   },
+   {
+    "type": "banner_pole",
+    "pos": [
+     106,
+     -10
+    ],
+    "yaw": 0,
+    "params": {
+     "team": 1
+    }
+   },
+   {
+    "type": "brazier",
+    "pos": [
+     -48,
+     -4
+    ],
+    "yaw": 0
+   },
+   {
+    "type": "brazier",
+    "pos": [
+     -42,
+     4
+    ],
+    "yaw": 0
+   },
+   {
+    "type": "brazier",
+    "pos": [
+     100,
+     -30
+    ],
+    "yaw": 0
+   },
+   {
+    "type": "barrel",
+    "pos": [
+     106,
+     22
+    ],
+    "yaw": 0,
+    "params": {
+     "count": 3
+    }
+   },
+   {
+    "type": "crate",
+    "pos": [
+     96,
+     12
+    ],
+    "yaw": 0,
+    "params": {
+     "count": 3
+    }
+   },
+   {
+    "type": "arrows",
+    "pos": [
+     -30,
+     0
+    ],
+    "yaw": 40
+   },
+   {
+    "type": "shields",
+    "pos": [
+     50,
+     4
+    ],
+    "yaw": 10
+   },
+   {
+    "type": "spears",
+    "pos": [
+     -20,
+     -10
+    ],
+    "yaw": 80
+   },
+   {
+    "type": "corpses_pile",
+    "pos": [
+     8,
+     -10
+    ],
+    "yaw": 40,
+    "params": {
+     "size": 1.2
+    }
+   }
+  ],
+  "fires": [
+   {
+    "pos": [
+     -112,
+     6
+    ],
+    "radius": 2.0,
+    "kind": "camp"
+   },
+   {
+    "pos": [
+     100,
+     24
+    ],
+    "radius": 2.0,
+    "kind": "camp"
+   },
+   {
+    "pos": [
+     26,
+     28
+    ],
+    "radius": 1.5,
+    "kind": "camp"
+   },
+   {
+    "pos": [
+     108,
+     -34
+    ],
+    "radius": 2.0,
+    "kind": "torch"
+   },
+   {
+    "pos": [
+     -48,
+     -2
+    ],
+    "radius": 1.5,
+    "kind": "torch"
+   },
+   {
+    "pos": [
+     -42,
+     8
+    ],
+    "radius": 1.5,
+    "kind": "torch"
+   }
+  ],
+  "music": "battle_04",
+  "ambience": "amb_canyon"
+ },
+ "bases": [
+  {
+   "id": "mouth_camp",
+   "name": "Canyon Mouth Camp",
+   "pos": [
+    -112,
+    6
+   ],
+   "radius": 12,
+   "owner": "ally",
+   "captain": false,
+   "style": "camp"
+  },
+  {
+   "id": "choke",
+   "name": "The Choke",
+   "pos": [
+    -45,
+    0
+   ],
+   "radius": 12,
+   "owner": "enemy",
+   "captain": true,
+   "style": "flag"
+  },
+  {
+   "id": "fort",
+   "name": "Loess Fort",
+   "pos": [
+    13,
+    4
+   ],
+   "radius": 10,
+   "owner": "enemy",
+   "captain": true,
+   "style": "gate",
+   "gate": "gate_fort"
+  },
+  {
+   "id": "beacon_hill",
+   "name": "Beacon Tower",
+   "pos": [
+    102,
+    -10
+   ],
+   "radius": 12,
+   "owner": "enemy",
+   "captain": true,
+   "style": "flag"
+  }
+ ],
+ "start": {
+  "pos": [
+   -122,
+   8
+  ],
+  "yaw": 90
+ }
+}

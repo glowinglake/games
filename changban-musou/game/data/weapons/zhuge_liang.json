@@ -1,0 +1,98 @@
+{
+  "id": "zhuge_liang",
+  "hero": "zhuge_liang",
+  "name": "Feather Fan",
+  "name_cn": "羽扇",
+  "type": "fan",
+  "grip": "fan",
+  "lore": "A leaf-shaped fan of nine to eleven white crane feathers, 0.45 m wide and 0.45 m long, bound with gold thread on a black-lacquer handle of 0.25 m with a jade ring and a short green silk tassel. Later tales say Zhuge Liang commanded whole armies with it, beside a kudzu-hemp scarf and a plain carriage. It is small and light: it does not cut, it calls the wind.",
+  "length": 0.7,
+  "dual": false,
+  "model": {
+    "type": "feather_fan",
+    "fan": {
+      "feathers": 11,
+      "spread": 142,
+      "dark_tip": 0.0,
+      "length": 0.4,
+      "feather_width": 0.036,
+      "shape": "long",
+      "curl": 0.008
+    },
+    "handle": {
+      "length": 0.25,
+      "material": "lacquer",
+      "hub_material": "trim"
+    },
+    "grip": {
+      "wrap": "none"
+    },
+    "pommel": {
+      "type": "ring",
+      "material": "jade",
+      "size": 0.016
+    },
+    "tassel": {
+      "at": "pommel",
+      "length": 0.2,
+      "material": "tassel"
+    },
+    "colors": {
+      "lacquer": "#12100e",
+      "trim": "#d6b24a",
+      "tassel": "#3b6e63",
+      "feather": "#f7f6ef"
+    }
+  },
+  "tiers": [
+    {
+      "name": "Plain Goose-Feather Fan",
+      "name_cn": "素鵝羽扇",
+      "atk": 1.0,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "none",
+      "glow": 0.0,
+      "cost": 0,
+      "tint": "#e4e4dc"
+    },
+    {
+      "name": "Crane-Feather Fan",
+      "name_cn": "鶴羽扇",
+      "atk": 1.05,
+      "reach": 1.08,
+      "speed": 1.0,
+      "element": "wind",
+      "skill": "wind",
+      "glow": 0.2,
+      "cost": 700,
+      "tint": "#cfeede"
+    },
+    {
+      "name": "Eight-Trigram Fan",
+      "name_cn": "八卦羽扇",
+      "atk": 1.15,
+      "reach": 1.15,
+      "speed": 1.0,
+      "element": "wind",
+      "skill": "range",
+      "glow": 0.45,
+      "cost": 1800,
+      "tint": "#b6f0c8"
+    },
+    {
+      "name": "Seven-Star Crane Fan",
+      "name_cn": "七星鶴羽扇",
+      "atk": 1.3,
+      "reach": 1.25,
+      "speed": 1.05,
+      "element": "wind",
+      "skill": "musou_gain",
+      "glow": 0.9,
+      "cost": 4200,
+      "tint": "#ffd86b"
+    }
+  ],
+  "lore_cn": "九至十一根白鶴羽編就之羽扇，以金線束於烏漆短柄，配玉環與青絲短穗。後世傳其羽扇綸巾、談笑間調度千軍，不事殺伐而專呼東風。"
+}

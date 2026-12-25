@@ -1,0 +1,57 @@
+{
+	"id": "gan_ning",
+	"hero": "gan_ning",
+	"name": "Bell Hook Swords",
+	"name_cn": "鈴鉤雙刀",
+	"type": "hook_swords",
+	"grip": "dual",
+	"lore": "Two curved hook swords with bells on the guards, so that his men always know where he fights. The bells are a challenge to every enemy who hears them.",
+	"length": 0.9,
+	"dual": true,
+	"tiers": [
+		{
+			"name": "River Hooks",
+			"atk": 1.0,
+			"reach": 1.0,
+			"speed": 1.0,
+			"element": "none",
+			"skill": "none",
+			"glow": 0.0,
+			"cost": 0,
+			"tint": "#b98e63"
+		},
+		{
+			"name": "Bell Hook Swords",
+			"atk": 1.16,
+			"reach": 1.06,
+			"speed": 1.025,
+			"element": "none",
+			"skill": "attack_speed",
+			"glow": 0.1,
+			"cost": 600,
+			"tint": "#999e92"
+		},
+		{
+			"name": "Brine Bell Hooks",
+			"atk": 1.33,
+			"reach": 1.15,
+			"speed": 1.075,
+			"element": "water",
+			"skill": "lifesteal",
+			"glow": 0.4,
+			"cost": 1500,
+			"tint": "#74b0c8"
+		},
+		{
+			"name": "Hundred Raiders Bell Hooks",
+			"atk": 1.56,
+			"reach": 1.26,
+			"speed": 1.125,
+			"element": "water",
+			"skill": "critical_ko",
+			"glow": 0.9,
+			"cost": 3200,
+			"tint": "#4fc3ff"
+		}
+	]
+}

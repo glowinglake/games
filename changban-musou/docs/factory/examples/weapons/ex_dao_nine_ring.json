@@ -1,0 +1,92 @@
+{
+ "id": "ex_dao_nine_ring",
+ "hero": "example",
+ "name": "Nine Ring Saber",
+ "name_cn": "九環刀",
+ "type": "dao",
+ "grip": "one",
+ "lore": "A broad saber with rings on the spine that sing when it is swung.",
+ "length": 0.95,
+ "dual": false,
+ "model": {
+  "type": "dao",
+  "blade": {
+   "style": "ring",
+   "length": 0.74,
+   "width": 0.031,
+   "curve": 0.025
+  },
+  "guard": {
+   "type": "disc",
+   "radius": 0.046,
+   "lobes": 0
+  },
+  "pommel": {
+   "type": "disc",
+   "size": 0.022
+  },
+  "grip": {
+   "wrap": "rings",
+   "length": 0.21
+  },
+  "spine_rings": {
+   "n": 5,
+   "radius": 0.016
+  },
+  "collar": {
+   "type": "habaki",
+   "length": 0.032
+  },
+  "colors": {
+   "wrap": "#8e1b17",
+   "lacquer": "#4a0b08",
+   "trim": "#d0a030"
+  }
+ },
+ "tiers": [
+  {
+   "name": "Nine Ring Saber",
+   "atk": 1.0,
+   "reach": 1.0,
+   "speed": 1.0,
+   "element": "none",
+   "skill": "none",
+   "glow": 0.0,
+   "cost": 0,
+   "tint": "#d0d4dc"
+  },
+  {
+   "name": "Bronze Rings",
+   "atk": 1.25,
+   "reach": 1.04,
+   "speed": 1.03,
+   "element": "none",
+   "skill": "attack_speed",
+   "glow": 0.0,
+   "cost": 800,
+   "tint": "#e0b890"
+  },
+  {
+   "name": "Silver Rings",
+   "atk": 1.55,
+   "reach": 1.08,
+   "speed": 1.06,
+   "element": "none",
+   "skill": "critical_ko",
+   "glow": 0.3,
+   "cost": 2400,
+   "tint": "#e8ecf4"
+  },
+  {
+   "name": "Gold Rings",
+   "atk": 1.9,
+   "reach": 1.12,
+   "speed": 1.09,
+   "element": "none",
+   "skill": "critical_ko",
+   "glow": 0.8,
+   "cost": 6000,
+   "tint": "#ffd870"
+  }
+ ]
+}

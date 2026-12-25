@@ -1,0 +1,57 @@
+{
+	"id": "zhang_fei",
+	"hero": "zhang_fei",
+	"name": "Eight-Foot Serpent Spear",
+	"name_cn": "丈八蛇矛",
+	"type": "spear",
+	"grip": "two",
+	"lore": "A spear eight feet long whose blade bends like a snake, and so it is named for one. Its owner liked to charge first and shout his name afterwards.",
+	"length": 2.4,
+	"dual": false,
+	"tiers": [
+		{
+			"name": "Iron Pike",
+			"atk": 1.0,
+			"reach": 1.0,
+			"speed": 1.0,
+			"element": "none",
+			"skill": "none",
+			"glow": 0.0,
+			"cost": 0,
+			"tint": "#8a8f95"
+		},
+		{
+			"name": "Coiled Serpent Spear",
+			"atk": 1.17,
+			"reach": 1.06,
+			"speed": 1.03,
+			"element": "none",
+			"skill": "guard_break",
+			"glow": 0.1,
+			"cost": 600,
+			"tint": "#ada383"
+		},
+		{
+			"name": "Eight-Foot Serpent Spear",
+			"atk": 1.34,
+			"reach": 1.15,
+			"speed": 1.08,
+			"element": "none",
+			"skill": "armor",
+			"glow": 0.4,
+			"cost": 1500,
+			"tint": "#d6bb6f"
+		},
+		{
+			"name": "Thunder-Roar Serpent Lance",
+			"atk": 1.57,
+			"reach": 1.26,
+			"speed": 1.13,
+			"element": "none",
+			"skill": "critical_ko",
+			"glow": 0.9,
+			"cost": 3200,
+			"tint": "#ffd35a"
+		}
+	]
+}

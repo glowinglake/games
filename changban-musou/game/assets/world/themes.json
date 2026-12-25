@@ -1,0 +1,827 @@
+{
+ "plains": {
+  "sky": "plains",
+  "sun": {
+   "elev": 13,
+   "azim": -35,
+   "color": "#ffc794",
+   "energy": 2.7
+  },
+  "fog": {
+   "density": 0.001,
+   "color": "#5c6b94",
+   "aerial": 0.2,
+   "vol_density": 0.0016,
+   "vol_albedo": "#c7c2cc"
+  },
+  "exposure": 0.9,
+  "bg_energy": 0.7,
+  "ambient": 1.0,
+  "grade": {
+   "shadow": [
+    -0.018,
+    0.004,
+    0.04
+   ],
+   "high": [
+    0.035,
+    0.012,
+    -0.03
+   ],
+   "contrast": 0.3,
+   "saturation": 1.08
+  },
+  "ground": {
+   "base": "dry",
+   "trample": "mud",
+   "patch": "leaf",
+   "tint_base": "#c7b88a",
+   "tint_trample": "#dbccc2",
+   "tint_patch": "#ccb594",
+   "boost": [
+    0.62,
+    1.7,
+    1.0
+   ],
+   "wet": 0.0,
+   "snow": 0.0,
+   "far_grass": "#1c1a0d",
+   "far_rock": "#47403c",
+   "puddles": 1.0,
+   "ruts": 1.0,
+   "zone": "mixed"
+  },
+  "grass": {
+   "card": "straw",
+   "density": 1.0,
+   "tall": 1.0,
+   "reeds": 1.0,
+   "tint": "#ffffff"
+  },
+  "weather": "clear",
+  "mist": 0.055,
+  "terrain": {
+   "hills": 1.0,
+   "ridge": 1.0
+  },
+  "scenery": [
+   {
+    "kind": "dead",
+    "per_km2": 120,
+    "band": [
+     10,
+     120
+    ]
+   },
+   {
+    "kind": "boulder",
+    "per_km2": 300,
+    "band": [
+     8,
+     140
+    ]
+   }
+  ]
+ },
+ "fortress": {
+  "sky": "fortress",
+  "sun": {
+   "elev": 24,
+   "azim": 40,
+   "color": "#ffd9b0",
+   "energy": 3.0
+  },
+  "fog": {
+   "density": 0.0014,
+   "color": "#8f9bb0",
+   "aerial": 0.3,
+   "vol_density": 0.0016,
+   "vol_albedo": "#c7c2cc"
+  },
+  "exposure": 0.95,
+  "bg_energy": 0.7,
+  "ambient": 1.0,
+  "grade": {
+   "shadow": [
+    -0.018,
+    0.004,
+    0.04
+   ],
+   "high": [
+    0.035,
+    0.012,
+    -0.03
+   ],
+   "contrast": 0.3,
+   "saturation": 1.08
+  },
+  "ground": {
+   "base": "gravel",
+   "trample": "loess",
+   "patch": "rock",
+   "tint_base": "#d1c4ac",
+   "tint_trample": "#d8c6a0",
+   "tint_patch": "#b0a89c",
+   "boost": [
+    0.9,
+    1.1,
+    1.0
+   ],
+   "wet": 0.0,
+   "snow": 0.0,
+   "far_grass": "#2a2418",
+   "far_rock": "#5a5248",
+   "puddles": 0.5,
+   "ruts": 0.8,
+   "zone": "patches"
+  },
+  "grass": {
+   "card": "dry_gold",
+   "density": 0.35,
+   "tall": 0.4,
+   "reeds": 0.0,
+   "tint": "#d6c79a"
+  },
+  "weather": "clear",
+  "mist": 0.02,
+  "terrain": {
+   "hills": 0.6,
+   "ridge": 1.8
+  },
+  "scenery": [
+   {
+    "kind": "pine",
+    "per_km2": 300,
+    "band": [
+     30,
+     260
+    ]
+   },
+   {
+    "kind": "rock_spire",
+    "per_km2": 160,
+    "band": [
+     20,
+     200
+    ]
+   }
+  ]
+ },
+ "river_night": {
+  "sky": "river_night",
+  "sun": {
+   "elev": 32,
+   "azim": 150,
+   "color": "#8fa8ff",
+   "energy": 0.55
+  },
+  "fog": {
+   "density": 0.0016,
+   "color": "#0e1830",
+   "aerial": 0.2,
+   "vol_density": 0.0024,
+   "vol_albedo": "#3a4668"
+  },
+  "exposure": 1.05,
+  "bg_energy": 1.0,
+  "ambient": 0.9,
+  "grade": {
+   "shadow": [
+    -0.03,
+    0.0,
+    0.06
+   ],
+   "high": [
+    0.03,
+    0.01,
+    -0.02
+   ],
+   "contrast": 0.35,
+   "saturation": 1.0
+  },
+  "ground": {
+   "base": "sand",
+   "trample": "mud",
+   "patch": "dry",
+   "tint_base": "#8a8470",
+   "tint_trample": "#a09580",
+   "tint_patch": "#8a8470",
+   "boost": [
+    0.9,
+    1.4,
+    0.8
+   ],
+   "wet": 0.35,
+   "snow": 0.0,
+   "far_grass": "#0a0e12",
+   "far_rock": "#20262e",
+   "puddles": 0.6,
+   "ruts": 0.5,
+   "zone": "patches"
+  },
+  "grass": {
+   "card": "straw",
+   "density": 0.5,
+   "tall": 0.5,
+   "reeds": 2.0,
+   "tint": "#7e8aa0"
+  },
+  "weather": "embers",
+  "mist": 0.07,
+  "terrain": {
+   "hills": 1.0,
+   "ridge": 1.0
+  },
+  "scenery": [
+   {
+    "kind": "willow",
+    "per_km2": 60,
+    "band": [
+     10,
+     120
+    ]
+   }
+  ]
+ },
+ "forest_fire": {
+  "sky": "forest_fire",
+  "sun": {
+   "elev": 10,
+   "azim": 60,
+   "color": "#ff9c52",
+   "energy": 2.2
+  },
+  "fog": {
+   "density": 0.003,
+   "color": "#7a4a30",
+   "aerial": 0.5,
+   "vol_density": 0.004,
+   "vol_albedo": "#d08a60"
+  },
+  "exposure": 0.9,
+  "bg_energy": 0.7,
+  "ambient": 1.0,
+  "grade": {
+   "shadow": [
+    -0.01,
+    0.0,
+    0.02
+   ],
+   "high": [
+    0.05,
+    0.015,
+    -0.04
+   ],
+   "contrast": 0.3,
+   "saturation": 1.12
+  },
+  "ground": {
+   "base": "needles",
+   "trample": "ash",
+   "patch": "leaf",
+   "tint_base": "#8c8460",
+   "tint_trample": "#403834",
+   "tint_patch": "#907050",
+   "boost": [
+    1.0,
+    1.3,
+    1.0
+   ],
+   "wet": 0.0,
+   "snow": 0.0,
+   "far_grass": "#0c1a08",
+   "far_rock": "#302a24",
+   "puddles": 0.2,
+   "ruts": 0.2,
+   "zone": "patches"
+  },
+  "grass": {
+   "card": "green",
+   "density": 1.1,
+   "tall": 1.0,
+   "reeds": 0.0,
+   "tint": "#d0c890"
+  },
+  "weather": "ash",
+  "mist": 0.09,
+  "terrain": {
+   "hills": 1.0,
+   "ridge": 1.0
+  },
+  "scenery": [
+   {
+    "kind": "broadleaf",
+    "per_km2": 1800,
+    "band": [
+     6,
+     200
+    ]
+   },
+   {
+    "kind": "burnt",
+    "per_km2": 300,
+    "band": [
+     6,
+     200
+    ]
+   }
+  ]
+ },
+ "mountain": {
+  "sky": "mountain",
+  "sun": {
+   "elev": 28,
+   "azim": -60,
+   "color": "#fff0d8",
+   "energy": 3.2
+  },
+  "fog": {
+   "density": 0.0009,
+   "color": "#8aa6d0",
+   "aerial": 0.2,
+   "vol_density": 0.0016,
+   "vol_albedo": "#c7c2cc"
+  },
+  "exposure": 0.9,
+  "bg_energy": 0.7,
+  "ambient": 1.0,
+  "grade": {
+   "shadow": [
+    -0.018,
+    0.004,
+    0.04
+   ],
+   "high": [
+    0.035,
+    0.012,
+    -0.03
+   ],
+   "contrast": 0.3,
+   "saturation": 1.08
+  },
+  "ground": {
+   "base": "grass",
+   "trample": "rock",
+   "patch": "gravel",
+   "tint_base": "#b9c090",
+   "tint_trample": "#c0b8aa",
+   "tint_patch": "#b4ac9c",
+   "boost": [
+    0.8,
+    1.2,
+    1.0
+   ],
+   "wet": 0.0,
+   "snow": 0.0,
+   "far_grass": "#1a2410",
+   "far_rock": "#58524c",
+   "puddles": 0.4,
+   "ruts": 0.4,
+   "zone": "patches"
+  },
+  "grass": {
+   "card": "green",
+   "density": 0.8,
+   "tall": 0.7,
+   "reeds": 0.0,
+   "tint": "#d8e0b0"
+  },
+  "weather": "fog",
+  "mist": 0.05,
+  "terrain": {
+   "hills": 1.6,
+   "ridge": 2.4
+  },
+  "scenery": [
+   {
+    "kind": "pine",
+    "per_km2": 900,
+    "band": [
+     10,
+     300
+    ]
+   },
+   {
+    "kind": "boulder",
+    "per_km2": 500,
+    "band": [
+     6,
+     200
+    ]
+   }
+  ]
+ },
+ "snow": {
+  "sky": "snow",
+  "sun": {
+   "elev": 16,
+   "azim": 20,
+   "color": "#e8f0ff",
+   "energy": 2.0
+  },
+  "fog": {
+   "density": 0.0016,
+   "color": "#b8c6dc",
+   "aerial": 0.4,
+   "vol_density": 0.0016,
+   "vol_albedo": "#e0e8f4"
+  },
+  "exposure": 0.85,
+  "bg_energy": 0.8,
+  "ambient": 1.0,
+  "grade": {
+   "shadow": [
+    0.0,
+    0.01,
+    0.04
+   ],
+   "high": [
+    0.0,
+    0.0,
+    0.01
+   ],
+   "contrast": 0.2,
+   "saturation": 0.9
+  },
+  "ground": {
+   "base": "snow",
+   "trample": "rock",
+   "patch": "gravel",
+   "tint_base": "#f2f6ff",
+   "tint_trample": "#9a9a9a",
+   "tint_patch": "#c8ccd4",
+   "boost": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "wet": 0.0,
+   "snow": 0.9,
+   "far_grass": "#c8d0dc",
+   "far_rock": "#8890a0",
+   "puddles": 0.0,
+   "ruts": 0.4,
+   "zone": "patches"
+  },
+  "grass": {
+   "card": "snow_dead",
+   "density": 0.4,
+   "tall": 0.3,
+   "reeds": 0.0,
+   "tint": "#e8e8e8"
+  },
+  "weather": "snow",
+  "mist": 0.06,
+  "terrain": {
+   "hills": 1.3,
+   "ridge": 2.2
+  },
+  "scenery": [
+   {
+    "kind": "pine_snow",
+    "per_km2": 800,
+    "band": [
+     10,
+     300
+    ]
+   },
+   {
+    "kind": "boulder",
+    "per_km2": 300,
+    "band": [
+     8,
+     200
+    ]
+   }
+  ]
+ },
+ "castle_town": {
+  "sky": "castle_town",
+  "sun": {
+   "elev": 38,
+   "azim": -20,
+   "color": "#fff2dc",
+   "energy": 3.4
+  },
+  "fog": {
+   "density": 0.0007,
+   "color": "#a4bde0",
+   "aerial": 0.2,
+   "vol_density": 0.001,
+   "vol_albedo": "#c7c2cc"
+  },
+  "exposure": 0.85,
+  "bg_energy": 0.7,
+  "ambient": 1.0,
+  "grade": {
+   "shadow": [
+    -0.018,
+    0.004,
+    0.04
+   ],
+   "high": [
+    0.035,
+    0.012,
+    -0.03
+   ],
+   "contrast": 0.3,
+   "saturation": 1.08
+  },
+  "ground": {
+   "base": "cobble",
+   "trample": "mud",
+   "patch": "grass",
+   "tint_base": "#d0c8bc",
+   "tint_trample": "#bcae98",
+   "tint_patch": "#a6b078",
+   "boost": [
+    1.0,
+    1.3,
+    1.0
+   ],
+   "wet": 0.0,
+   "snow": 0.0,
+   "far_grass": "#2c3a1a",
+   "far_rock": "#5a5448",
+   "puddles": 0.0,
+   "ruts": 0.0,
+   "zone": "town"
+  },
+  "grass": {
+   "card": "green",
+   "density": 0.5,
+   "tall": 0.4,
+   "reeds": 0.3,
+   "tint": "#d8e0a8"
+  },
+  "weather": "leaves",
+  "mist": 0.02,
+  "terrain": {
+   "hills": 0.7,
+   "ridge": 0.9
+  },
+  "scenery": [
+   {
+    "kind": "willow",
+    "per_km2": 150,
+    "band": [
+     10,
+     100
+    ]
+   },
+   {
+    "kind": "broadleaf",
+    "per_km2": 500,
+    "band": [
+     20,
+     240
+    ]
+   }
+  ]
+ },
+ "marsh": {
+  "sky": "marsh",
+  "sun": {
+   "elev": 9,
+   "azim": 110,
+   "color": "#ffd0a0",
+   "energy": 1.3
+  },
+  "fog": {
+   "density": 0.0022,
+   "color": "#74807c",
+   "aerial": 0.5,
+   "vol_density": 0.0035,
+   "vol_albedo": "#9aa4a0"
+  },
+  "exposure": 1.0,
+  "bg_energy": 0.8,
+  "ambient": 1.0,
+  "grade": {
+   "shadow": [
+    -0.01,
+    0.01,
+    0.02
+   ],
+   "high": [
+    0.01,
+    0.01,
+    0.0
+   ],
+   "contrast": 0.25,
+   "saturation": 0.95
+  },
+  "ground": {
+   "base": "marsh",
+   "trample": "mud",
+   "patch": "grass",
+   "tint_base": "#7c7a58",
+   "tint_trample": "#5c5440",
+   "tint_patch": "#6a7448",
+   "boost": [
+    1.1,
+    1.5,
+    1.0
+   ],
+   "wet": 0.9,
+   "snow": 0.0,
+   "far_grass": "#1a2412",
+   "far_rock": "#383c38",
+   "puddles": 1.0,
+   "ruts": 0.3,
+   "zone": "patches"
+  },
+  "grass": {
+   "card": "green",
+   "density": 0.9,
+   "tall": 1.2,
+   "reeds": 2.5,
+   "tint": "#a8b078"
+  },
+  "weather": "rain",
+  "mist": 0.1,
+  "terrain": {
+   "hills": 0.5,
+   "ridge": 0.8
+  },
+  "scenery": [
+   {
+    "kind": "willow",
+    "per_km2": 200,
+    "band": [
+     10,
+     150
+    ]
+   },
+   {
+    "kind": "reeds",
+    "per_km2": 900,
+    "band": [
+     4,
+     120
+    ]
+   }
+  ]
+ },
+ "canyon": {
+  "sky": "canyon",
+  "sun": {
+   "elev": 20,
+   "azim": -70,
+   "color": "#ffcf8a",
+   "energy": 3.2
+  },
+  "fog": {
+   "density": 0.0018,
+   "color": "#c8a478",
+   "aerial": 0.5,
+   "vol_density": 0.0016,
+   "vol_albedo": "#e0b890"
+  },
+  "exposure": 0.9,
+  "bg_energy": 0.7,
+  "ambient": 1.0,
+  "grade": {
+   "shadow": [
+    0.0,
+    0.0,
+    0.02
+   ],
+   "high": [
+    0.05,
+    0.02,
+    -0.03
+   ],
+   "contrast": 0.3,
+   "saturation": 1.1
+  },
+  "ground": {
+   "base": "loess",
+   "trample": "gravel",
+   "patch": "rock",
+   "tint_base": "#e0c490",
+   "tint_trample": "#c8b080",
+   "tint_patch": "#b49a78",
+   "boost": [
+    0.9,
+    1.0,
+    1.0
+   ],
+   "wet": 0.0,
+   "snow": 0.0,
+   "far_grass": "#6c5434",
+   "far_rock": "#8a6a44",
+   "puddles": 0.1,
+   "ruts": 0.9,
+   "zone": "patches"
+  },
+  "grass": {
+   "card": "dry_gold",
+   "density": 0.3,
+   "tall": 0.3,
+   "reeds": 0.0,
+   "tint": "#e0c890"
+  },
+  "weather": "fog",
+  "mist": 0.03,
+  "terrain": {
+   "hills": 0.5,
+   "ridge": 0.6,
+   "cliffs": 1.0
+  },
+  "scenery": [
+   {
+    "kind": "rock_spire",
+    "per_km2": 240,
+    "band": [
+     10,
+     200
+    ]
+   }
+  ]
+ },
+ "autumn_plateau": {
+  "sky": "autumn_plateau",
+  "sun": {
+   "elev": 11,
+   "azim": 80,
+   "color": "#ffb870",
+   "energy": 3.0
+  },
+  "fog": {
+   "density": 0.0009,
+   "color": "#8c8cae",
+   "aerial": 0.2,
+   "vol_density": 0.0016,
+   "vol_albedo": "#c7c2cc"
+  },
+  "exposure": 0.9,
+  "bg_energy": 0.7,
+  "ambient": 1.0,
+  "grade": {
+   "shadow": [
+    -0.018,
+    0.004,
+    0.04
+   ],
+   "high": [
+    0.035,
+    0.012,
+    -0.03
+   ],
+   "contrast": 0.3,
+   "saturation": 1.08
+  },
+  "ground": {
+   "base": "dry",
+   "trample": "leaf",
+   "patch": "grass",
+   "tint_base": "#d8b868",
+   "tint_trample": "#c8a070",
+   "tint_patch": "#a8a060",
+   "boost": [
+    0.8,
+    1.2,
+    1.0
+   ],
+   "wet": 0.0,
+   "snow": 0.0,
+   "far_grass": "#3a2a10",
+   "far_rock": "#5a4a38",
+   "puddles": 0.5,
+   "ruts": 0.3,
+   "zone": "patches"
+  },
+  "grass": {
+   "card": "dry_gold",
+   "density": 1.3,
+   "tall": 1.2,
+   "reeds": 0.3,
+   "tint": "#ffe6a0"
+  },
+  "weather": "leaves",
+  "mist": 0.04,
+  "terrain": {
+   "hills": 1.2,
+   "ridge": 1.4
+  },
+  "scenery": [
+   {
+    "kind": "maple",
+    "per_km2": 900,
+    "band": [
+     10,
+     260
+    ]
+   },
+   {
+    "kind": "boulder",
+    "per_km2": 200,
+    "band": [
+     8,
+     160
+    ]
+   }
+  ]
+ }
+}

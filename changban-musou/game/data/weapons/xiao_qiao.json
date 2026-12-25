@@ -1,0 +1,113 @@
+{
+  "id": "xiao_qiao",
+  "hero": "xiao_qiao",
+  "name": "Twin Crescent Piercers",
+  "name_cn": "峨嵋刺",
+  "type": "piercer",
+  "grip": "dual",
+  "lore": "Two slim steel awls, each as long as a forearm and pointed like a hairpin. A short bar lies across the palm, a ring turns on the middle finger, and a small crescent moon guards the hand. Xiao Qiao spins them on their rings between stabs, so quickly that they seem to blink. A pale-blue silk tassel follows each blade. The shape belongs to later martial tales; here it is lent to her for the game.",
+  "length": 0.45,
+  "dual": true,
+  "model": {
+    "type": "dagger",
+    "blade": {
+      "style": "slim",
+      "length": 0.34,
+      "width": 0.0135,
+      "shape": "parallel",
+      "taper": 0.35,
+      "tip": "needle",
+      "tip_len": 0.12,
+      "thick": 0.0068,
+      "flat": 0.3
+    },
+    "guard": {
+      "type": "crescent",
+      "radius": 0.05,
+      "sweep": 140,
+      "depth": 0.008,
+      "thick": 0.0055
+    },
+    "grip": {
+      "length": 0.07,
+      "palm_at": 0.035,
+      "wrap": "bands",
+      "bands": 3,
+      "band_width": 0.012,
+      "radius": 0.0135,
+      "ends": "none"
+    },
+    "pommel": {
+      "type": "ring",
+      "size": 0.01,
+      "ring_radius": 0.02
+    },
+    "tassel": {
+      "at": "guard",
+      "length": 0.28,
+      "width": [
+        0.01,
+        0.05
+      ],
+      "material": "tassel"
+    },
+    "colors": {
+      "wood": "#1f3f6e",
+      "wrap": "#8fc8f0",
+      "trim": "#d5dfeb",
+      "tassel": "#8fc8f0"
+    },
+    "left": {}
+  },
+  "tiers": [
+    {
+      "name": "Plain Piercers",
+      "name_cn": "素刺",
+      "atk": 1.0,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "none",
+      "glow": 0.0,
+      "cost": 0,
+      "tint": "#b8c4d0"
+    },
+    {
+      "name": "Hairpin Piercers",
+      "name_cn": "簪刺",
+      "atk": 1.04,
+      "reach": 1.0,
+      "speed": 1.08,
+      "element": "none",
+      "skill": "attack_speed",
+      "glow": 0.1,
+      "cost": 700,
+      "tint": "#a8c8e8"
+    },
+    {
+      "name": "Crescent Moon Piercers",
+      "name_cn": "弦月刺",
+      "atk": 1.1,
+      "reach": 1.05,
+      "speed": 1.08,
+      "element": "none",
+      "skill": "critical_ko",
+      "glow": 0.3,
+      "cost": 1800,
+      "tint": "#7fb8e8"
+    },
+    {
+      "name": "Frostmoon Piercers",
+      "name_cn": "霜月刺",
+      "atk": 1.22,
+      "reach": 1.1,
+      "speed": 1.12,
+      "element": "ice",
+      "skill": "ice",
+      "glow": 0.85,
+      "cost": 4200,
+      "tint": "#8fe6ff"
+    }
+  ],
+  "lore_cn": "一對纖細精鋼峨嵋刺，中指套環、橫條貼掌，小月牙護手閃耀寒光，尾垂淡藍絲穗。小喬指間疾旋如流光閃爍，出招輕靈迅捷。"
+}

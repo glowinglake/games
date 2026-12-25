@@ -1,0 +1,4588 @@
+{
+  "id": "guandu",
+  "order": 3,
+  "title": "Guandu: The Night Raid on Wuchao",
+  "title_cn": "官渡烏巢",
+  "year": 200,
+  "place": "Baima, Guandu and Wuchao, south bank of the Yellow River (Henan)",
+  "geo": [
+    114.0,
+    34.7
+  ],
+  "kingdom": "wei",
+  "default_heroes": [
+    "cao_cao"
+  ],
+  "difficulty": 3,
+  "tips": [
+    "In Yuan's colours, hold Guard to answer a sentry. A drawn blade tells them everything.",
+    "A granary burns only when its captain is dead and you stand in the ring until the flame takes.",
+    "Every kill that another soldier sees raises the alert. The meter falls when you stay unseen.",
+    "Burn the outer granaries first and quietly. The inner stores are guarded by officers."
+  ],
+  "intro": [
+    "Spring, 200. Yuan Shao holds the Yellow River with a hundred thousand men.",
+    "Cao Cao has a tenth of that. Liu Yan's few hundred at Baima are close to breaking.",
+    "Yan Liang leads the siege. Cut him down and relieve the town.",
+    "Autumn. The grain at Guandu is nearly gone. A traitor from Yuan's own table brings news.",
+    "Yuan keeps his grain at Wuchao. Go in Yuan's colours, and burn it before the sun comes up."
+  ],
+  "outro_win": [
+    "By dawn Wuchao is a field of black ash. Yuan's grain is gone, and his army's nerve too.",
+    "Zhang He and Gao Lan lay down their banners.",
+    "Yuan Shao crosses the river with eight hundred riders.",
+    "Cao Cao has not won the north yet. He has won the road to it."
+  ],
+  "outro_lose": [
+    "The horns of Wuchao wake the whole Yuan camp. The raiders are cut off in the dark.",
+    "Yuan's grain still stands. Cao Cao's camp has none, and winter is coming to Guandu."
+  ],
+  "map": {
+    "theme": "autumn_plateau",
+    "size": [
+      250,
+      200
+    ],
+    "seed": 200,
+    "time": "dawn",
+    "sky": "autumn_plateau",
+    "sun": {
+      "elev": 3,
+      "azim": 85,
+      "color": "#9fb4e0",
+      "energy": 0.7
+    },
+    "fog": {
+      "density": 0.007,
+      "color": "#8c97b4"
+    },
+    "weather": "fog",
+    "ground": {
+      "base": "dry",
+      "trample": "leaf",
+      "patch": "grass",
+      "wet": 0.2
+    },
+    "terrain": [
+      {
+        "type": "hills",
+        "amp": 1.2
+      },
+      {
+        "type": "ridge",
+        "side": "e",
+        "height": 90,
+        "dist": 60
+      },
+      {
+        "type": "ridge",
+        "side": "s",
+        "height": 55,
+        "dist": 80
+      },
+      {
+        "type": "ridge",
+        "side": "w",
+        "height": 35,
+        "dist": 110
+      },
+      {
+        "type": "mound",
+        "pos": [
+          -82,
+          -8
+        ],
+        "radius": 8,
+        "height": 5
+      },
+      {
+        "type": "mound",
+        "pos": [
+          -26,
+          8
+        ],
+        "radius": 6,
+        "height": 3.5
+      },
+      {
+        "type": "mound",
+        "pos": [
+          -2,
+          2
+        ],
+        "radius": 6,
+        "height": 4.0
+      },
+      {
+        "type": "mound",
+        "pos": [
+          22,
+          8
+        ],
+        "radius": 6,
+        "height": 3.5
+      }
+    ],
+    "roads": [
+      {
+        "path": [
+          [
+            -98,
+            -46
+          ],
+          [
+            -94,
+            -10
+          ],
+          [
+            -74,
+            18
+          ],
+          [
+            -58,
+            40
+          ],
+          [
+            -34,
+            52
+          ]
+        ],
+        "width": 4,
+        "ruts": true
+      },
+      {
+        "path": [
+          [
+            22,
+            52
+          ],
+          [
+            40,
+            42
+          ],
+          [
+            52,
+            26
+          ],
+          [
+            56,
+            12
+          ],
+          [
+            72,
+            0
+          ],
+          [
+            96,
+            -2
+          ],
+          [
+            110,
+            -2
+          ]
+        ],
+        "width": 5,
+        "ruts": true
+      },
+      {
+        "path": [
+          [
+            40,
+            42
+          ],
+          [
+            46,
+            78
+          ]
+        ],
+        "width": 4,
+        "ruts": true
+      },
+      {
+        "path": [
+          [
+            56,
+            -50
+          ],
+          [
+            66,
+            -52
+          ]
+        ],
+        "width": 4,
+        "ruts": true
+      },
+      {
+        "path": [
+          [
+            96,
+            -2
+          ],
+          [
+            100,
+            -34
+          ]
+        ],
+        "width": 4,
+        "ruts": true
+      },
+      {
+        "path": [
+          [
+            96,
+            -2
+          ],
+          [
+            100,
+            30
+          ]
+        ],
+        "width": 4,
+        "ruts": true
+      },
+      {
+        "path": [
+          [
+            96,
+            -56
+          ],
+          [
+            104,
+            -80
+          ]
+        ],
+        "width": 4,
+        "ruts": true
+      }
+    ],
+    "water": [
+      {
+        "kind": "river",
+        "path": [
+          [
+            -125,
+            -94
+          ],
+          [
+            0,
+            -96
+          ],
+          [
+            125,
+            -94
+          ]
+        ],
+        "width": 14,
+        "depth": 2,
+        "flow": [
+          1,
+          0
+        ],
+        "ways": []
+      },
+      {
+        "kind": "river",
+        "path": [
+          [
+            54,
+            -88
+          ],
+          [
+            56,
+            -40
+          ],
+          [
+            55,
+            10
+          ],
+          [
+            57,
+            55
+          ],
+          [
+            55,
+            100
+          ]
+        ],
+        "width": 5,
+        "depth": 1.0,
+        "flow": [
+          0,
+          1
+        ],
+        "ways": [
+          [
+            50,
+            -50,
+            62,
+            -50,
+            5
+          ],
+          [
+            50,
+            12,
+            62,
+            12,
+            5
+          ],
+          [
+            51,
+            70,
+            63,
+            70,
+            5
+          ]
+        ]
+      }
+    ],
+    "walls": [
+      {
+        "id": "baima_wall",
+        "path": [
+          [
+            -116,
+            -84
+          ],
+          [
+            -80,
+            -84
+          ],
+          [
+            -80,
+            -52
+          ],
+          [
+            -116,
+            -52
+          ],
+          [
+            -116,
+            -84
+          ]
+        ],
+        "style": "rammed",
+        "height": 7,
+        "thick": 3,
+        "towers": {
+          "every": 36,
+          "kind": "watch"
+        },
+        "gates": [
+          {
+            "id": "baima_gate",
+            "at": 0.63,
+            "kind": "town",
+            "open": true
+          }
+        ]
+      },
+      {
+        "id": "siege_line",
+        "path": [
+          [
+            -120,
+            -38
+          ],
+          [
+            -96,
+            -40
+          ],
+          [
+            -72,
+            -36
+          ]
+        ],
+        "style": "palisade",
+        "height": 3.6,
+        "broken": [
+          [
+            0.4,
+            0.5
+          ]
+        ]
+      },
+      {
+        "id": "guandu_wall",
+        "path": [
+          [
+            -34,
+            28
+          ],
+          [
+            22,
+            28
+          ],
+          [
+            22,
+            76
+          ],
+          [
+            -34,
+            76
+          ],
+          [
+            -34,
+            28
+          ]
+        ],
+        "style": "rammed",
+        "height": 5,
+        "thick": 2.5,
+        "towers": {
+          "every": 28,
+          "kind": "watch"
+        },
+        "gates": [
+          {
+            "id": "guandu_east",
+            "at": 0.385,
+            "kind": "town",
+            "open": true
+          },
+          {
+            "id": "guandu_west",
+            "at": 0.885,
+            "kind": "town",
+            "open": true
+          }
+        ]
+      },
+      {
+        "id": "wuchao_wall",
+        "path": [
+          [
+            72,
+            -56
+          ],
+          [
+            118,
+            -56
+          ],
+          [
+            118,
+            48
+          ],
+          [
+            72,
+            48
+          ],
+          [
+            72,
+            -56
+          ]
+        ],
+        "style": "palisade",
+        "height": 3.6,
+        "towers": {
+          "every": 30,
+          "kind": "watch"
+        },
+        "gates": [
+          {
+            "id": "wuchao_gate",
+            "at": 0.813,
+            "kind": "town",
+            "open": false
+          },
+          {
+            "id": "wuchao_east",
+            "at": 0.4,
+            "kind": "small",
+            "open": false
+          },
+          {
+            "id": "north_postern",
+            "at": 0.08,
+            "kind": "small",
+            "open": true
+          }
+        ]
+      }
+    ],
+    "landmarks": [
+      {
+        "id": "baima_town",
+        "type": "hall",
+        "pos": [
+          -98,
+          -74
+        ],
+        "yaw": 0,
+        "scale": 0.7,
+        "radius": 20
+      },
+      {
+        "id": "baima_house_1",
+        "type": "house",
+        "pos": [
+          -109,
+          -60
+        ],
+        "yaw": 0,
+        "seed": 3
+      },
+      {
+        "id": "baima_house_2",
+        "type": "house",
+        "pos": [
+          -87,
+          -60
+        ],
+        "yaw": 0,
+        "seed": 4
+      },
+      {
+        "id": "baima_house_3",
+        "type": "house",
+        "pos": [
+          -108,
+          -78
+        ],
+        "yaw": 90,
+        "seed": 5
+      },
+      {
+        "id": "baima_house_4",
+        "type": "house",
+        "pos": [
+          -88,
+          -78
+        ],
+        "yaw": 270,
+        "seed": 6
+      },
+      {
+        "id": "yan_liang_hill",
+        "type": "tent_big",
+        "pos": [
+          -82,
+          -8
+        ],
+        "yaw": 180,
+        "radius": 10,
+        "params": {
+          "color": "black"
+        },
+        "team": 1
+      },
+      {
+        "id": "yuan_siege_camp",
+        "type": "camp",
+        "pos": [
+          -88,
+          30
+        ],
+        "yaw": 180,
+        "radius": 14,
+        "team": 1,
+        "params": {
+          "size": 32,
+          "tents": 10,
+          "color": "canvas",
+          "seed": 11
+        }
+      },
+      {
+        "id": "guandu_camp",
+        "type": "camp",
+        "pos": [
+          -6,
+          52
+        ],
+        "yaw": 270,
+        "radius": 28,
+        "team": 0,
+        "params": {
+          "size": 36,
+          "tents": 14,
+          "seed": 5
+        }
+      },
+      {
+        "id": "thunder_cart_1",
+        "type": "catapult",
+        "pos": [
+          -22,
+          34.5
+        ],
+        "yaw": 180,
+        "team": 0,
+        "params": {
+          "loaded": true
+        }
+      },
+      {
+        "id": "thunder_cart_2",
+        "type": "catapult",
+        "pos": [
+          -6,
+          34
+        ],
+        "yaw": 180,
+        "team": 0,
+        "params": {
+          "loaded": true
+        }
+      },
+      {
+        "id": "thunder_cart_3",
+        "type": "catapult",
+        "pos": [
+          10,
+          34.5
+        ],
+        "yaw": 180,
+        "team": 0,
+        "params": {
+          "loaded": true
+        }
+      },
+      {
+        "id": "yuan_mound_w",
+        "type": "watchtower",
+        "pos": [
+          -26,
+          8
+        ],
+        "yaw": 0,
+        "radius": 6,
+        "params": {
+          "height": 11
+        }
+      },
+      {
+        "id": "yuan_mound_c",
+        "type": "watchtower",
+        "pos": [
+          -2,
+          2
+        ],
+        "yaw": 0,
+        "radius": 6,
+        "params": {
+          "height": 11
+        }
+      },
+      {
+        "id": "yuan_mound_e",
+        "type": "watchtower",
+        "pos": [
+          22,
+          8
+        ],
+        "yaw": 0,
+        "radius": 6,
+        "params": {
+          "height": 11
+        }
+      },
+      {
+        "id": "g1",
+        "type": "house_big",
+        "pos": [
+          40,
+          91
+        ],
+        "yaw": 180,
+        "radius": 9,
+        "seed": 1
+      },
+      {
+        "id": "g2",
+        "type": "house_big",
+        "pos": [
+          69,
+          -70
+        ],
+        "yaw": 0,
+        "radius": 9,
+        "seed": 2
+      },
+      {
+        "id": "g3",
+        "type": "house_big",
+        "pos": [
+          86,
+          -34
+        ],
+        "yaw": 90,
+        "radius": 9,
+        "seed": 3
+      },
+      {
+        "id": "g4",
+        "type": "house_big",
+        "pos": [
+          86,
+          34
+        ],
+        "yaw": 90,
+        "radius": 9,
+        "seed": 4
+      },
+      {
+        "id": "g5",
+        "type": "house_big",
+        "pos": [
+          89,
+          -76
+        ],
+        "yaw": 90,
+        "radius": 9,
+        "seed": 5,
+        "scale": 0.85
+      },
+      {
+        "id": "chunyu_hall",
+        "type": "tent_big",
+        "pos": [
+          113,
+          -2
+        ],
+        "yaw": 270,
+        "radius": 8,
+        "team": 1
+      },
+      {
+        "id": "wuchao_pier",
+        "type": "pier",
+        "pos": [
+          104,
+          -86
+        ],
+        "yaw": 180,
+        "params": {
+          "length": 12
+        }
+      },
+      {
+        "id": "dock_boat_1",
+        "type": "boat",
+        "pos": [
+          96,
+          -92
+        ],
+        "yaw": 80
+      },
+      {
+        "id": "dock_boat_2",
+        "type": "boat",
+        "pos": [
+          106,
+          -93
+        ],
+        "yaw": 100
+      },
+      {
+        "id": "dock_boat_3",
+        "type": "boat",
+        "pos": [
+          114,
+          -92
+        ],
+        "yaw": 75
+      }
+    ],
+    "props": [
+      {
+        "type": "scatter",
+        "kind": "maple",
+        "count": 26,
+        "in": {
+          "rect": [
+            -76,
+            -86,
+            50,
+            -34
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "seed": 11,
+        "min_dist": 4
+      },
+      {
+        "type": "scatter",
+        "kind": "maple",
+        "count": 14,
+        "in": {
+          "circle": [
+            -30,
+            -50,
+            22
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks"
+        ],
+        "seed": 12,
+        "min_dist": 4
+      },
+      {
+        "type": "scatter",
+        "kind": "maple",
+        "count": 10,
+        "in": {
+          "circle": [
+            20,
+            -60,
+            18
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks"
+        ],
+        "seed": 13,
+        "min_dist": 4
+      },
+      {
+        "type": "scatter",
+        "kind": "maple",
+        "count": 12,
+        "in": {
+          "rect": [
+            -118,
+            58,
+            -46,
+            98
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "seed": 14,
+        "min_dist": 4
+      },
+      {
+        "type": "scatter",
+        "kind": "maple",
+        "count": 12,
+        "in": {
+          "rect": [
+            -32,
+            79,
+            30,
+            98
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "seed": 15,
+        "min_dist": 4
+      },
+      {
+        "type": "scatter",
+        "kind": "maple",
+        "count": 14,
+        "in": {
+          "rect": [
+            -34,
+            79,
+            15,
+            99
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks"
+        ],
+        "seed": 16,
+        "min_dist": 4
+      },
+      {
+        "type": "scatter",
+        "kind": "maple",
+        "count": 8,
+        "in": {
+          "rect": [
+            60,
+            -86,
+            120,
+            -60
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "seed": 17,
+        "min_dist": 4
+      },
+      {
+        "type": "scatter",
+        "kind": "maple",
+        "count": 10,
+        "in": {
+          "rect": [
+            60,
+            56,
+            118,
+            98
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "seed": 18,
+        "min_dist": 4
+      },
+      {
+        "type": "scatter",
+        "kind": "maple",
+        "count": 8,
+        "in": {
+          "rect": [
+            -120,
+            -32,
+            -106,
+            56
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "seed": 19,
+        "min_dist": 4
+      },
+      {
+        "type": "scatter",
+        "kind": "maple",
+        "count": 8,
+        "in": {
+          "rect": [
+            -60,
+            -30,
+            30,
+            -4
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "seed": 20,
+        "min_dist": 4
+      },
+      {
+        "type": "scatter",
+        "kind": "boulder",
+        "count": 5,
+        "in": {
+          "rect": [
+            -120,
+            -30,
+            -40,
+            98
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "seed": 21,
+        "min_dist": 6
+      },
+      {
+        "type": "scatter",
+        "kind": "boulder",
+        "count": 5,
+        "in": {
+          "rect": [
+            24,
+            -86,
+            50,
+            98
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "seed": 21,
+        "min_dist": 6
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 18,
+        "in": {
+          "rect": [
+            -76,
+            -86,
+            50,
+            -34
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "seed": 22
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 12,
+        "in": {
+          "rect": [
+            -118,
+            58,
+            -46,
+            98
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "seed": 32
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 10,
+        "in": {
+          "rect": [
+            -32,
+            79,
+            30,
+            98
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "seed": 33
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 8,
+        "in": {
+          "rect": [
+            60,
+            -86,
+            120,
+            -60
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "seed": 34
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 8,
+        "in": {
+          "rect": [
+            60,
+            56,
+            118,
+            98
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "seed": 35
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 8,
+        "in": {
+          "rect": [
+            -120,
+            -32,
+            -100,
+            56
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "seed": 36
+      },
+      {
+        "type": "scatter",
+        "kind": "reeds",
+        "count": 40,
+        "in": {
+          "rect": [
+            -125,
+            -91,
+            125,
+            -86
+          ]
+        },
+        "avoid": [
+          "walls"
+        ],
+        "seed": 23
+      },
+      {
+        "type": "scatter",
+        "kind": "reeds",
+        "count": 24,
+        "in": {
+          "rect": [
+            50,
+            -80,
+            62,
+            96
+          ]
+        },
+        "avoid": [
+          "walls",
+          "roads"
+        ],
+        "seed": 24
+      },
+      {
+        "type": "scatter",
+        "kind": "crops",
+        "count": 5,
+        "in": {
+          "rect": [
+            -60,
+            60,
+            -36,
+            92
+          ]
+        },
+        "avoid": [
+          "roads",
+          "walls",
+          "landmarks"
+        ],
+        "seed": 25
+      },
+      {
+        "type": "scatter",
+        "kind": "shields",
+        "count": 40,
+        "in": {
+          "rect": [
+            -110,
+            -30,
+            -50,
+            90
+          ]
+        },
+        "avoid": [
+          "water",
+          "walls"
+        ],
+        "seed": 26
+      },
+      {
+        "type": "scatter",
+        "kind": "spears",
+        "count": 30,
+        "in": {
+          "rect": [
+            -110,
+            -30,
+            -50,
+            90
+          ]
+        },
+        "avoid": [
+          "water",
+          "walls"
+        ],
+        "seed": 27
+      },
+      {
+        "type": "scatter",
+        "kind": "arrows",
+        "count": 30,
+        "in": {
+          "rect": [
+            -110,
+            -30,
+            -50,
+            90
+          ]
+        },
+        "avoid": [
+          "water",
+          "walls"
+        ],
+        "seed": 28
+      },
+      {
+        "type": "scatter",
+        "kind": "shields",
+        "count": 10,
+        "in": {
+          "rect": [
+            -40,
+            -4,
+            40,
+            20
+          ]
+        },
+        "avoid": [
+          "water",
+          "walls"
+        ],
+        "seed": 29
+      },
+      {
+        "type": "scatter",
+        "kind": "spears",
+        "count": 8,
+        "in": {
+          "rect": [
+            -40,
+            -4,
+            40,
+            20
+          ]
+        },
+        "avoid": [
+          "water",
+          "walls"
+        ],
+        "seed": 30
+      },
+      {
+        "type": "scatter",
+        "kind": "arrows",
+        "count": 12,
+        "in": {
+          "rect": [
+            -40,
+            -4,
+            40,
+            20
+          ]
+        },
+        "avoid": [
+          "water",
+          "walls"
+        ],
+        "seed": 31
+      },
+      {
+        "type": "corpses_pile",
+        "pos": [
+          -104,
+          -33
+        ],
+        "yaw": 0,
+        "scale": 1.0
+      },
+      {
+        "type": "corpses_pile",
+        "pos": [
+          -92,
+          -34
+        ],
+        "yaw": 70,
+        "scale": 1.0
+      },
+      {
+        "type": "corpses_pile",
+        "pos": [
+          -84,
+          -34
+        ],
+        "yaw": 140,
+        "scale": 1.0
+      },
+      {
+        "type": "corpses_pile",
+        "pos": [
+          -76,
+          -31
+        ],
+        "yaw": 210,
+        "scale": 1.0
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          -112,
+          -36
+        ],
+        "yaw": 180,
+        "params": {
+          "length": 8,
+          "style": "cheval"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          -104,
+          -37
+        ],
+        "yaw": 180,
+        "params": {
+          "length": 8,
+          "style": "cheval"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          -90,
+          -36
+        ],
+        "yaw": 180,
+        "params": {
+          "length": 8,
+          "style": "cheval"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          -82,
+          -35
+        ],
+        "yaw": 180,
+        "params": {
+          "length": 8,
+          "style": "cheval"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          -76,
+          -33
+        ],
+        "yaw": 180,
+        "params": {
+          "length": 8,
+          "style": "cheval"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          -70,
+          -30
+        ],
+        "yaw": 180,
+        "params": {
+          "length": 8,
+          "style": "cheval"
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -116,
+          -41
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -108,
+          -42
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -92,
+          -41
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -84,
+          -40
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -74,
+          -38
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -96,
+          36
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -80,
+          36
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -100,
+          22
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -76,
+          22
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -90,
+          -14
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -74,
+          -14
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -90,
+          2
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -74,
+          2
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -26,
+          16
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -2,
+          10
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          22,
+          16
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          36,
+          38
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          44,
+          46
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          50,
+          20
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          50,
+          8
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          62,
+          8
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          62,
+          16
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          66,
+          -6
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          66,
+          6
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          76,
+          -8
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          76,
+          8
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          90,
+          -20
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          90,
+          16
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          108,
+          -12
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          108,
+          8
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          82,
+          46
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          84,
+          -52
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -30,
+          32
+        ],
+        "yaw": 0,
+        "team": 0
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -18,
+          32
+        ],
+        "yaw": 0,
+        "team": 0
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -2,
+          32
+        ],
+        "yaw": 0,
+        "team": 0
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          14,
+          32
+        ],
+        "yaw": 0,
+        "team": 0
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          14,
+          60
+        ],
+        "yaw": 0,
+        "team": 0
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          14,
+          44
+        ],
+        "yaw": 0,
+        "team": 0
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -30,
+          72
+        ],
+        "yaw": 0,
+        "team": 0
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -14,
+          72
+        ],
+        "yaw": 0,
+        "team": 0
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          2,
+          72
+        ],
+        "yaw": 0,
+        "team": 0
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          16,
+          72
+        ],
+        "yaw": 0,
+        "team": 0
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -26,
+          44
+        ],
+        "yaw": 0,
+        "team": 0
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -26,
+          60
+        ],
+        "yaw": 0,
+        "team": 0
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          34.1,
+          40.5
+        ],
+        "yaw": 40.9,
+        "params": {
+          "length": 5,
+          "style": "stakes"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          39.4,
+          35.9
+        ],
+        "yaw": 40.9,
+        "params": {
+          "length": 5,
+          "style": "stakes"
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          35.1,
+          36.3
+        ]
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          40.6,
+          48.1
+        ],
+        "yaw": 40.9,
+        "params": {
+          "length": 5,
+          "style": "stakes"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          45.9,
+          43.5
+        ],
+        "yaw": 40.9,
+        "params": {
+          "length": 5,
+          "style": "stakes"
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          44.9,
+          47.7
+        ]
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          56.4,
+          5.1
+        ],
+        "yaw": 31.0,
+        "params": {
+          "length": 5,
+          "style": "stakes"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          62.4,
+          1.5
+        ],
+        "yaw": 31.0,
+        "params": {
+          "length": 5,
+          "style": "stakes"
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          58.1,
+          1.2
+        ]
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          61.6,
+          13.7
+        ],
+        "yaw": 31.0,
+        "params": {
+          "length": 5,
+          "style": "stakes"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          67.6,
+          10.1
+        ],
+        "yaw": 31.0,
+        "params": {
+          "length": 5,
+          "style": "stakes"
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          65.9,
+          14.0
+        ]
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          63,
+          -7.5
+        ],
+        "yaw": 270,
+        "params": {
+          "length": 5,
+          "style": "stakes"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          63,
+          7.5
+        ],
+        "yaw": 270,
+        "params": {
+          "length": 5,
+          "style": "stakes"
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          60.5,
+          -11
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          60.5,
+          11
+        ]
+      },
+      {
+        "type": "scatter",
+        "kind": "crate",
+        "count": 15,
+        "in": {
+          "rect": [
+            76,
+            -52,
+            114,
+            -24
+          ]
+        },
+        "avoid": [
+          "landmarks",
+          "walls",
+          "roads"
+        ],
+        "seed": 41,
+        "min_dist": 3
+      },
+      {
+        "type": "scatter",
+        "kind": "barrel",
+        "count": 15,
+        "in": {
+          "rect": [
+            76,
+            -52,
+            114,
+            -24
+          ]
+        },
+        "avoid": [
+          "landmarks",
+          "walls",
+          "roads"
+        ],
+        "seed": 42,
+        "min_dist": 3
+      },
+      {
+        "type": "scatter",
+        "kind": "crate",
+        "count": 15,
+        "in": {
+          "rect": [
+            76,
+            22,
+            114,
+            44
+          ]
+        },
+        "avoid": [
+          "landmarks",
+          "walls",
+          "roads"
+        ],
+        "seed": 43,
+        "min_dist": 3
+      },
+      {
+        "type": "scatter",
+        "kind": "barrel",
+        "count": 15,
+        "in": {
+          "rect": [
+            76,
+            22,
+            114,
+            44
+          ]
+        },
+        "avoid": [
+          "landmarks",
+          "walls",
+          "roads"
+        ],
+        "seed": 44,
+        "min_dist": 3
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          110,
+          -9
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          110,
+          5
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          102,
+          -9
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          102,
+          5
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          78,
+          -14
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          78,
+          14
+        ]
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          28,
+          68
+        ]
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          33,
+          70
+        ]
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          26,
+          80
+        ]
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          26,
+          88
+        ],
+        "yaw": 20,
+        "params": {
+          "loaded": true
+        }
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          26,
+          94
+        ],
+        "yaw": 160,
+        "params": {
+          "loaded": true
+        }
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          62,
+          -80
+        ]
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          88,
+          -62
+        ]
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          94,
+          -62
+        ]
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          76,
+          -82
+        ],
+        "yaw": 10,
+        "params": {
+          "loaded": true
+        }
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          66,
+          -84
+        ],
+        "yaw": 80,
+        "params": {
+          "loaded": true
+        }
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          80,
+          -60
+        ],
+        "yaw": 30,
+        "params": {
+          "loaded": true
+        }
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          100,
+          -62
+        ],
+        "yaw": 100,
+        "params": {
+          "loaded": true
+        }
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          110,
+          -62
+        ],
+        "yaw": 60,
+        "params": {
+          "loaded": true
+        }
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          80,
+          -46
+        ]
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          92,
+          -46
+        ]
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          76,
+          -22
+        ],
+        "yaw": 15
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          110,
+          -48
+        ],
+        "yaw": 95
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          76,
+          20
+        ]
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          100,
+          45
+        ]
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          79,
+          41
+        ],
+        "yaw": 170
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          110,
+          42
+        ],
+        "yaw": 85
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          116,
+          -72
+        ],
+        "yaw": 120
+      }
+    ],
+    "fires": [
+      {
+        "pos": [
+          -104,
+          8
+        ],
+        "radius": 2.5,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          -60,
+          12
+        ],
+        "radius": 2.5,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          -66,
+          52
+        ],
+        "radius": 2.5,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          -14,
+          16
+        ],
+        "radius": 2.5,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          28,
+          14
+        ],
+        "radius": 2.5,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          43,
+          46
+        ],
+        "radius": 1.5,
+        "kind": "torch"
+      },
+      {
+        "pos": [
+          59,
+          16
+        ],
+        "radius": 1.5,
+        "kind": "torch"
+      },
+      {
+        "pos": [
+          66.5,
+          -4
+        ],
+        "radius": 1.5,
+        "kind": "torch"
+      },
+      {
+        "pos": [
+          66.5,
+          4
+        ],
+        "radius": 1.5,
+        "kind": "torch"
+      },
+      {
+        "pos": [
+          98,
+          -6
+        ],
+        "radius": 1.5,
+        "kind": "torch"
+      },
+      {
+        "pos": [
+          110,
+          -8
+        ],
+        "radius": 1.5,
+        "kind": "torch"
+      },
+      {
+        "pos": [
+          108,
+          -85
+        ],
+        "radius": 1.5,
+        "kind": "torch"
+      }
+    ],
+    "areas": [
+      {
+        "id": "picket_1",
+        "pos": [
+          40,
+          42
+        ],
+        "radius": 9
+      },
+      {
+        "id": "ford_post",
+        "pos": [
+          56,
+          12
+        ],
+        "radius": 9
+      },
+      {
+        "id": "wuchao_gate",
+        "pos": [
+          72,
+          0
+        ],
+        "radius": 8
+      },
+      {
+        "id": "wuchao_plaza",
+        "pos": [
+          92,
+          -2
+        ],
+        "radius": 20
+      },
+      {
+        "id": "wuchao_east",
+        "pos": [
+          118,
+          18
+        ],
+        "radius": 6
+      }
+    ],
+    "music": "battle_03",
+    "ambience": "amb_plateau",
+    "notes": "The map is 250 wide (the brief says 240) so that the strip behind the east wall of Wuchao is 7 m wide, not 2 m, and the north postern is a 4 m small gate: 2 m strips and 2.5 m doors jam the crowd. Pre-dawn baseline is set through sun and fog because map.time has no predawn. Light presets for the future `light` event: NIGHT {sun elev -6, azim 85, color #6f86c4, energy 0.18; fog 0.0065 #4d5a82} at g_xu_you, over 10 s; SUNRISE {sun elev 9, azim 85, color #ffb870, energy 3.0; fog 0.0025 #d8b890} at g_dawn, over 14 s. Ambience wanted by the brief: wind in dry grass, slow river, late crickets, murmur of camps, creaking carts, fire crackle that grows with the burning granaries (amb_plateau is the closest key)."
+  },
+  "start": {
+    "pos": [
+      -66,
+      74
+    ],
+    "yaw": 180
+  },
+  "soldiers": {
+    "enemy": 240,
+    "ally": 70,
+    "mix": {
+      "spear": 0.45,
+      "sword": 0.25,
+      "archer": 0.22,
+      "captain": 0.08
+    },
+    "notes": "Where the first 240 enemy soldiers stand is decided by CrowdSim. Brief spread: Baima field and siege camp 90, mounds 18, pickets 16, granary_1 12, granary_2 16, compound 70, dock 12, stragglers 6. Ally: relief column 40 around the start, Baima garrison 10 at baima_gate."
+  },
+  "bases": [
+    {
+      "id": "baima_gate",
+      "name": "Baima Gate",
+      "pos": [
+        -98,
+        -46
+      ],
+      "radius": 10,
+      "owner": "ally",
+      "captain": false,
+      "style": "gate",
+      "gate": "baima_gate",
+      "name_cn": "白馬城門"
+    },
+    {
+      "id": "siege_south",
+      "name": "Yuan Siege Camp (south)",
+      "pos": [
+        -88,
+        30
+      ],
+      "radius": 12,
+      "owner": "enemy",
+      "captain": true,
+      "style": "camp",
+      "name_cn": "袁軍圍城營（南）"
+    },
+    {
+      "id": "guandu_camp",
+      "name": "Guandu Camp",
+      "pos": [
+        -4,
+        52
+      ],
+      "radius": 14,
+      "owner": "ally",
+      "captain": false,
+      "style": "camp",
+      "name_cn": "官渡大營"
+    },
+    {
+      "id": "granary_1",
+      "name": "Granary 1: Outer Barn",
+      "pos": [
+        46,
+        78
+      ],
+      "radius": 9,
+      "owner": "enemy",
+      "captain": true,
+      "style": "flag",
+      "notes": "Captain = 2 captain soldiers (spawned by g_start with order hold).",
+      "name_cn": "一號糧倉：外倉"
+    },
+    {
+      "id": "granary_2",
+      "name": "Granary 2: Cart Park",
+      "pos": [
+        58,
+        -52
+      ],
+      "radius": 9,
+      "owner": "enemy",
+      "captain": true,
+      "style": "flag",
+      "name_cn": "二號糧倉：輜重場"
+    },
+    {
+      "id": "granary_3",
+      "name": "Granary 3: North Store",
+      "pos": [
+        100,
+        -34
+      ],
+      "radius": 9,
+      "owner": "enemy",
+      "captain": true,
+      "style": "flag",
+      "name_cn": "三號糧倉：北倉"
+    },
+    {
+      "id": "granary_4",
+      "name": "Granary 4: South Store",
+      "pos": [
+        100,
+        30
+      ],
+      "radius": 9,
+      "owner": "enemy",
+      "captain": true,
+      "style": "flag",
+      "notes": "Captain = 2 captain soldiers (spawned by g_start with order hold).",
+      "name_cn": "四號糧倉：南倉"
+    },
+    {
+      "id": "granary_5",
+      "name": "Granary 5: River Dock",
+      "pos": [
+        104,
+        -80
+      ],
+      "radius": 10,
+      "owner": "enemy",
+      "captain": true,
+      "style": "flag",
+      "name_cn": "五號糧倉：渡口糧倉"
+    }
+  ],
+  "officers": [
+    {
+      "id": "yan_liang",
+      "hero": "yan_liang",
+      "team": "enemy",
+      "pos": [
+        -70,
+        -4
+      ],
+      "level": 1.1,
+      "ai": "charger",
+      "boss": true,
+      "arrive": "event",
+      "lines": {
+        "taunt": "Under my canopy every Han general is a head not yet taken.",
+        "low": "Where is that red-faced rider? Where is he?!",
+        "defeat": "My canopy falls. Tell Lord Yuan I was careless."
+      },
+      "lines_cn": {
+        "taunt": "吾之麾蓋之下，大漢諸將皆是未斬之頭！",
+        "low": "那紅臉騎士在哪裡？在哪裡？！",
+        "defeat": "麾蓋傾倒……稟告主公，是我大意了。"
+      }
+    },
+    {
+      "id": "guan_yu",
+      "hero": "guan_yu",
+      "team": "ally",
+      "pos": [
+        -60,
+        78
+      ],
+      "level": 1.5,
+      "ai": "guardian",
+      "boss": false,
+      "arrive": "start",
+      "lines": {
+        "taunt": "I see the banner. Stay behind me.",
+        "low": "Not while his banner stands.",
+        "defeat": "Brother, forgive me."
+      },
+      "lines_cn": {
+        "taunt": "已見其麾蓋，緊隨我後。",
+        "low": "其旗未倒，豈能退卻。",
+        "defeat": "兄長，恕罪。"
+      }
+    },
+    {
+      "id": "zhang_liao",
+      "hero": "zhang_liao",
+      "team": "ally",
+      "pos": [
+        -72,
+        78
+      ],
+      "level": 1.35,
+      "ai": "charger",
+      "boss": false,
+      "arrive": "start",
+      "lines": {
+        "taunt": "Form on me! Wedge, straight through!",
+        "low": "Hold the line. Hold!",
+        "defeat": "Tell Lord Cao I did not retreat."
+      },
+      "lines_cn": {
+        "taunt": "向我靠攏！楔形突陣，直穿敵營！",
+        "low": "守住陣線！頂住！",
+        "defeat": "轉告曹公，張遼未曾退卻。"
+      }
+    },
+    {
+      "id": "chunyu_qiong",
+      "hero": null,
+      "generic": {
+        "name": "Chunyu Qiong",
+        "look": "heavy, flushed face, rumpled lamellar armour, wine gourd at the belt",
+        "weapon": "broad-bladed dao"
+      },
+      "team": "enemy",
+      "pos": [
+        106,
+        -2
+      ],
+      "level": 1.15,
+      "ai": "guardian",
+      "boss": false,
+      "arrive": "start",
+      "lines": {
+        "taunt": "Hic... who let these peasants in?",
+        "low": "My wine... who took my wine?",
+        "defeat": "Heaven decides the victor. Why ask me?"
+      },
+      "notes": "Stealth version: asleep in his hall until alert stage 2 (telegraph time x1.4, staggers every 6 s); at stage 2 he does not flee but swings wide.",
+      "lines_cn": {
+        "taunt": "嗝……誰放這幫泥腿子進來的？",
+        "low": "我的酒……誰偷了我的酒？",
+        "defeat": "勝敗乃天意，何必問我？"
+      }
+    },
+    {
+      "id": "han_juzi",
+      "hero": null,
+      "generic": {
+        "name": "Han Juzi",
+        "look": "lean officer, grey scale armour, ochre horsehair plume",
+        "weapon": "spear"
+      },
+      "team": "enemy",
+      "pos": [
+        66,
+        -52
+      ],
+      "level": 1.15,
+      "ai": "guardian",
+      "boss": false,
+      "arrive": "start",
+      "captain_of": "granary_2",
+      "lines": {
+        "taunt": "Not one cart leaves this yard burning!",
+        "low": "Send for the general!",
+        "defeat": "The cart park is lost."
+      },
+      "lines_cn": {
+        "taunt": "休想有一輛糧車著著火離開這院子！",
+        "low": "快去稟報淳于將軍！",
+        "defeat": "輜重場……守不住了。"
+      }
+    },
+    {
+      "id": "zhao_rui",
+      "hero": null,
+      "generic": {
+        "name": "Zhao Rui",
+        "look": "stout officer, ochre tabard, round shield",
+        "weapon": "sabre and shield"
+      },
+      "team": "enemy",
+      "pos": [
+        100,
+        -34
+      ],
+      "level": 1.2,
+      "ai": "guardian",
+      "boss": false,
+      "arrive": "start",
+      "captain_of": "granary_3",
+      "lines": {
+        "taunt": "Wuchao is Yuan's larder. You will not eat from it.",
+        "low": "Shields! Close up!",
+        "defeat": "Forgive me, Chunyu."
+      },
+      "lines_cn": {
+        "taunt": "烏巢乃袁公命脈，休想動一粒糧！",
+        "low": "盾牌手！靠攏結陣！",
+        "defeat": "愧對淳于將軍……"
+      }
+    },
+    {
+      "id": "lu_weihuang",
+      "hero": null,
+      "generic": {
+        "name": "Lu Weihuang",
+        "look": "dock officer, wet cloak, boatman's boots",
+        "weapon": "halberd"
+      },
+      "team": "enemy",
+      "pos": [
+        104,
+        -80
+      ],
+      "level": 1.15,
+      "ai": "duelist",
+      "boss": false,
+      "arrive": "start",
+      "captain_of": "granary_5",
+      "lines": {
+        "taunt": "The dock is mine. The river is at your back.",
+        "low": "Boats! Bring the boats!",
+        "defeat": "The grain... the grain..."
+      },
+      "lines_cn": {
+        "taunt": "渡口由我鎮守，你已背水無路！",
+        "low": "船呢！快把船靠過來！",
+        "defeat": "糧草……糧草……"
+      }
+    },
+    {
+      "id": "yuan_shao",
+      "hero": "yuan_shao",
+      "team": "enemy",
+      "pos": [
+        112,
+        18
+      ],
+      "level": 1.5,
+      "ai": "tactician",
+      "boss": true,
+      "arrive": "event",
+      "lines": {
+        "taunt": "I have a hundred thousand men. You have a torch.",
+        "low": "Archers! Bury them in arrows!",
+        "defeat": "My army... my grain... Over the river, every man who can ride!"
+      },
+      "notes": "Stealth version: arrow volley (ring 7 m, delay 1.2 s, 20 arrows, 10 damage) every 12 s, calls 8 guards at 60 and 30 percent HP, routs toward the east gate at 25 percent HP.",
+      "lines_cn": {
+        "taunt": "我擁兵十萬，你不過區區一炬之火！",
+        "low": "弓手！萬箭齊發，給我埋了他們！",
+        "defeat": "我的大軍……我的糧草……凡能上馬者，速隨我渡河！"
+      }
+    },
+    {
+      "id": "xu_chu",
+      "hero": "xu_chu",
+      "team": "ally",
+      "pos": [
+        70,
+        2
+      ],
+      "level": 1.4,
+      "ai": "charger",
+      "boss": false,
+      "arrive": "event",
+      "lines": {
+        "taunt": "Come on, then!",
+        "low": "Still standing.",
+        "defeat": "Lord Cao... forgive me."
+      },
+      "lines_cn": {
+        "taunt": "來戰便是！",
+        "low": "俺還站著呢！",
+        "defeat": "主公……恕罪。"
+      }
+    },
+    {
+      "id": "xu_huang",
+      "hero": "xu_huang",
+      "team": "ally",
+      "pos": [
+        84,
+        18
+      ],
+      "level": 1.3,
+      "ai": "guardian",
+      "boss": false,
+      "arrive": "event",
+      "lines": {
+        "taunt": "I hold this ground.",
+        "low": "Hold fast.",
+        "defeat": "I have failed my lord."
+      },
+      "lines_cn": {
+        "taunt": "此地由徐晃死守。",
+        "low": "穩住陣腳。",
+        "defeat": "有負主公重託。"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Break the Yuan siege camp south of Baima",
+      "type": "capture",
+      "target": "siege_south",
+      "count": 1,
+      "main": true,
+      "after": [],
+      "text_cn": "擊破白馬城南的袁軍圍城大營"
+    },
+    {
+      "id": "o2",
+      "text": "Cut down Yan Liang under his canopy",
+      "type": "defeat",
+      "target": "yan_liang",
+      "count": 1,
+      "main": true,
+      "after": [
+        "o1"
+      ],
+      "text_cn": "斬殺羅傘華蓋下的顏良"
+    },
+    {
+      "id": "o3",
+      "text": "Ride to Guandu camp and meet Xu You",
+      "type": "reach",
+      "target": [
+        -4,
+        52,
+        12
+      ],
+      "main": true,
+      "after": [
+        "o2"
+      ],
+      "text_cn": "馳援官渡大營會見許攸"
+    },
+    {
+      "id": "o3b",
+      "text": "Leave by the east gate under Yuan banners",
+      "type": "reach",
+      "target": [
+        22,
+        52,
+        8
+      ],
+      "main": true,
+      "after": [
+        "o3"
+      ],
+      "notes": "Added by the author so that the disguise starts on an objective, not on an enter event that could fire early (g_disguise: stealth on, disguised true, timers).",
+      "text_cn": "高舉袁軍旗號自東門出發"
+    },
+    {
+      "id": "o4",
+      "text": "Pass the Yuan pickets and reach Wuchao gate",
+      "type": "reach",
+      "target": [
+        72,
+        0,
+        10
+      ],
+      "main": true,
+      "after": [
+        "o3b"
+      ],
+      "notes": "Three checkpoints (picket_1, ford_post, wuchao_gate) in the stealth block: hold Guard to answer; alert below 60.",
+      "text_cn": "騙過袁軍哨卡，抵達烏巢寨門"
+    },
+    {
+      "id": "o5a",
+      "text": "Burn Granary 1: the Outer Barn",
+      "type": "capture",
+      "target": "granary_1",
+      "main": true,
+      "after": [
+        "o4"
+      ],
+      "notes": "The five granaries are five capture objectives (a checklist with a marker each) because a done objective stays done when the enemy retakes the ring after the player leaves, which a single count objective does not. A granary burns when its base is captured (captain dead, player in the ring 4 s): event g_burn_n ignites fire node gN and adds alert.",
+      "text_cn": "焚毀一號糧倉：外倉"
+    },
+    {
+      "id": "o5b",
+      "text": "Burn Granary 2: the Cart Park",
+      "type": "capture",
+      "target": "granary_2",
+      "main": true,
+      "after": [
+        "o4"
+      ],
+      "text_cn": "焚毀二號糧倉：輜重場"
+    },
+    {
+      "id": "o5c",
+      "text": "Burn Granary 3: the North Store",
+      "type": "capture",
+      "target": "granary_3",
+      "main": true,
+      "after": [
+        "o4"
+      ],
+      "text_cn": "焚毀三號糧倉：北倉"
+    },
+    {
+      "id": "o5d",
+      "text": "Burn Granary 4: the South Store",
+      "type": "capture",
+      "target": "granary_4",
+      "main": true,
+      "after": [
+        "o4"
+      ],
+      "text_cn": "焚毀四號糧倉：南倉"
+    },
+    {
+      "id": "o5e",
+      "text": "Burn Granary 5: the River Dock",
+      "type": "capture",
+      "target": "granary_5",
+      "main": true,
+      "after": [
+        "o4"
+      ],
+      "text_cn": "焚毀五號糧倉：渡口糧倉"
+    },
+    {
+      "id": "o6",
+      "text": "Strike down Chunyu Qiong in his hall",
+      "type": "defeat",
+      "target": "chunyu_qiong",
+      "count": 1,
+      "main": true,
+      "after": [
+        "o4"
+      ],
+      "text_cn": "突入中堂擊破淳于瓊"
+    },
+    {
+      "id": "o7",
+      "text": "Break Yuan Shao's relief column",
+      "type": "defeat",
+      "target": "yuan_shao",
+      "count": 1,
+      "main": true,
+      "after": [
+        "o5a",
+        "o5b",
+        "o5c",
+        "o5d",
+        "o5e",
+        "o6"
+      ],
+      "notes": "Yuan Shao arrives at the fourth burning granary (g_yuan_shao). This objective becomes active only when the granaries and o6 are done, so that g_dawn (on o7) always plays last; if he is dead already it completes at once. Brief: counts as done when he routs at 25 percent HP.",
+      "text_cn": "擊潰袁紹援軍"
+    },
+    {
+      "id": "o8",
+      "text": "Hold the field until the sun rises",
+      "type": "survive",
+      "time": 20,
+      "main": true,
+      "after": [
+        "o7"
+      ],
+      "notes": "Gives the dawn lines of g_dawn time to play before the victory screen (the result is built 3.2 s after the last main objective).",
+      "text_cn": "堅守戰場直至日出"
+    }
+  ],
+  "lose": [
+    {
+      "type": "player_dead"
+    },
+    {
+      "type": "timer",
+      "time": 1800
+    }
+  ],
+  "stealth": {
+    "start": false,
+    "stages": [
+      30,
+      60,
+      100
+    ],
+    "decay": 3,
+    "decay_delay": 4,
+    "floor_per_burn": 8,
+    "kill": 1,
+    "kill_seen": 4,
+    "officer": 6,
+    "officer_seen": 18,
+    "musou": 30,
+    "seen_radius": 14,
+    "checkpoints": [
+      {
+        "id": "picket_1",
+        "pos": [
+          40,
+          42
+        ],
+        "radius": 9,
+        "time": 2.5,
+        "enter_line": {
+          "speaker": {
+            "name": "Yuan Sentry",
+            "name_cn": "袁軍哨兵",
+            "hero": "",
+            "team": 1
+          },
+          "text": "Halt! Whose men are you, at this hour?",
+          "time": 4.2,
+          "text_cn": "站住！三更半夜，你們是哪一路人馬？"
+        },
+        "pass_line": {
+          "speaker": {
+            "name": "Yuan Sentry",
+            "name_cn": "袁軍哨兵",
+            "hero": "",
+            "team": 1
+          },
+          "text": "Jiang Qi's men? Pass. Tell Chunyu the road is quiet.",
+          "time": 4.8,
+          "text_cn": "蔣奇部下？放行。告訴淳于將軍，路上平安無事。"
+        }
+      },
+      {
+        "id": "ford_post",
+        "pos": [
+          56,
+          12
+        ],
+        "radius": 9,
+        "time": 3.0,
+        "enter_line": {
+          "speaker": {
+            "name": "Ford Sentry",
+            "name_cn": "渡口哨兵",
+            "hero": "",
+            "team": 1
+          },
+          "text": "Reinforcements for Wuchao? The gate opens at the third horn.",
+          "time": 5.2,
+          "text_cn": "支援烏巢的援軍？三聲號角響起便開寨門。"
+        },
+        "pass_line": {
+          "speaker": {
+            "name": "Ford Sentry",
+            "name_cn": "渡口哨兵",
+            "hero": "",
+            "team": 1
+          },
+          "text": "Pass. Keep your torches low.",
+          "time": 3.5,
+          "text_cn": "過去吧，把火把壓低些。"
+        }
+      },
+      {
+        "id": "wuchao_gate",
+        "pos": [
+          72,
+          0
+        ],
+        "radius": 8,
+        "time": 3.5,
+        "enter_line": {
+          "speaker": {
+            "name": "Gate Guard",
+            "name_cn": "門卒",
+            "hero": "",
+            "team": 1
+          },
+          "text": "Wine is flowing inside. The general will not thank you for waking him.",
+          "time": 5.7,
+          "text_cn": "寨裡正開懷暢飲呢，驚擾了將軍可沒你們好果子吃。"
+        },
+        "pass_line": {
+          "speaker": {
+            "name": "Gate Guard",
+            "name_cn": "門卒",
+            "hero": "",
+            "team": 1
+          },
+          "text": "Go in, then. Quietly.",
+          "time": 3.5,
+          "text_cn": "進去吧，動作輕點。"
+        }
+      }
+    ]
+  },
+  "fire": {
+    "cell": 10,
+    "burn": 100,
+    "dps": 6,
+    "nodes": [
+      {
+        "id": "g1",
+        "group": "granaries",
+        "pos": [
+          40,
+          91
+        ],
+        "radius": 7,
+        "burn": 100,
+        "base": "granary_1",
+        "burn_capture": false
+      },
+      {
+        "id": "g2",
+        "group": "granaries",
+        "pos": [
+          58,
+          -52
+        ],
+        "radius": 7,
+        "burn": 100,
+        "base": "granary_2",
+        "burn_capture": false
+      },
+      {
+        "id": "g3",
+        "group": "granaries",
+        "pos": [
+          86,
+          -34
+        ],
+        "radius": 7,
+        "burn": 100,
+        "base": "granary_3",
+        "burn_capture": false
+      },
+      {
+        "id": "g4",
+        "group": "granaries",
+        "pos": [
+          86,
+          34
+        ],
+        "radius": 7,
+        "burn": 100,
+        "base": "granary_4",
+        "burn_capture": false
+      },
+      {
+        "id": "g5",
+        "group": "granaries",
+        "pos": [
+          89,
+          -76
+        ],
+        "radius": 7,
+        "burn": 100,
+        "base": "granary_5",
+        "burn_capture": false
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": "g_start",
+      "when": {
+        "type": "start"
+      },
+      "do": [
+        {
+          "type": "camera",
+          "pos": [
+            -72,
+            -2
+          ],
+          "time": 3.0
+        },
+        {
+          "type": "message",
+          "text": "Baima, spring of 200",
+          "kind": "info",
+          "text_cn": "建安五年春，白馬"
+        },
+        {
+          "type": "ally_order",
+          "id": "guan_yu",
+          "order": "follow"
+        },
+        {
+          "type": "ally_order",
+          "id": "zhang_liao",
+          "order": "follow"
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "pos": [
+            -88,
+            38
+          ],
+          "count": 12,
+          "mix": {
+            "captain": 0.25,
+            "sword": 0.4,
+            "spear": 0.35
+          },
+          "order": "hold",
+          "spread": 5
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "pos": [
+            46,
+            76
+          ],
+          "count": 8,
+          "mix": {
+            "captain": 0.25,
+            "spear": 0.45,
+            "sword": 0.3
+          },
+          "order": "hold",
+          "spread": 4
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "pos": [
+            100,
+            30
+          ],
+          "count": 8,
+          "mix": {
+            "captain": 0.25,
+            "spear": 0.45,
+            "sword": 0.3
+          },
+          "order": "hold",
+          "spread": 4
+        },
+        {
+          "type": "say",
+          "speaker": "zhang_liao",
+          "text": "Baima has held a month. Yan Liang's camp sits between us and the gate.",
+          "time": 5.7,
+          "text_cn": "白馬已守了整整一月。顏良大營正橫亙在我軍與城門之間。"
+        },
+        {
+          "type": "say",
+          "speaker": "guan_yu",
+          "text": "His canopy stands on the mound. Break the south camp and he must come down.",
+          "time": 5.9,
+          "text_cn": "他的麾蓋立在高丘之上。先破南營，逼他下坡迎戰！"
+        }
+      ],
+      "notes": "The three hold waves put captain soldiers at siege_south, granary_1 and granary_4 before the first base scan (a captain base counts its captain dead if no captain soldier is seen in the first 5 s). Brief: music intensity 0.35."
+    },
+    {
+      "id": "g_yan_liang",
+      "when": {
+        "type": "base_captured",
+        "id": "siege_south"
+      },
+      "do": [
+        {
+          "type": "spawn_officer",
+          "id": "yan_liang"
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "pos": [
+            -68,
+            -12
+          ],
+          "count": 14,
+          "mix": {
+            "captain": 0.25,
+            "sword": 0.4,
+            "spear": 0.35
+          },
+          "order": "hold",
+          "spread": 6
+        },
+        {
+          "type": "camera",
+          "focus": "yan_liang",
+          "time": 3.0
+        },
+        {
+          "type": "music",
+          "track": "boss"
+        },
+        {
+          "type": "say",
+          "speaker": "yan_liang",
+          "text": "A small army under a smaller man. Stand before my canopy and be counted.",
+          "time": 5.7,
+          "text_cn": "區區小軍，配個小將。站到我麾蓋前來報上名來！"
+        },
+        {
+          "type": "say",
+          "speaker": "guan_yu",
+          "text": "He rides on pride alone. Go to him. I will keep the road clear.",
+          "time": 5.3,
+          "text_cn": "此人驕縱自大。你直取其人，某為你掃清道路。"
+        }
+      ],
+      "notes": "Brief: intensity 0.85. Yan Liang is a charger boss and walks down to the player; o2 shows his position on the minimap. His guards HOLD at the canopy (lead, 03:20: the player must be able to fight him alone; level 1.1, officer levels count 40 percent)."
+    },
+    {
+      "id": "g_canopy_guard",
+      "when": {
+        "type": "hp_below",
+        "target": "yan_liang",
+        "ratio": 0.5
+      },
+      "do": [
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "pos": [
+            -84,
+            -20
+          ],
+          "count": 8,
+          "mix": {
+            "spear": 1.0
+          },
+          "order": "hold",
+          "spread": 5
+        },
+        {
+          "type": "say",
+          "speaker": "yan_liang",
+          "text": "Close up! Not one of them leaves this field with his head!",
+          "time": 5.1,
+          "text_cn": "收緊陣型！休想有一個敵人活著帶頭離開！"
+        }
+      ]
+    },
+    {
+      "id": "g_baima_relieved",
+      "when": {
+        "type": "officer_dead",
+        "id": "yan_liang"
+      },
+      "do": [
+        {
+          "type": "morale",
+          "team": 1,
+          "delta": -0.2
+        },
+        {
+          "type": "music",
+          "track": "battle_03"
+        },
+        {
+          "type": "message",
+          "text": "Baima is relieved",
+          "kind": "good",
+          "text_cn": "白馬之圍已解"
+        },
+        {
+          "type": "ally_order",
+          "id": "guan_yu",
+          "order": "hold",
+          "pos": [
+            -72,
+            -10
+          ]
+        },
+        {
+          "type": "ally_order",
+          "id": "zhang_liao",
+          "order": "goto",
+          "pos": [
+            -10,
+            50
+          ]
+        },
+        {
+          "type": "say",
+          "speaker": "guan_yu",
+          "text": "The cut is yours. I only held the road.",
+          "time": 4.3,
+          "text_cn": "斬將之功歸你，某不過替你清了路。"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Liu Yan",
+            "name_cn": "劉延",
+            "hero": "",
+            "team": 0
+          },
+          "text": "Baima stands because you came. Take the east road; Cao Cao waits at Guandu.",
+          "time": 5.9,
+          "text_cn": "白馬賴君而存。請取道東路，曹公正在官渡等候。"
+        },
+        {
+          "type": "say",
+          "speaker": "zhang_liao",
+          "text": "Yuan Shao will cross the river now. We fall back to Guandu and dig in.",
+          "time": 5.7,
+          "text_cn": "袁紹很快便會強渡黃河。我軍撤回官渡，深溝高壘！"
+        }
+      ],
+      "notes": "Morale -0.20 instead of the brief's -0.30 because a boss officer's fall already takes 0.30 (and the camp capture 0.12). Brief also says retreat {team 1}; left out because `retreat` without ids sends the whole enemy team (the Wuchao garrison too) into retreat. The Baima field is cleared by morale and by the allies. Brief: intensity 0.3 (short fanfare)."
+    },
+    {
+      "id": "g_yan_ford",
+      "when": {
+        "type": "enter",
+        "pos": [
+          -52,
+          44
+        ],
+        "radius": 16
+      },
+      "do": [
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "pos": [
+            -60,
+            0
+          ],
+          "count": 26,
+          "mix": {
+            "sword": 0.4,
+            "spear": 0.4,
+            "archer": 0.2
+          },
+          "order": "hunt"
+        },
+        {
+          "type": "say",
+          "speaker": "zhang_liao",
+          "text": "Yuan riders on our tail! Make them pay at the ford, then keep marching.",
+          "time": 5.7,
+          "text_cn": "袁軍騎兵緊追在後！在渡口狠狠教訓他們，再繼續行軍！"
+        }
+      ],
+      "notes": "Safe in any order: it is only an extra hunting wave plus one line. The area lies 33 m from the start and on the approach to Guandu camp. Brief: intensity 0.65."
+    },
+    {
+      "id": "g_xu_you",
+      "when": {
+        "type": "objective",
+        "id": "o3"
+      },
+      "do": [
+        {
+          "type": "message",
+          "text": "Tenth month, 200. The grain is nearly gone.",
+          "kind": "info",
+          "text_cn": "建安五年十月，軍糧將盡。"
+        },
+        {
+          "type": "camera",
+          "pos": [
+            -4,
+            50
+          ],
+          "time": 3.0
+        },
+        {
+          "type": "weather",
+          "weather": "fog",
+          "ramp": 10,
+          "sun": {
+            "elev": -6,
+            "azim": 85,
+            "color": "#6f86c4",
+            "energy": 0.18
+          },
+          "fog": {
+            "density": 0.0065,
+            "color": "#4d5a82"
+          }
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "pos": [
+            -2,
+            12
+          ],
+          "count": 16,
+          "mix": {
+            "archer": 0.7,
+            "spear": 0.3
+          },
+          "order": "advance",
+          "to": [
+            -6,
+            22
+          ],
+          "spread": 6
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Xun You",
+            "name_cn": "荀攸",
+            "hero": "",
+            "team": 0
+          },
+          "text": "Months of siege, my lord. The grain is almost gone.",
+          "time": 4.8,
+          "delay": 0.5,
+          "text_cn": "相持數月，主公，軍糧已幾乎見底了。"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cao Cao",
+            "name_cn": "曹操",
+            "hero": "cao_cao",
+            "team": 0
+          },
+          "text": "子遠肯來，吾事濟矣。(If Ziyuan has come, my cause is won.)",
+          "time": 4.7,
+          "delay": 5.7,
+          "text_cn": "子遠肯來，吾事濟矣！"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Xu You",
+            "name_cn": "許攸",
+            "hero": "",
+            "team": 0
+          },
+          "text": "Yuan Shao keeps his grain at Wuchao. Chunyu Qiong guards it, and drinks.",
+          "time": 5.7,
+          "delay": 10.8,
+          "text_cn": "袁紹將全部糧草囤於烏巢。守將淳于瓊嗜酒如命，疏於防備。"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Xu You",
+            "name_cn": "許攸",
+            "hero": "",
+            "team": 0
+          },
+          "text": "Take five thousand. Fly Yuan's banners. Reach Wuchao before the sun.",
+          "time": 5.6,
+          "delay": 16.9,
+          "text_cn": "點起五千精兵，打袁軍旗號，務必於日出前趕到烏巢！"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cao Hong",
+            "name_cn": "曹洪",
+            "hero": "",
+            "team": 0
+          },
+          "text": "I hold Guandu. Burn it all, my lord, then come home.",
+          "time": 4.8,
+          "delay": 22.9,
+          "text_cn": "官渡由某鎮守。主公放手燒個精光，再凱旋歸來！"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cao Cao",
+            "name_cn": "曹操",
+            "hero": "cao_cao",
+            "team": 0
+          },
+          "text": "Gag the horses. Bundle the straw. We march at dusk.",
+          "time": 4.8,
+          "delay": 28.1,
+          "text_cn": "人銜枚，馬裹蹄，捆紮乾草，黃昏發兵！"
+        }
+      ],
+      "notes": "Light NIGHT over 10 s (weather action with sun and fog, DIRECTOR 5.1). Mound archers harass the camp while Xu You speaks. Fires on the objective o3 (not on an enter event) so that it cannot play before Yan Liang is dead."
+    },
+    {
+      "id": "g_disguise",
+      "when": {
+        "type": "objective",
+        "id": "o3b"
+      },
+      "do": [
+        {
+          "type": "stealth",
+          "on": true,
+          "disguised": true
+        },
+        {
+          "type": "timer",
+          "id": "dawn",
+          "text": "Dawn",
+          "time": 960,
+          "show": true,
+          "then": "lose",
+          "text_cn": "拂曉"
+        },
+        {
+          "type": "timer",
+          "id": "relief",
+          "text": "Yuan's relief column",
+          "time": 540,
+          "show": false,
+          "then": "g_yuan_shao",
+          "text_cn": "袁紹援軍"
+        },
+        {
+          "type": "spawn_wave",
+          "team": 0,
+          "pos": [
+            26,
+            52
+          ],
+          "count": 20,
+          "mix": {
+            "spear": 0.5,
+            "sword": 0.4,
+            "archer": 0.1
+          },
+          "order": "advance",
+          "to": [
+            62,
+            6
+          ],
+          "spread": 5
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "pos": [
+            42,
+            44
+          ],
+          "count": 6,
+          "mix": {
+            "captain": 0.2,
+            "spear": 0.5,
+            "sword": 0.3
+          },
+          "order": "hold",
+          "spread": 4
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "pos": [
+            60,
+            10
+          ],
+          "count": 6,
+          "mix": {
+            "captain": 0.2,
+            "spear": 0.5,
+            "sword": 0.3
+          },
+          "order": "hold",
+          "spread": 4
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "pos": [
+            67,
+            1
+          ],
+          "count": 6,
+          "mix": {
+            "captain": 0.2,
+            "spear": 0.5,
+            "sword": 0.3
+          },
+          "order": "hold",
+          "spread": 3
+        },
+        {
+          "type": "message",
+          "text": "Yuan banners up. Walk. Do not draw.",
+          "kind": "info",
+          "text_cn": "已懸掛袁軍旗號。慢行，切莫拔刃。"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cao Cao",
+            "name_cn": "曹操",
+            "hero": "cao_cao",
+            "team": 0
+          },
+          "text": "From here we are Yuan's men. Walk, do not run. Draw no blade unless you must.",
+          "time": 6.0,
+          "delay": 0.5,
+          "text_cn": "自此刻起我等便是袁軍。緩行勿奔，非到萬不得已絕不動刀。"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Xu You",
+            "name_cn": "許攸",
+            "hero": "",
+            "team": 0
+          },
+          "text": "Hold Guard to answer a sentry. A drawn blade tells them everything.",
+          "time": 5.5,
+          "delay": 6.9,
+          "text_cn": "遇到哨兵盤問，按住防禦鍵應答。一旦拔刃便會徹底暴露。"
+        }
+      ],
+      "notes": "Disguise on (DIRECTOR 5.4). HUD countdown Dawn 14:00 and a hidden relief timer: after 540 s Yuan Shao comes (event g_yuan_shao). The 20 raiders advance to the gate (the brief has them follow the player). The three hold waves stand for the sentries. The 1800 s lose timer of `lose` stays as a safety net. The dawn countdown is 960 s (the brief says 840; a real run needs about 4 minutes for Baima and the march, so the raid gets 16 minutes of dawn clock). Without the stealth mechanic the garrison is simply hostile and the campaign stays winnable."
+    },
+    {
+      "id": "g_picket_answer",
+      "when": {
+        "type": "enter",
+        "area": "picket_1"
+      },
+      "do": [
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cao Cao",
+            "name_cn": "曹操",
+            "hero": "cao_cao",
+            "team": 0
+          },
+          "text": "蔣奇奉命往烏巢護糧。(Jiang Qi sends us to guard the grain.)",
+          "time": 4.7,
+          "delay": 1.5,
+          "text_cn": "蔣奇奉命往烏巢護糧！"
+        }
+      ],
+      "notes": "Player's answer to the first sentry (the checkpoint says g18 on enter and g20 on pass)."
+    },
+    {
+      "id": "g_gate",
+      "when": {
+        "type": "objective",
+        "id": "o4"
+      },
+      "do": [
+        {
+          "type": "open_gate",
+          "id": "wuchao_gate"
+        },
+        {
+          "type": "message",
+          "text": "Five granaries. Chunyu Qiong.",
+          "kind": "info",
+          "text_cn": "五座糧倉，淳于瓊。"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Xu You",
+            "name_cn": "許攸",
+            "hero": "",
+            "team": 0
+          },
+          "text": "Five granaries. Stand on each until the flame takes. Kill the captains first.",
+          "time": 6.0,
+          "text_cn": "共有五座糧倉。各處駐留直至火起，先斬殺守將！"
+        }
+      ],
+      "notes": "Objectives o5 and o6 become active by their `after` chain."
+    },
+    {
+      "id": "g_first_burn",
+      "when": {
+        "type": "base_captured",
+        "id": [
+          "granary_1",
+          "granary_2",
+          "granary_3",
+          "granary_4",
+          "granary_5"
+        ]
+      },
+      "do": [
+        {
+          "type": "weather",
+          "weather": "embers"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cao Cao",
+            "name_cn": "曹操",
+            "hero": "cao_cao",
+            "team": 0
+          },
+          "text": "Good. Let the sky tell Yuan Shao what has happened.",
+          "time": 4.8,
+          "text_cn": "好！叫漫天火光替我們去稟報袁紹吧！"
+        }
+      ],
+      "notes": "First granary only (once)."
+    },
+    {
+      "id": "g_burn_1",
+      "when": {
+        "type": "base_captured",
+        "id": "granary_1"
+      },
+      "do": [
+        {
+          "type": "fire_attack",
+          "node": "g1",
+          "pos": [
+            40,
+            91
+          ],
+          "radius": 7,
+          "time": 100
+        },
+        {
+          "type": "alert",
+          "add": 20
+        },
+        {
+          "type": "message",
+          "text": "The Outer Barn burns (granary 1)",
+          "kind": "good",
+          "text_cn": "外倉起火（一號糧倉）"
+        }
+      ],
+      "notes": "Ignites fire node g1 (a circle hazard at the barn centre, mostly inside the barn footprint: the player in the capture ring is not burned) and adds alert +20; the stealth floor rises by 8 for every burning granary. No extra morale action: the Director already takes 0.12 morale from the enemy for each captured base."
+    },
+    {
+      "id": "g_burn_2",
+      "when": {
+        "type": "base_captured",
+        "id": "granary_2"
+      },
+      "do": [
+        {
+          "type": "fire_attack",
+          "node": "g2",
+          "pos": [
+            69,
+            -70
+          ],
+          "radius": 7,
+          "time": 100
+        },
+        {
+          "type": "alert",
+          "add": 20
+        },
+        {
+          "type": "message",
+          "text": "The Cart Park burns (granary 2)",
+          "kind": "good",
+          "text_cn": "輜重場起火（二號糧倉）"
+        }
+      ],
+      "notes": "See g_burn_1."
+    },
+    {
+      "id": "g_burn_3",
+      "when": {
+        "type": "base_captured",
+        "id": "granary_3"
+      },
+      "do": [
+        {
+          "type": "fire_attack",
+          "node": "g3",
+          "pos": [
+            86,
+            -34
+          ],
+          "radius": 7,
+          "time": 100
+        },
+        {
+          "type": "alert",
+          "add": 20
+        },
+        {
+          "type": "message",
+          "text": "The North Store burns (granary 3)",
+          "kind": "good",
+          "text_cn": "北倉起火（三號糧倉）"
+        }
+      ],
+      "notes": "See g_burn_1."
+    },
+    {
+      "id": "g_burn_4",
+      "when": {
+        "type": "base_captured",
+        "id": "granary_4"
+      },
+      "do": [
+        {
+          "type": "fire_attack",
+          "node": "g4",
+          "pos": [
+            86,
+            34
+          ],
+          "radius": 7,
+          "time": 100
+        },
+        {
+          "type": "alert",
+          "add": 20
+        },
+        {
+          "type": "message",
+          "text": "The South Store burns (granary 4)",
+          "kind": "good",
+          "text_cn": "南倉起火（四號糧倉）"
+        }
+      ],
+      "notes": "See g_burn_1."
+    },
+    {
+      "id": "g_burn_5",
+      "when": {
+        "type": "base_captured",
+        "id": "granary_5"
+      },
+      "do": [
+        {
+          "type": "fire_attack",
+          "node": "g5",
+          "pos": [
+            89,
+            -76
+          ],
+          "radius": 7,
+          "time": 100
+        },
+        {
+          "type": "alert",
+          "add": 20
+        },
+        {
+          "type": "message",
+          "text": "The River Dock burns (granary 5)",
+          "kind": "good",
+          "text_cn": "渡口糧倉起火（五號糧倉）"
+        }
+      ],
+      "notes": "See g_burn_1."
+    },
+    {
+      "id": "g_alarm",
+      "when": {
+        "type": "alert_above",
+        "value": 60
+      },
+      "do": [
+        {
+          "type": "open_gate",
+          "id": "wuchao_gate"
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "pos": [
+            96,
+            -2
+          ],
+          "count": 36,
+          "mix": {
+            "spear": 0.4,
+            "sword": 0.3,
+            "archer": 0.3
+          },
+          "order": "hunt"
+        },
+        {
+          "type": "spawn_officer",
+          "id": "xu_chu"
+        },
+        {
+          "type": "spawn_wave",
+          "team": 0,
+          "pos": [
+            68,
+            2
+          ],
+          "count": 20,
+          "mix": {
+            "spear": 0.5,
+            "sword": 0.4,
+            "archer": 0.1
+          },
+          "order": "advance",
+          "to": [
+            92,
+            -2
+          ],
+          "spread": 4
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Yuan Sentry",
+            "name_cn": "袁軍哨兵",
+            "hero": "",
+            "team": 1
+          },
+          "text": "Raiders! Those are Cao's men! Sound the horns!",
+          "time": 4.6,
+          "text_cn": "敵襲！是曹軍！快吹號角！"
+        },
+        {
+          "type": "say",
+          "speaker": "chunyu_qiong",
+          "text": "Who woke me? Cut them down! Where is my wine?",
+          "time": 4.5,
+          "delay": 5.0,
+          "text_cn": "誰吵醒了我？統統殺了！我的酒呢？"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cao Cao",
+            "name_cn": "曹操",
+            "hero": "cao_cao",
+            "team": 0
+          },
+          "text": "諸將只顧奮力向前，待賊至背後，方可回戰！(Press on! Turn when they are at our backs!)",
+          "time": 5.4,
+          "delay": 9.9,
+          "text_cn": "諸將只顧奮力向前，待賊至背後，方可回戰！"
+        }
+      ],
+      "notes": "Alert stage 2 (60): the garrison turns out, the gate opens, Xu Chu and 20 raiders arrive. Fires once. Without the stealth mechanic this event never fires (the garrison is hostile from the start)."
+    },
+    {
+      "id": "g_exposed",
+      "when": {
+        "type": "alert_above",
+        "value": 99.9
+      },
+      "do": [
+        {
+          "type": "stealth",
+          "disguised": false
+        },
+        {
+          "type": "timer",
+          "id": "relief",
+          "text": "Yuan's relief column",
+          "time": 90,
+          "show": false,
+          "then": "g_yuan_shao",
+          "text_cn": "袁紹援軍"
+        },
+        {
+          "type": "spawn_officer",
+          "id": "xu_chu"
+        },
+        {
+          "type": "message",
+          "text": "Discovered! The disguise is gone",
+          "kind": "warn",
+          "text_cn": "敗露了！偽裝已破"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Xu You",
+            "name_cn": "許攸",
+            "hero": "",
+            "team": 0
+          },
+          "text": "The banners are useless now. Fight, and keep the fires burning!",
+          "time": 5.3,
+          "text_cn": "袁旗再無用處。殺出一條血路，讓火越燒越旺！"
+        },
+        {
+          "type": "say",
+          "speaker": "xu_chu",
+          "text": "Room for one more at this party? I brought my own firewood.",
+          "time": 5.2,
+          "delay": 5.7,
+          "text_cn": "這麼熱鬧，可否添某一個？我還自帶了柴火呢。"
+        }
+      ],
+      "notes": "Stage 3 (alert 100; the value is 99.9 because the Director compares with a strict greater-than and the meter is clamped to 100): disguise off for good, the relief timer is cut to 90 s (the brief says 60; 90 gives a loud player one more breath on difficulty 3). spawn_officer xu_chu is a no-op when g_alarm already brought him."
+    },
+    {
+      "id": "g_four_without_o5a",
+      "when": {
+        "type": "objective",
+        "id": [
+          "o5a",
+          "o5b",
+          "o5c",
+          "o5d",
+          "o5e"
+        ],
+        "cond": [
+          "o5b.done",
+          "o5c.done",
+          "o5d.done",
+          "o5e.done",
+          "!o5a.done",
+          "!o_arrived.done"
+        ]
+      },
+      "do": [
+        {
+          "type": "timer",
+          "id": "relief",
+          "text": "Yuan's relief column",
+          "time": 1.5,
+          "show": false,
+          "then": "g_yuan_shao",
+          "text_cn": "袁紹援軍"
+        }
+      ],
+      "notes": "Exactly four granaries burn (the fifth is still open): Yuan Shao is called 1.5 s later (see g_yuan_shao). Five events because a when cannot count; each fires only for its own missing granary."
+    },
+    {
+      "id": "g_four_without_o5b",
+      "when": {
+        "type": "objective",
+        "id": [
+          "o5a",
+          "o5b",
+          "o5c",
+          "o5d",
+          "o5e"
+        ],
+        "cond": [
+          "o5a.done",
+          "o5c.done",
+          "o5d.done",
+          "o5e.done",
+          "!o5b.done",
+          "!o_arrived.done"
+        ]
+      },
+      "do": [
+        {
+          "type": "timer",
+          "id": "relief",
+          "text": "Yuan's relief column",
+          "time": 1.5,
+          "show": false,
+          "then": "g_yuan_shao",
+          "text_cn": "袁紹援軍"
+        }
+      ],
+      "notes": "Exactly four granaries burn (the fifth is still open): Yuan Shao is called 1.5 s later (see g_yuan_shao). Five events because a when cannot count; each fires only for its own missing granary."
+    },
+    {
+      "id": "g_four_without_o5c",
+      "when": {
+        "type": "objective",
+        "id": [
+          "o5a",
+          "o5b",
+          "o5c",
+          "o5d",
+          "o5e"
+        ],
+        "cond": [
+          "o5a.done",
+          "o5b.done",
+          "o5d.done",
+          "o5e.done",
+          "!o5c.done",
+          "!o_arrived.done"
+        ]
+      },
+      "do": [
+        {
+          "type": "timer",
+          "id": "relief",
+          "text": "Yuan's relief column",
+          "time": 1.5,
+          "show": false,
+          "then": "g_yuan_shao",
+          "text_cn": "袁紹援軍"
+        }
+      ],
+      "notes": "Exactly four granaries burn (the fifth is still open): Yuan Shao is called 1.5 s later (see g_yuan_shao). Five events because a when cannot count; each fires only for its own missing granary."
+    },
+    {
+      "id": "g_four_without_o5d",
+      "when": {
+        "type": "objective",
+        "id": [
+          "o5a",
+          "o5b",
+          "o5c",
+          "o5d",
+          "o5e"
+        ],
+        "cond": [
+          "o5a.done",
+          "o5b.done",
+          "o5c.done",
+          "o5e.done",
+          "!o5d.done",
+          "!o_arrived.done"
+        ]
+      },
+      "do": [
+        {
+          "type": "timer",
+          "id": "relief",
+          "text": "Yuan's relief column",
+          "time": 1.5,
+          "show": false,
+          "then": "g_yuan_shao",
+          "text_cn": "袁紹援軍"
+        }
+      ],
+      "notes": "Exactly four granaries burn (the fifth is still open): Yuan Shao is called 1.5 s later (see g_yuan_shao). Five events because a when cannot count; each fires only for its own missing granary."
+    },
+    {
+      "id": "g_four_without_o5e",
+      "when": {
+        "type": "objective",
+        "id": [
+          "o5a",
+          "o5b",
+          "o5c",
+          "o5d",
+          "o5e"
+        ],
+        "cond": [
+          "o5a.done",
+          "o5b.done",
+          "o5c.done",
+          "o5d.done",
+          "!o5e.done",
+          "!o_arrived.done"
+        ]
+      },
+      "do": [
+        {
+          "type": "timer",
+          "id": "relief",
+          "text": "Yuan's relief column",
+          "time": 1.5,
+          "show": false,
+          "then": "g_yuan_shao",
+          "text_cn": "袁紹援軍"
+        }
+      ],
+      "notes": "Exactly four granaries burn (the fifth is still open): Yuan Shao is called 1.5 s later (see g_yuan_shao). Five events because a when cannot count; each fires only for its own missing granary."
+    },
+    {
+      "id": "g_yuan_shao",
+      "when": {
+        "type": "time",
+        "t": 7100
+      },
+      "do": [
+        {
+          "type": "timer",
+          "id": "relief",
+          "cancel": true,
+          "text_cn": ""
+        },
+        {
+          "type": "objective_add",
+          "objective": {
+            "id": "o_arrived",
+            "text": "Yuan's relief column has come out of the east gate",
+            "type": "reach",
+            "target": [
+              30,
+              -30,
+              400
+            ],
+            "main": false,
+            "notes": "Completes at once (the whole map is its area). It only marks that Yuan Shao has come, so that the g_four_without_* events and the relief timer cannot call him twice.",
+            "text_cn": "袁紹援軍已出東門"
+          }
+        },
+        {
+          "type": "open_gate",
+          "id": "wuchao_east"
+        },
+        {
+          "type": "spawn_officer",
+          "id": "yuan_shao"
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "pos": [
+            112,
+            22
+          ],
+          "count": 30,
+          "mix": {
+            "spear": 0.4,
+            "sword": 0.3,
+            "archer": 0.3
+          },
+          "order": "hunt"
+        },
+        {
+          "type": "spawn_officer",
+          "id": "xu_huang"
+        },
+        {
+          "type": "ally_order",
+          "id": "xu_huang",
+          "order": "hold",
+          "pos": [
+            84,
+            18
+          ]
+        },
+        {
+          "type": "camera",
+          "focus": "yuan_shao",
+          "time": 3.0
+        },
+        {
+          "type": "weather",
+          "weather": "embers"
+        },
+        {
+          "type": "music",
+          "track": "boss",
+          "intensity": 1.0
+        },
+        {
+          "type": "message",
+          "text": "Yuan Shao's relief column is at the east gate!",
+          "kind": "warn",
+          "text_cn": "袁紹援軍已逼近東門！"
+        },
+        {
+          "type": "say",
+          "speaker": "yuan_shao",
+          "text": "Who dares fire the grain of Yuan? Bring me their heads before the sun is up!",
+          "time": 5.9,
+          "delay": 0.5,
+          "text_cn": "何方鼠輩敢燒袁氏糧草！日出前把他們首級提來見我！"
+        },
+        {
+          "type": "say",
+          "speaker": "xu_huang",
+          "text": "I hold the rear. Finish the granaries. He will not pass me.",
+          "time": 5.2,
+          "delay": 6.8,
+          "text_cn": "後防交由某來抵擋。速速焚盡糧倉，他休想越過我半步！"
+        }
+      ],
+      "notes": "Called by timer id relief (`then`): 1.5 s after the fourth granary burns (g_four_without_*), or when the relief timer of g_disguise / g_exposed runs out, whichever comes first. The time trigger 7100 s never fires by itself. g31 is the taunt line of Yuan Shao (officers[].lines.taunt, spoken once when the player is within 22 m). Duplicate spawns are ignored."
+    },
+    {
+      "id": "g_yuan_rout",
+      "when": {
+        "type": "hp_below",
+        "target": "yuan_shao",
+        "ratio": 0.25
+      },
+      "do": [
+        {
+          "type": "retreat",
+          "team": 1,
+          "ids": [
+            "yuan_shao"
+          ],
+          "to": [
+            114,
+            18
+          ],
+          "leave": true,
+          "counts_as_defeated": true
+        },
+        {
+          "type": "message",
+          "text": "Yuan Shao routs toward the east gate",
+          "kind": "good",
+          "text_cn": "袁紹朝東門潰逃"
+        }
+      ],
+      "notes": "The brief: Yuan Shao routs at 25 percent HP and that counts as defeating him (o7). counts_as_defeated marks him defeated at once, so his `lines.defeat` (g35) is spoken and g_yuan_down and o7 follow even while he is still running."
+    },
+    {
+      "id": "g_chunyu",
+      "when": {
+        "type": "officer_dead",
+        "id": "chunyu_qiong"
+      },
+      "do": [
+        {
+          "type": "message",
+          "text": "Wuchao's commander is down",
+          "kind": "good",
+          "text_cn": "烏巢守將已被擊倒"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Xu You",
+            "name_cn": "許攸",
+            "hero": "",
+            "team": 0
+          },
+          "text": "Do not spare him. A man like that comes back for revenge.",
+          "time": 5.1,
+          "text_cn": "不可留情，此等敗軍之將必懷恨捲土重來。"
+        }
+      ],
+      "notes": "g33 is spoken by the Director as Chunyu's `lines.defeat`, right before this event. The brief's morale -0.12 is left out: an officer's fall already costs 0.08."
+    },
+    {
+      "id": "g_yuan_down",
+      "when": {
+        "type": "officer_dead",
+        "id": "yuan_shao"
+      },
+      "do": [
+        {
+          "type": "music",
+          "track": "battle_03"
+        },
+        {
+          "type": "message",
+          "text": "Yuan Shao's column breaks",
+          "kind": "good",
+          "text_cn": "袁紹援軍潰敗"
+        }
+      ],
+      "notes": "g35 is spoken by the Director as Yuan Shao's `lines.defeat`. The dawn itself waits for o5 and o6 (g_dawn)."
+    },
+    {
+      "id": "g_dawn",
+      "when": {
+        "type": "objective",
+        "id": "o7"
+      },
+      "do": [
+        {
+          "type": "stealth",
+          "on": false
+        },
+        {
+          "type": "retreat",
+          "team": 1
+        },
+        {
+          "type": "weather",
+          "weather": "leaves",
+          "ramp": 14,
+          "sun": {
+            "elev": 9,
+            "azim": 85,
+            "color": "#ffb870",
+            "energy": 3.0
+          },
+          "fog": {
+            "density": 0.0025,
+            "color": "#d8b890"
+          }
+        },
+        {
+          "type": "camera",
+          "pos": [
+            100,
+            0
+          ],
+          "time": 4.0
+        },
+        {
+          "type": "music",
+          "track": "battle_03",
+          "intensity": 0.3
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Zhang He",
+            "name_cn": "張郃",
+            "hero": "",
+            "team": 1
+          },
+          "text": "I am done with a master who will not listen. I kneel to Cao Cao.",
+          "time": 5.4,
+          "delay": 1.0,
+          "text_cn": "如此剛愎自用之主，留有何用！吾願歸降曹公！"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cao Cao",
+            "name_cn": "曹操",
+            "hero": "cao_cao",
+            "team": 0
+          },
+          "text": "The sun rises on Guandu. Yuan's grain is ash.",
+          "time": 4.5,
+          "delay": 6.8,
+          "text_cn": "旭日照臨官渡，袁軍糧草已盡化灰燼。"
+        }
+      ],
+      "notes": "Plays when o5, o6 and o7 are all done (o7 is the last of them), then o8 holds 20 s so that the lines and the sunrise can finish (the result screen also waits for delayed lines). Safe to retreat the whole enemy team here: nothing is left to fight for."
+    }
+  ],
+  "rewards": {
+    "gold": 700,
+    "xp": 450,
+    "unlock_heroes": [
+      "xu_chu",
+      "xu_huang",
+      "dian_wei",
+      "yan_liang",
+      "yuan_shao"
+    ],
+    "unlock_campaigns": [
+      "changban"
+    ]
+  },
+  "par": {
+    "time": 780,
+    "kos": 300
+  },
+  "notes": "Special mechanics in the final forms of docs/DIRECTOR.md: stealth block with 3 checkpoints, alert events, timers with HUD (dawn) and event (relief), fire nodes for the alert floor, light as weather action with sun/fog/ramp, objective progress, delay on lines. Dialogue g01-g37 of the brief: g31, g33, g35 are delivered by officers[].lines (taunt/defeat); g18, g20, g21, g22 by the checkpoint lines, the rest by events.",
+  "intro_cn": [
+    "建安五年春，袁紹擁兵十萬，雄踞黃河北岸。",
+    "曹操兵力不及袁軍十分之一。白馬守將劉延僅率數百人苦撐，危在旦夕。",
+    "顏良督軍圍城。斬將解圍，勢在必行。",
+    "入秋，官渡軍糧將盡。一名來自袁營席上的叛將，帶來了驚天機密。",
+    "袁軍糧草盡屯烏巢。打著袁軍旗號連夜奔襲——在日出前焚盡烏巢！"
+  ],
+  "outro_win_cn": [
+    "天色破曉，烏巢已化作一片焦黑餘燼。袁軍糧盡，軍心亦崩。",
+    "張郃、高覽棄旗歸降。",
+    "袁紹僅率八百餘騎倉皇北渡黃河。",
+    "曹操尚未奪得整個河北，但通往霸業之路已在腳下。"
+  ],
+  "outro_lose_cn": [
+    "烏巢號角驚醒袁軍全營，夜襲奇兵在黑暗中被徹底截斷。",
+    "袁軍糧草無恙，曹軍卻已斷糧，而官渡的寒冬正悄然逼近。"
+  ],
+  "place_cn": "河南官渡・白馬・烏巢",
+  "tips_cn": [
+    "身著袁軍服色時，按住防禦鍵即可應對哨兵；若拔刀相向將立刻暴露。",
+    "須先擊破糧倉守將，並在圈內停留至火焰點燃，方可焚毀糧倉。",
+    "每次當著敵兵面殺人皆會提高警戒值；遠離視線後警戒值會逐漸下降。",
+    "先潛行焚毀外圍糧倉；內倉皆有敵將重兵把守。"
+  ]
+}

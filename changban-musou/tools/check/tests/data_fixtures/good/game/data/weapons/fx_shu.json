@@ -1,0 +1,64 @@
+{
+ "id": "fx_shu",
+ "hero": "fx_shu",
+ "name": "Fixture Blade",
+ "name_cn": "測試",
+ "type": "sword",
+ "grip": "one",
+ "lore": "A fixture weapon.",
+ "length": 1.1,
+ "dual": false,
+ "model": {
+  "blade": {
+   "len": 1.1,
+   "width": 0.08
+  },
+  "guard": "disc"
+ },
+ "tiers": [
+  {
+   "name": "Fixture Blade 1",
+   "atk": 1.0,
+   "reach": 1.0,
+   "speed": 1.0,
+   "element": "none",
+   "skill": "none",
+   "glow": 0.0,
+   "cost": 0,
+   "tint": "#9fc4ff"
+  },
+  {
+   "name": "Fixture Blade 2",
+   "atk": 1.2,
+   "reach": 1.05,
+   "speed": 1.0,
+   "element": "none",
+   "skill": "range",
+   "glow": 0.3,
+   "cost": 400,
+   "tint": "#9fc4ff"
+  },
+  {
+   "name": "Fixture Blade 3",
+   "atk": 1.4,
+   "reach": 1.1,
+   "speed": 1.0,
+   "element": "none",
+   "skill": "attack_speed",
+   "glow": 0.6,
+   "cost": 800,
+   "tint": "#9fc4ff"
+  },
+  {
+   "name": "Fixture Blade 4",
+   "atk": 1.6,
+   "reach": 1.15,
+   "speed": 1.0,
+   "element": "none",
+   "skill": "critical_ko",
+   "glow": 0.9,
+   "cost": 1200,
+   "tint": "#9fc4ff"
+  }
+ ]
+}

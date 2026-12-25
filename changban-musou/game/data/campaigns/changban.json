@@ -1,0 +1,4067 @@
+{
+  "id": "changban",
+  "order": 4,
+  "title": "Changban: The Dragon at the Bridge",
+  "title_cn": "長坂",
+  "year": 208,
+  "place": "Changban, near Dangyang, Hubei",
+  "geo": [
+    111.8,
+    30.8
+  ],
+  "kingdom": "shu",
+  "default_heroes": [
+    "zhao_yun"
+  ],
+  "enemy_kingdom": "wei",
+  "difficulty": 4,
+  "tips": [
+    "A-Dou rides on your chest: a quarter of every hit you take also hurts him. Guard well.",
+    "Musou and a perfect guard shield A-Dou completely.",
+    "Lady Mi stops if you outrun her. Wait for her, and lead her around the fires.",
+    "The bridge is only 5 m wide. Fight at its far end and the whole army must come one by one."
+  ],
+  "intro": [
+    "Autumn, 208. Liu Biao is dead and Jing Province has yielded to Cao Cao.",
+    "Liu Bei flees south with a hundred thousand villagers, and cannot move faster than a cart.",
+    "Cao Cao's best cavalry ride a day and a night, and catch the column at Changban at dusk.",
+    "Liu Bei is gone. His wife and his infant son are lost in the smoke.",
+    "{player} turns back into the smoke."
+  ],
+  "outro_win": [
+    "Behind Zhang Fei the planks splinter and fall into the river.",
+    "Cao's riders stop at the water and stare at one man with a spear.",
+    "Liu Bei throws the sleeping child to the ground in a rage, and {player} weeps.",
+    "In the old tale a well keeps Lady Mi. Tonight the well keeps nothing.",
+    "The road runs on to Han Ford, where Guan Yu's boats are waiting."
+  ],
+  "outro_lose": [
+    "The ring closes. The child's cry stops in the smoke.",
+    "Liu Bei waits at the bridge until Zhang Fei cuts the planks. No one comes.",
+    "Cao Cao rides on to Jiangling."
+  ],
+  "map": {
+    "theme": "plains",
+    "size": [
+      240,
+      200
+    ],
+    "seed": 208,
+    "time": "dusk",
+    "sky": "plains",
+    "sun": {
+      "elev": 13,
+      "azim": -35,
+      "color": "#ffc794",
+      "energy": 2.7
+    },
+    "fog": {
+      "density": 0.0012,
+      "color": "#5c6b94"
+    },
+    "weather": "embers",
+    "ground": {
+      "base": "dry",
+      "trample": "mud",
+      "patch": "leaf",
+      "wet": 0.0,
+      "snow": 0.0
+    },
+    "terrain": [
+      {
+        "type": "hills",
+        "amp": 1.0
+      },
+      {
+        "type": "ridge",
+        "side": "all",
+        "height": 150,
+        "dist": 120
+      },
+      {
+        "type": "mound",
+        "pos": [
+          0,
+          -86
+        ],
+        "radius": 12,
+        "height": 7
+      }
+    ],
+    "roads": [
+      {
+        "path": [
+          [
+            -112,
+            -54
+          ],
+          [
+            -60,
+            -30
+          ],
+          [
+            4,
+            -3
+          ],
+          [
+            60,
+            15
+          ],
+          [
+            72,
+            19
+          ],
+          [
+            88,
+            25.5
+          ],
+          [
+            98,
+            27
+          ],
+          [
+            112,
+            29
+          ]
+        ],
+        "width": 4,
+        "ruts": true
+      },
+      {
+        "path": [
+          [
+            -46,
+            -100
+          ],
+          [
+            -20,
+            -50
+          ],
+          [
+            7,
+            16
+          ],
+          [
+            25,
+            64
+          ],
+          [
+            44,
+            100
+          ]
+        ],
+        "width": 3,
+        "ruts": true
+      }
+    ],
+    "water": [
+      {
+        "kind": "river",
+        "path": [
+          [
+            96,
+            -100
+          ],
+          [
+            99,
+            -40
+          ],
+          [
+            98,
+            0
+          ],
+          [
+            99,
+            60
+          ],
+          [
+            96,
+            100
+          ]
+        ],
+        "width": 12,
+        "depth": 1.6,
+        "flow": [
+          0,
+          1
+        ],
+        "ways": []
+      }
+    ],
+    "walls": [
+      {
+        "id": "pal_south_a",
+        "path": [
+          [
+            -48,
+            63
+          ],
+          [
+            -4,
+            65
+          ]
+        ],
+        "style": "palisade",
+        "height": 3.6,
+        "thick": 0.8,
+        "broken": [
+          [
+            0.7492,
+            0.8627
+          ]
+        ]
+      },
+      {
+        "id": "pal_south_b",
+        "path": [
+          [
+            6,
+            65
+          ],
+          [
+            52,
+            62
+          ]
+        ],
+        "style": "palisade",
+        "height": 3.6,
+        "thick": 0.8,
+        "broken": [
+          [
+            0.3471,
+            0.4664
+          ]
+        ]
+      },
+      {
+        "id": "pal_west",
+        "path": [
+          [
+            -66,
+            50
+          ],
+          [
+            -66,
+            -12
+          ]
+        ],
+        "style": "palisade",
+        "height": 3.6,
+        "thick": 0.8,
+        "broken": [
+          [
+            0.1935,
+            0.2984
+          ],
+          [
+            0.6129,
+            0.7016
+          ]
+        ]
+      },
+      {
+        "id": "pal_east",
+        "path": [
+          [
+            70,
+            40
+          ],
+          [
+            72,
+            -30
+          ]
+        ],
+        "style": "palisade",
+        "height": 3.6,
+        "thick": 0.8,
+        "broken": [
+          [
+            0.257,
+            0.3641
+          ],
+          [
+            0.6997,
+            0.7783
+          ]
+        ]
+      },
+      {
+        "id": "hamlet_wall",
+        "path": [
+          [
+            -98,
+            -38
+          ],
+          [
+            -82,
+            -38
+          ],
+          [
+            -82,
+            -50
+          ]
+        ],
+        "style": "ruin",
+        "height": 4.4,
+        "thick": 3.0,
+        "broken": [
+          [
+            0.4464,
+            0.5536
+          ]
+        ]
+      }
+    ],
+    "landmarks": [
+      {
+        "id": "changban_bridge",
+        "type": "bridge_wood",
+        "pos": [
+          98,
+          27
+        ],
+        "yaw": 90,
+        "scale": 1.0,
+        "params": {
+          "length": 16,
+          "width": 5,
+          "rails": true
+        }
+      },
+      {
+        "id": "hamlet_well",
+        "type": "well",
+        "pos": [
+          -86,
+          -44
+        ],
+        "yaw": 0,
+        "scale": 1.0
+      },
+      {
+        "id": "hamlet_h1",
+        "type": "house",
+        "pos": [
+          -98,
+          -54
+        ],
+        "yaw": 0,
+        "seed": 1,
+        "params": {
+          "variant": 0,
+          "ruined": true,
+          "burning": true
+        }
+      },
+      {
+        "id": "hamlet_h2",
+        "type": "house",
+        "pos": [
+          -88,
+          -57
+        ],
+        "yaw": 20,
+        "seed": 2,
+        "params": {
+          "variant": 1,
+          "ruined": true,
+          "burning": true
+        }
+      },
+      {
+        "id": "hamlet_h3",
+        "type": "house",
+        "pos": [
+          -73,
+          -55
+        ],
+        "yaw": 340,
+        "seed": 3,
+        "params": {
+          "variant": 2,
+          "ruined": true,
+          "burning": true
+        }
+      },
+      {
+        "id": "cao_hill",
+        "type": "tent_round",
+        "pos": [
+          0,
+          -86
+        ],
+        "yaw": 0,
+        "scale": 1.2,
+        "params": {
+          "color": "blue"
+        }
+      },
+      {
+        "id": "cao_beacon",
+        "type": "beacon",
+        "pos": [
+          -11,
+          -85
+        ],
+        "yaw": 0
+      },
+      {
+        "id": "red_tent_lm",
+        "type": "tent_big",
+        "pos": [
+          8,
+          93
+        ],
+        "yaw": 180,
+        "params": {
+          "color": "red"
+        }
+      }
+    ],
+    "areas": [
+      {
+        "id": "centre",
+        "pos": [
+          4,
+          -3
+        ],
+        "radius": 30
+      },
+      {
+        "id": "road_west",
+        "pos": [
+          -62,
+          -30
+        ],
+        "radius": 14
+      },
+      {
+        "id": "road_breach",
+        "pos": [
+          62,
+          16
+        ],
+        "radius": 18
+      }
+    ],
+    "props": [
+      {
+        "type": "scatter",
+        "kind": "boulder",
+        "count": 42,
+        "in": {
+          "ring": [
+            0,
+            0,
+            40,
+            95
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "seed": 11,
+        "scale": [
+          0.6,
+          1.5
+        ],
+        "min_dist": 5
+      },
+      {
+        "type": "scatter",
+        "kind": "boulder",
+        "count": 22,
+        "in": {
+          "ring": [
+            0,
+            0,
+            24,
+            40
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "seed": 12,
+        "scale": [
+          0.25,
+          0.5
+        ],
+        "min_dist": 3
+      },
+      {
+        "type": "scatter",
+        "kind": "rock_cluster",
+        "count": 14,
+        "in": {
+          "ring": [
+            0,
+            0,
+            46,
+            95
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "seed": 13,
+        "scale": [
+          0.9,
+          1.4
+        ],
+        "min_dist": 8
+      },
+      {
+        "type": "scatter",
+        "kind": "dead",
+        "count": 16,
+        "in": {
+          "ring": [
+            0,
+            0,
+            28,
+            98
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "seed": 14,
+        "scale": [
+          0.8,
+          1.3
+        ],
+        "min_dist": 8
+      },
+      {
+        "type": "scatter",
+        "kind": "log",
+        "count": 10,
+        "in": {
+          "ring": [
+            0,
+            0,
+            10,
+            92
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "seed": 15,
+        "min_dist": 4
+      },
+      {
+        "type": "scatter",
+        "kind": "stump",
+        "count": 8,
+        "in": {
+          "ring": [
+            0,
+            0,
+            10,
+            92
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "seed": 16,
+        "min_dist": 4
+      },
+      {
+        "type": "scatter",
+        "kind": "arrows",
+        "count": 45,
+        "in": {
+          "rect": [
+            -118,
+            -95,
+            92,
+            95
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks"
+        ],
+        "seed": 17,
+        "min_dist": 3
+      },
+      {
+        "type": "scatter",
+        "kind": "spears",
+        "count": 30,
+        "in": {
+          "rect": [
+            -118,
+            -95,
+            92,
+            95
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks"
+        ],
+        "seed": 18,
+        "min_dist": 4
+      },
+      {
+        "type": "scatter",
+        "kind": "shields",
+        "count": 14,
+        "in": {
+          "rect": [
+            -118,
+            -95,
+            92,
+            95
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks"
+        ],
+        "seed": 19,
+        "min_dist": 5
+      },
+      {
+        "type": "corpses_pile",
+        "pos": [
+          -70,
+          -31.1
+        ],
+        "yaw": 230,
+        "params": {
+          "size": 1.0
+        }
+      },
+      {
+        "type": "corpses_pile",
+        "pos": [
+          -58,
+          -32.7
+        ],
+        "yaw": 314,
+        "params": {
+          "size": 1.0
+        }
+      },
+      {
+        "type": "corpses_pile",
+        "pos": [
+          -44,
+          -19.8
+        ],
+        "yaw": 52,
+        "params": {
+          "size": 1.0
+        }
+      },
+      {
+        "type": "corpses_pile",
+        "pos": [
+          -30,
+          -20.8
+        ],
+        "yaw": 150,
+        "params": {
+          "size": 1.0
+        }
+      },
+      {
+        "type": "corpses_pile",
+        "pos": [
+          -18,
+          -8.8
+        ],
+        "yaw": 234,
+        "params": {
+          "size": 1.0
+        }
+      },
+      {
+        "type": "corpses_pile",
+        "pos": [
+          -8,
+          -11.6
+        ],
+        "yaw": 304,
+        "params": {
+          "size": 1.0
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -100,
+          -54.5
+        ],
+        "yaw": 220,
+        "params": {
+          "broken": true
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -66,
+          -26.8
+        ],
+        "yaw": 30,
+        "params": {
+          "broken": true
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -38,
+          -26.7
+        ],
+        "yaw": 170,
+        "params": {
+          "broken": true
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -12,
+          -3.8
+        ],
+        "yaw": 300,
+        "params": {
+          "broken": true
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          22,
+          -4.2
+        ],
+        "yaw": 110,
+        "params": {
+          "broken": true
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          46,
+          17.5
+        ],
+        "yaw": 230,
+        "params": {
+          "broken": true
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -27.6,
+          -80
+        ],
+        "yaw": 120,
+        "params": {
+          "broken": true
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -23.9,
+          -40
+        ],
+        "yaw": 240,
+        "params": {
+          "broken": true
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          21.2,
+          30
+        ],
+        "yaw": 90,
+        "params": {
+          "broken": true
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          24.4,
+          80
+        ],
+        "yaw": 240,
+        "params": {
+          "broken": true
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          -54,
+          68
+        ],
+        "yaw": 0,
+        "params": {
+          "length": 6,
+          "style": "cheval"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          -46,
+          69
+        ],
+        "yaw": 0,
+        "params": {
+          "length": 6,
+          "style": "cheval"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          -38,
+          70
+        ],
+        "yaw": 0,
+        "params": {
+          "length": 6,
+          "style": "cheval"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          -30,
+          68
+        ],
+        "yaw": 0,
+        "params": {
+          "length": 6,
+          "style": "cheval"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          -22,
+          69
+        ],
+        "yaw": 0,
+        "params": {
+          "length": 6,
+          "style": "cheval"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          -14,
+          70
+        ],
+        "yaw": 0,
+        "params": {
+          "length": 6,
+          "style": "cheval"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          16,
+          68
+        ],
+        "yaw": 0,
+        "params": {
+          "length": 6,
+          "style": "cheval"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          24,
+          69
+        ],
+        "yaw": 0,
+        "params": {
+          "length": 6,
+          "style": "cheval"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          32,
+          70
+        ],
+        "yaw": 0,
+        "params": {
+          "length": 6,
+          "style": "cheval"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          40,
+          68
+        ],
+        "yaw": 0,
+        "params": {
+          "length": 6,
+          "style": "cheval"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          48,
+          69
+        ],
+        "yaw": 0,
+        "params": {
+          "length": 6,
+          "style": "cheval"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          56,
+          70
+        ],
+        "yaw": 0,
+        "params": {
+          "length": 6,
+          "style": "cheval"
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          38.5,
+          2.1
+        ],
+        "yaw": 28,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          30.5,
+          12.9
+        ],
+        "yaw": 289,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          23.4,
+          19.5
+        ],
+        "yaw": 348,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          23.3,
+          36.6
+        ],
+        "yaw": 235,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          8.2,
+          21.9
+        ],
+        "yaw": 116,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          3.3,
+          40.4
+        ],
+        "yaw": 283,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -13.6,
+          40.2
+        ],
+        "yaw": 155,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -16.6,
+          30.1
+        ],
+        "yaw": 115,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -16.7,
+          15.1
+        ],
+        "yaw": 205,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -34.6,
+          19.9
+        ],
+        "yaw": 248,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -24.1,
+          5.2
+        ],
+        "yaw": 279,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -34.9,
+          -5.0
+        ],
+        "yaw": 353,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -36.3,
+          -16.1
+        ],
+        "yaw": 108,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -25.9,
+          -24.5
+        ],
+        "yaw": 340,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -17.1,
+          -20.0
+        ],
+        "yaw": 16,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -9.5,
+          -23.5
+        ],
+        "yaw": 240,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -0.4,
+          -28.0
+        ],
+        "yaw": 125,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          7.7,
+          -27.8
+        ],
+        "yaw": 89,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          9.7,
+          -17.2
+        ],
+        "yaw": 18,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          14.2,
+          -15.8
+        ],
+        "yaw": 358,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          31.5,
+          -19.2
+        ],
+        "yaw": 74,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          32.3,
+          -6.2
+        ],
+        "yaw": 199,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -9,
+          59
+        ],
+        "yaw": 88,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          11,
+          59
+        ],
+        "yaw": 141,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -36,
+          56
+        ],
+        "yaw": 273,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          38,
+          54
+        ],
+        "yaw": 226,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -60,
+          30
+        ],
+        "yaw": 18,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          62,
+          8
+        ],
+        "yaw": 158,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -58,
+          -40
+        ],
+        "yaw": 233,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          48,
+          -52
+        ],
+        "yaw": 12,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          0,
+          -58
+        ],
+        "yaw": 88,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -26,
+          -52
+        ],
+        "yaw": 97,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -52,
+          78
+        ],
+        "yaw": 180,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -38,
+          78
+        ],
+        "yaw": 180,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -24,
+          78
+        ],
+        "yaw": 180,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -10,
+          78
+        ],
+        "yaw": 180,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          4,
+          78
+        ],
+        "yaw": 180,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          18,
+          78
+        ],
+        "yaw": 180,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          32,
+          78
+        ],
+        "yaw": 180,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          46,
+          78
+        ],
+        "yaw": 180,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -48,
+          86
+        ],
+        "yaw": 180,
+        "params": {
+          "color": "canvas"
+        }
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -36,
+          86
+        ],
+        "yaw": 180,
+        "params": {
+          "color": "canvas"
+        }
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -24,
+          86
+        ],
+        "yaw": 180,
+        "params": {
+          "color": "canvas"
+        }
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -12,
+          86
+        ],
+        "yaw": 180,
+        "params": {
+          "color": "canvas"
+        }
+      },
+      {
+        "type": "tent",
+        "pos": [
+          24,
+          86
+        ],
+        "yaw": 180,
+        "params": {
+          "color": "canvas"
+        }
+      },
+      {
+        "type": "tent",
+        "pos": [
+          36,
+          86
+        ],
+        "yaw": 180,
+        "params": {
+          "color": "canvas"
+        }
+      },
+      {
+        "type": "tent",
+        "pos": [
+          48,
+          86
+        ],
+        "yaw": 180,
+        "params": {
+          "color": "canvas"
+        }
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -42,
+          94
+        ],
+        "yaw": 180,
+        "params": {
+          "color": "canvas"
+        }
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -30,
+          94
+        ],
+        "yaw": 180,
+        "params": {
+          "color": "canvas"
+        }
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -18,
+          94
+        ],
+        "yaw": 180,
+        "params": {
+          "color": "canvas"
+        }
+      },
+      {
+        "type": "tent",
+        "pos": [
+          30,
+          94
+        ],
+        "yaw": 180,
+        "params": {
+          "color": "canvas"
+        }
+      },
+      {
+        "type": "tent",
+        "pos": [
+          42,
+          94
+        ],
+        "yaw": 180,
+        "params": {
+          "color": "canvas"
+        }
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -70,
+          -34
+        ],
+        "yaw": 150,
+        "params": {
+          "color": "canvas"
+        }
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -74,
+          -20
+        ],
+        "yaw": 138,
+        "params": {
+          "color": "canvas"
+        }
+      },
+      {
+        "type": "tent",
+        "pos": [
+          64,
+          -60
+        ],
+        "yaw": 192,
+        "params": {
+          "color": "canvas"
+        }
+      },
+      {
+        "type": "tent",
+        "pos": [
+          78,
+          14
+        ],
+        "yaw": 234,
+        "params": {
+          "color": "canvas"
+        }
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -62,
+          66
+        ],
+        "yaw": 174,
+        "params": {
+          "color": "canvas"
+        }
+      },
+      {
+        "type": "scatter",
+        "kind": "barrel",
+        "count": 7,
+        "in": {
+          "rect": [
+            -50,
+            78,
+            -8,
+            98
+          ]
+        },
+        "avoid": [
+          "walls",
+          "landmarks"
+        ],
+        "seed": 21,
+        "min_dist": 3
+      },
+      {
+        "type": "scatter",
+        "kind": "crate",
+        "count": 6,
+        "in": {
+          "rect": [
+            -50,
+            78,
+            -8,
+            98
+          ]
+        },
+        "avoid": [
+          "walls",
+          "landmarks"
+        ],
+        "seed": 22,
+        "min_dist": 3
+      },
+      {
+        "type": "scatter",
+        "kind": "barrel",
+        "count": 7,
+        "in": {
+          "rect": [
+            24,
+            78,
+            50,
+            98
+          ]
+        },
+        "avoid": [
+          "walls",
+          "landmarks"
+        ],
+        "seed": 31,
+        "min_dist": 3
+      },
+      {
+        "type": "scatter",
+        "kind": "crate",
+        "count": 6,
+        "in": {
+          "rect": [
+            24,
+            78,
+            50,
+            98
+          ]
+        },
+        "avoid": [
+          "walls",
+          "landmarks"
+        ],
+        "seed": 32,
+        "min_dist": 3
+      },
+      {
+        "type": "scatter",
+        "kind": "haystack",
+        "count": 3,
+        "in": {
+          "rect": [
+            -50,
+            78,
+            -8,
+            98
+          ]
+        },
+        "avoid": [
+          "walls",
+          "landmarks"
+        ],
+        "seed": 23,
+        "min_dist": 8
+      },
+      {
+        "type": "scatter",
+        "kind": "burnt",
+        "count": 8,
+        "in": {
+          "ring": [
+            -88,
+            -46,
+            8,
+            24
+          ]
+        },
+        "avoid": [
+          "walls",
+          "landmarks",
+          "water"
+        ],
+        "seed": 24,
+        "scale": [
+          0.9,
+          1.3
+        ],
+        "min_dist": 4
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          -75.5,
+          37.1
+        ],
+        "yaw": 110,
+        "params": {
+          "loaded": true,
+          "broken": false
+        }
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          -79.5,
+          41.8
+        ],
+        "yaw": 150,
+        "params": {
+          "loaded": true,
+          "broken": false
+        }
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          -85.6,
+          42.9
+        ],
+        "yaw": 190,
+        "params": {
+          "loaded": true,
+          "broken": true
+        }
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          -90.9,
+          39.8
+        ],
+        "yaw": 230,
+        "params": {
+          "loaded": true,
+          "broken": false
+        }
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          -93.0,
+          34.0
+        ],
+        "yaw": 270,
+        "params": {
+          "loaded": true,
+          "broken": false
+        }
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          -90.9,
+          28.2
+        ],
+        "yaw": 310,
+        "params": {
+          "loaded": true,
+          "broken": true
+        }
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          -85.6,
+          25.1
+        ],
+        "yaw": 350,
+        "params": {
+          "loaded": true,
+          "broken": false
+        }
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          -79.5,
+          26.2
+        ],
+        "yaw": 30,
+        "params": {
+          "loaded": true,
+          "broken": false
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -89,
+          31
+        ],
+        "yaw": 101,
+        "params": {
+          "broken": false
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -79,
+          38
+        ],
+        "yaw": 211,
+        "params": {
+          "broken": true
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -90,
+          38
+        ],
+        "yaw": 90,
+        "params": {
+          "broken": false
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -83,
+          29.5
+        ],
+        "yaw": 167,
+        "params": {
+          "broken": false
+        }
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          -88,
+          36
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          -80,
+          32
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "crate",
+        "pos": [
+          -85.1,
+          40.1
+        ],
+        "yaw": 140
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -86.5,
+          40.1
+        ],
+        "yaw": 200
+      },
+      {
+        "type": "crate",
+        "pos": [
+          -87.9,
+          39.8
+        ],
+        "yaw": 260
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -88.5,
+          38.3
+        ],
+        "yaw": 320
+      },
+      {
+        "type": "crate",
+        "pos": [
+          -89.6,
+          37.5
+        ],
+        "yaw": 20
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -90.6,
+          36.4
+        ],
+        "yaw": 80
+      },
+      {
+        "type": "crate",
+        "pos": [
+          -90.1,
+          34.9
+        ],
+        "yaw": 140
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -90.6,
+          33.5
+        ],
+        "yaw": 200
+      },
+      {
+        "type": "crate",
+        "pos": [
+          -90.7,
+          32.1
+        ],
+        "yaw": 260
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -89.5,
+          31.1
+        ],
+        "yaw": 320
+      },
+      {
+        "type": "crate",
+        "pos": [
+          -89.1,
+          29.8
+        ],
+        "yaw": 20
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -88.3,
+          28.5
+        ],
+        "yaw": 80
+      },
+      {
+        "type": "crate",
+        "pos": [
+          -86.7,
+          28.4
+        ],
+        "yaw": 140
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -85.6,
+          27.6
+        ],
+        "yaw": 200
+      },
+      {
+        "type": "scatter",
+        "kind": "broadleaf",
+        "count": 100,
+        "in": {
+          "rect": [
+            112,
+            -100,
+            119,
+            100
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "seed": 27,
+        "scale": [
+          0.9,
+          1.4
+        ],
+        "min_dist": 3
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          117,
+          -70
+        ],
+        "yaw": 270,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          116,
+          -56
+        ],
+        "yaw": 270,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          116,
+          -44
+        ],
+        "yaw": 270,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          116,
+          -32
+        ],
+        "yaw": 270,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          116,
+          -20
+        ],
+        "yaw": 270,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          116,
+          -8
+        ],
+        "yaw": 270,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          116,
+          46
+        ],
+        "yaw": 270,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          116,
+          58
+        ],
+        "yaw": 270,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          116,
+          70
+        ],
+        "yaw": 270,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          116,
+          82
+        ],
+        "yaw": 270,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          115,
+          90
+        ],
+        "yaw": 270,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          116,
+          -86
+        ],
+        "yaw": 270,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          91,
+          23
+        ],
+        "yaw": 0,
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          105,
+          31
+        ],
+        "yaw": 0,
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          72,
+          12
+        ],
+        "yaw": 0,
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          72,
+          26
+        ],
+        "yaw": 0,
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          7,
+          -86
+        ],
+        "yaw": 0,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -6,
+          -81
+        ],
+        "yaw": 0,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          6,
+          -80
+        ],
+        "yaw": 0,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -9,
+          -91
+        ],
+        "yaw": 0,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          9,
+          -92
+        ],
+        "yaw": 0,
+        "params": {
+          "team": 1
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          0,
+          -93
+        ],
+        "yaw": 0,
+        "params": {
+          "team": 1
+        }
+      }
+    ],
+    "fires": [
+      {
+        "pos": [
+          28.46,
+          10.39
+        ],
+        "radius": 2.2,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          15.15,
+          26.3
+        ],
+        "radius": 2.2,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          -4.33,
+          24.41
+        ],
+        "radius": 2.2,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          -15.66,
+          13.12
+        ],
+        "radius": 2.2,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          -40.0,
+          -0.04
+        ],
+        "radius": 2.2,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          -12.27,
+          -10.31
+        ],
+        "radius": 2.2,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          -3.85,
+          -21.95
+        ],
+        "radius": 2.2,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          11.4,
+          -19.7
+        ],
+        "radius": 2.2,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          14.91,
+          -5.41
+        ],
+        "radius": 2.2,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          -98,
+          -54
+        ],
+        "radius": 3.5,
+        "kind": "burn"
+      },
+      {
+        "pos": [
+          -88,
+          -57
+        ],
+        "radius": 3.5,
+        "kind": "burn"
+      },
+      {
+        "pos": [
+          -73,
+          -55
+        ],
+        "radius": 3.5,
+        "kind": "burn"
+      },
+      {
+        "pos": [
+          -90,
+          30
+        ],
+        "radius": 2.2,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          -78,
+          38
+        ],
+        "radius": 2.2,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          72,
+          13
+        ],
+        "radius": 1.0,
+        "kind": "torch"
+      },
+      {
+        "pos": [
+          72,
+          25
+        ],
+        "radius": 1.0,
+        "kind": "torch"
+      },
+      {
+        "pos": [
+          91,
+          24
+        ],
+        "radius": 1.0,
+        "kind": "torch"
+      },
+      {
+        "pos": [
+          106,
+          30
+        ],
+        "radius": 1.0,
+        "kind": "torch"
+      },
+      {
+        "pos": [
+          2,
+          90
+        ],
+        "radius": 2.2,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          14,
+          90
+        ],
+        "radius": 2.2,
+        "kind": "camp"
+      }
+    ],
+    "music": "battle_04",
+    "ambience": "amb_plains",
+    "notes": "Present Changban look kept: plains theme, dusk sun, nine fire pits, boulders, dead trees, logs, palisade with gate, tents, banners. Light presets (weather action keys sun/fog): DEEP DUSK {elev 7, azim -35, #ff9d63, 1.8; fog 0.0014 #54608a}; NIGHT BRIDGE {elev 2, #ff7f4d, 0.9; fog 0.0016 #3c4668}; LAST GLOW {elev -2, energy 0.5}."
+  },
+  "start": {
+    "pos": [
+      0,
+      0
+    ],
+    "yaw": 0
+  },
+  "soldiers": {
+    "enemy": 300,
+    "ally": 40,
+    "reserve": 120,
+    "mix": {
+      "spear": 0.5,
+      "sword": 0.27,
+      "archer": 0.13,
+      "captain": 0.1
+    },
+    "garrisons": [
+      {
+        "squad": "south_camp",
+        "team": 1,
+        "pos": [
+          4,
+          72
+        ],
+        "count": 48,
+        "mix": {
+          "spear": 0.5,
+          "sword": 0.3,
+          "archer": 0.1,
+          "captain": 0.1
+        },
+        "order": "hold",
+        "spread": 22
+      },
+      {
+        "squad": "red_tent_guard",
+        "team": 1,
+        "pos": [
+          8,
+          83
+        ],
+        "count": 12,
+        "mix": {
+          "spear": 0.45,
+          "sword": 0.3,
+          "captain": 0.25
+        },
+        "order": "hold",
+        "spread": 7
+      },
+      {
+        "squad": "wagon_raiders",
+        "team": 1,
+        "pos": [
+          -84,
+          34
+        ],
+        "count": 36,
+        "mix": {
+          "sword": 0.5,
+          "spear": 0.3,
+          "captain": 0.2
+        },
+        "order": "hold",
+        "spread": 10
+      },
+      {
+        "squad": "hamlet_looters",
+        "team": 1,
+        "pos": [
+          -90,
+          -48
+        ],
+        "count": 24,
+        "mix": {
+          "sword": 0.5,
+          "spear": 0.3,
+          "captain": 0.2
+        },
+        "order": "hold",
+        "spread": 8
+      },
+      {
+        "squad": "breach_block",
+        "team": 1,
+        "pos": [
+          76,
+          19
+        ],
+        "count": 30,
+        "mix": {
+          "spear": 0.4,
+          "sword": 0.4,
+          "archer": 0.1,
+          "captain": 0.1
+        },
+        "order": "hold",
+        "spread": 8
+      },
+      {
+        "squad": "wagon_guards",
+        "team": 0,
+        "pos": [
+          -84,
+          34
+        ],
+        "count": 14,
+        "mix": {
+          "spear": 1.0
+        },
+        "order": "hold",
+        "spread": 5
+      }
+    ],
+    "notes": "Total 300 enemy: 150 in garrisons (48 camp, 12 red tent, 36 wagons, 24 hamlet, 30 breach), 150 default (the ring of about 80 around the start, the centre, roamers). Ally 40: 14 wagon guards, 26 default; 20 more bridge defenders are spawned by c_start. Without garrisons the sim places them its own way."
+  },
+  "bases": [
+    {
+      "id": "south_gate",
+      "name": "Camp South Gate",
+      "pos": [
+        1,
+        63
+      ],
+      "radius": 10,
+      "owner": "enemy",
+      "captain": true,
+      "style": "gate",
+      "name_cn": "曹營南門"
+    },
+    {
+      "id": "wagon_circle",
+      "name": "Refugee Wagon Circle",
+      "pos": [
+        -84,
+        34
+      ],
+      "radius": 12,
+      "owner": "enemy",
+      "captain": true,
+      "style": "camp",
+      "name_cn": "難民車陣"
+    },
+    {
+      "id": "burnt_hamlet",
+      "name": "Burnt Hamlet",
+      "pos": [
+        -90,
+        -46
+      ],
+      "radius": 10,
+      "owner": "enemy",
+      "captain": true,
+      "style": "flag",
+      "name_cn": "焚毀村落"
+    },
+    {
+      "id": "east_breach",
+      "name": "East Breach",
+      "pos": [
+        72,
+        19
+      ],
+      "radius": 10,
+      "owner": "enemy",
+      "captain": true,
+      "style": "gate",
+      "name_cn": "東側缺口"
+    },
+    {
+      "id": "bridge_head",
+      "name": "Bridge Head",
+      "pos": [
+        111,
+        27
+      ],
+      "radius": 7,
+      "owner": "ally",
+      "captain": false,
+      "style": "flag",
+      "name_cn": "長坂橋頭"
+    },
+    {
+      "id": "red_tent",
+      "name": "Cao Chun's Red Tent",
+      "pos": [
+        8,
+        83
+      ],
+      "radius": 12,
+      "owner": "enemy",
+      "captain": true,
+      "style": "camp",
+      "name_cn": "曹純紅帳"
+    }
+  ],
+  "officers": [
+    {
+      "id": "xiahou_en",
+      "generic": {
+        "name": "Xiahou En",
+        "look": "Cao's sword-bearer, scarlet sash, lacquered black armour, a sheathed sword on the back",
+        "weapon": "Qinggang sword (jian)"
+      },
+      "hero": null,
+      "team": "enemy",
+      "pos": [
+        1,
+        58
+      ],
+      "level": 1.25,
+      "ai": "duelist",
+      "arrive": "event",
+      "captain_of": "south_gate",
+      "lines": {
+        "low": "The sword... do not touch the sword!",
+        "defeat": "Lord Cao... forgive me."
+      },
+      "lines_cn": {
+        "low": "這把劍……別碰這把劍！",
+        "defeat": "主公……恕罪。"
+      }
+    },
+    {
+      "id": "chunyu_dao",
+      "generic": {
+        "name": "Chunyu Dao",
+        "look": "raider captain, iron lamellar, red tassels",
+        "weapon": "long spear"
+      },
+      "hero": null,
+      "team": "enemy",
+      "pos": [
+        -96,
+        46
+      ],
+      "level": 1.3,
+      "ai": "charger",
+      "arrive": "event",
+      "captain_of": "wagon_circle",
+      "lines": {
+        "low": "Back! Back to the horses!",
+        "defeat": "Not by one lone fighter..."
+      },
+      "lines_cn": {
+        "low": "退！快退回馬隊！",
+        "defeat": "竟敗於一名孤軍猛將之手……"
+      }
+    },
+    {
+      "id": "zhang_he",
+      "generic": {
+        "name": "Zhang He",
+        "look": "lean cavalry general, grey cloak, crested helm",
+        "weapon": "spear"
+      },
+      "hero": null,
+      "team": "enemy",
+      "pos": [
+        -101,
+        -32
+      ],
+      "level": 1.5,
+      "ai": "charger",
+      "arrive": "event",
+      "lines": {
+        "low": "Wounded, and still not slowing...",
+        "defeat": "{player}... another day."
+      },
+      "lines_cn": {
+        "low": "負傷至此，竟絲毫不減其勢……",
+        "defeat": "{player}……來日方長。"
+      }
+    },
+    {
+      "id": "zhong_jin",
+      "generic": {
+        "name": "Zhong Jin",
+        "look": "burly officer, green cloak, scarred cheek",
+        "weapon": "battle axe"
+      },
+      "hero": null,
+      "team": "enemy",
+      "pos": [
+        38,
+        -18
+      ],
+      "level": 1.4,
+      "ai": "guardian",
+      "arrive": "event",
+      "lines": {
+        "low": "Brother, help!",
+        "defeat": "My axe..."
+      },
+      "lines_cn": {
+        "low": "二弟，救我！",
+        "defeat": "我的大斧……"
+      }
+    },
+    {
+      "id": "zhong_shen",
+      "generic": {
+        "name": "Zhong Shen",
+        "look": "younger brother, bare-headed, red sash",
+        "weapon": "halberd"
+      },
+      "hero": null,
+      "team": "enemy",
+      "pos": [
+        42,
+        -10
+      ],
+      "level": 1.4,
+      "ai": "guardian",
+      "arrive": "event",
+      "lines": {
+        "low": "Jin! Jin, where are you?",
+        "defeat": "Forgive me, brother."
+      },
+      "lines_cn": {
+        "low": "兄長！兄長你在哪裡？",
+        "defeat": "兄長，恕罪。"
+      }
+    },
+    {
+      "id": "wen_pin",
+      "generic": {
+        "name": "Wen Pin",
+        "look": "Jing Province general, dark blue armour, tall plume",
+        "weapon": "sabre and shield"
+      },
+      "hero": null,
+      "team": "enemy",
+      "pos": [
+        80,
+        19
+      ],
+      "level": 1.5,
+      "ai": "guardian",
+      "arrive": "start",
+      "captain_of": "east_breach",
+      "lines": {
+        "low": "Shield wall! Close up!",
+        "defeat": "The bridge... is open."
+      },
+      "lines_cn": {
+        "low": "盾陣！收緊防線！",
+        "defeat": "橋道……失守了。"
+      }
+    },
+    {
+      "id": "cao_chun",
+      "generic": {
+        "name": "Cao Chun",
+        "look": "Tiger-Leopard cavalry commander, leopard-spotted cloak, heavy armour",
+        "weapon": "long glaive"
+      },
+      "hero": null,
+      "team": "enemy",
+      "pos": [
+        76,
+        12
+      ],
+      "level": 1.7,
+      "ai": "charger",
+      "boss": true,
+      "arrive": "event",
+      "lines": {
+        "low": "Riders, to me! All of you!",
+        "defeat": "The Chancellor will hear of this beard."
+      },
+      "lines_cn": {
+        "low": "鐵騎聽令！全軍向我集結！",
+        "defeat": "丞相絕不會輕饒那大鬍子。"
+      }
+    },
+    {
+      "id": "xiahou_jie",
+      "generic": {
+        "name": "Xiahou Jie",
+        "look": "young cavalry officer, silk cloak, thin helm",
+        "weapon": "sword"
+      },
+      "hero": null,
+      "team": "enemy",
+      "pos": [
+        84,
+        24
+      ],
+      "level": 1.0,
+      "ai": "coward",
+      "arrive": "event",
+      "hp_mult": 0.02,
+      "lines": {
+        "taunt": "I will take that head myself.",
+        "low": "That voice...",
+        "defeat": "Mercy..."
+      },
+      "notes": "Cameo of the roar (novel): 2 percent HP, retreats and counts as defeated.",
+      "lines_cn": {
+        "taunt": "這顆人頭，由我親自來取！",
+        "low": "這道吼聲……",
+        "defeat": "饒命……"
+      }
+    },
+    {
+      "id": "zhang_fei",
+      "hero": "zhang_fei",
+      "team": "ally",
+      "pos": [
+        113,
+        25
+      ],
+      "level": 1.6,
+      "ai": "guardian",
+      "arrive": "event",
+      "lines": {
+        "taunt": "Who dares?",
+        "low": "Still... not... yet.",
+        "defeat": "Brother, I failed."
+      },
+      "notes": "Spawned at the start with skip_if_player: when the player plays Zhang Fei there is no second one. hp_floor 0.15 (set in c_start) keeps him standing for the roar.",
+      "lines_cn": {
+        "taunt": "誰敢來戰？",
+        "low": "還……遠未倒下！",
+        "defeat": "大哥，俺失職了。"
+      }
+    },
+    {
+      "id": "lady_mi",
+      "generic": {
+        "name": "Lady Mi",
+        "look": "wounded noblewoman, torn blue silk, hair undone, no weapon",
+        "weapon": "none"
+      },
+      "hero": null,
+      "team": "ally",
+      "pos": [
+        -86,
+        -47
+      ],
+      "level": 1.0,
+      "ai": "coward",
+      "arrive": "event",
+      "hp_mult": 2.0,
+      "lines": {
+        "taunt": "Do not leave me.",
+        "low": "{courtesy}...",
+        "defeat": "Tell my lord I tried."
+      },
+      "lines_cn": {
+        "taunt": "切莫棄下妾身。",
+        "low": "{courtesy}……",
+        "defeat": "稟報主公，妾身已盡力了。"
+      }
+    },
+    {
+      "id": "a_dou",
+      "generic": {
+        "name": "A-Dou",
+        "look": "infant swaddled in blue silk",
+        "weapon": "none"
+      },
+      "hero": null,
+      "team": "ally",
+      "pos": [
+        -86,
+        -47
+      ],
+      "level": 1.0,
+      "ai": "coward",
+      "arrive": "event",
+      "notes": "Pseudo ally: carried on the player's chest (action carry, id a_dou). Never spawned as a fighter. Listed only so that the lose entry ally_dead a_dou has an id."
+    }
+  ],
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Fight clear of the ring",
+      "type": "kos",
+      "count": 40,
+      "since": "active",
+      "main": true,
+      "text_cn": "殺出重圍"
+    },
+    {
+      "id": "o2",
+      "text": "Defeat Xiahou En and take the Qinggang sword",
+      "type": "defeat",
+      "target": "xiahou_en",
+      "main": true,
+      "after": [
+        "o1"
+      ],
+      "text_cn": "擊敗夏侯恩，奪取青釭劍"
+    },
+    {
+      "id": "o3",
+      "text": "Relieve the refugee wagon circle",
+      "type": "capture",
+      "target": "wagon_circle",
+      "main": true,
+      "after": [
+        "o2"
+      ],
+      "text_cn": "解救難民車陣"
+    },
+    {
+      "id": "o4",
+      "text": "Find Lady Mi and A-Dou at the burnt hamlet",
+      "type": "reach",
+      "target": [
+        -86,
+        -44,
+        8
+      ],
+      "hint_radius": 40,
+      "reveal": 25,
+      "main": true,
+      "after": [
+        "o3"
+      ],
+      "text_cn": "於焚毀村落尋獲麋夫人與阿斗"
+    },
+    {
+      "id": "o5",
+      "text": "Escort Lady Mi and A-Dou to the bridge",
+      "type": "escort",
+      "ally": "lady_mi",
+      "to": "bridge_head",
+      "radius": 9,
+      "main": true,
+      "after": [
+        "o4"
+      ],
+      "text_cn": "護送麋夫人與阿斗前往長坂橋"
+    },
+    {
+      "id": "o6",
+      "text": "Hold the bridge with Zhang Fei",
+      "type": "defend_base",
+      "target": "bridge_head",
+      "time": 150,
+      "main": true,
+      "after": [
+        "o5"
+      ],
+      "text_cn": "與張飛並肩死守長坂橋"
+    },
+    {
+      "id": "o7",
+      "text": "Defeat Cao Chun of the Tiger-Leopard riders",
+      "type": "defeat",
+      "target": "cao_chun",
+      "main": true,
+      "after": [
+        "o5"
+      ],
+      "text_cn": "擊敗虎豹騎統領曹純"
+    }
+  ],
+  "lose": [
+    {
+      "type": "player_dead"
+    },
+    {
+      "type": "ally_dead",
+      "target": "lady_mi",
+      "until": "o5"
+    },
+    {
+      "type": "ally_dead",
+      "target": "a_dou",
+      "until": "o5"
+    },
+    {
+      "type": "timer",
+      "time": 1500
+    }
+  ],
+  "events": [
+    {
+      "id": "c_start",
+      "when": {
+        "type": "start"
+      },
+      "do": [
+        {
+          "type": "spawn_officer",
+          "officer": "zhang_fei",
+          "skip_if_player": true
+        },
+        {
+          "type": "officer",
+          "id": "zhang_fei",
+          "set": {
+            "hp_floor": 0.15
+          }
+        },
+        {
+          "type": "spawn_wave",
+          "team": 0,
+          "pos": [
+            111,
+            27
+          ],
+          "count": 20,
+          "mix": {
+            "spear": 0.6,
+            "sword": 0.4
+          },
+          "order": "hold",
+          "spread": 4
+        },
+        {
+          "type": "message",
+          "text": "Changban, autumn of 208",
+          "kind": "info",
+          "text_cn": "建安十三年秋，長坂坡"
+        },
+        {
+          "type": "say",
+          "speaker": "player",
+          "text": "Cao's riders caught the column at dusk. The Lady and the young lord are missing.",
+          "time": 6.1,
+          "delay": 1.0,
+          "text_cn": "曹軍騎兵於黃昏追上隊伍，夫人與少主皆已失散！"
+        },
+        {
+          "type": "say",
+          "speaker": "player",
+          "text": "First I cut through this ring. Lord Liu, wait for me at the bridge.",
+          "time": 5.5,
+          "delay": 7.6,
+          "text_cn": "先殺穿這道重圍！主公，請在長坂橋等我。"
+        }
+      ],
+      "notes": "Opening goal within 10 s: o1 (40 KOs). The ring of soldiers is the present game's opening."
+    },
+    {
+      "id": "c_ring_done",
+      "when": {
+        "type": "objective",
+        "id": "o1"
+      },
+      "do": [
+        {
+          "type": "spawn_officer",
+          "officer": "xiahou_en"
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "pos": [
+            1,
+            62
+          ],
+          "count": 8,
+          "mix": {
+            "sword": 1.0
+          },
+          "order": "hunt",
+          "spread": 5
+        },
+        {
+          "type": "camera",
+          "focus": "xiahou_en",
+          "time": 2.5
+        },
+        {
+          "type": "message",
+          "text": "Xiahou En guards the south gate with Cao's Qinggang sword",
+          "kind": "warn",
+          "text_cn": "夏侯恩佩曹操青釭劍把守南門"
+        },
+        {
+          "type": "say",
+          "speaker": "xiahou_en",
+          "text": "A lone horseman? I carry the Chancellor's own Qinggang. Come and die on it.",
+          "time": 5.9,
+          "delay": 1.0,
+          "text_cn": "區區單騎？吾佩丞相御賜青釭劍，來受死吧！"
+        },
+        {
+          "type": "say",
+          "speaker": "player",
+          "text": "That blade is too fine for a man who guards the baggage.",
+          "time": 5.0,
+          "delay": 7.4,
+          "text_cn": "此等寶劍，配你一個看守輜重的副將，未免可惜了。"
+        }
+      ]
+    },
+    {
+      "id": "c_qinggang",
+      "when": {
+        "type": "officer_dead",
+        "id": "xiahou_en"
+      },
+      "do": [
+        {
+          "type": "buff",
+          "name": "qinggang",
+          "who": "player",
+          "team": 0,
+          "dur": 1800,
+          "dmg": 1.15,
+          "flat_dmg": 1.15,
+          "reach": 1.1,
+          "fx": "power_up"
+        },
+        {
+          "type": "message",
+          "text": "The Qinggang awakens: +15% damage, +10% reach",
+          "kind": "good",
+          "text_cn": "青釭劍覺醒：傷害+15%，攻擊距離+10%"
+        },
+        {
+          "type": "say",
+          "speaker": "player",
+          "text": "It cuts as if it were made for my hand. My thanks for carrying it.",
+          "time": 5.5,
+          "delay": 0.8,
+          "text_cn": "削鐵如泥，宛如為我量身鑄造。多謝替我保管至今。"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cao Cao",
+            "name_cn": "曹操",
+            "hero": "cao_cao",
+            "team": 1
+          },
+          "text": "Who is that general? Take that one alive. Not one arrow!",
+          "time": 5.0,
+          "delay": 6.8,
+          "text_cn": "此乃何人？務必活捉！絕不許放一箭！"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cao Hong",
+            "name_cn": "曹洪",
+            "hero": "",
+            "team": 1
+          },
+          "text": "That is {player}, my lord.",
+          "time": 3.7,
+          "delay": 12.3,
+          "text_cn": "此人正是{player}，丞相。"
+        }
+      ],
+      "notes": "buff: engine applies it to the player only (who player). Fallback: dialogue only."
+    },
+    {
+      "id": "c_wagons",
+      "when": {
+        "type": "objective",
+        "id": "o2"
+      },
+      "do": [
+        {
+          "type": "spawn_officer",
+          "officer": "chunyu_dao"
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "pos": [
+            -100,
+            50
+          ],
+          "count": 30,
+          "mix": {
+            "sword": 0.5,
+            "spear": 0.3,
+            "captain": 0.2
+          },
+          "order": "base",
+          "base": "wagon_circle",
+          "spread": 8
+        },
+        {
+          "type": "camera",
+          "focus": "wagon_circle",
+          "time": 2.0
+        },
+        {
+          "type": "message",
+          "text": "Cao's raiders are among the refugee wagons in the west",
+          "kind": "warn",
+          "text_cn": "曹軍游騎正襲擊西側難民車陣"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Jian Yong",
+            "name_cn": "簡雍",
+            "hero": "",
+            "team": 0
+          },
+          "text": "Cao's riders are among the carts! {courtesy}, help us!",
+          "time": 4.9,
+          "delay": 1.0,
+          "text_cn": "曹軍騎兵殺進車陣了！{courtesy}，救救我們！"
+        },
+        {
+          "type": "say",
+          "speaker": "chunyu_dao",
+          "text": "Pretty carts. Hand over the silk and the children.",
+          "time": 4.8,
+          "delay": 6.4,
+          "text_cn": "好精緻的車隊，把絲綢跟小孩通通交出來！"
+        }
+      ]
+    },
+    {
+      "id": "c_wagons_free",
+      "when": {
+        "type": "base_captured",
+        "id": "wagon_circle"
+      },
+      "do": [
+        {
+          "type": "spawn_wave",
+          "team": 0,
+          "pos": [
+            -84,
+            34
+          ],
+          "count": 12,
+          "mix": {
+            "spear": 1.0
+          },
+          "order": "advance",
+          "to": [
+            -86,
+            -34
+          ],
+          "spread": 5
+        },
+        {
+          "type": "weather",
+          "weather": "embers",
+          "ramp": 20,
+          "sun": {
+            "elev": 7,
+            "azim": -35,
+            "color": "#ff9d63",
+            "energy": 1.8
+          },
+          "fog": {
+            "density": 0.0014,
+            "color": "#54608a"
+          }
+        },
+        {
+          "type": "message",
+          "text": "Lady Mi went to the burnt hamlet in the north-west",
+          "kind": "info",
+          "text_cn": "麋夫人逃往西北方的焚毀村落"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Mi Zhu",
+            "name_cn": "麋竺",
+            "hero": "",
+            "team": 0
+          },
+          "text": "General, you came back. Lady Mi ran to the burned hamlet, north-west of here.",
+          "time": 6.0,
+          "delay": 1.0,
+          "text_cn": "將軍，您竟殺回來了！麋夫人避往西北方那座燒毀的村落去了。"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Jian Yong",
+            "name_cn": "簡雍",
+            "hero": "",
+            "team": 0
+          },
+          "text": "Our guards go east with Lady Gan, to Zhang Fei at the bridge.",
+          "time": 5.2,
+          "delay": 7.5,
+          "text_cn": "護衛正保護甘夫人往東，投奔長坂橋頭的張飛將軍。"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Lady Gan",
+            "name_cn": "甘夫人",
+            "hero": "",
+            "team": 0
+          },
+          "text": "Bring my sister and the child home, general.",
+          "time": 4.5,
+          "delay": 13.2,
+          "text_cn": "將軍，請務必救回我妹妹與幼子。"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Mi Zhu",
+            "name_cn": "麋竺",
+            "hero": "",
+            "team": 0
+          },
+          "text": "Free the daughters if you can! The red tent in the south camp! Cao Chun keeps them.",
+          "time": 6.2,
+          "delay": 18.2,
+          "text_cn": "若有餘力，請救出主公的兩位女兒！就在南營曹純的紅帳之中！"
+        }
+      ],
+      "notes": "light DEEP DUSK is the weather action with sun/fog keys (docs/DIRECTOR.md 5.1). o4 activates by after."
+    },
+    {
+      "id": "c_well",
+      "when": {
+        "type": "objective",
+        "id": "o4"
+      },
+      "do": [
+        {
+          "type": "spawn_officer",
+          "officer": "lady_mi"
+        },
+        {
+          "type": "carry",
+          "id": "a_dou",
+          "name": "A-Dou",
+          "hp": 60,
+          "share": 0.25,
+          "regen": 1,
+          "regen_delay": 6,
+          "drop": false
+        },
+        {
+          "type": "ally_order",
+          "id": "lady_mi",
+          "order": "follow"
+        },
+        {
+          "type": "officer",
+          "id": "lady_mi",
+          "set": {
+            "hp_floor": 0.12
+          }
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "pos": [
+            -100,
+            -60
+          ],
+          "count": 24,
+          "mix": {
+            "sword": 0.5,
+            "spear": 0.5
+          },
+          "order": "hunt",
+          "spread": 6
+        },
+        {
+          "type": "message",
+          "text": "A-Dou rides on your chest. Keep Lady Mi alive.",
+          "kind": "warn",
+          "text_cn": "阿斗已被護於胸前。務必保住麋夫人性命！"
+        },
+        {
+          "type": "say",
+          "speaker": "lady_mi",
+          "text": "General... take A-Dou. I cannot walk. Leave me by the well.",
+          "time": 5.2,
+          "delay": 1.0,
+          "text_cn": "將軍……快帶阿斗走吧。妾身腿傷難行，就棄我於此井畔。"
+        },
+        {
+          "type": "say",
+          "speaker": "player",
+          "text": "No. I carry you both or neither. Keep hold of my cloak, my lady.",
+          "time": 5.4,
+          "delay": 6.7,
+          "text_cn": "絕不。要走便一同走，夫人請抓緊我的披風！"
+        },
+        {
+          "type": "say",
+          "speaker": "player",
+          "text": "A-Dou rides on my chest, under the armour. Stay close behind me.",
+          "time": 5.4,
+          "delay": 12.6,
+          "text_cn": "少主就護於我鎧甲之內、胸膛之前。夫人緊隨我身後！"
+        }
+      ],
+      "notes": "carry: DIRECTOR 5.5. hp_floor 0.12 keeps Lady Mi alive but hurt during the escort (a frail escort is the usual reason players quit); the floor stays for the whole battle. A-Dou is the real stake of the escort; at the bridge he is handed to Lady Mi (carry drop) and the two lose entries end (until o5)."
+    },
+    {
+      "id": "c_chase",
+      "when": {
+        "type": "enter",
+        "area": "road_west",
+        "cond": "o4.done"
+      },
+      "do": [
+        {
+          "type": "spawn_officer",
+          "officer": "zhang_he"
+        },
+        {
+          "type": "say",
+          "speaker": "zhang_he",
+          "text": "Run, little dragon! The Chancellor wants you alive. I want your horse!",
+          "time": 5.7,
+          "delay": 0.5,
+          "text_cn": "跑吧，小龍！丞相要抓活的，我只要你的寶馬！"
+        },
+        {
+          "type": "say",
+          "speaker": "player",
+          "text": "Keep walking, my lady. I will keep the road open.",
+          "time": 4.7,
+          "delay": 6.7,
+          "text_cn": "夫人別停下，我來替您殺開前路！"
+        }
+      ],
+      "notes": "cond is DIRECTOR 3 (works on every type). Without it the event fires when the player first passes the road, which is also fine."
+    },
+    {
+      "id": "c_cao_hill",
+      "when": {
+        "type": "enter",
+        "area": "centre",
+        "cond": "o4.done"
+      },
+      "do": [
+        {
+          "type": "spawn_officer",
+          "officer": "zhong_jin"
+        },
+        {
+          "type": "spawn_officer",
+          "officer": "zhong_shen"
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "pos": [
+            44,
+            -34
+          ],
+          "count": 30,
+          "mix": {
+            "captain": 0.3,
+            "sword": 0.7
+          },
+          "order": "hunt",
+          "spread": 8
+        },
+        {
+          "type": "fire_attack",
+          "pos": [
+            28,
+            10
+          ],
+          "radius": 9,
+          "time": 45,
+          "dps": 6,
+          "credit": "none"
+        },
+        {
+          "type": "camera",
+          "focus": "cao_hill",
+          "time": 2.5
+        },
+        {
+          "type": "message",
+          "text": "A burning wagon train blocks the road: lead Lady Mi round the fire",
+          "kind": "warn",
+          "text_cn": "燃燒的車隊封住道路：引領麋夫人繞過火海"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cao Cao",
+            "name_cn": "曹操",
+            "hero": "cao_cao",
+            "team": 1
+          },
+          "text": "Close the ring. Not one arrow. I want that general and that sword.",
+          "time": 5.5,
+          "delay": 1.0,
+          "text_cn": "合圍！絕不許放箭！我要活捉那員猛將與那把寶劍！"
+        },
+        {
+          "type": "say",
+          "speaker": "zhong_jin",
+          "text": "I split helmets with this axe, {player}! Yours is next!",
+          "time": 5.0,
+          "delay": 7.0,
+          "text_cn": "我這大斧專門劈裂頭盔，{player}！下一個就輪到你！"
+        },
+        {
+          "type": "say",
+          "speaker": "zhong_shen",
+          "text": "And I finish what my brother leaves.",
+          "time": 4.1,
+          "delay": 12.5,
+          "text_cn": "我兄長沒劈完的，由我來了結！"
+        }
+      ],
+      "notes": "Tiger-Leopard riders are captains and swords (no archers for this wave: the 'no arrows' order)."
+    },
+    {
+      "id": "c_breach",
+      "when": {
+        "type": "enter",
+        "area": "road_breach",
+        "cond": "o5.active"
+      },
+      "do": [
+        {
+          "type": "camera",
+          "pos": [
+            108,
+            27
+          ],
+          "time": 2.0
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "pos": [
+            74,
+            30
+          ],
+          "count": 24,
+          "mix": {
+            "archer": 0.3,
+            "spear": 0.4,
+            "sword": 0.3
+          },
+          "order": "hold",
+          "spread": 8
+        },
+        {
+          "type": "say",
+          "speaker": "wen_pin",
+          "text": "The road ends here, general. Cao Chun's riders hold the breach.",
+          "time": 5.3,
+          "delay": 1.0,
+          "text_cn": "此路不通了，將軍！曹純鐵騎正守住缺口！"
+        },
+        {
+          "type": "say",
+          "speaker": "zhang_fei",
+          "text": "{courtesy}! This way! The bridge is at my back!",
+          "time": 4.6,
+          "delay": 6.8,
+          "text_cn": "{courtesy}！走這邊！長坂橋就在我身後！"
+        }
+      ]
+    },
+    {
+      "id": "c_bridge",
+      "when": {
+        "type": "objective",
+        "id": "o5"
+      },
+      "do": [
+        {
+          "type": "ally_order",
+          "id": "lady_mi",
+          "order": "hold",
+          "pos": [
+            114,
+            26
+          ]
+        },
+        {
+          "type": "carry",
+          "id": "a_dou",
+          "drop": true
+        },
+        {
+          "type": "message",
+          "text": "A-Dou is safe with Lady Mi. Now hold the bridge.",
+          "kind": "good",
+          "text_cn": "阿斗與麋夫人已安全無虞。現在，死守長坂橋！"
+        },
+        {
+          "type": "weather",
+          "weather": "fog",
+          "intensity": 0.4,
+          "ramp": 20,
+          "sun": {
+            "elev": 2,
+            "azim": -35,
+            "color": "#ff7f4d",
+            "energy": 0.9
+          },
+          "fog": {
+            "density": 0.0016,
+            "color": "#3c4668"
+          }
+        },
+        {
+          "type": "message",
+          "text": "Hold the bridge head. Zhang Fei stands at the far end.",
+          "kind": "info",
+          "text_cn": "守住橋頭。張飛鎮守於橋的另一端。"
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "pos": [
+            66,
+            20
+          ],
+          "count": 36,
+          "mix": {
+            "spear": 0.5,
+            "sword": 0.4,
+            "captain": 0.1
+          },
+          "order": "advance",
+          "to": "bridge_head",
+          "spread": 10,
+          "delay": 6
+        },
+        {
+          "type": "say",
+          "speaker": "zhang_fei",
+          "text": "Cross, and take them to Lord Liu. I hold this bridge until the river dries.",
+          "time": 5.9,
+          "delay": 1.0,
+          "text_cn": "快過橋送他們去見大哥！這座橋，俺守到江水乾涸！"
+        },
+        {
+          "type": "say",
+          "speaker": "player",
+          "text": "I fight beside you, Yide. Two men on a bridge are an army.",
+          "time": 5.1,
+          "delay": 7.4,
+          "text_cn": "翼德，我與你並肩！兩人守橋，勝似千軍萬馬！"
+        },
+        {
+          "type": "say",
+          "speaker": "zhang_fei",
+          "text": "Let them come two at a time. The planks have room for no more.",
+          "time": 5.3,
+          "delay": 13.0,
+          "text_cn": "放他們兩個兩個上來！這橋板也只容得下那麼多人！"
+        }
+      ],
+      "notes": "Wave 1 comes 6 s after the escort ends; Cao Chun comes 60 s after it (event c_wave2). o6 and o7 become active by after."
+    },
+    {
+      "id": "c_wave2",
+      "when": {
+        "type": "objective",
+        "id": "o5"
+      },
+      "do": [
+        {
+          "type": "spawn_officer",
+          "officer": "cao_chun",
+          "delay": 60
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "pos": [
+            85,
+            31
+          ],
+          "count": 22,
+          "mix": {
+            "archer": 0.8,
+            "spear": 0.2
+          },
+          "order": "hold",
+          "spread": 5,
+          "delay": 60
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "pos": [
+            74,
+            16
+          ],
+          "count": 20,
+          "mix": {
+            "captain": 0.5,
+            "sword": 0.5
+          },
+          "order": "advance",
+          "to": "bridge_head",
+          "spread": 8,
+          "delay": 62
+        },
+        {
+          "type": "camera",
+          "focus": "cao_chun",
+          "time": 2.0,
+          "delay": 60.5
+        },
+        {
+          "type": "music",
+          "track": "boss",
+          "intensity": 0.9,
+          "delay": 60
+        },
+        {
+          "type": "message",
+          "text": "Cao Chun's Tiger-Leopard riders charge the bridge",
+          "kind": "warn",
+          "delay": 60,
+          "text_cn": "曹純的虎豹騎向長坂橋發起衝鋒"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Wei Officer",
+            "name_cn": "魏將",
+            "hero": "",
+            "team": 1
+          },
+          "text": "Archers, rain on the bridge-head! Riders, trample that beard!",
+          "time": 5.2,
+          "delay": 60.5,
+          "text_cn": "弓箭手，箭雨覆蓋橋頭！騎兵，踩碎那個大鬍子！"
+        },
+        {
+          "type": "say",
+          "speaker": "cao_chun",
+          "text": "Tiger-Leopard riders, over the planks! He is only one man!",
+          "time": 5.1,
+          "delay": 66.2,
+          "text_cn": "虎豹騎，衝過橋板！他就只有一個人！"
+        }
+      ],
+      "notes": "Uses delay 60 after the escort (DIRECTOR 4). Without delay it all arrives at once: still winnable."
+    },
+    {
+      "id": "c_roar",
+      "when": {
+        "type": "hp_below",
+        "target": "cao_chun",
+        "ratio": 0.35
+      },
+      "do": [
+        {
+          "type": "spawn_officer",
+          "officer": "xiahou_jie"
+        },
+        {
+          "type": "morale",
+          "team": 1,
+          "delta": -0.6
+        },
+        {
+          "type": "order",
+          "team": 1,
+          "order": "retreat"
+        },
+        {
+          "type": "retreat",
+          "team": 1,
+          "ids": [
+            "wen_pin",
+            "xiahou_jie",
+            "zhong_jin",
+            "zhong_shen",
+            "zhang_he"
+          ]
+        },
+        {
+          "type": "camera",
+          "focus": "zhang_fei",
+          "time": 2.5
+        },
+        {
+          "type": "music",
+          "track": "battle_04",
+          "intensity": 0.3
+        },
+        {
+          "type": "message",
+          "text": "Zhang Fei's roar breaks the enemy line",
+          "kind": "good",
+          "text_cn": "張飛的怒吼震潰敵陣"
+        },
+        {
+          "type": "say",
+          "speaker": "zhang_fei",
+          "text": "我乃燕人張翼德也！誰敢與我決一死戰？(I am Zhang Yide of Yan! Who dares die with me?)",
+          "time": 5.5,
+          "delay": 0.5,
+          "text_cn": "我乃燕人張翼德也！誰敢與我決一死戰？"
+        },
+        {
+          "type": "say",
+          "speaker": "xiahou_jie",
+          "text": "That voice... I cannot... mercy...",
+          "time": 4.0,
+          "delay": 6.5,
+          "text_cn": "這道吼聲……我不行了……饒命……"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cao Cao",
+            "name_cn": "曹操",
+            "hero": "cao_cao",
+            "team": 1
+          },
+          "text": "Yunchang once told me Yide takes a general's head from a million men. Hold!",
+          "time": 5.9,
+          "delay": 11.0,
+          "text_cn": "雲長曾說，翼德能於百萬軍中取上將首級。給我穩住！"
+        }
+      ],
+      "notes": "Cao Chun stays and fights on; soldiers retreat; the Director rallies them after about 18 s."
+    },
+    {
+      "id": "c_head_lost",
+      "when": {
+        "type": "base_captured",
+        "id": "bridge_head",
+        "team": 1
+      },
+      "once": false,
+      "do": [
+        {
+          "type": "spawn_wave",
+          "team": 0,
+          "pos": [
+            116,
+            27
+          ],
+          "count": 10,
+          "mix": {
+            "spear": 1.0
+          },
+          "order": "hunt",
+          "spread": 3
+        },
+        {
+          "type": "message",
+          "text": "The bridge head has fallen! Retake it, the hold starts again",
+          "kind": "bad",
+          "text_cn": "橋頭失守！重新奪回，守橋計時將重新開始！"
+        }
+      ],
+      "notes": "The brief ends the battle when the bridge head is lost. Softer here: the defend_base timer resets (DIRECTOR 2) and the player retakes the ring; ten spearmen help."
+    },
+    {
+      "id": "c_daughters",
+      "when": {
+        "type": "base_captured",
+        "id": "red_tent"
+      },
+      "do": [
+        {
+          "type": "spawn_wave",
+          "team": 0,
+          "pos": [
+            8,
+            80
+          ],
+          "count": 12,
+          "mix": {
+            "spear": 1.0
+          },
+          "order": "advance",
+          "to": "bridge_head",
+          "spread": 5
+        },
+        {
+          "type": "message",
+          "text": "Liu Bei's daughters are free",
+          "kind": "good",
+          "text_cn": "劉備的兩位女兒獲救"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Liu Bei's Daughter",
+            "name_cn": "",
+            "hero": "",
+            "team": 0
+          },
+          "text": "Is it true? Father sent his own general for us?",
+          "time": 4.6,
+          "delay": 0.5,
+          "text_cn": "是真的嗎？父親竟然派自己的大將來救我們？"
+        }
+      ]
+    },
+    {
+      "id": "c_end",
+      "when": {
+        "type": "objective",
+        "id": [
+          "o6",
+          "o7"
+        ],
+        "cond": [
+          "o6.done",
+          "o7.done"
+        ]
+      },
+      "do": [
+        {
+          "type": "camera",
+          "focus": "changban_bridge",
+          "time": 4.0
+        },
+        {
+          "type": "weather",
+          "weather": "embers",
+          "ramp": 10,
+          "sun": {
+            "elev": -2,
+            "azim": -35,
+            "color": "#ff7f4d",
+            "energy": 0.5
+          },
+          "fog": {
+            "density": 0.0014,
+            "color": "#3c4668"
+          }
+        },
+        {
+          "type": "order",
+          "team": 1,
+          "order": "retreat"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Liu Bei",
+            "name_cn": "劉備",
+            "hero": "liu_bei",
+            "team": 0
+          },
+          "text": "{courtesy}! Heaven keeps you.",
+          "time": 3.8,
+          "delay": 1.0,
+          "text_cn": "{courtesy}！上天庇佑你平安歸來！"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Liu Bei",
+            "name_cn": "劉備",
+            "hero": "liu_bei",
+            "team": 0
+          },
+          "text": "為汝這孺子，幾損我一員大將！(For this child I nearly lost a general!)",
+          "time": 5.0,
+          "delay": 5.3,
+          "text_cn": "為汝這孺子，幾損我一員大將！"
+        },
+        {
+          "type": "say",
+          "speaker": "player",
+          "text": "雖肝腦塗地，不能報也！(Though I die for you, I cannot repay this.)",
+          "time": 5.0,
+          "delay": 10.8,
+          "text_cn": "雖肝腦塗地，不能報也！"
+        },
+        {
+          "type": "say",
+          "speaker": "zhang_fei",
+          "text": "The bridge is down. Let them swim to the Han if they want us.",
+          "time": 5.2,
+          "delay": 16.3,
+          "text_cn": "橋已斷了！他們若想追，便叫他們游過漢水吧！"
+        },
+        {
+          "type": "say",
+          "speaker": "lady_mi",
+          "text": "I owe you two lives, general. His and mine.",
+          "time": 4.4,
+          "delay": 22.0,
+          "text_cn": "將軍，我欠你兩條性命——他的，還有我的。"
+        }
+      ],
+      "notes": "Epilogue: the result screen waits up to 40 s for these delayed lines. cond needs both o6 and o7 (DIRECTOR 3)."
+    }
+  ],
+  "rewards": {
+    "gold": 900,
+    "xp": 600,
+    "unlock_heroes": [
+      "zhuge_liang",
+      "huang_zhong",
+      "cai_wenji"
+    ],
+    "unlock_campaigns": [
+      "red_cliffs"
+    ]
+  },
+  "par": {
+    "time": 660,
+    "kos": 380
+  },
+  "notes": "Author: camp-2. Brief: docs/CAMPAIGNS.md section 4. Special mechanics: carry (a_dou), buff (qinggang), weather with sun/fog (light), reach hint_radius/reveal, when.cond, delay, skip_if_player, speaker player, soldiers.garrisons.",
+  "intro_cn": [
+    "建安十三年秋，劉表病逝，荊州舉州降曹。",
+    "劉備攜十餘萬百姓南遷，日行不過十餘里，緩如牛車。",
+    "曹操遣精銳輕騎晝夜急馳，於黃昏在長坂坡追上隊伍。",
+    "劉備散失，夫人與幼子皆陷於漫天烽煙之中。",
+    "{player}勒轉馬頭，隻身殺回濃煙深處。"
+  ],
+  "outro_win_cn": [
+    "張飛身後，橋板碎裂翻落江中。",
+    "曹軍騎兵勒馬水畔，呆望著橋頭那一名挺矛孤漢。",
+    "劉備憤然將熟睡的幼子擲於地上，{player}潸然淚下。",
+    "古傳枯井埋香，今夜枯井卻空無一物。",
+    "前路直通漢津，關羽的戰船正在那裡靜候。"
+  ],
+  "outro_lose_cn": [
+    "重圍合攏，幼子的哭聲消散在濃煙之中。",
+    "劉備守候橋頭，直至張飛斷橋，卻終究不見歸人。",
+    "曹操鐵騎長驅直入江陵。"
+  ],
+  "place_cn": "湖北當陽長坂坡",
+  "tips_cn": [
+    "阿斗護在胸前：你所受傷害的四分之一也會波及他，務必善用防禦。",
+    "無雙亂舞與完美格擋可完全保護阿斗免受傷害。",
+    "若你跑得太遠，糜夫人會停下等待。請放慢腳步，帶她繞開火海。",
+    "長坂橋寬僅五公尺，守住橋頭便可讓敵軍無法一擁而上。"
+  ]
+}

@@ -1,0 +1,90 @@
+{
+	"id": "tong_gate",
+	"order": 6,
+	"title": "The Battle of Tong Gate",
+	"title_cn": "潼關之戰",
+	"year": 211,
+	"place": "Tong Pass and the Wei River",
+	"kingdom": "wei",
+	"default_heroes": [
+		"cao_cao",
+		"xu_chu",
+		"xu_huang"
+	],
+	"intro": [
+		"In 211 Cao Cao marched west against the Liang warlords Ma Chao and Han Sui, who held the pass of Tong. The pass guards the road between the Yellow River and the mountains, and every army must cross it to enter Guanzhong.",
+		"Ma Chao's cavalry struck the crossing of the Wei River while Cao Cao's army was still on the near bank. Cao Cao was nearly captured, and Xu Chu carried him to a boat under a rain of arrows.",
+		"Xu Huang has already taken the far bank by night. Hold the crossing, build the camp, and break the western riders before they unite."
+	],
+	"outro_win": [
+		"Cao Cao's letters sow doubt between Ma Chao and Han Sui, and the western alliance falls apart. Cao Cao takes Guanzhong with little more fighting.",
+		"Ma Chao flees, but he will return to trouble the northwest for years."
+	],
+	"outro_lose": [
+		"Ma Chao's riders ride down the camp on the near bank. Cao Cao withdraws in disorder, and Guanzhong stays out of reach."
+	],
+	"objectives": [
+		{
+			"id": "o1",
+			"text": "Secure the camp on the far bank",
+			"type": "capture",
+			"main": true,
+			"target": "far_bank_camp",
+			"count": 0,
+			"time": 0
+		},
+		{
+			"id": "o2",
+			"text": "Defeat Ma Chao",
+			"type": "defeat",
+			"main": true,
+			"target": "ma_chao",
+			"count": 0,
+			"time": 0
+		},
+		{
+			"id": "o3",
+			"text": "Keep Cao Cao alive at the crossing",
+			"type": "protect",
+			"main": false,
+			"target": "cao_cao",
+			"count": 0,
+			"time": 0
+		},
+		{
+			"id": "o4",
+			"text": "Defeat 380 soldiers",
+			"type": "kos",
+			"main": false,
+			"target": "",
+			"count": 380,
+			"time": 0
+		}
+	],
+	"rewards": {
+		"gold": 1100,
+		"xp": 900,
+		"unlock_heroes": [
+			"ma_chao",
+			"sima_yi"
+		],
+		"unlock_campaigns": [
+			"hefei"
+		]
+	},
+	"par": {
+		"time": 600,
+		"kos": 400
+	},
+	"map": {
+		"theme": "canyon",
+		"size": [
+			240,
+			180
+		],
+		"seed": 211,
+		"time": "dusk",
+		"weather": "clear",
+		"music": "battle_06"
+	}
+}

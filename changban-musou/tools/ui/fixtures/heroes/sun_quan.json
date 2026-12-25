@@ -1,0 +1,80 @@
+{
+	"id": "sun_quan",
+	"name": "Sun Quan",
+	"name_cn": "孫權",
+	"courtesy": "Zhongmou",
+	"kingdom": "wu",
+	"gender": "m",
+	"title": "Lord of Jiangdong",
+	"bio": "Sun Quan took his brother's place at eighteen and held the south with the advice of Zhou Yu, Lu Su, and Lu Xun. He allied with Liu Bei at Red Cliffs, then seized Jing Province in 219. He became emperor of Wu in 229 and ruled until 252.",
+	"quote_start": "We hold the river. We hold the south.",
+	"quote_win": "Wu stands another day. Thank you.",
+	"quote_defeat": "The river is wide... bring me my ministers.",
+	"stats": {
+		"hp": 108,
+		"atk": 1.0,
+		"def": 1.1,
+		"speed": 6.4,
+		"musou": 1.1
+	},
+	"difficulty": 2,
+	"height": 1.01,
+	"weapon": "sun_quan",
+	"stance": "one",
+	"element": "water",
+	"palette": {
+		"main": "#8a2b2b",
+		"accent": "#1f3a36",
+		"metal": "#b48a5c",
+		"trim": "#d6a85e",
+		"fx": "#ff9a5a",
+		"fx2": "#ffdcb0"
+	},
+	"moves": {
+		"L1": {
+			"name": "Steady Cut"
+		},
+		"L2": {
+			"name": "Jade Seal"
+		},
+		"L3": {
+			"name": "Calm Slash"
+		},
+		"L4": {
+			"name": "Purple Beard"
+		},
+		"L5": {
+			"name": "Patient Rise"
+		},
+		"H1": {
+			"name": "Wide Guard"
+		},
+		"H2": {
+			"name": "Riverbank Cut"
+		},
+		"H3": {
+			"name": "Tiger Hunter"
+		},
+		"H4": {
+			"name": "Throne Press"
+		},
+		"H5": {
+			"name": "Wu Rising"
+		},
+		"JL": {
+			"name": "Heron Hop"
+		},
+		"JH": {
+			"name": "Anchor Drop"
+		},
+		"DA": {
+			"name": "Boatman's Rush"
+		},
+		"MU": {
+			"name": "Yangtze Wall"
+		},
+		"MF": {
+			"name": "Emperor's Tide"
+		}
+	}
+}

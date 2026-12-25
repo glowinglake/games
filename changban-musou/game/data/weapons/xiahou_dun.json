@@ -1,0 +1,95 @@
+{
+  "id": "xiahou_dun",
+  "hero": "xiahou_dun",
+  "name": "Flying Hammer",
+  "name_cn": "流星錘",
+  "type": "hammer",
+  "grip": "two",
+  "lore": "A spiked iron ball as big as a man's head on a flat-linked chain, with a leather-wrapped handle that two hands can turn from the hips. No history gives Xiahou Dun this weapon; the story gives him a reason for it: a one-eyed man wants a weapon that covers the side he cannot see. The ball orbits him all the time and each swing widens the ring until the chain is full.",
+  "length": 3.3,
+  "dual": false,
+  "model": {
+    "type": "hammer",
+    "shaft": {
+      "length": 0.62,
+      "grip_at": 0.17,
+      "reach": 0.36,
+      "material": "wood"
+    },
+    "head": {
+      "style": "meteor",
+      "radius": 0.16,
+      "spikes": 14,
+      "spike_length": 0.07,
+      "material": "iron",
+      "spike_material": "steel",
+      "band_material": "glow"
+    },
+    "chain": {
+      "type": "chain",
+      "length": 2.26,
+      "link": 0.024
+    },
+    "colors": {
+      "wrap": "#1c1a1a",
+      "tassel": "#8a1f1c",
+      "iron": "#4a4f57",
+      "glow": "#8a5a30"
+    },
+    "tier_roles": {
+      "iron": "tint",
+      "glow": "glow"
+    }
+  },
+  "tiers": [
+    {
+      "name": "Plain Iron Ball",
+      "name_cn": "鐵球",
+      "atk": 1.0,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "none",
+      "glow": 0.0,
+      "cost": 0,
+      "tint": "#6b7078"
+    },
+    {
+      "name": "Studded Ball",
+      "name_cn": "釘球",
+      "atk": 1.12,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "guard_break",
+      "glow": 0.15,
+      "cost": 750,
+      "tint": "#8c6b4a"
+    },
+    {
+      "name": "Long-Chain Hammer",
+      "name_cn": "長鏈錘",
+      "atk": 1.2,
+      "reach": 1.12,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "range",
+      "glow": 0.4,
+      "cost": 2000,
+      "tint": "#b0753a"
+    },
+    {
+      "name": "Heaven-Meteor Hammer",
+      "name_cn": "天隕錘",
+      "atk": 1.35,
+      "reach": 1.15,
+      "speed": 1.05,
+      "element": "none",
+      "skill": "armor",
+      "glow": 0.85,
+      "cost": 4800,
+      "tint": "#ff9b3c"
+    }
+  ],
+  "lore_cn": "碗口大帶刺鐵球繫於扁環鐵鏈，雙手握革柄自腰間掄轉。傳說夏侯惇失目之後特選此器，鐵錘繞身成環，護住目所不及之盲側。"
+}

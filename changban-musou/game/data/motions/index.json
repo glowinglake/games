@@ -1,0 +1,5506 @@
+{
+"air_fall": {
+"dur": 2.0,
+"ik": false,
+"loop": true,
+"mps": 0.0,
+"n": 60,
+"peak": {
+"foot_l": [
+1.267,
+0.05
+],
+"foot_r": [
+0.133,
+0.1
+],
+"hand_l": [
+0.433,
+0.12
+],
+"hand_r": [
+0.433,
+0.2
+],
+"head": [
+0.033,
+0.05
+]
+},
+"src": "ual2:NinjaJump_Idle_Loop",
+"tags": [
+"loco",
+"air"
+]
+},
+"block_hit": {
+"dur": 0.4,
+"ik": false,
+"loop": false,
+"mps": 0.775,
+"n": 13,
+"peak": {
+"foot_l": [
+0.133,
+5.96
+],
+"foot_r": [
+0.067,
+6.22
+],
+"hand_l": [
+0.167,
+3.94
+],
+"hand_r": [
+0.133,
+4.89
+],
+"head": [
+0.167,
+2.53
+]
+},
+"src": "accad:Male2_E18_BlockMiddleLow",
+"tags": [
+"react"
+]
+},
+"block_hold": {
+"dur": 0.8666666666666667,
+"ik": false,
+"loop": true,
+"mps": 0.059,
+"n": 26,
+"peak": {
+"foot_l": [
+0.233,
+0.15
+],
+"foot_r": [
+0.067,
+2.4
+],
+"hand_l": [
+0.067,
+1.5
+],
+"hand_r": [
+0.033,
+1.8
+],
+"head": [
+0.067,
+1.26
+]
+},
+"src": "accad:Male2_E17_BlockMiddleHigh",
+"tags": [
+"react"
+]
+},
+"block_raise": {
+"dur": 0.26666666666666666,
+"ik": false,
+"loop": false,
+"mps": 0.466,
+"n": 9,
+"peak": {
+"foot_l": [
+0.167,
+3.98
+],
+"foot_r": [
+0.267,
+2.44
+],
+"hand_l": [
+0.267,
+2.1
+],
+"hand_r": [
+0.167,
+4.58
+],
+"head": [
+0.267,
+2.71
+]
+},
+"src": "accad:Male2_E17_BlockMiddleHigh",
+"tags": [
+"react"
+]
+},
+"bow_greet": {
+"dur": 3.1666666666666665,
+"ik": false,
+"loop": false,
+"mps": 0.121,
+"n": 96,
+"peak": {
+"foot_l": [
+0.367,
+2.7
+],
+"foot_r": [
+0.033,
+4.46
+],
+"hand_l": [
+0.033,
+2.22
+],
+"hand_r": [
+0.4,
+2.82
+],
+"head": [
+0.033,
+1.32
+]
+},
+"src": "accad:Male2_D7_WalkToBow",
+"tags": [
+"emote",
+"bow"
+]
+},
+"carry_walk": {
+"dur": 1.3333333333333333,
+"ik": false,
+"loop": true,
+"mps": 0.928,
+"n": 40,
+"peak": {
+"foot_l": [
+1.033,
+2.87
+],
+"foot_r": [
+0.367,
+2.84
+],
+"hand_l": [
+0.333,
+1.24
+],
+"hand_r": [
+1.0,
+1.23
+],
+"head": [
+0.2,
+1.33
+]
+},
+"src": "ual2:Walk_Carry_Loop",
+"tags": [
+"loco"
+]
+},
+"cheer_1": {
+"dur": 3.3333333333333335,
+"ik": false,
+"loop": false,
+"mps": 0.012,
+"n": 101,
+"peak": {
+"foot_l": [
+2.433,
+0.0
+],
+"foot_r": [
+2.8,
+0.05
+],
+"hand_l": [
+2.733,
+3.8
+],
+"hand_r": [
+2.667,
+3.47
+],
+"head": [
+2.8,
+0.51
+]
+},
+"src": "accad:Female1_D2_Wait",
+"tags": [
+"emote",
+"cheer"
+]
+},
+"cheer_2": {
+"dur": 2.8333333333333335,
+"ik": false,
+"loop": false,
+"mps": 0.07,
+"n": 86,
+"peak": {
+"foot_l": [
+1.467,
+3.39
+],
+"foot_r": [
+1.133,
+4.17
+],
+"hand_l": [
+1.8,
+3.72
+],
+"hand_r": [
+2.033,
+3.41
+],
+"head": [
+1.8,
+1.5
+]
+},
+"src": "accad:Male2_D10_Victory2",
+"tags": [
+"emote",
+"cheer"
+]
+},
+"cheer_3": {
+"dur": 1.3,
+"ik": false,
+"loop": false,
+"mps": 0.034,
+"n": 40,
+"peak": {
+"foot_l": [
+0.233,
+3.42
+],
+"foot_r": [
+0.267,
+4.46
+],
+"hand_l": [
+0.033,
+6.28
+],
+"hand_r": [
+0.033,
+6.02
+],
+"head": [
+0.033,
+7.73
+]
+},
+"src": "ual1:Jump_Start",
+"tags": [
+"emote",
+"cheer",
+"air"
+]
+},
+"cheer_4": {
+"dur": 1.6,
+"ik": false,
+"loop": false,
+"mps": 0.019,
+"n": 49,
+"peak": {
+"foot_l": [
+0.333,
+0.01
+],
+"foot_r": [
+1.567,
+0.0
+],
+"hand_l": [
+1.433,
+4.53
+],
+"hand_r": [
+1.4,
+4.04
+],
+"head": [
+1.5,
+1.35
+]
+},
+"src": "accad:Female1_D4_RandomStuff",
+"tags": [
+"emote",
+"cheer"
+]
+},
+"combat_step_b": {
+"dur": 0.4666666666666667,
+"ik": false,
+"loop": false,
+"mps": 2.765,
+"n": 15,
+"peak": {
+"foot_l": [
+0.367,
+10.76
+],
+"foot_r": [
+0.467,
+12.08
+],
+"hand_l": [
+0.367,
+8.22
+],
+"hand_r": [
+0.4,
+6.66
+],
+"head": [
+0.367,
+6.05
+]
+},
+"src": "accad:Male2_E6_QuickRetreat",
+"tags": [
+"loco",
+"trans"
+]
+},
+"combat_step_f": {
+"dur": 0.5,
+"ik": false,
+"loop": false,
+"mps": 1.996,
+"n": 16,
+"peak": {
+"foot_l": [
+0.467,
+10.56
+],
+"foot_r": [
+0.333,
+9.11
+],
+"hand_l": [
+0.367,
+6.24
+],
+"hand_r": [
+0.433,
+5.65
+],
+"head": [
+0.4,
+4.56
+]
+},
+"src": "accad:Male2_E4_QuickAdvance",
+"tags": [
+"loco",
+"trans"
+]
+},
+"combat_step_l": {
+"dur": 0.5,
+"ik": false,
+"loop": false,
+"mps": 0.918,
+"n": 16,
+"peak": {
+"foot_l": [
+0.2,
+9.04
+],
+"foot_r": [
+0.3,
+7.99
+],
+"hand_l": [
+0.1,
+3.19
+],
+"hand_r": [
+0.3,
+2.69
+],
+"head": [
+0.3,
+3.19
+]
+},
+"src": "accad:Male2_E9_SideStepLeft",
+"tags": [
+"loco",
+"trans"
+]
+},
+"combat_step_r": {
+"dur": 0.5,
+"ik": false,
+"loop": false,
+"mps": 0.918,
+"n": 16,
+"peak": {
+"foot_l": [
+0.3,
+7.99
+],
+"foot_r": [
+0.2,
+9.04
+],
+"hand_l": [
+0.3,
+2.69
+],
+"hand_r": [
+0.1,
+3.19
+],
+"head": [
+0.3,
+3.19
+]
+},
+"src": "accad:Male2_E9_SideStepLeft",
+"tags": [
+"loco",
+"trans"
+]
+},
+"command_1": {
+"dur": 2.4,
+"ik": false,
+"loop": false,
+"mps": 0.0,
+"n": 73,
+"peak": {
+"foot_l": [
+1.9,
+0.0
+],
+"foot_r": [
+1.833,
+0.0
+],
+"hand_l": [
+1.9,
+0.01
+],
+"hand_r": [
+0.2,
+1.26
+],
+"head": [
+1.9,
+0.03
+]
+},
+"src": "ual2:Idle_Rail_Call",
+"tags": [
+"emote",
+"command"
+]
+},
+"command_2": {
+"dur": 2.5,
+"ik": false,
+"loop": false,
+"mps": 0.002,
+"n": 76,
+"peak": {
+"foot_l": [
+0.467,
+0.01
+],
+"foot_r": [
+1.3,
+0.0
+],
+"hand_l": [
+1.333,
+0.45
+],
+"hand_r": [
+0.5,
+0.54
+],
+"head": [
+0.167,
+0.14
+]
+},
+"src": "ual1:Idle_Talking_Loop",
+"tags": [
+"emote",
+"command"
+]
+},
+"command_3": {
+"dur": 2.3,
+"ik": false,
+"loop": false,
+"mps": 0.001,
+"n": 70,
+"peak": {
+"foot_l": [
+0.3,
+0.0
+],
+"foot_r": [
+0.6,
+0.06
+],
+"hand_l": [
+0.233,
+0.29
+],
+"hand_r": [
+0.2,
+3.09
+],
+"head": [
+0.6,
+0.17
+]
+},
+"src": "ual2:Yes",
+"tags": [
+"emote",
+"command"
+]
+},
+"command_4": {
+"dur": 2.0,
+"ik": false,
+"loop": false,
+"mps": 0.0,
+"n": 61,
+"peak": {
+"foot_l": [
+0.633,
+0.0
+],
+"foot_r": [
+0.333,
+0.02
+],
+"hand_l": [
+0.167,
+0.18
+],
+"hand_r": [
+0.433,
+2.4
+],
+"head": [
+0.133,
+0.12
+]
+},
+"src": "ual1:Interact",
+"tags": [
+"emote",
+"command"
+]
+},
+"crouch_walk": {
+"dur": 1.3333333333333333,
+"ik": false,
+"loop": true,
+"mps": 0.945,
+"n": 40,
+"peak": {
+"foot_l": [
+0.967,
+5.14
+],
+"foot_r": [
+0.3,
+5.09
+],
+"hand_l": [
+0.233,
+1.07
+],
+"hand_r": [
+0.8,
+1.23
+],
+"head": [
+0.533,
+1.19
+]
+},
+"src": "ual1:Crouch_Fwd_Loop",
+"tags": [
+"loco",
+"walk"
+]
+},
+"death_1": {
+"dur": 2.4,
+"ik": false,
+"loop": false,
+"mps": 0.176,
+"n": 73,
+"peak": {
+"foot_l": [
+1.367,
+3.49
+],
+"foot_r": [
+1.0,
+4.19
+],
+"hand_l": [
+0.933,
+5.33
+],
+"hand_r": [
+1.0,
+6.24
+],
+"head": [
+0.9,
+5.87
+]
+},
+"src": "ual1:Death01",
+"tags": [
+"react",
+"death"
+]
+},
+"death_2": {
+"dur": 2.4,
+"ik": false,
+"loop": false,
+"mps": 0.176,
+"n": 73,
+"peak": {
+"foot_l": [
+1.0,
+4.19
+],
+"foot_r": [
+1.367,
+3.49
+],
+"hand_l": [
+1.0,
+6.24
+],
+"hand_r": [
+0.933,
+5.33
+],
+"head": [
+0.9,
+5.87
+]
+},
+"src": "ual1:Death01",
+"tags": [
+"react",
+"death",
+"fall"
+]
+},
+"death_3": {
+"dur": 2.4,
+"ik": false,
+"loop": false,
+"mps": 0.475,
+"n": 73,
+"peak": {
+"foot_l": [
+1.233,
+0.8
+],
+"foot_r": [
+1.267,
+1.35
+],
+"hand_l": [
+0.033,
+27.75
+],
+"hand_r": [
+0.033,
+24.95
+],
+"head": [
+0.367,
+22.18
+]
+},
+"src": "accad:Male1_A8_CrouchToLie",
+"tags": [
+"react",
+"death"
+]
+},
+"death_4": {
+"dur": 2.2,
+"ik": false,
+"loop": false,
+"mps": 0.139,
+"n": 67,
+"peak": {
+"foot_l": [
+0.833,
+2.6
+],
+"foot_r": [
+0.6,
+3.2
+],
+"hand_l": [
+0.4,
+4.93
+],
+"hand_r": [
+0.733,
+2.59
+],
+"head": [
+0.733,
+3.44
+]
+},
+"src": "accad:Male2_A8_CrouchToLie",
+"tags": [
+"react",
+"death"
+]
+},
+"death_5": {
+"dur": 1.2,
+"ik": false,
+"loop": false,
+"mps": 2.219,
+"n": 37,
+"peak": {
+"foot_l": [
+0.167,
+8.5
+],
+"foot_r": [
+0.367,
+5.77
+],
+"hand_l": [
+0.333,
+11.01
+],
+"hand_r": [
+0.3,
+12.61
+],
+"head": [
+0.1,
+11.28
+]
+},
+"src": "ual2:Hit_Knockback_RM",
+"tags": [
+"react",
+"death",
+"fall"
+]
+},
+"death_6": {
+"dur": 1.9333333333333333,
+"ik": false,
+"loop": false,
+"mps": 0.218,
+"n": 59,
+"peak": {
+"foot_l": [
+0.8,
+6.05
+],
+"foot_r": [
+1.1,
+4.49
+],
+"hand_l": [
+0.9,
+7.93
+],
+"hand_r": [
+0.767,
+6.58
+],
+"head": [
+0.733,
+7.37
+]
+},
+"src": "ual1:Death01",
+"tags": [
+"react",
+"death"
+]
+},
+"death_7": {
+"dur": 1.3,
+"ik": false,
+"loop": false,
+"mps": 0.115,
+"n": 40,
+"peak": {
+"foot_l": [
+1.0,
+0.99
+],
+"foot_r": [
+1.167,
+2.31
+],
+"hand_l": [
+0.3,
+2.43
+],
+"hand_r": [
+0.8,
+5.54
+],
+"head": [
+0.333,
+2.25
+]
+},
+"src": "ual2:LayToIdle",
+"tags": [
+"react",
+"death"
+]
+},
+"death_8": {
+"dur": 2.433333333333333,
+"ik": false,
+"loop": false,
+"mps": 0.131,
+"n": 74,
+"peak": {
+"foot_l": [
+0.7,
+5.28
+],
+"foot_r": [
+0.967,
+6.89
+],
+"hand_l": [
+0.633,
+2.33
+],
+"hand_r": [
+0.633,
+2.41
+],
+"head": [
+0.6,
+2.92
+]
+},
+"src": "accad:Female1_A08_CrouchToLie",
+"tags": [
+"react",
+"death"
+]
+},
+"defeat_kneel": {
+"dur": 3.1666666666666665,
+"ik": false,
+"loop": false,
+"mps": 0.038,
+"n": 96,
+"peak": {
+"foot_l": [
+0.1,
+0.12
+],
+"foot_r": [
+0.167,
+1.7
+],
+"hand_l": [
+0.5,
+1.23
+],
+"hand_r": [
+0.3,
+2.07
+],
+"head": [
+0.433,
+1.57
+]
+},
+"src": "ual1:Fixing_Kneeling",
+"tags": [
+"emote",
+"defeat"
+]
+},
+"dodge_b": {
+"dur": 0.4666666666666667,
+"ik": false,
+"loop": false,
+"mps": 2.601,
+"n": 15,
+"peak": {
+"foot_l": [
+0.367,
+9.43
+],
+"foot_r": [
+0.333,
+12.82
+],
+"hand_l": [
+0.4,
+6.73
+],
+"hand_r": [
+0.433,
+6.21
+],
+"head": [
+0.4,
+5.62
+]
+},
+"src": "accad:Male2_E6_QuickRetreat",
+"tags": [
+"loco",
+"dodge"
+]
+},
+"dodge_f": {
+"dur": 0.4666666666666667,
+"ik": false,
+"loop": false,
+"mps": 5.062,
+"n": 15,
+"peak": {
+"foot_l": [
+0.1,
+45.08
+],
+"foot_r": [
+0.1,
+46.69
+],
+"hand_l": [
+0.1,
+58.05
+],
+"hand_r": [
+0.1,
+71.12
+],
+"head": [
+0.1,
+56.65
+]
+},
+"src": "ual2:Sword_Dash_RM",
+"tags": [
+"loco",
+"dodge"
+]
+},
+"dodge_l": {
+"dur": 0.5,
+"ik": false,
+"loop": false,
+"mps": 1.271,
+"n": 16,
+"peak": {
+"foot_l": [
+0.133,
+5.84
+],
+"foot_r": [
+0.267,
+9.26
+],
+"hand_l": [
+0.1,
+6.51
+],
+"hand_r": [
+0.233,
+7.19
+],
+"head": [
+0.233,
+5.52
+]
+},
+"src": "accad:Male2_C24_QuickSidestepLeft",
+"tags": [
+"loco",
+"dodge"
+]
+},
+"dodge_r": {
+"dur": 0.5,
+"ik": false,
+"loop": false,
+"mps": 1.211,
+"n": 16,
+"peak": {
+"foot_l": [
+0.333,
+8.95
+],
+"foot_r": [
+0.2,
+6.53
+],
+"hand_l": [
+0.3,
+6.14
+],
+"hand_r": [
+0.167,
+5.93
+],
+"head": [
+0.3,
+4.53
+]
+},
+"src": "accad:Male2_C25_QuickSidestepRight",
+"tags": [
+"loco",
+"dodge"
+]
+},
+"getup_back": {
+"dur": 1.5333333333333334,
+"ik": false,
+"loop": false,
+"mps": 0.098,
+"n": 47,
+"peak": {
+"foot_l": [
+0.667,
+0.88
+],
+"foot_r": [
+0.2,
+2.0
+],
+"hand_l": [
+1.2,
+2.08
+],
+"hand_r": [
+0.633,
+4.7
+],
+"head": [
+0.133,
+1.99
+]
+},
+"src": "ual2:LayToIdle",
+"tags": [
+"react"
+]
+},
+"getup_front": {
+"dur": 1.4,
+"ik": false,
+"loop": false,
+"mps": 0.107,
+"n": 43,
+"peak": {
+"foot_l": [
+0.367,
+0.92
+],
+"foot_r": [
+0.2,
+2.15
+],
+"hand_l": [
+1.1,
+2.28
+],
+"hand_r": [
+0.6,
+5.2
+],
+"head": [
+1.067,
+2.09
+]
+},
+"src": "ual2:LayToIdle",
+"tags": [
+"react"
+]
+},
+"getup_roll": {
+"dur": 0.8666666666666667,
+"ik": false,
+"loop": false,
+"mps": 0.157,
+"n": 27,
+"peak": {
+"foot_l": [
+0.233,
+7.09
+],
+"foot_r": [
+0.3,
+7.98
+],
+"hand_l": [
+0.2,
+7.78
+],
+"hand_r": [
+0.167,
+5.23
+],
+"head": [
+0.2,
+7.45
+]
+},
+"src": "ual1:Roll",
+"tags": [
+"react"
+]
+},
+"guard_break": {
+"dur": 0.9,
+"ik": false,
+"loop": false,
+"mps": 0.046,
+"n": 28,
+"peak": {
+"foot_l": [
+0.067,
+0.09
+],
+"foot_r": [
+0.033,
+0.0
+],
+"hand_l": [
+0.067,
+12.06
+],
+"hand_r": [
+0.1,
+7.51
+],
+"head": [
+0.067,
+6.84
+]
+},
+"src": "ual2:Idle_Shield_Break",
+"tags": [
+"react"
+]
+},
+"hit_b": {
+"dur": 0.6,
+"ik": false,
+"loop": false,
+"mps": 0.711,
+"n": 19,
+"peak": {
+"foot_l": [
+0.033,
+4.38
+],
+"foot_r": [
+0.2,
+4.87
+],
+"hand_l": [
+0.2,
+3.59
+],
+"hand_r": [
+0.133,
+4.56
+],
+"head": [
+0.133,
+4.84
+]
+},
+"src": "accad:Male2_E22_DuckRight",
+"tags": [
+"react"
+]
+},
+"hit_f": {
+"dur": 0.36666666666666664,
+"ik": false,
+"loop": false,
+"mps": 0.044,
+"n": 12,
+"peak": {
+"foot_l": [
+0.267,
+0.06
+],
+"foot_r": [
+0.067,
+0.0
+],
+"hand_l": [
+0.033,
+10.98
+],
+"hand_r": [
+0.033,
+7.64
+],
+"head": [
+0.033,
+3.25
+]
+},
+"src": "ual1:Hit_Chest",
+"tags": [
+"react"
+]
+},
+"hit_head": {
+"dur": 0.4,
+"ik": false,
+"loop": false,
+"mps": 0.004,
+"n": 13,
+"peak": {
+"foot_l": [
+0.067,
+0.0
+],
+"foot_r": [
+0.267,
+0.0
+],
+"hand_l": [
+0.033,
+7.69
+],
+"hand_r": [
+0.033,
+1.23
+],
+"head": [
+0.033,
+2.09
+]
+},
+"src": "ual1:Hit_Head",
+"tags": [
+"react"
+]
+},
+"hit_heavy_f": {
+"dur": 0.6,
+"ik": false,
+"loop": false,
+"mps": 0.04,
+"n": 19,
+"peak": {
+"foot_l": [
+0.3,
+0.06
+],
+"foot_r": [
+0.267,
+0.0
+],
+"hand_l": [
+0.033,
+9.97
+],
+"hand_r": [
+0.033,
+7.05
+],
+"head": [
+0.033,
+4.05
+]
+},
+"src": "ual1:Hit_Chest",
+"tags": [
+"react"
+]
+},
+"hit_l": {
+"dur": 0.6,
+"ik": false,
+"loop": false,
+"mps": 0.779,
+"n": 19,
+"peak": {
+"foot_l": [
+0.267,
+4.97
+],
+"foot_r": [
+0.033,
+4.64
+],
+"hand_l": [
+0.167,
+4.59
+],
+"hand_r": [
+0.233,
+3.56
+],
+"head": [
+0.167,
+4.89
+]
+},
+"src": "accad:Male2_E22_DuckRight",
+"tags": [
+"react"
+]
+},
+"hit_r": {
+"dur": 0.6,
+"ik": false,
+"loop": false,
+"mps": 0.436,
+"n": 19,
+"peak": {
+"foot_l": [
+0.5,
+6.99
+],
+"foot_r": [
+0.6,
+2.31
+],
+"hand_l": [
+0.533,
+5.89
+],
+"hand_r": [
+0.333,
+5.02
+],
+"head": [
+0.533,
+5.5
+]
+},
+"src": "accad:Male2_E21_DuckLeft",
+"tags": [
+"react"
+]
+},
+"idle_1h": {
+"dur": 1.6666666666666667,
+"ik": false,
+"loop": true,
+"mps": 0.0,
+"n": 50,
+"peak": {
+"foot_l": [
+0.6,
+0.0
+],
+"foot_r": [
+0.1,
+0.0
+],
+"hand_l": [
+0.333,
+0.14
+],
+"hand_r": [
+1.133,
+0.22
+],
+"head": [
+1.167,
+0.15
+]
+},
+"src": "ual1:Sword_Idle",
+"tags": [
+"loco",
+"idle"
+]
+},
+"idle_2h": {
+"dur": 2.2666666666666666,
+"ik": false,
+"loop": true,
+"mps": 0.057,
+"n": 68,
+"peak": {
+"foot_l": [
+0.5,
+2.1
+],
+"foot_r": [
+0.233,
+2.57
+],
+"hand_l": [
+0.233,
+1.35
+],
+"hand_r": [
+0.4,
+2.06
+],
+"head": [
+0.367,
+1.02
+]
+},
+"src": "accad:Male2_D16_SwitchStanceMore",
+"tags": [
+"loco",
+"idle"
+]
+},
+"idle_alert": {
+"dur": 3.3333333333333335,
+"ik": false,
+"loop": true,
+"mps": 0.01,
+"n": 100,
+"peak": {
+"foot_l": [
+2.133,
+0.06
+],
+"foot_r": [
+2.033,
+0.05
+],
+"hand_l": [
+2.3,
+0.41
+],
+"hand_r": [
+2.267,
+0.32
+],
+"head": [
+3.267,
+0.46
+]
+},
+"src": "accad:Male2_A2_Sway",
+"tags": [
+"loco",
+"idle"
+]
+},
+"idle_bored": {
+"dur": 2.8,
+"ik": false,
+"loop": true,
+"mps": 0.011,
+"n": 84,
+"peak": {
+"foot_l": [
+0.633,
+0.09
+],
+"foot_r": [
+0.167,
+0.05
+],
+"hand_l": [
+0.567,
+0.79
+],
+"hand_r": [
+1.433,
+4.92
+],
+"head": [
+0.033,
+0.66
+]
+},
+"src": "accad:Female1_D2_Wait",
+"tags": [
+"idle"
+]
+},
+"idle_female": {
+"dur": 1.7333333333333334,
+"ik": false,
+"loop": true,
+"mps": 0.004,
+"n": 52,
+"peak": {
+"foot_l": [
+0.333,
+0.09
+],
+"foot_r": [
+0.133,
+0.0
+],
+"hand_l": [
+1.667,
+0.5
+],
+"hand_r": [
+1.467,
+0.76
+],
+"head": [
+0.733,
+0.16
+]
+},
+"src": "accad:Female1_D2_Wait",
+"tags": [
+"loco",
+"idle"
+]
+},
+"idle_fold_arms": {
+"dur": 2.5,
+"ik": false,
+"loop": true,
+"mps": 0.0,
+"n": 75,
+"peak": {
+"foot_l": [
+1.767,
+0.01
+],
+"foot_r": [
+1.0,
+0.0
+],
+"hand_l": [
+0.533,
+0.07
+],
+"hand_r": [
+1.767,
+0.06
+],
+"head": [
+0.533,
+0.1
+]
+},
+"src": "ual2:Idle_FoldArms_Loop",
+"tags": [
+"idle"
+]
+},
+"idle_guard_spear": {
+"dur": 2.6,
+"ik": false,
+"loop": true,
+"mps": 0.001,
+"n": 78,
+"peak": {
+"foot_l": [
+1.133,
+0.0
+],
+"foot_r": [
+2.467,
+0.0
+],
+"hand_l": [
+0.667,
+0.03
+],
+"hand_r": [
+0.2,
+0.02
+],
+"head": [
+1.633,
+0.02
+]
+},
+"src": "s100:March_ID",
+"tags": [
+"idle"
+]
+},
+"idle_lantern": {
+"dur": 2.5,
+"ik": false,
+"loop": true,
+"mps": 0.0,
+"n": 75,
+"peak": {
+"foot_l": [
+2.067,
+0.02
+],
+"foot_r": [
+0.267,
+0.0
+],
+"hand_l": [
+0.867,
+0.1
+],
+"hand_r": [
+1.867,
+0.13
+],
+"head": [
+1.767,
+0.1
+]
+},
+"src": "ual2:Idle_Lantern_Loop",
+"tags": [
+"idle"
+]
+},
+"idle_lean": {
+"dur": 2.5,
+"ik": false,
+"loop": true,
+"mps": 0.0,
+"n": 75,
+"peak": {
+"foot_l": [
+1.9,
+0.0
+],
+"foot_r": [
+1.1,
+0.0
+],
+"hand_l": [
+1.933,
+0.01
+],
+"hand_r": [
+0.667,
+0.01
+],
+"head": [
+1.9,
+0.03
+]
+},
+"src": "ual2:Idle_Rail_Loop",
+"tags": [
+"idle"
+]
+},
+"idle_look": {
+"dur": 3.3333333333333335,
+"ik": false,
+"loop": true,
+"mps": 0.001,
+"n": 100,
+"peak": {
+"foot_l": [
+1.967,
+0.01
+],
+"foot_r": [
+2.167,
+0.01
+],
+"hand_l": [
+1.733,
+0.07
+],
+"hand_r": [
+1.767,
+0.07
+],
+"head": [
+2.167,
+0.06
+]
+},
+"src": "accad:Male2_A4_LookAround",
+"tags": [
+"idle"
+]
+},
+"idle_proud": {
+"dur": 1.8,
+"ik": false,
+"loop": true,
+"mps": 0.001,
+"n": 54,
+"peak": {
+"foot_l": [
+1.7,
+0.0
+],
+"foot_r": [
+0.4,
+0.0
+],
+"hand_l": [
+1.633,
+0.03
+],
+"hand_r": [
+0.033,
+0.02
+],
+"head": [
+1.633,
+0.04
+]
+},
+"src": "s100:Proud_ID",
+"tags": [
+"idle"
+]
+},
+"idle_relaxed": {
+"dur": 3.1333333333333333,
+"ik": false,
+"loop": true,
+"mps": 0.002,
+"n": 94,
+"peak": {
+"foot_l": [
+0.333,
+0.0
+],
+"foot_r": [
+3.067,
+0.0
+],
+"hand_l": [
+0.233,
+0.04
+],
+"hand_r": [
+0.333,
+0.03
+],
+"head": [
+0.1,
+0.03
+]
+},
+"src": "s100:Neutral_ID",
+"tags": [
+"idle"
+]
+},
+"idle_sit_down": {
+"dur": 1.6666666666666667,
+"ik": false,
+"loop": true,
+"mps": 0.0,
+"n": 50,
+"peak": {
+"foot_l": [
+0.0,
+0.0
+],
+"foot_r": [
+0.0,
+0.0
+],
+"hand_l": [
+1.333,
+0.01
+],
+"hand_r": [
+1.333,
+0.0
+],
+"head": [
+1.333,
+0.03
+]
+},
+"src": "ual1:Sitting_Idle_Loop",
+"tags": [
+"idle"
+]
+},
+"idle_sit_talk": {
+"dur": 2.933333333333333,
+"ik": false,
+"loop": true,
+"mps": 0.0,
+"n": 88,
+"peak": {
+"foot_l": [
+0.0,
+0.0
+],
+"foot_r": [
+0.0,
+0.0
+],
+"hand_l": [
+2.667,
+0.53
+],
+"hand_r": [
+0.5,
+0.52
+],
+"head": [
+0.233,
+0.14
+]
+},
+"src": "ual1:Sitting_Talking_Loop",
+"tags": [
+"idle"
+]
+},
+"idle_slump": {
+"dur": 2.1333333333333333,
+"ik": false,
+"loop": true,
+"mps": 0.005,
+"n": 64,
+"peak": {
+"foot_l": [
+1.833,
+0.01
+],
+"foot_r": [
+1.9,
+0.01
+],
+"hand_l": [
+1.067,
+0.06
+],
+"hand_r": [
+1.667,
+0.12
+],
+"head": [
+0.533,
+0.08
+]
+},
+"src": "s100:Depressed_ID",
+"tags": [
+"idle"
+]
+},
+"idle_stretch": {
+"dur": 2.6666666666666665,
+"ik": false,
+"loop": true,
+"mps": 0.021,
+"n": 80,
+"peak": {
+"foot_l": [
+1.333,
+0.21
+],
+"foot_r": [
+1.367,
+0.21
+],
+"hand_l": [
+1.867,
+2.89
+],
+"hand_r": [
+1.9,
+3.08
+],
+"head": [
+1.0,
+0.3
+]
+},
+"src": "accad:Male2_A3_SwingArms",
+"tags": [
+"idle"
+]
+},
+"idle_talk": {
+"dur": 2.933333333333333,
+"ik": false,
+"loop": true,
+"mps": 0.0,
+"n": 88,
+"peak": {
+"foot_l": [
+0.467,
+0.01
+],
+"foot_r": [
+1.333,
+0.0
+],
+"hand_l": [
+2.667,
+0.53
+],
+"hand_r": [
+0.5,
+0.53
+],
+"head": [
+0.167,
+0.14
+]
+},
+"src": "ual1:Idle_Talking_Loop",
+"tags": [
+"idle"
+]
+},
+"idle_talk_b": {
+"dur": 3.0,
+"ik": false,
+"loop": true,
+"mps": 0.004,
+"n": 90,
+"peak": {
+"foot_l": [
+0.967,
+0.03
+],
+"foot_r": [
+0.7,
+0.02
+],
+"hand_l": [
+0.733,
+0.1
+],
+"hand_r": [
+1.2,
+0.09
+],
+"head": [
+0.967,
+0.14
+]
+},
+"src": "accad:Female1_D3_ConversationGestures",
+"tags": [
+"idle"
+]
+},
+"idle_torch": {
+"dur": 1.2666666666666666,
+"ik": false,
+"loop": true,
+"mps": 0.0,
+"n": 38,
+"peak": {
+"foot_l": [
+0.867,
+0.02
+],
+"foot_r": [
+0.167,
+0.0
+],
+"hand_l": [
+0.2,
+0.34
+],
+"hand_r": [
+0.2,
+0.16
+],
+"head": [
+0.167,
+0.1
+]
+},
+"src": "ual1:Idle_Torch_Loop",
+"tags": [
+"idle"
+]
+},
+"idle_unarmed": {
+"dur": 1.6,
+"ik": false,
+"loop": true,
+"mps": 0.016,
+"n": 48,
+"peak": {
+"foot_l": [
+0.5,
+1.45
+],
+"foot_r": [
+0.933,
+1.13
+],
+"hand_l": [
+0.6,
+0.65
+],
+"hand_r": [
+0.167,
+1.09
+],
+"head": [
+1.433,
+0.77
+]
+},
+"src": "accad:Male2_E8_Bounce",
+"tags": [
+"loco",
+"idle"
+]
+},
+"idle_wide": {
+"dur": 1.4,
+"ik": false,
+"loop": true,
+"mps": 0.002,
+"n": 42,
+"peak": {
+"foot_l": [
+0.133,
+0.0
+],
+"foot_r": [
+0.867,
+0.0
+],
+"hand_l": [
+1.333,
+0.02
+],
+"hand_r": [
+1.333,
+0.02
+],
+"head": [
+0.233,
+0.01
+]
+},
+"src": "s100:Heavyset_ID",
+"tags": [
+"idle"
+]
+},
+"jump_air": {
+"dur": 2.5,
+"ik": false,
+"loop": true,
+"mps": 0.0,
+"n": 75,
+"peak": {
+"foot_l": [
+1.567,
+0.09
+],
+"foot_r": [
+0.867,
+0.07
+],
+"hand_l": [
+0.3,
+0.09
+],
+"hand_r": [
+0.533,
+0.11
+],
+"head": [
+1.7,
+0.07
+]
+},
+"src": "ual1:Jump_Loop",
+"tags": [
+"loco",
+"air"
+]
+},
+"jump_land": {
+"dur": 0.5333333333333333,
+"ik": false,
+"loop": false,
+"mps": 0.06,
+"n": 17,
+"peak": {
+"foot_l": [
+0.067,
+1.24
+],
+"foot_r": [
+0.067,
+1.25
+],
+"hand_l": [
+0.067,
+8.9
+],
+"hand_r": [
+0.067,
+7.26
+],
+"head": [
+0.067,
+6.74
+]
+},
+"src": "ual1:Jump_Land",
+"tags": [
+"loco",
+"air"
+]
+},
+"jump_start": {
+"dur": 0.4666666666666667,
+"ik": false,
+"loop": false,
+"mps": 0.165,
+"n": 15,
+"peak": {
+"foot_l": [
+0.167,
+3.97
+],
+"foot_r": [
+0.233,
+5.41
+],
+"hand_l": [
+0.033,
+7.3
+],
+"hand_r": [
+0.033,
+7.02
+],
+"head": [
+0.033,
+8.98
+]
+},
+"src": "ual1:Jump_Start",
+"tags": [
+"loco",
+"air"
+]
+},
+"knockback": {
+"dur": 0.9666666666666667,
+"ik": false,
+"loop": false,
+"mps": 2.658,
+"n": 30,
+"peak": {
+"foot_l": [
+0.133,
+10.55
+],
+"foot_r": [
+0.3,
+7.01
+],
+"hand_l": [
+0.267,
+13.59
+],
+"hand_r": [
+0.233,
+15.25
+],
+"head": [
+0.1,
+13.78
+]
+},
+"src": "ual2:Hit_Knockback_RM",
+"tags": [
+"react"
+]
+},
+"knockdown_back": {
+"dur": 0.8333333333333334,
+"ik": false,
+"loop": false,
+"mps": 0.074,
+"n": 26,
+"peak": {
+"foot_l": [
+0.1,
+9.73
+],
+"foot_r": [
+0.067,
+9.06
+],
+"hand_l": [
+0.233,
+11.81
+],
+"hand_r": [
+0.233,
+13.22
+],
+"head": [
+0.233,
+12.1
+]
+},
+"src": "ual2:Hit_Knockback",
+"tags": [
+"react"
+]
+},
+"knockdown_front": {
+"dur": 0.9333333333333333,
+"ik": false,
+"loop": false,
+"mps": 0.068,
+"n": 29,
+"peak": {
+"foot_l": [
+0.1,
+8.95
+],
+"foot_r": [
+0.1,
+8.14
+],
+"hand_l": [
+0.267,
+10.81
+],
+"hand_r": [
+0.267,
+11.86
+],
+"head": [
+0.267,
+11.06
+]
+},
+"src": "ual2:Hit_Knockback",
+"tags": [
+"react"
+]
+},
+"knockdown_side": {
+"dur": 0.9666666666666667,
+"ik": false,
+"loop": false,
+"mps": 0.066,
+"n": 30,
+"peak": {
+"foot_l": [
+0.1,
+8.2
+],
+"foot_r": [
+0.1,
+8.75
+],
+"hand_l": [
+0.267,
+11.37
+],
+"hand_r": [
+0.267,
+10.15
+],
+"head": [
+0.267,
+10.4
+]
+},
+"src": "ual2:Hit_Knockback",
+"tags": [
+"react"
+]
+},
+"laugh": {
+"dur": 4.0,
+"ik": false,
+"loop": false,
+"mps": 0.001,
+"n": 121,
+"peak": {
+"foot_l": [
+3.5,
+0.03
+],
+"foot_r": [
+2.633,
+0.04
+],
+"hand_l": [
+2.333,
+0.77
+],
+"hand_r": [
+2.367,
+0.67
+],
+"head": [
+2.333,
+0.27
+]
+},
+"src": "accad:Female1_D3_ConversationGestures",
+"tags": [
+"emote",
+"laugh"
+]
+},
+"lying_back": {
+"dur": 1.8,
+"ik": false,
+"loop": true,
+"mps": 0.0,
+"n": 54,
+"peak": {
+"foot_l": [
+0.133,
+0.04
+],
+"foot_r": [
+1.2,
+0.01
+],
+"hand_l": [
+0.767,
+0.04
+],
+"hand_r": [
+1.767,
+0.03
+],
+"head": [
+1.2,
+0.04
+]
+},
+"src": "ual2:Hit_Knockback",
+"tags": [
+"react"
+]
+},
+"lying_front": {
+"dur": 1.0333333333333334,
+"ik": false,
+"loop": true,
+"mps": 0.001,
+"n": 31,
+"peak": {
+"foot_l": [
+0.867,
+0.01
+],
+"foot_r": [
+0.167,
+0.03
+],
+"hand_l": [
+0.4,
+0.04
+],
+"hand_r": [
+0.4,
+0.06
+],
+"head": [
+0.4,
+0.04
+]
+},
+"src": "accad:Male2_A9_Lie",
+"tags": [
+"react"
+]
+},
+"march": {
+"dur": 0.7,
+"ik": false,
+"loop": true,
+"mps": 1.282,
+"n": 21,
+"peak": {
+"foot_l": [
+0.667,
+3.67
+],
+"foot_r": [
+0.467,
+3.51
+],
+"hand_l": [
+0.633,
+3.94
+],
+"hand_r": [
+0.267,
+3.52
+],
+"head": [
+0.633,
+1.61
+]
+},
+"src": "s100:March_FW",
+"tags": [
+"loco",
+"walk"
+]
+},
+"panic_idle": {
+"dur": 1.3333333333333333,
+"ik": false,
+"loop": true,
+"mps": 0.0,
+"n": 40,
+"peak": {
+"foot_l": [
+0.0,
+0.0
+],
+"foot_r": [
+0.0,
+0.0
+],
+"hand_l": [
+0.4,
+0.22
+],
+"hand_r": [
+0.333,
+0.29
+],
+"head": [
+0.433,
+0.22
+]
+},
+"src": "ual2:Zombie_Idle_Loop",
+"tags": [
+"emote",
+"panic"
+]
+},
+"panic_run": {
+"dur": 0.4666666666666667,
+"ik": false,
+"loop": true,
+"mps": 2.706,
+"n": 14,
+"peak": {
+"foot_l": [
+0.433,
+7.92
+],
+"foot_r": [
+0.2,
+7.23
+],
+"hand_l": [
+0.133,
+7.34
+],
+"hand_r": [
+0.4,
+6.52
+],
+"head": [
+0.367,
+3.55
+]
+},
+"src": "s100:Rushed_FR",
+"tags": [
+"emote",
+"panic"
+]
+},
+"panic_run_b": {
+"dur": 0.5,
+"ik": false,
+"loop": true,
+"mps": 2.787,
+"n": 15,
+"peak": {
+"foot_l": [
+0.467,
+7.2
+],
+"foot_r": [
+0.233,
+6.89
+],
+"hand_l": [
+0.133,
+7.36
+],
+"hand_r": [
+0.433,
+11.38
+],
+"head": [
+0.033,
+3.28
+]
+},
+"src": "s100:Angry_FR",
+"tags": [
+"emote",
+"panic"
+]
+},
+"panic_run_c": {
+"dur": 0.7,
+"ik": false,
+"loop": true,
+"mps": 1.681,
+"n": 21,
+"peak": {
+"foot_l": [
+0.533,
+4.28
+],
+"foot_r": [
+0.167,
+4.37
+],
+"hand_l": [
+0.033,
+2.85
+],
+"hand_r": [
+0.433,
+2.75
+],
+"head": [
+0.333,
+2.12
+]
+},
+"src": "s100:Heavyset_FR",
+"tags": [
+"emote",
+"panic"
+]
+},
+"roll": {
+"dur": 0.8,
+"ik": false,
+"loop": false,
+"mps": 5.168,
+"n": 25,
+"peak": {
+"foot_l": [
+0.333,
+20.27
+],
+"foot_r": [
+0.333,
+20.67
+],
+"hand_l": [
+0.067,
+25.83
+],
+"hand_r": [
+0.033,
+29.25
+],
+"head": [
+0.4,
+19.26
+]
+},
+"src": "ual1:Roll_RM",
+"tags": [
+"loco",
+"air",
+"dodge"
+]
+},
+"run": {
+"dur": 0.9333333333333333,
+"ik": false,
+"loop": true,
+"mps": 5.011,
+"n": 28,
+"peak": {
+"foot_l": [
+0.567,
+11.07
+],
+"foot_r": [
+0.133,
+11.22
+],
+"hand_l": [
+0.133,
+8.6
+],
+"hand_r": [
+0.567,
+8.81
+],
+"head": [
+0.2,
+5.71
+]
+},
+"src": "ual1:Jog_Fwd_Loop",
+"tags": [
+"loco",
+"run"
+]
+},
+"run_b": {
+"dur": 0.6,
+"ik": false,
+"loop": true,
+"mps": 4.407,
+"n": 18,
+"peak": {
+"foot_l": [
+0.033,
+9.18
+],
+"foot_r": [
+0.333,
+9.09
+],
+"hand_l": [
+0.267,
+7.08
+],
+"hand_r": [
+0.567,
+7.35
+],
+"head": [
+0.367,
+4.88
+]
+},
+"src": "accad:Male2_C3_Run",
+"tags": [
+"loco",
+"run"
+]
+},
+"run_back": {
+"dur": 0.5333333333333333,
+"ik": false,
+"loop": true,
+"mps": 3.69,
+"n": 16,
+"peak": {
+"foot_l": [
+0.2,
+8.41
+],
+"foot_r": [
+0.467,
+8.83
+],
+"hand_l": [
+0.5,
+7.09
+],
+"hand_r": [
+0.267,
+6.05
+],
+"head": [
+0.467,
+4.4
+]
+},
+"src": "accad:Male2_C7_RunBackwards",
+"tags": [
+"loco",
+"run"
+]
+},
+"run_fast": {
+"dur": 0.7333333333333333,
+"ik": false,
+"loop": true,
+"mps": 6.523,
+"n": 22,
+"peak": {
+"foot_l": [
+0.433,
+15.61
+],
+"foot_r": [
+0.1,
+14.48
+],
+"hand_l": [
+0.1,
+11.27
+],
+"hand_r": [
+0.467,
+11.47
+],
+"head": [
+0.167,
+7.42
+]
+},
+"src": "ual1:Jog_Fwd_Loop",
+"tags": [
+"loco",
+"run"
+]
+},
+"run_female": {
+"dur": 0.6666666666666666,
+"ik": false,
+"loop": true,
+"mps": 4.691,
+"n": 20,
+"peak": {
+"foot_l": [
+0.633,
+8.76
+],
+"foot_r": [
+0.367,
+9.68
+],
+"hand_l": [
+0.233,
+8.53
+],
+"hand_r": [
+0.533,
+11.3
+],
+"head": [
+0.633,
+5.74
+]
+},
+"src": "accad:Female1_C27_CrouchToRun1",
+"tags": [
+"loco",
+"run"
+]
+},
+"salute": {
+"dur": 2.2333333333333334,
+"ik": false,
+"loop": false,
+"mps": 0.055,
+"n": 68,
+"peak": {
+"foot_l": [
+1.633,
+1.29
+],
+"foot_r": [
+2.2,
+0.95
+],
+"hand_l": [
+0.067,
+1.21
+],
+"hand_r": [
+0.033,
+1.43
+],
+"head": [
+1.5,
+0.57
+]
+},
+"src": "accad:Male2_D8_BowToReady",
+"tags": [
+"emote",
+"salute"
+]
+},
+"stagger_1": {
+"dur": 1.0666666666666667,
+"ik": false,
+"loop": false,
+"mps": 0.039,
+"n": 33,
+"peak": {
+"foot_l": [
+0.667,
+0.0
+],
+"foot_r": [
+0.067,
+0.12
+],
+"hand_l": [
+0.133,
+6.83
+],
+"hand_r": [
+0.067,
+11.44
+],
+"head": [
+0.067,
+7.75
+]
+},
+"src": "ual2:Idle_Shield_Break",
+"tags": [
+"react"
+]
+},
+"stagger_2": {
+"dur": 0.8333333333333334,
+"ik": false,
+"loop": false,
+"mps": 1.379,
+"n": 26,
+"peak": {
+"foot_l": [
+0.8,
+5.73
+],
+"foot_r": [
+0.7,
+7.45
+],
+"hand_l": [
+0.8,
+4.19
+],
+"hand_r": [
+0.033,
+3.88
+],
+"head": [
+0.833,
+3.1
+]
+},
+"src": "accad:Male2_E6_QuickRetreat",
+"tags": [
+"react"
+]
+},
+"start_run": {
+"dur": 0.6,
+"ik": false,
+"loop": false,
+"mps": 2.349,
+"n": 19,
+"peak": {
+"foot_l": [
+0.6,
+11.73
+],
+"foot_r": [
+0.467,
+10.99
+],
+"hand_l": [
+0.4,
+11.4
+],
+"hand_r": [
+0.6,
+12.51
+],
+"head": [
+0.6,
+6.14
+]
+},
+"src": "accad:Male1_C01_StandToRun",
+"tags": [
+"loco",
+"trans"
+]
+},
+"stop_run": {
+"dur": 0.5666666666666667,
+"ik": false,
+"loop": false,
+"mps": 1.701,
+"n": 18,
+"peak": {
+"foot_l": [
+0.267,
+6.74
+],
+"foot_r": [
+0.1,
+14.77
+],
+"hand_l": [
+0.067,
+9.16
+],
+"hand_r": [
+0.267,
+6.34
+],
+"head": [
+0.033,
+5.89
+]
+},
+"src": "accad:Male2_C2_RunToStand",
+"tags": [
+"loco",
+"trans"
+]
+},
+"stop_walk": {
+"dur": 0.5666666666666667,
+"ik": false,
+"loop": false,
+"mps": 0.689,
+"n": 18,
+"peak": {
+"foot_l": [
+0.033,
+3.66
+],
+"foot_r": [
+0.233,
+4.27
+],
+"hand_l": [
+0.2,
+3.73
+],
+"hand_r": [
+0.033,
+2.66
+],
+"head": [
+0.033,
+2.14
+]
+},
+"src": "accad:Male2_B2_WalkToStand",
+"tags": [
+"loco",
+"trans"
+]
+},
+"strafe_run_l": {
+"dur": 0.5,
+"ik": false,
+"loop": true,
+"mps": 1.434,
+"n": 15,
+"peak": {
+"foot_l": [
+0.1,
+3.03
+],
+"foot_r": [
+0.433,
+3.6
+],
+"hand_l": [
+0.1,
+2.11
+],
+"hand_r": [
+0.333,
+2.11
+],
+"head": [
+0.267,
+2.25
+]
+},
+"src": "s100:Neutral_SR",
+"tags": [
+"loco",
+"run"
+]
+},
+"strafe_run_r": {
+"dur": 0.5,
+"ik": false,
+"loop": true,
+"mps": 1.434,
+"n": 15,
+"peak": {
+"foot_l": [
+0.433,
+3.6
+],
+"foot_r": [
+0.1,
+3.03
+],
+"hand_l": [
+0.333,
+2.11
+],
+"hand_r": [
+0.1,
+2.11
+],
+"head": [
+0.267,
+2.25
+]
+},
+"src": "s100:Neutral_SR",
+"tags": [
+"loco",
+"run"
+]
+},
+"strafe_walk_l": {
+"dur": 0.6333333333333333,
+"ik": false,
+"loop": true,
+"mps": 1.006,
+"n": 19,
+"peak": {
+"foot_l": [
+0.367,
+3.02
+],
+"foot_r": [
+0.067,
+3.3
+],
+"hand_l": [
+0.567,
+2.39
+],
+"hand_r": [
+0.6,
+2.34
+],
+"head": [
+0.533,
+2.58
+]
+},
+"src": "s100:Neutral_SW",
+"tags": [
+"loco",
+"walk"
+]
+},
+"strafe_walk_r": {
+"dur": 0.6333333333333333,
+"ik": false,
+"loop": true,
+"mps": 1.006,
+"n": 19,
+"peak": {
+"foot_l": [
+0.067,
+3.3
+],
+"foot_r": [
+0.367,
+3.02
+],
+"hand_l": [
+0.6,
+2.34
+],
+"hand_r": [
+0.567,
+2.39
+],
+"head": [
+0.533,
+2.58
+]
+},
+"src": "s100:Neutral_SW",
+"tags": [
+"loco",
+"walk"
+]
+},
+"strike_air_slam": {
+"dur": 1.3333333333333333,
+"ik": true,
+"loop": false,
+"mps": 0.7,
+"n": 41,
+"peak": {
+"foot_l": [
+0.4,
+11.44
+],
+"foot_r": [
+1.033,
+3.61
+],
+"hand_l": [
+0.5,
+10.59
+],
+"hand_r": [
+0.5,
+32.42
+],
+"head": [
+0.5,
+6.75
+]
+},
+"src": "ual2:Sword_Regular_C",
+"tags": [
+"strike",
+"polearm",
+"air",
+"slam"
+]
+},
+"strike_air_slash": {
+"dur": 1.4,
+"ik": false,
+"loop": false,
+"mps": 0.674,
+"n": 43,
+"peak": {
+"foot_l": [
+0.4,
+11.63
+],
+"foot_r": [
+1.033,
+3.64
+],
+"hand_l": [
+0.5,
+15.36
+],
+"hand_r": [
+0.5,
+30.68
+],
+"head": [
+0.467,
+6.44
+]
+},
+"src": "ual2:Sword_Regular_C",
+"tags": [
+"strike",
+"sword",
+"air"
+]
+},
+"strike_bow_draw": {
+"dur": 1.2666666666666666,
+"ik": false,
+"loop": false,
+"mps": 0.023,
+"n": 39,
+"peak": {
+"foot_l": [
+0.433,
+0.02
+],
+"foot_r": [
+0.033,
+0.0
+],
+"hand_l": [
+0.5,
+1.66
+],
+"hand_r": [
+0.6,
+0.56
+],
+"head": [
+0.533,
+0.09
+]
+},
+"src": "ual1:Spell_Simple_Enter",
+"tags": [
+"strike",
+"ranged",
+"bow"
+]
+},
+"strike_bow_shoot": {
+"dur": 0.9666666666666667,
+"ik": false,
+"loop": false,
+"mps": 0.004,
+"n": 30,
+"peak": {
+"foot_l": [
+0.333,
+0.0
+],
+"foot_r": [
+0.333,
+0.0
+],
+"hand_l": [
+0.067,
+0.34
+],
+"hand_r": [
+0.067,
+0.28
+],
+"head": [
+0.033,
+0.1
+]
+},
+"src": "ual1:Spell_Simple_Shoot",
+"tags": [
+"strike",
+"ranged",
+"bow"
+]
+},
+"strike_combo_3": {
+"dur": 1.5666666666666667,
+"ik": false,
+"loop": false,
+"mps": 1.238,
+"n": 48,
+"peak": {
+"foot_l": [
+0.933,
+14.77
+],
+"foot_r": [
+0.067,
+10.69
+],
+"hand_l": [
+0.867,
+24.99
+],
+"hand_r": [
+1.0,
+40.39
+],
+"head": [
+0.067,
+12.24
+]
+},
+"src": "ual2:Sword_Regular_Combo",
+"tags": [
+"strike",
+"sword",
+"combo"
+]
+},
+"strike_cross_cut": {
+"dur": 0.9333333333333333,
+"ik": false,
+"loop": false,
+"mps": 0.048,
+"n": 29,
+"peak": {
+"foot_l": [
+0.233,
+6.85
+],
+"foot_r": [
+0.2,
+7.42
+],
+"hand_l": [
+0.233,
+14.12
+],
+"hand_r": [
+0.267,
+26.46
+],
+"head": [
+0.233,
+4.33
+]
+},
+"src": "ual1:Sword_Attack",
+"tags": [
+"strike",
+"sword",
+"dual",
+"cross"
+]
+},
+"strike_elbow": {
+"dur": 0.7333333333333333,
+"ik": false,
+"loop": false,
+"mps": 0.073,
+"n": 23,
+"peak": {
+"foot_l": [
+0.233,
+1.37
+],
+"foot_r": [
+0.1,
+0.12
+],
+"hand_l": [
+0.033,
+6.72
+],
+"hand_r": [
+0.267,
+10.52
+],
+"head": [
+0.4,
+2.53
+]
+},
+"src": "accad:Male2_Extended_1",
+"tags": [
+"strike",
+"unarmed",
+"elbow"
+]
+},
+"strike_ground_slam": {
+"dur": 0.8666666666666667,
+"ik": true,
+"loop": false,
+"mps": 0.251,
+"n": 27,
+"peak": {
+"foot_l": [
+0.167,
+2.62
+],
+"foot_r": [
+0.133,
+0.06
+],
+"hand_l": [
+0.367,
+8.19
+],
+"hand_r": [
+0.367,
+21.53
+],
+"head": [
+0.333,
+7.1
+]
+},
+"src": "ual2:OverhandThrow",
+"tags": [
+"strike",
+"polearm",
+"slam"
+]
+},
+"strike_heavy_overhead": {
+"dur": 1.5,
+"ik": true,
+"loop": false,
+"mps": 0.036,
+"n": 46,
+"peak": {
+"foot_l": [
+0.4,
+5.13
+],
+"foot_r": [
+0.367,
+5.56
+],
+"hand_l": [
+0.433,
+6.24
+],
+"hand_r": [
+0.467,
+18.14
+],
+"head": [
+0.4,
+3.43
+]
+},
+"src": "ual1:Sword_Attack",
+"tags": [
+"strike",
+"polearm",
+"heavy",
+"overhead"
+]
+},
+"strike_kick_axe": {
+"dur": 1.0666666666666667,
+"ik": false,
+"loop": false,
+"mps": 0.553,
+"n": 33,
+"peak": {
+"foot_l": [
+0.233,
+4.81
+],
+"foot_r": [
+0.5,
+12.55
+],
+"hand_l": [
+0.433,
+6.28
+],
+"hand_r": [
+0.433,
+5.75
+],
+"head": [
+1.067,
+1.63
+]
+},
+"src": "accad:Male2_G6_AxeKick",
+"tags": [
+"strike",
+"kick"
+]
+},
+"strike_kick_combo": {
+"dur": 1.4666666666666666,
+"ik": false,
+"loop": false,
+"mps": 0.039,
+"n": 45,
+"peak": {
+"foot_l": [
+1.0,
+2.48
+],
+"foot_r": [
+0.3,
+13.49
+],
+"hand_l": [
+1.067,
+11.95
+],
+"hand_r": [
+1.133,
+12.72
+],
+"head": [
+1.167,
+4.32
+]
+},
+"src": "accad:Male2_Extended_3",
+"tags": [
+"strike",
+"kick",
+"combo"
+]
+},
+"strike_kick_front": {
+"dur": 0.8666666666666667,
+"ik": false,
+"loop": false,
+"mps": 0.375,
+"n": 27,
+"peak": {
+"foot_l": [
+0.2,
+4.94
+],
+"foot_r": [
+0.367,
+11.22
+],
+"hand_l": [
+0.267,
+2.98
+],
+"hand_r": [
+0.167,
+2.92
+],
+"head": [
+0.5,
+1.23
+]
+},
+"src": "accad:Male2_G2_FrontKick",
+"tags": [
+"strike",
+"kick"
+]
+},
+"strike_kick_front_l": {
+"dur": 0.8666666666666667,
+"ik": false,
+"loop": false,
+"mps": 0.375,
+"n": 27,
+"peak": {
+"foot_l": [
+0.367,
+11.22
+],
+"foot_r": [
+0.2,
+4.94
+],
+"hand_l": [
+0.167,
+2.92
+],
+"hand_r": [
+0.267,
+2.98
+],
+"head": [
+0.5,
+1.23
+]
+},
+"src": "accad:Male2_G2_FrontKick",
+"tags": [
+"strike",
+"kick",
+"left"
+]
+},
+"strike_kick_jump": {
+"dur": 1.3333333333333333,
+"ik": false,
+"loop": false,
+"mps": 0.498,
+"n": 41,
+"peak": {
+"foot_l": [
+0.2,
+3.94
+],
+"foot_r": [
+0.333,
+10.02
+],
+"hand_l": [
+0.033,
+4.42
+],
+"hand_r": [
+0.5,
+3.21
+],
+"head": [
+0.067,
+2.3
+]
+},
+"src": "accad:Male2_Form_1",
+"tags": [
+"strike",
+"kick",
+"jump"
+]
+},
+"strike_kick_round": {
+"dur": 0.8666666666666667,
+"ik": false,
+"loop": false,
+"mps": 0.086,
+"n": 27,
+"peak": {
+"foot_l": [
+0.867,
+0.98
+],
+"foot_r": [
+0.3,
+10.92
+],
+"hand_l": [
+0.067,
+5.62
+],
+"hand_r": [
+0.2,
+4.66
+],
+"head": [
+0.367,
+1.18
+]
+},
+"src": "accad:Male2_G15_RoundhouseBodyRight",
+"tags": [
+"strike",
+"kick"
+]
+},
+"strike_kick_round_l": {
+"dur": 0.8666666666666667,
+"ik": false,
+"loop": false,
+"mps": 0.136,
+"n": 27,
+"peak": {
+"foot_l": [
+0.333,
+9.38
+],
+"foot_r": [
+0.067,
+0.92
+],
+"hand_l": [
+0.233,
+5.03
+],
+"hand_r": [
+0.067,
+3.69
+],
+"head": [
+0.333,
+1.51
+]
+},
+"src": "accad:Male2_G14_RoundhouseBodyLeft",
+"tags": [
+"strike",
+"kick",
+"left"
+]
+},
+"strike_kick_side": {
+"dur": 0.8666666666666667,
+"ik": false,
+"loop": false,
+"mps": 0.406,
+"n": 27,
+"peak": {
+"foot_l": [
+0.2,
+5.66
+],
+"foot_r": [
+0.367,
+8.75
+],
+"hand_l": [
+0.367,
+2.92
+],
+"hand_r": [
+0.267,
+1.93
+],
+"head": [
+0.367,
+1.51
+]
+},
+"src": "accad:Male2_G3_SidekickLeadingRight",
+"tags": [
+"strike",
+"kick"
+]
+},
+"strike_kick_side_l": {
+"dur": 0.8666666666666667,
+"ik": false,
+"loop": false,
+"mps": 0.506,
+"n": 27,
+"peak": {
+"foot_l": [
+0.433,
+8.83
+],
+"foot_r": [
+0.267,
+5.96
+],
+"hand_l": [
+0.4,
+2.75
+],
+"hand_r": [
+0.467,
+2.94
+],
+"head": [
+0.8,
+1.42
+]
+},
+"src": "accad:Male2_G1_SidekickLeadingLeft",
+"tags": [
+"strike",
+"kick",
+"left"
+]
+},
+"strike_kick_spin_back": {
+"dur": 1.1333333333333333,
+"ik": false,
+"loop": false,
+"mps": 0.3,
+"n": 35,
+"peak": {
+"foot_l": [
+0.567,
+9.79
+],
+"foot_r": [
+0.2,
+1.72
+],
+"hand_l": [
+0.4,
+6.41
+],
+"hand_r": [
+0.8,
+5.69
+],
+"head": [
+0.667,
+2.24
+]
+},
+"src": "accad:Male2_G4_SpinningBackKick",
+"tags": [
+"strike",
+"kick",
+"spin"
+]
+},
+"strike_leap_attack": {
+"dur": 1.4,
+"ik": false,
+"loop": false,
+"mps": 2.47,
+"n": 43,
+"peak": {
+"foot_l": [
+0.333,
+5.54
+],
+"foot_r": [
+0.1,
+9.41
+],
+"hand_l": [
+0.067,
+10.48
+],
+"hand_r": [
+0.867,
+6.69
+],
+"head": [
+0.867,
+4.26
+]
+},
+"src": "accad:Male2_C19_RunToJumpToWalk",
+"tags": [
+"strike",
+"air",
+"leap"
+]
+},
+"strike_lunge_slash": {
+"dur": 1.3666666666666667,
+"ik": false,
+"loop": false,
+"mps": 1.091,
+"n": 42,
+"peak": {
+"foot_l": [
+0.933,
+4.34
+],
+"foot_r": [
+0.2,
+12.58
+],
+"hand_l": [
+0.233,
+9.26
+],
+"hand_r": [
+0.267,
+28.22
+],
+"head": [
+0.233,
+9.35
+]
+},
+"src": "ual1:Sword_Attack_RM",
+"tags": [
+"strike",
+"sword",
+"slash",
+"lunge"
+]
+},
+"strike_palm": {
+"dur": 1.2333333333333334,
+"ik": false,
+"loop": false,
+"mps": 0.001,
+"n": 38,
+"peak": {
+"foot_l": [
+0.267,
+0.0
+],
+"foot_r": [
+0.233,
+1.84
+],
+"hand_l": [
+0.233,
+1.25
+],
+"hand_r": [
+0.233,
+7.79
+],
+"head": [
+0.233,
+1.91
+]
+},
+"src": "ual1:Punch_Cross",
+"tags": [
+"strike",
+"unarmed",
+"palm"
+]
+},
+"strike_pole_overhead": {
+"dur": 1.2,
+"ik": true,
+"loop": false,
+"mps": 0.044,
+"n": 37,
+"peak": {
+"foot_l": [
+0.233,
+6.19
+],
+"foot_r": [
+0.2,
+7.36
+],
+"hand_l": [
+0.233,
+15.17
+],
+"hand_r": [
+0.3,
+6.65
+],
+"head": [
+0.233,
+3.6
+]
+},
+"src": "ual1:Sword_Attack",
+"tags": [
+"strike",
+"polearm",
+"overhead"
+]
+},
+"strike_pole_spin": {
+"dur": 1.6,
+"ik": true,
+"loop": false,
+"mps": 0.853,
+"n": 49,
+"peak": {
+"foot_l": [
+0.467,
+12.12
+],
+"foot_r": [
+1.133,
+3.61
+],
+"hand_l": [
+0.533,
+9.47
+],
+"hand_r": [
+0.533,
+30.43
+],
+"head": [
+0.167,
+6.17
+]
+},
+"src": "ual2:Sword_Regular_Combo",
+"tags": [
+"strike",
+"polearm",
+"spin"
+]
+},
+"strike_pole_stab_low": {
+"dur": 1.4,
+"ik": true,
+"loop": false,
+"mps": 2.63,
+"n": 43,
+"peak": {
+"foot_l": [
+0.267,
+22.15
+],
+"foot_r": [
+0.267,
+22.69
+],
+"hand_l": [
+0.267,
+28.29
+],
+"hand_r": [
+0.267,
+35.98
+],
+"head": [
+0.267,
+28.16
+]
+},
+"src": "ual2:Sword_Dash_RM",
+"tags": [
+"strike",
+"polearm",
+"thrust",
+"low"
+]
+},
+"strike_pole_sweep": {
+"dur": 0.8,
+"ik": true,
+"loop": false,
+"mps": 0.213,
+"n": 25,
+"peak": {
+"foot_l": [
+0.7,
+1.36
+],
+"foot_r": [
+0.1,
+0.79
+],
+"hand_l": [
+0.4,
+6.5
+],
+"hand_r": [
+0.3,
+3.95
+],
+"head": [
+0.333,
+1.61
+]
+},
+"src": "accad:Male2_E5_HookLeft",
+"tags": [
+"strike",
+"polearm",
+"sweep"
+]
+},
+"strike_pole_thrust_1": {
+"dur": 0.9,
+"ik": true,
+"loop": false,
+"mps": 0.174,
+"n": 28,
+"peak": {
+"foot_l": [
+0.533,
+1.55
+],
+"foot_r": [
+0.267,
+0.12
+],
+"hand_l": [
+0.533,
+3.73
+],
+"hand_r": [
+0.4,
+4.42
+],
+"head": [
+0.533,
+2.27
+]
+},
+"src": "accad:Male2_E3_CrossLeft",
+"tags": [
+"strike",
+"polearm",
+"thrust"
+]
+},
+"strike_pole_thrust_2": {
+"dur": 0.6666666666666666,
+"ik": true,
+"loop": false,
+"mps": 0.03,
+"n": 21,
+"peak": {
+"foot_l": [
+0.1,
+0.0
+],
+"foot_r": [
+0.2,
+0.0
+],
+"hand_l": [
+0.167,
+4.56
+],
+"hand_r": [
+0.2,
+3.7
+],
+"head": [
+0.167,
+2.19
+]
+},
+"src": "ual1:Punch_Jab",
+"tags": [
+"strike",
+"polearm",
+"thrust"
+]
+},
+"strike_pole_thrust_3": {
+"dur": 1.0,
+"ik": true,
+"loop": false,
+"mps": 0.001,
+"n": 31,
+"peak": {
+"foot_l": [
+0.233,
+0.0
+],
+"foot_r": [
+0.2,
+2.15
+],
+"hand_l": [
+0.267,
+4.72
+],
+"hand_r": [
+0.2,
+4.19
+],
+"head": [
+0.2,
+2.08
+]
+},
+"src": "ual1:Punch_Cross",
+"tags": [
+"strike",
+"polearm",
+"thrust"
+]
+},
+"strike_punch_combo": {
+"dur": 1.5666666666666667,
+"ik": false,
+"loop": false,
+"mps": 0.343,
+"n": 48,
+"peak": {
+"foot_l": [
+0.233,
+4.63
+],
+"foot_r": [
+0.067,
+5.59
+],
+"hand_l": [
+0.633,
+13.75
+],
+"hand_r": [
+0.3,
+14.82
+],
+"head": [
+0.367,
+5.05
+]
+},
+"src": "accad:Male2_Extended_1",
+"tags": [
+"strike",
+"unarmed",
+"punch",
+"combo"
+]
+},
+"strike_punch_cross": {
+"dur": 1.0,
+"ik": false,
+"loop": false,
+"mps": 0.001,
+"n": 31,
+"peak": {
+"foot_l": [
+0.233,
+0.0
+],
+"foot_r": [
+0.2,
+2.15
+],
+"hand_l": [
+0.2,
+1.34
+],
+"hand_r": [
+0.2,
+9.42
+],
+"head": [
+0.2,
+2.08
+]
+},
+"src": "ual1:Punch_Cross",
+"tags": [
+"strike",
+"unarmed",
+"punch"
+]
+},
+"strike_punch_hook": {
+"dur": 0.8333333333333334,
+"ik": false,
+"loop": false,
+"mps": 0.28,
+"n": 26,
+"peak": {
+"foot_l": [
+0.333,
+1.57
+],
+"foot_r": [
+0.2,
+1.69
+],
+"hand_l": [
+0.367,
+2.25
+],
+"hand_r": [
+0.333,
+9.49
+],
+"head": [
+0.267,
+2.11
+]
+},
+"src": "accad:Male2_E6_HookRight",
+"tags": [
+"strike",
+"unarmed",
+"punch"
+]
+},
+"strike_punch_hook_l": {
+"dur": 0.7666666666666667,
+"ik": false,
+"loop": false,
+"mps": 0.219,
+"n": 24,
+"peak": {
+"foot_l": [
+0.467,
+1.72
+],
+"foot_r": [
+0.333,
+0.12
+],
+"hand_l": [
+0.333,
+11.61
+],
+"hand_r": [
+0.267,
+3.57
+],
+"head": [
+0.467,
+1.89
+]
+},
+"src": "accad:Male2_E5_HookLeft",
+"tags": [
+"strike",
+"unarmed",
+"punch",
+"left"
+]
+},
+"strike_punch_jab": {
+"dur": 0.7333333333333333,
+"ik": false,
+"loop": false,
+"mps": 0.026,
+"n": 23,
+"peak": {
+"foot_l": [
+0.1,
+0.0
+],
+"foot_r": [
+0.433,
+0.0
+],
+"hand_l": [
+0.167,
+9.19
+],
+"hand_r": [
+0.2,
+3.38
+],
+"head": [
+0.167,
+1.98
+]
+},
+"src": "ual1:Punch_Jab",
+"tags": [
+"strike",
+"unarmed",
+"punch"
+]
+},
+"strike_punch_upper": {
+"dur": 0.8333333333333334,
+"ik": false,
+"loop": false,
+"mps": 0.389,
+"n": 26,
+"peak": {
+"foot_l": [
+0.333,
+1.75
+],
+"foot_r": [
+0.167,
+1.98
+],
+"hand_l": [
+0.367,
+3.05
+],
+"hand_r": [
+0.333,
+11.12
+],
+"head": [
+0.267,
+2.43
+]
+},
+"src": "accad:Male2_E8_UppercutRight",
+"tags": [
+"strike",
+"unarmed",
+"punch"
+]
+},
+"strike_punch_upper_l": {
+"dur": 0.7666666666666667,
+"ik": false,
+"loop": false,
+"mps": 0.247,
+"n": 24,
+"peak": {
+"foot_l": [
+0.267,
+1.96
+],
+"foot_r": [
+0.033,
+1.04
+],
+"hand_l": [
+0.3,
+10.81
+],
+"hand_r": [
+0.267,
+2.82
+],
+"head": [
+0.267,
+2.14
+]
+},
+"src": "accad:Male2_E7_UppercutLeft",
+"tags": [
+"strike",
+"unarmed",
+"punch",
+"left"
+]
+},
+"strike_slash_dl": {
+"dur": 0.5333333333333333,
+"ik": false,
+"loop": false,
+"mps": 1.236,
+"n": 17,
+"peak": {
+"foot_l": [
+0.4,
+0.08
+],
+"foot_r": [
+0.333,
+7.22
+],
+"hand_l": [
+0.2,
+18.5
+],
+"hand_r": [
+0.2,
+30.81
+],
+"head": [
+0.333,
+8.17
+]
+},
+"src": "ual2:Sword_Regular_A",
+"tags": [
+"strike",
+"sword",
+"slash",
+"reversed"
+]
+},
+"strike_slash_dr": {
+"dur": 0.4666666666666667,
+"ik": false,
+"loop": false,
+"mps": 0.44,
+"n": 15,
+"peak": {
+"foot_l": [
+0.167,
+3.9
+],
+"foot_r": [
+0.3,
+1.35
+],
+"hand_l": [
+0.233,
+14.69
+],
+"hand_r": [
+0.267,
+27.47
+],
+"head": [
+0.267,
+11.21
+]
+},
+"src": "ual2:Melee_Hook",
+"tags": [
+"strike",
+"sword",
+"slash"
+]
+},
+"strike_slash_dr_m": {
+"dur": 0.4666666666666667,
+"ik": false,
+"loop": false,
+"mps": 0.44,
+"n": 15,
+"peak": {
+"foot_l": [
+0.3,
+1.35
+],
+"foot_r": [
+0.167,
+3.9
+],
+"hand_l": [
+0.267,
+27.47
+],
+"hand_r": [
+0.233,
+14.69
+],
+"head": [
+0.267,
+11.21
+]
+},
+"src": "ual2:Melee_Hook",
+"tags": [
+"strike",
+"sword",
+"slash",
+"left"
+]
+},
+"strike_slash_hl": {
+"dur": 0.7333333333333333,
+"ik": false,
+"loop": false,
+"mps": 0.099,
+"n": 23,
+"peak": {
+"foot_l": [
+0.267,
+1.61
+],
+"foot_r": [
+0.533,
+0.0
+],
+"hand_l": [
+0.2,
+7.6
+],
+"hand_r": [
+0.233,
+25.01
+],
+"head": [
+0.2,
+7.76
+]
+},
+"src": "ual2:Sword_Regular_B",
+"tags": [
+"strike",
+"sword",
+"slash"
+]
+},
+"strike_slash_hl_m": {
+"dur": 0.7333333333333333,
+"ik": false,
+"loop": false,
+"mps": 0.099,
+"n": 23,
+"peak": {
+"foot_l": [
+0.4,
+0.0
+],
+"foot_r": [
+0.267,
+1.61
+],
+"hand_l": [
+0.233,
+25.01
+],
+"hand_r": [
+0.2,
+7.6
+],
+"head": [
+0.2,
+7.76
+]
+},
+"src": "ual2:Sword_Regular_B",
+"tags": [
+"strike",
+"sword",
+"slash",
+"left"
+]
+},
+"strike_slash_hr": {
+"dur": 0.6666666666666666,
+"ik": false,
+"loop": false,
+"mps": 0.099,
+"n": 21,
+"peak": {
+"foot_l": [
+0.3,
+1.61
+],
+"foot_r": [
+0.467,
+0.0
+],
+"hand_l": [
+0.367,
+7.6
+],
+"hand_r": [
+0.333,
+25.01
+],
+"head": [
+0.367,
+7.76
+]
+},
+"src": "ual2:Sword_Regular_B",
+"tags": [
+"strike",
+"sword",
+"slash",
+"reversed"
+]
+},
+"strike_slash_overhead": {
+"dur": 1.0,
+"ik": false,
+"loop": false,
+"mps": 0.123,
+"n": 31,
+"peak": {
+"foot_l": [
+0.167,
+2.66
+],
+"foot_r": [
+0.1,
+0.08
+],
+"hand_l": [
+0.333,
+19.48
+],
+"hand_r": [
+0.367,
+22.19
+],
+"head": [
+0.333,
+7.2
+]
+},
+"src": "ual2:OverhandThrow",
+"tags": [
+"strike",
+"sword",
+"slash"
+]
+},
+"strike_slash_up": {
+"dur": 0.6,
+"ik": false,
+"loop": false,
+"mps": 1.236,
+"n": 19,
+"peak": {
+"foot_l": [
+0.033,
+0.08
+],
+"foot_r": [
+0.1,
+7.22
+],
+"hand_l": [
+0.233,
+18.5
+],
+"hand_r": [
+0.233,
+30.81
+],
+"head": [
+0.1,
+8.17
+]
+},
+"src": "ual2:Sword_Regular_A",
+"tags": [
+"strike",
+"sword",
+"slash"
+]
+},
+"strike_slash_up_m": {
+"dur": 0.6,
+"ik": false,
+"loop": false,
+"mps": 1.236,
+"n": 19,
+"peak": {
+"foot_l": [
+0.1,
+7.22
+],
+"foot_r": [
+0.033,
+0.08
+],
+"hand_l": [
+0.233,
+30.81
+],
+"hand_r": [
+0.233,
+18.5
+],
+"head": [
+0.1,
+8.17
+]
+},
+"src": "ual2:Sword_Regular_A",
+"tags": [
+"strike",
+"sword",
+"slash",
+"left"
+]
+},
+"strike_spear_lunge": {
+"dur": 1.2333333333333334,
+"ik": true,
+"loop": false,
+"mps": 1.736,
+"n": 38,
+"peak": {
+"foot_l": [
+0.933,
+5.53
+],
+"foot_r": [
+0.667,
+6.11
+],
+"hand_l": [
+0.767,
+2.91
+],
+"hand_r": [
+0.4,
+4.06
+],
+"head": [
+0.4,
+2.55
+]
+},
+"src": "accad:Male2_E4_QuickAdvance",
+"tags": [
+"strike",
+"polearm",
+"thrust",
+"spear",
+"lunge"
+]
+},
+"strike_spear_thrust_1": {
+"dur": 0.9333333333333333,
+"ik": true,
+"loop": false,
+"mps": 0.929,
+"n": 29,
+"peak": {
+"foot_l": [
+0.567,
+4.74
+],
+"foot_r": [
+0.733,
+5.31
+],
+"hand_l": [
+0.767,
+2.98
+],
+"hand_r": [
+0.367,
+2.76
+],
+"head": [
+0.8,
+2.16
+]
+},
+"src": "accad:Male2_E4_QuickAdvance",
+"tags": [
+"strike",
+"polearm",
+"thrust",
+"spear"
+]
+},
+"strike_spear_thrust_2": {
+"dur": 1.1666666666666667,
+"ik": true,
+"loop": false,
+"mps": 0.663,
+"n": 36,
+"peak": {
+"foot_l": [
+0.033,
+3.28
+],
+"foot_r": [
+0.4,
+3.44
+],
+"hand_l": [
+0.567,
+2.12
+],
+"hand_r": [
+0.4,
+2.42
+],
+"head": [
+0.567,
+2.05
+]
+},
+"src": "accad:Male2_E3_Advance",
+"tags": [
+"strike",
+"polearm",
+"thrust",
+"spear"
+]
+},
+"strike_spin_slash": {
+"dur": 1.6,
+"ik": false,
+"loop": false,
+"mps": 0.853,
+"n": 49,
+"peak": {
+"foot_l": [
+0.467,
+12.12
+],
+"foot_r": [
+1.133,
+3.61
+],
+"hand_l": [
+0.333,
+17.6
+],
+"hand_r": [
+0.533,
+29.87
+],
+"head": [
+0.167,
+6.17
+]
+},
+"src": "ual2:Sword_Regular_Combo",
+"tags": [
+"strike",
+"sword",
+"slash",
+"spin"
+]
+},
+"strike_throw": {
+"dur": 1.1666666666666667,
+"ik": false,
+"loop": false,
+"mps": 0.026,
+"n": 36,
+"peak": {
+"foot_l": [
+0.167,
+2.66
+],
+"foot_r": [
+0.1,
+0.12
+],
+"hand_l": [
+0.333,
+19.48
+],
+"hand_r": [
+0.367,
+22.19
+],
+"head": [
+0.333,
+7.2
+]
+},
+"src": "ual2:OverhandThrow",
+"tags": [
+"strike",
+"ranged",
+"throw"
+]
+},
+"strike_thrust_sword": {
+"dur": 1.4,
+"ik": false,
+"loop": false,
+"mps": 2.63,
+"n": 43,
+"peak": {
+"foot_l": [
+0.267,
+22.15
+],
+"foot_r": [
+0.267,
+22.69
+],
+"hand_l": [
+0.233,
+28.53
+],
+"hand_r": [
+0.267,
+34.08
+],
+"head": [
+0.267,
+28.16
+]
+},
+"src": "ual2:Sword_Dash_RM",
+"tags": [
+"strike",
+"sword",
+"thrust"
+]
+},
+"stun_loop": {
+"dur": 1.3333333333333333,
+"ik": false,
+"loop": true,
+"mps": 0.0,
+"n": 40,
+"peak": {
+"foot_l": [
+0.0,
+0.0
+],
+"foot_r": [
+0.0,
+0.0
+],
+"hand_l": [
+0.4,
+0.22
+],
+"hand_r": [
+0.333,
+0.29
+],
+"head": [
+0.433,
+0.22
+]
+},
+"src": "ual2:Zombie_Idle_Loop",
+"tags": [
+"react"
+]
+},
+"surrender": {
+"dur": 3.2,
+"ik": false,
+"loop": false,
+"mps": 0.01,
+"n": 97,
+"peak": {
+"foot_l": [
+1.967,
+0.0
+],
+"foot_r": [
+0.267,
+0.02
+],
+"hand_l": [
+0.067,
+3.18
+],
+"hand_r": [
+0.067,
+3.31
+],
+"head": [
+0.133,
+0.36
+]
+},
+"src": "accad:Female1_D2_Wait",
+"tags": [
+"emote",
+"surrender"
+]
+},
+"surrender_b": {
+"dur": 2.8333333333333335,
+"ik": false,
+"loop": false,
+"mps": 0.0,
+"n": 86,
+"peak": {
+"foot_l": [
+0.533,
+0.0
+],
+"foot_r": [
+2.133,
+0.0
+],
+"hand_l": [
+0.367,
+0.07
+],
+"hand_r": [
+2.467,
+0.11
+],
+"head": [
+0.933,
+0.04
+]
+},
+"src": "ual1:Crouch_Idle_Loop",
+"tags": [
+"emote",
+"surrender"
+]
+},
+"taunt_1": {
+"dur": 2.8333333333333335,
+"ik": false,
+"loop": false,
+"mps": 0.023,
+"n": 86,
+"peak": {
+"foot_l": [
+0.7,
+1.16
+],
+"foot_r": [
+0.333,
+1.26
+],
+"hand_l": [
+0.333,
+1.62
+],
+"hand_r": [
+0.967,
+1.77
+],
+"head": [
+0.333,
+1.11
+]
+},
+"src": "accad:Male2_D11_ReadyToTaunt1ToReady",
+"tags": [
+"emote",
+"taunt"
+]
+},
+"taunt_2": {
+"dur": 2.8333333333333335,
+"ik": false,
+"loop": false,
+"mps": 0.073,
+"n": 86,
+"peak": {
+"foot_l": [
+2.167,
+1.37
+],
+"foot_r": [
+0.867,
+1.76
+],
+"hand_l": [
+0.833,
+1.7
+],
+"hand_r": [
+0.833,
+1.62
+],
+"head": [
+2.167,
+1.3
+]
+},
+"src": "accad:Male2_D12_ReadyToTaunt1ToReady",
+"tags": [
+"emote",
+"taunt"
+]
+},
+"taunt_3": {
+"dur": 2.7,
+"ik": false,
+"loop": false,
+"mps": 0.0,
+"n": 82,
+"peak": {
+"foot_l": [
+1.967,
+0.01
+],
+"foot_r": [
+1.867,
+0.0
+],
+"hand_l": [
+0.267,
+0.09
+],
+"hand_r": [
+1.067,
+0.1
+],
+"head": [
+0.567,
+0.11
+]
+},
+"src": "ual2:Idle_No_Loop",
+"tags": [
+"emote",
+"taunt"
+]
+},
+"taunt_4": {
+"dur": 2.6666666666666665,
+"ik": false,
+"loop": false,
+"mps": 0.055,
+"n": 81,
+"peak": {
+"foot_l": [
+0.433,
+3.03
+],
+"foot_r": [
+0.1,
+2.87
+],
+"hand_l": [
+0.2,
+2.04
+],
+"hand_r": [
+0.033,
+2.34
+],
+"head": [
+2.1,
+1.13
+]
+},
+"src": "accad:Male2_D16_SwitchStanceMore",
+"tags": [
+"emote",
+"taunt"
+]
+},
+"turn_l_90": {
+"dur": 0.6333333333333333,
+"ik": false,
+"loop": false,
+"mps": 2.392,
+"n": 20,
+"peak": {
+"foot_l": [
+0.633,
+12.59
+],
+"foot_r": [
+0.467,
+12.66
+],
+"hand_l": [
+0.467,
+7.42
+],
+"hand_r": [
+0.6,
+7.73
+],
+"head": [
+0.633,
+4.09
+]
+},
+"src": "accad:Male2_B9_WalkTurnLeft90",
+"tags": [
+"loco",
+"trans"
+]
+},
+"turn_r_90": {
+"dur": 0.6333333333333333,
+"ik": false,
+"loop": false,
+"mps": 2.701,
+"n": 20,
+"peak": {
+"foot_l": [
+0.433,
+12.41
+],
+"foot_r": [
+0.6,
+13.03
+],
+"hand_l": [
+0.6,
+6.7
+],
+"hand_r": [
+0.433,
+5.59
+],
+"head": [
+0.633,
+4.6
+]
+},
+"src": "accad:Male2_B12_WalkTurnRight90",
+"tags": [
+"loco",
+"trans"
+]
+},
+"victory_1": {
+"dur": 1.8666666666666667,
+"ik": false,
+"loop": false,
+"mps": 0.101,
+"n": 57,
+"peak": {
+"foot_l": [
+1.867,
+1.56
+],
+"foot_r": [
+1.467,
+0.12
+],
+"hand_l": [
+1.6,
+5.98
+],
+"hand_r": [
+1.6,
+5.07
+],
+"head": [
+1.567,
+2.26
+]
+},
+"src": "accad:Male2_D9_Victory1",
+"tags": [
+"emote",
+"victory"
+]
+},
+"victory_2": {
+"dur": 2.3333333333333335,
+"ik": false,
+"loop": false,
+"mps": 0.015,
+"n": 71,
+"peak": {
+"foot_l": [
+2.333,
+0.07
+],
+"foot_r": [
+0.633,
+0.01
+],
+"hand_l": [
+2.033,
+3.27
+],
+"hand_r": [
+2.067,
+3.6
+],
+"head": [
+2.333,
+1.28
+]
+},
+"src": "accad:Female1_D4_RandomStuff",
+"tags": [
+"emote",
+"victory"
+]
+},
+"victory_3": {
+"dur": 2.8333333333333335,
+"ik": false,
+"loop": false,
+"mps": 0.066,
+"n": 86,
+"peak": {
+"foot_l": [
+0.967,
+4.17
+],
+"foot_r": [
+1.3,
+3.39
+],
+"hand_l": [
+1.867,
+3.41
+],
+"hand_r": [
+1.633,
+3.72
+],
+"head": [
+1.633,
+1.5
+]
+},
+"src": "accad:Male2_D10_Victory2",
+"tags": [
+"emote",
+"victory"
+]
+},
+"victory_4": {
+"dur": 1.8666666666666667,
+"ik": false,
+"loop": false,
+"mps": 0.101,
+"n": 57,
+"peak": {
+"foot_l": [
+1.467,
+0.12
+],
+"foot_r": [
+1.867,
+1.56
+],
+"hand_l": [
+1.6,
+5.07
+],
+"hand_r": [
+1.6,
+5.98
+],
+"head": [
+1.567,
+2.26
+]
+},
+"src": "accad:Male2_D9_Victory1",
+"tags": [
+"emote",
+"victory"
+]
+},
+"walk": {
+"dur": 0.7666666666666667,
+"ik": false,
+"loop": true,
+"mps": 2.1,
+"n": 23,
+"peak": {
+"foot_l": [
+0.567,
+6.27
+],
+"foot_r": [
+0.2,
+6.2
+],
+"hand_l": [
+0.167,
+3.94
+],
+"hand_r": [
+0.533,
+4.45
+],
+"head": [
+0.6,
+2.31
+]
+},
+"src": "accad:Male2_B3_Walk",
+"tags": [
+"loco",
+"walk"
+]
+},
+"walk_back": {
+"dur": 0.8,
+"ik": false,
+"loop": true,
+"mps": 1.725,
+"n": 24,
+"peak": {
+"foot_l": [
+0.267,
+4.84
+],
+"foot_r": [
+0.7,
+5.03
+],
+"hand_l": [
+0.667,
+3.46
+],
+"hand_r": [
+0.3,
+3.76
+],
+"head": [
+0.133,
+2.04
+]
+},
+"src": "accad:Male2_B5_WalkBackwards",
+"tags": [
+"loco",
+"walk"
+]
+},
+"walk_female": {
+"dur": 0.7333333333333333,
+"ik": false,
+"loop": true,
+"mps": 1.755,
+"n": 22,
+"peak": {
+"foot_l": [
+0.5,
+5.62
+],
+"foot_r": [
+0.1,
+5.6
+],
+"hand_l": [
+0.033,
+4.14
+],
+"hand_r": [
+0.467,
+3.31
+],
+"head": [
+0.633,
+2.0
+]
+},
+"src": "accad:Female1_B03_Walk1",
+"tags": [
+"loco",
+"walk"
+]
+}
+}

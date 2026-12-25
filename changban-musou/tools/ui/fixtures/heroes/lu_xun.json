@@ -1,0 +1,80 @@
+{
+	"id": "lu_xun",
+	"name": "Lu Xun",
+	"name_cn": "陸遜",
+	"courtesy": "Boyan",
+	"kingdom": "wu",
+	"gender": "m",
+	"title": "Scholar of Yiling",
+	"bio": "Lu Xun began as a young scholar-official of a great family of Wu Commandery, and Lu Meng recommended him for command at Jing. In 219 he helped take Jing Province. In 222 he held back at Yiling until Liu Bei's camps grew dry and tired, then burned them.",
+	"quote_start": "A cautious step is not a coward's step.",
+	"quote_win": "Let them burn out their own anger.",
+	"quote_defeat": "Tell the lord I kept the camp in order.",
+	"stats": {
+		"hp": 92,
+		"atk": 0.95,
+		"def": 0.95,
+		"speed": 6.8,
+		"musou": 1.3
+	},
+	"difficulty": 4,
+	"height": 1.0,
+	"weapon": "lu_xun",
+	"stance": "one",
+	"element": "wind",
+	"palette": {
+		"main": "#b04a3a",
+		"accent": "#2c3a4a",
+		"metal": "#bd9a76",
+		"trim": "#dcb47e",
+		"fx": "#ff9f68",
+		"fx2": "#ffe9d2"
+	},
+	"moves": {
+		"L1": {
+			"name": "Brush Stroke"
+		},
+		"L2": {
+			"name": "Scholar's Parry"
+		},
+		"L3": {
+			"name": "Quiet Edge"
+		},
+		"L4": {
+			"name": "Patient Hand"
+		},
+		"L5": {
+			"name": "Linked Lines"
+		},
+		"H1": {
+			"name": "Weigh Cut"
+		},
+		"H2": {
+			"name": "Slow Tide"
+		},
+		"H3": {
+			"name": "Mountain Wait"
+		},
+		"H4": {
+			"name": "Spark of Dusk"
+		},
+		"H5": {
+			"name": "Tinder Sweep"
+		},
+		"JL": {
+			"name": "Swallow Dip"
+		},
+		"JH": {
+			"name": "Gorge Fall"
+		},
+		"DA": {
+			"name": "Withdrawn Step"
+		},
+		"MU": {
+			"name": "Creeping Flame"
+		},
+		"MF": {
+			"name": "Seven Hundred Li"
+		}
+	}
+}

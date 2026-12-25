@@ -1,0 +1,1057 @@
+[
+ {
+  "name": "calm_1920x1080",
+  "scene": "calm",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.0,
+  "bg": "scene:dusk",
+  "profile": {
+   "settings": {
+    "tutorial_hints": false
+   }
+  }
+ },
+ {
+  "name": "combat_1920x1080",
+  "scene": "combat",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.7,
+  "bg": "scene:dusk",
+  "events": [
+   {
+    "at": 0.3,
+    "set": {
+     "kos": 342
+    }
+   },
+   {
+    "at": 0.4,
+    "hud": "message",
+    "args": [
+     "Reinforcements arrive from the east",
+     "info"
+    ]
+   },
+   {
+    "at": 0.6,
+    "hud": "message",
+    "args": [
+     "North Gate captured",
+     "good"
+    ]
+   },
+   {
+    "at": 0.8,
+    "hud": "message",
+    "args": [
+     "Enemy cavalry approaching",
+     "warn"
+    ]
+   },
+   {
+    "at": 1.0,
+    "hud": "message",
+    "args": [
+     "Obtained: Jade Pendant",
+     "loot"
+    ]
+   }
+  ],
+  "profile": {
+   "settings": {
+    "tutorial_hints": false
+   }
+  }
+ },
+ {
+  "name": "combat_2580x1080",
+  "scene": "combat",
+  "size": [
+   2580,
+   1080
+  ],
+  "t": 1.7,
+  "bg": "scene:dusk",
+  "events": [
+   {
+    "at": 0.3,
+    "set": {
+     "kos": 342
+    }
+   },
+   {
+    "at": 0.4,
+    "hud": "message",
+    "args": [
+     "Reinforcements arrive from the east",
+     "info"
+    ]
+   },
+   {
+    "at": 0.6,
+    "hud": "message",
+    "args": [
+     "North Gate captured",
+     "good"
+    ]
+   },
+   {
+    "at": 0.8,
+    "hud": "message",
+    "args": [
+     "Enemy cavalry approaching",
+     "warn"
+    ]
+   },
+   {
+    "at": 1.0,
+    "hud": "message",
+    "args": [
+     "Obtained: Jade Pendant",
+     "loot"
+    ]
+   }
+  ],
+  "profile": {
+   "settings": {
+    "tutorial_hints": false
+   }
+  }
+ },
+ {
+  "name": "combat_1280x720",
+  "scene": "combat",
+  "size": [
+   1280,
+   720
+  ],
+  "t": 1.7,
+  "bg": "scene:dusk",
+  "events": [
+   {
+    "at": 0.3,
+    "set": {
+     "kos": 342
+    }
+   },
+   {
+    "at": 0.4,
+    "hud": "message",
+    "args": [
+     "Reinforcements arrive from the east",
+     "info"
+    ]
+   },
+   {
+    "at": 0.6,
+    "hud": "message",
+    "args": [
+     "North Gate captured",
+     "good"
+    ]
+   },
+   {
+    "at": 0.8,
+    "hud": "message",
+    "args": [
+     "Enemy cavalry approaching",
+     "warn"
+    ]
+   },
+   {
+    "at": 1.0,
+    "hud": "message",
+    "args": [
+     "Obtained: Jade Pendant",
+     "loot"
+    ]
+   }
+  ],
+  "profile": {
+   "settings": {
+    "tutorial_hints": false
+   }
+  }
+ },
+ {
+  "name": "combat_day_1920x1080",
+  "scene": "combat",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.7,
+  "bg": "scene:day",
+  "events": [
+   {
+    "at": 0.3,
+    "set": {
+     "kos": 342
+    }
+   },
+   {
+    "at": 0.4,
+    "hud": "message",
+    "args": [
+     "Reinforcements arrive from the east",
+     "info"
+    ]
+   },
+   {
+    "at": 0.6,
+    "hud": "message",
+    "args": [
+     "North Gate captured",
+     "good"
+    ]
+   },
+   {
+    "at": 0.8,
+    "hud": "message",
+    "args": [
+     "Enemy cavalry approaching",
+     "warn"
+    ]
+   },
+   {
+    "at": 1.0,
+    "hud": "message",
+    "args": [
+     "Obtained: Jade Pendant",
+     "loot"
+    ]
+   }
+  ],
+  "profile": {
+   "settings": {
+    "tutorial_hints": false
+   }
+  }
+ },
+ {
+  "name": "boss_1920x1080",
+  "scene": "boss",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 2.4,
+  "bg": "scene:dusk",
+  "events": [
+   {
+    "at": 0.0,
+    "hud": "say",
+    "args": [
+     {
+      "name": "dong_zhuo",
+      "name_cn": "",
+      "hero": "dong_zhuo",
+      "team": 1
+     },
+     "Fools! Eighteen lords could not stand before Hulao Gate, and a single rider thinks he can pass? Cut him down and bring me his head before the wine grows cold!",
+     9.0
+    ]
+   }
+  ],
+  "profile": {
+   "settings": {
+    "tutorial_hints": false
+   }
+  }
+ },
+ {
+  "name": "boss_2580x1080",
+  "scene": "boss",
+  "size": [
+   2580,
+   1080
+  ],
+  "t": 2.4,
+  "bg": "scene:dusk",
+  "events": [
+   {
+    "at": 0.0,
+    "hud": "say",
+    "args": [
+     {
+      "name": "dong_zhuo",
+      "name_cn": "",
+      "hero": "dong_zhuo",
+      "team": 1
+     },
+     "Fools! Eighteen lords could not stand before Hulao Gate, and a single rider thinks he can pass? Cut him down and bring me his head before the wine grows cold!",
+     9.0
+    ]
+   }
+  ],
+  "profile": {
+   "settings": {
+    "tutorial_hints": false
+   }
+  }
+ },
+ {
+  "name": "boss_1280x720",
+  "scene": "boss",
+  "size": [
+   1280,
+   720
+  ],
+  "t": 2.4,
+  "bg": "scene:dusk",
+  "events": [
+   {
+    "at": 0.0,
+    "hud": "say",
+    "args": [
+     {
+      "name": "dong_zhuo",
+      "name_cn": "",
+      "hero": "dong_zhuo",
+      "team": 1
+     },
+     "Fools! Eighteen lords could not stand before Hulao Gate, and a single rider thinks he can pass? Cut him down and bring me his head before the wine grows cold!",
+     9.0
+    ]
+   }
+  ],
+  "profile": {
+   "settings": {
+    "tutorial_hints": false
+   }
+  }
+ },
+ {
+  "name": "tutorial_check_1920x1080",
+  "scene": "tutorial",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 3.2,
+  "bg": "scene:dusk",
+  "events": [
+   {
+    "at": 2.5,
+    "player": {
+     "pos": [
+      0.0,
+      -5.0
+     ]
+    }
+   },
+   {
+    "at": 3.9,
+    "set": {
+     "cam_yaw": 0.9
+    }
+   }
+  ]
+ },
+ {
+  "name": "tutorial_1920x1080",
+  "scene": "tutorial",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 5.4,
+  "bg": "scene:dusk",
+  "events": [
+   {
+    "at": 2.5,
+    "player": {
+     "pos": [
+      0.0,
+      -5.0
+     ]
+    }
+   },
+   {
+    "at": 3.9,
+    "set": {
+     "cam_yaw": 0.9
+    }
+   }
+  ]
+ },
+ {
+  "name": "behind_1920x1080",
+  "scene": "behind",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 0.8,
+  "bg": "scene:dusk",
+  "events": [
+   {
+    "at": 0.45,
+    "hud": "hurt_from",
+    "args": [
+     {
+      "v3": [
+       1.5,
+       1.0,
+       5.2
+      ]
+     }
+    ]
+   },
+   {
+    "at": 0.45,
+    "hud": "hurt_from",
+    "args": [
+     {
+      "v3": [
+       30.0,
+       1.0,
+       6.0
+      ]
+     }
+    ]
+   }
+  ],
+  "profile": {
+   "settings": {
+    "tutorial_hints": false
+   }
+  }
+ },
+ {
+  "name": "defeat_1920x1080",
+  "scene": "defeat",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 2.4,
+  "bg": "scene:dusk",
+  "events": [
+   {
+    "at": 0.1,
+    "hud": "banner",
+    "args": [
+     "Defeat",
+     "",
+     "bad"
+    ]
+   }
+  ],
+  "profile": {
+   "settings": {
+    "tutorial_hints": false
+   }
+  }
+ },
+ {
+  "name": "defeat_2580x1080",
+  "scene": "defeat",
+  "size": [
+   2580,
+   1080
+  ],
+  "t": 2.4,
+  "bg": "scene:dusk",
+  "events": [
+   {
+    "at": 0.1,
+    "hud": "banner",
+    "args": [
+     "Defeat",
+     "",
+     "bad"
+    ]
+   }
+  ],
+  "profile": {
+   "settings": {
+    "tutorial_hints": false
+   }
+  }
+ },
+ {
+  "name": "worst_1920x1080",
+  "scene": "worst",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 2.0,
+  "bg": "scene:day",
+  "events": [
+   {
+    "at": 0.1,
+    "hud": "banner",
+    "args": [
+     "The Supremely Long Banner Title Of A Very Important Event",
+     "And a subtitle that is also much longer than any normal subtitle would be in this game",
+     "warn"
+    ]
+   },
+   {
+    "at": 0.2,
+    "hud": "message",
+    "args": [
+     "A toast with a very long text that has to be fit into the plate without ever being cut off by the edge",
+     "warn"
+    ]
+   },
+   {
+    "at": 0.2,
+    "hud": "say",
+    "args": [
+     {
+      "name": "A Speaker With A Very Long Name Indeed",
+      "name_cn": "名字很長很長的說話人",
+      "hero": "",
+      "team": 0
+     },
+     "This is a line that is much too long for three lines of the panel, so the panel has to shrink the text and in the end cut it with an ellipsis, because a dialogue box must never grow past its size, whatever the campaign author writes in the data file of the battle. This is a line that is much too long for three lines of the panel, so the panel has to shrink the text.",
+     8.0
+    ]
+   }
+  ],
+  "profile": {
+   "settings": {
+    "tutorial_hints": false
+   }
+  }
+ },
+ {
+  "name": "stack_1920x1080",
+  "scene": "stack",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.2,
+  "bg": "scene:dusk",
+  "profile": {
+   "settings": {
+    "tutorial_hints": false
+   }
+  }
+ },
+ {
+  "name": "stack_lock_1920x1080",
+  "scene": "stack",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.2,
+  "bg": "scene:dusk",
+  "events": [
+   {
+    "at": 0.0,
+    "fighter": {
+     "id": "guard_1",
+     "lock": true
+    }
+   }
+  ],
+  "profile": {
+   "settings": {
+    "tutorial_hints": false
+   }
+  }
+ },
+ {
+  "name": "stack_2580x1080",
+  "scene": "stack",
+  "size": [
+   2580,
+   1080
+  ],
+  "t": 1.2,
+  "bg": "scene:dusk",
+  "profile": {
+   "settings": {
+    "tutorial_hints": false
+   }
+  }
+ },
+ {
+  "name": "stack_top_1920x1080",
+  "scene": "stack_top",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 2.0,
+  "bg": "scene:dusk",
+  "events": [
+   {
+    "at": 0.1,
+    "hud": "say",
+    "args": [
+     {
+      "name": "Dong Zhuo",
+      "name_cn": "董卓",
+      "hero": "dong_zhuo",
+      "team": 1
+     },
+     "You dare walk into my camp alone? Bring me his head.",
+     8.0
+    ]
+   }
+  ],
+  "profile": {
+   "settings": {
+    "tutorial_hints": false
+   }
+  }
+ },
+ {
+  "name": "changban_1920x1080",
+  "scene": "changban",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.5,
+  "bg": "scene:dusk",
+  "profile": {
+   "settings": {
+    "tutorial_hints": false
+   }
+  }
+ },
+ {
+  "name": "changban_low_1920x1080",
+  "scene": "changban",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.5,
+  "bg": "scene:dusk",
+  "events": [
+   {
+    "at": 0.0,
+    "state": {
+     "carry": {
+      "id": "a_dou",
+      "name": "A-Dou",
+      "hp": 14.0,
+      "hp_max": 60.0
+     }
+    }
+   }
+  ],
+  "profile": {
+   "settings": {
+    "tutorial_hints": false
+   }
+  }
+ },
+ {
+  "name": "changban_2580x1080",
+  "scene": "changban",
+  "size": [
+   2580,
+   1080
+  ],
+  "t": 1.5,
+  "bg": "scene:dusk",
+  "profile": {
+   "settings": {
+    "tutorial_hints": false
+   }
+  }
+ },
+ {
+  "name": "guandu_1920x1080",
+  "scene": "guandu",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.5,
+  "bg": "scene:dusk",
+  "profile": {
+   "settings": {
+    "tutorial_hints": false
+   }
+  }
+ },
+ {
+  "name": "guandu_2580x1080",
+  "scene": "guandu",
+  "size": [
+   2580,
+   1080
+  ],
+  "t": 1.5,
+  "bg": "scene:dusk",
+  "profile": {
+   "settings": {
+    "tutorial_hints": false
+   }
+  }
+ },
+ {
+  "name": "guandu_exposed_1920x1080",
+  "scene": "guandu",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.5,
+  "bg": "scene:dusk",
+  "events": [
+   {
+    "at": 0.0,
+    "state": {
+     "alert": {
+      "on": true,
+      "disguised": false,
+      "value": 100.0,
+      "stage": 3
+     }
+    }
+   }
+  ],
+  "profile": {
+   "settings": {
+    "tutorial_hints": false
+   }
+  }
+ },
+ {
+  "name": "guandu_calm_1920x1080",
+  "scene": "guandu",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.5,
+  "bg": "scene:dusk",
+  "events": [
+   {
+    "at": 0.0,
+    "state": {
+     "alert": {
+      "on": true,
+      "disguised": true,
+      "value": 8.0,
+      "stage": 0
+     }
+    }
+   }
+  ],
+  "profile": {
+   "settings": {
+    "tutorial_hints": false
+   }
+  }
+ },
+ {
+  "name": "hefei_1920x1080",
+  "scene": "hefei",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.5,
+  "bg": "scene:dusk",
+  "profile": {
+   "settings": {
+    "tutorial_hints": false
+   }
+  }
+ },
+ {
+  "name": "hefei_2580x1080",
+  "scene": "hefei",
+  "size": [
+   2580,
+   1080
+  ],
+  "t": 1.5,
+  "bg": "scene:dusk",
+  "profile": {
+   "settings": {
+    "tutorial_hints": false
+   }
+  }
+ },
+ {
+  "name": "dingjun_1920x1080",
+  "scene": "dingjun",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.5,
+  "bg": "scene:dusk",
+  "profile": {
+   "settings": {
+    "tutorial_hints": false
+   }
+  }
+ },
+ {
+  "name": "wuzhang_1920x1080",
+  "scene": "wuzhang",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.5,
+  "bg": "scene:dusk",
+  "profile": {
+   "settings": {
+    "tutorial_hints": false
+   }
+  }
+ },
+ {
+  "name": "wuzhang_2580x1080",
+  "scene": "wuzhang",
+  "size": [
+   2580,
+   1080
+  ],
+  "t": 1.5,
+  "bg": "scene:dusk",
+  "profile": {
+   "settings": {
+    "tutorial_hints": false
+   }
+  }
+ },
+ {
+  "name": "duel_1920x1080",
+  "scene": "duel",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 2.0,
+  "bg": "scene:dusk",
+  "profile": {
+   "settings": {
+    "tutorial_hints": false
+   }
+  }
+ },
+ {
+  "name": "duel_2580x1080",
+  "scene": "duel",
+  "size": [
+   2580,
+   1080
+  ],
+  "t": 2.0,
+  "bg": "scene:dusk",
+  "profile": {
+   "settings": {
+    "tutorial_hints": false
+   }
+  }
+ },
+ {
+  "name": "siege_1920x1080",
+  "scene": "siege",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.5,
+  "bg": "scene:dusk",
+  "profile": {
+   "settings": {
+    "tutorial_hints": false
+   }
+  }
+ },
+ {
+  "name": "build_1920x1080",
+  "scene": "build",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.5,
+  "bg": "scene:dusk",
+  "profile": {
+   "settings": {
+    "tutorial_hints": false
+   }
+  }
+ },
+ {
+  "name": "all_new_1920x1080",
+  "scene": "all_new",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 2.0,
+  "bg": "scene:dusk",
+  "profile": {
+   "settings": {
+    "tutorial_hints": false
+   }
+  }
+ },
+ {
+  "name": "all_new_2580x1080",
+  "scene": "all_new",
+  "size": [
+   2580,
+   1080
+  ],
+  "t": 2.0,
+  "bg": "scene:dusk",
+  "profile": {
+   "settings": {
+    "tutorial_hints": false
+   }
+  }
+ },
+ {
+  "name": "all_new_1280x720",
+  "scene": "all_new",
+  "size": [
+   1280,
+   720
+  ],
+  "t": 2.0,
+  "bg": "scene:dusk",
+  "profile": {
+   "settings": {
+    "tutorial_hints": false
+   }
+  }
+ },
+ {
+  "name": "tip_bases_1920x1080",
+  "scene": "tutorial",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 4.2,
+  "bg": "scene:dusk",
+  "events": [
+   {
+    "at": 0.0,
+    "player": {
+     "pos": [
+      -30.0,
+      -35.0
+     ]
+    }
+   }
+  ],
+  "profile": {
+   "settings": {
+    "tutorial_hints": true
+   },
+   "seen": {
+    "tutorial_done": true,
+    "hint_morale": true,
+    "hint_officer": true
+   }
+  }
+ },
+ {
+  "name": "tip_morale_1920x1080",
+  "scene": "tutorial",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 4.2,
+  "bg": "scene:dusk",
+  "events": [
+   {
+    "at": 0.0,
+    "state": {
+     "morale_enemy": 0.5
+    }
+   },
+   {
+    "at": 0.0,
+    "fighter": {
+     "id": "xu_huang",
+     "pos": [
+      0.0,
+      -70.0
+     ]
+    }
+   }
+  ],
+  "profile": {
+   "settings": {
+    "tutorial_hints": true
+   },
+   "seen": {
+    "tutorial_done": true,
+    "hint_bases": true,
+    "hint_officer": true
+   }
+  }
+ },
+ {
+  "name": "tip_officer_1920x1080",
+  "scene": "tutorial",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 4.2,
+  "bg": "scene:dusk",
+  "profile": {
+   "settings": {
+    "tutorial_hints": true
+   },
+   "seen": {
+    "tutorial_done": true,
+    "hint_bases": true,
+    "hint_morale": true
+   }
+  }
+ },
+ {
+  "name": "tip_officer_stack_1920x1080",
+  "scene": "changban",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 4.2,
+  "bg": "scene:dusk",
+  "events": [
+   {
+    "at": 0.0,
+    "fighter": {
+     "id": "xu_huang",
+     "pos": [
+      0.0,
+      -14.0
+     ]
+    }
+   }
+  ],
+  "profile": {
+   "settings": {
+    "tutorial_hints": true
+   },
+   "seen": {
+    "tutorial_done": true,
+    "hint_bases": true,
+    "hint_morale": true
+   }
+  }
+ }
+]

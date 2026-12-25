@@ -1,0 +1,243 @@
+{
+  "id": "lu_xun",
+  "hero": "lu_xun",
+  "name": "Scholar's Great Brush",
+  "name_cn": "大筆",
+  "type": "staff",
+  "grip": "two",
+  "lore": "A brush as tall as a man and a half, made for a scholar who never wanted a spear. The haft is dark lacquered bamboo with red rings every forty centimetres, the tuft is black wolf hair in a bronze ferrule, and the butt is a cinnabar seal block. In the hand of Lu Xun it draws a stroke in the air, and half a breath later the ink catches fire.",
+  "length": 1.8,
+  "dual": false,
+  "model": {
+    "type": "staff",
+    "shaft": {
+      "length": 1.71,
+      "grip_at": 0.72,
+      "reach": 0.5,
+      "radius": 0.0155,
+      "taper": 0.0,
+      "material": "bamboo",
+      "hoops": {
+        "every": 0.4,
+        "from": 0.3,
+        "to": 1.2,
+        "width": 0.022,
+        "material": "lacquer",
+        "bulge": 1.3
+      },
+      "bands": [
+        {
+          "at": 1.375,
+          "width": 0.07,
+          "material": "bronze",
+          "bulge": 1.65
+        },
+        {
+          "at": 1.445,
+          "width": 0.03,
+          "material": "bronze",
+          "bulge": 1.95
+        },
+        {
+          "at": 1.47,
+          "width": 0.018,
+          "material": "glow",
+          "bulge": 1.7
+        },
+        {
+          "at": 0.0,
+          "width": 0.11,
+          "material": "lacquer",
+          "bulge": 1.95
+        },
+        {
+          "at": 1.485,
+          "width": 0.05,
+          "material": "horn",
+          "bulge": 1.817
+        },
+        {
+          "at": 1.4953,
+          "width": 0.05,
+          "material": "horn",
+          "bulge": 1.894
+        },
+        {
+          "at": 1.5056,
+          "width": 0.05,
+          "material": "horn",
+          "bulge": 2.02
+        },
+        {
+          "at": 1.5159,
+          "width": 0.05,
+          "material": "horn",
+          "bulge": 2.168
+        },
+        {
+          "at": 1.5262,
+          "width": 0.05,
+          "material": "horn",
+          "bulge": 2.308
+        },
+        {
+          "at": 1.5365,
+          "width": 0.05,
+          "material": "horn",
+          "bulge": 2.412
+        },
+        {
+          "at": 1.5468,
+          "width": 0.05,
+          "material": "horn",
+          "bulge": 2.451
+        },
+        {
+          "at": 1.5571,
+          "width": 0.05,
+          "material": "horn",
+          "bulge": 2.382
+        },
+        {
+          "at": 1.5674,
+          "width": 0.05,
+          "material": "horn",
+          "bulge": 2.287
+        },
+        {
+          "at": 1.5776,
+          "width": 0.05,
+          "material": "horn",
+          "bulge": 2.179
+        },
+        {
+          "at": 1.5879,
+          "width": 0.05,
+          "material": "horn",
+          "bulge": 2.062
+        },
+        {
+          "at": 1.5982,
+          "width": 0.05,
+          "material": "horn",
+          "bulge": 1.938
+        },
+        {
+          "at": 1.6085,
+          "width": 0.05,
+          "material": "horn",
+          "bulge": 1.807
+        },
+        {
+          "at": 1.6188,
+          "width": 0.05,
+          "material": "horn",
+          "bulge": 1.67
+        },
+        {
+          "at": 1.6291,
+          "width": 0.05,
+          "material": "horn",
+          "bulge": 1.529
+        },
+        {
+          "at": 1.6394,
+          "width": 0.05,
+          "material": "horn",
+          "bulge": 1.382
+        },
+        {
+          "at": 1.6497,
+          "width": 0.05,
+          "material": "horn",
+          "bulge": 1.232
+        },
+        {
+          "at": 1.66,
+          "width": 0.05,
+          "material": "horn",
+          "bulge": 1.078
+        }
+      ],
+      "wrap": {
+        "type": "rings",
+        "length": 0.17,
+        "material": "leather"
+      }
+    },
+    "bottom": {
+      "type": "cap",
+      "material": "lacquer",
+      "size": 1.0
+    },
+    "top": {
+      "type": "ferrule",
+      "material": "horn",
+      "size": 1.0
+    },
+    "tier_roles": {
+      "bamboo": "tint",
+      "glow": "glow"
+    },
+    "colors": {
+      "bamboo": "#3a3126",
+      "lacquer": "#b4332b",
+      "bronze": "#9a7a3a",
+      "gem": "#b4332b",
+      "leather": "#1d1d24",
+      "glow": "#ffa43a",
+      "horn": "#0b0b10"
+    }
+  },
+  "tiers": [
+    {
+      "name": "Bamboo Writing Brush",
+      "name_cn": "竹管筆",
+      "atk": 1.0,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "none",
+      "glow": 0.0,
+      "cost": 0,
+      "tint": "#b9a26a"
+    },
+    {
+      "name": "Wolf-Hair Great Brush",
+      "name_cn": "狼毫大筆",
+      "atk": 1.04,
+      "reach": 1.1,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "range",
+      "glow": 0.1,
+      "cost": 800,
+      "tint": "#9c8a5a"
+    },
+    {
+      "name": "Marshal's Inkstone Brush",
+      "name_cn": "都督硯筆",
+      "atk": 1.1,
+      "reach": 1.1,
+      "speed": 1.06,
+      "element": "none",
+      "skill": "attack_speed",
+      "glow": 0.3,
+      "cost": 2200,
+      "tint": "#4a4a58"
+    },
+    {
+      "name": "Yiling Cinnabar Brush",
+      "name_cn": "夷陵丹砂筆",
+      "atk": 1.25,
+      "reach": 1.12,
+      "speed": 1.08,
+      "element": "fire",
+      "skill": "fire",
+      "glow": 0.85,
+      "cost": 5200,
+      "tint": "#ff8a2a"
+    }
+  ],
+  "lore_cn": "丈半長之巨型狼毫大筆，烏漆竹桿每節纏紅環，青銅筆斗束烏狼毫，末端為硃砂印章。陸遜臨陣揮毫，半息之間筆墨便燃起熊熊烈焰。"
+}

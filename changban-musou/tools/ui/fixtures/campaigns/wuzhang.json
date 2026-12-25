@@ -1,0 +1,86 @@
+{
+	"id": "wuzhang",
+	"order": 10,
+	"title": "The Stand at Wuzhang Plains",
+	"title_cn": "五丈原之戰",
+	"year": 234,
+	"place": "Wuzhang Plains, Qishan",
+	"kingdom": "shu",
+	"default_heroes": [
+		"zhuge_liang"
+	],
+	"intro": [
+		"In 234 Zhuge Liang led the army of Shu north for the last time. He camped on the Wuzhang Plains by the Wei River and had his soldiers plant crops, so that his army could stay as long as it needed.",
+		"Sima Yi, commanding Wei, would not fight. He kept to his camps, and when Zhuge Liang sent him a woman's headdress as an insult, he only smiled and waited.",
+		"Zhuge Liang is ill, and time runs short. Draw the Wei riders into the open, take the northern fort, and break Sima Yi's line before the autumn winds end the campaign."
+	],
+	"outro_win": [
+		"The Wei camps fall back, and the banner of Shu still flies over the plains. Zhuge Liang does not live to see the winter. He dies in his tent, and the army withdraws in good order.",
+		"Wei's soldiers dare not pursue, and the saying runs that a dead Zhuge frightened a living Sima Yi."
+	],
+	"outro_lose": [
+		"The northern fort holds, and Sima Yi's patience wins the day. The army of Shu withdraws sick and hungry through the Qin Mountains."
+	],
+	"objectives": [
+		{
+			"id": "o1",
+			"text": "Take the northern fort",
+			"type": "capture",
+			"main": true,
+			"target": "north_fort",
+			"count": 0,
+			"time": 0
+		},
+		{
+			"id": "o2",
+			"text": "Defeat the Wei general Guo Huai",
+			"type": "defeat",
+			"main": true,
+			"target": "guo_huai",
+			"count": 0,
+			"time": 0
+		},
+		{
+			"id": "o3",
+			"text": "Keep the supply wagons safe",
+			"type": "protect",
+			"main": false,
+			"target": "supply_wagons",
+			"count": 0,
+			"time": 0
+		},
+		{
+			"id": "o4",
+			"text": "Hold the plains until the wind turns",
+			"type": "survive",
+			"main": false,
+			"target": "",
+			"count": 0,
+			"time": 600
+		}
+	],
+	"rewards": {
+		"gold": 1600,
+		"xp": 1400,
+		"unlock_heroes": [
+			"meng_huo",
+			"zhurong"
+		],
+		"unlock_campaigns": []
+	},
+	"par": {
+		"time": 720,
+		"kos": 450
+	},
+	"map": {
+		"theme": "mountain",
+		"size": [
+			260,
+			200
+		],
+		"seed": 234,
+		"time": "dawn",
+		"weather": "fog",
+		"music": "battle_10"
+	}
+}

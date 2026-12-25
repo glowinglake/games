@@ -1,0 +1,80 @@
+{
+	"id": "yuan_shao",
+	"name": "Yuan Shao",
+	"name_cn": "袁紹",
+	"courtesy": "Benchu",
+	"kingdom": "other",
+	"gender": "m",
+	"title": "Lord of Four Provinces",
+	"bio": "Yuan Shao came from a house that held the highest offices for four generations and led the coalition against Dong Zhuo in 190. He took four northern provinces and fielded the largest army of the north. In 200 he lost at Guandu and died in 202.",
+	"quote_start": "Four generations of dukes stand behind me.",
+	"quote_win": "Of course. My blood was meant to win.",
+	"quote_defeat": "If only I had listened to Tian Feng.",
+	"stats": {
+		"hp": 116,
+		"atk": 1.05,
+		"def": 1.1,
+		"speed": 6.2,
+		"musou": 1.0
+	},
+	"difficulty": 2,
+	"height": 1.03,
+	"weapon": "yuan_shao",
+	"stance": "one",
+	"element": "none",
+	"palette": {
+		"main": "#7a3f6a",
+		"accent": "#c9a24a",
+		"metal": "#b0a8b8",
+		"trim": "#d9b85a",
+		"fx": "#e08aff",
+		"fx2": "#f6dcff"
+	},
+	"moves": {
+		"L1": {
+			"name": "Four Dukes' Cut"
+		},
+		"L2": {
+			"name": "Banner Cut"
+		},
+		"L3": {
+			"name": "Grand Gesture"
+		},
+		"L4": {
+			"name": "Hesitant Slash"
+		},
+		"L5": {
+			"name": "Noble Edge"
+		},
+		"H1": {
+			"name": "Heavy Standard"
+		},
+		"H2": {
+			"name": "Host Crush"
+		},
+		"H3": {
+			"name": "Wide Levy"
+		},
+		"H4": {
+			"name": "Jade Command"
+		},
+		"H5": {
+			"name": "Ten Thousand Bows"
+		},
+		"JL": {
+			"name": "Proud Vault"
+		},
+		"JH": {
+			"name": "Heir's Plunge"
+		},
+		"DA": {
+			"name": "Cavalry Wedge"
+		},
+		"MU": {
+			"name": "Endless Ranks"
+		},
+		"MF": {
+			"name": "Hundred Thousand Strong"
+		}
+	}
+}

@@ -1,0 +1,130 @@
+{
+  "id": "ma_chao",
+  "hero": "ma_chao",
+  "name": "Silver Tassel Lance",
+  "name_cn": "銀纓長槍",
+  "type": "spear",
+  "grip": "two",
+  "lore": "A long qiang of white-lacquered ash, three metres from the iron butt spike to the bright leaf-shaped head, with silver bands on the shaft and a thick tuft of white horsehair under the blade. It is made to be couched at the hip and driven in a straight line, as the riders of Xiliang drive it from the saddle. Ma Chao fights on foot with it in the same way: he never stands still and the lance never leaves its line. The stage knows it as the Five-Hook Divine Flying Bright-Silver Lance.",
+  "length": 3.0,
+  "dual": false,
+  "model": {
+    "type": "spear",
+    "head": {
+      "style": "leaf",
+      "length": 0.35,
+      "width": 0.045,
+      "socket_len": 0.1
+    },
+    "collar": {
+      "type": "rings",
+      "material": "trim",
+      "size": 1.0
+    },
+    "shaft": {
+      "length": 2.35,
+      "grip_at": 0.9,
+      "reach": 0.35,
+      "radius": 0.016,
+      "taper": 0.1,
+      "material": "lacquer",
+      "bands": [
+        {
+          "at": 0.35,
+          "width": 0.03,
+          "material": "trim"
+        },
+        {
+          "at": 1.3,
+          "width": 0.025,
+          "material": "trim"
+        },
+        {
+          "at": 1.8,
+          "width": 0.03,
+          "material": "trim"
+        },
+        {
+          "at": 2.2,
+          "width": 0.025,
+          "material": "trim"
+        }
+      ]
+    },
+    "butt": {
+      "type": "spike",
+      "material": "steel",
+      "size": 1.0
+    },
+    "tassel": {
+      "length": 0.35,
+      "width": [
+        0.05,
+        0.12
+      ]
+    },
+    "colors": {
+      "lacquer": "#f3f3f1",
+      "trim": "#d8dde3",
+      "tassel": "#ffffff",
+      "wrap": "#d8dde3"
+    },
+    "materials": {
+      "lacquer": {
+        "preset": "bone",
+        "rough": 0.3
+      }
+    }
+  },
+  "tiers": [
+    {
+      "name": "Xiliang Iron Lance",
+      "name_cn": "西涼鐵槍",
+      "atk": 1.0,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "none",
+      "glow": 0.0,
+      "cost": 0,
+      "tint": "#9aa3ad"
+    },
+    {
+      "name": "Silver Tassel Lance",
+      "name_cn": "銀纓長槍",
+      "atk": 1.1,
+      "reach": 1.05,
+      "speed": 1.08,
+      "element": "none",
+      "skill": "attack_speed",
+      "glow": 0.15,
+      "cost": 650,
+      "tint": "#d8dde3"
+    },
+    {
+      "name": "Gale-Piercing Lance",
+      "name_cn": "穿風槍",
+      "atk": 1.25,
+      "reach": 1.12,
+      "speed": 1.1,
+      "element": "wind",
+      "skill": "wind",
+      "glow": 0.45,
+      "cost": 1700,
+      "tint": "#cfe6ff"
+    },
+    {
+      "name": "Five-Hook Divine Bright-Silver Lance",
+      "name_cn": "五鉤神飛亮銀槍",
+      "atk": 1.45,
+      "reach": 1.2,
+      "speed": 1.15,
+      "element": "wind",
+      "skill": "critical_ko",
+      "glow": 0.9,
+      "cost": 3900,
+      "tint": "#ffffff"
+    }
+  ],
+  "lore_cn": "三公尺白蠟長槍，銀環箍桿、槍尖亮如柳葉，刃下束濃厚白馬尾纓。西涼鐵騎夾槍直衝之式，化作步戰依然鋒不可當，世稱五鉤神飛亮銀槍。"
+}

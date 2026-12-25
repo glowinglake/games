@@ -1,0 +1,4916 @@
+[
+ {
+  "name": "hero_missing_L5",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "del": "moves.L5"
+   }
+  ],
+  "expect": [
+   {
+    "code": "missing",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "moves",
+    "contains": "L5"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "hero_missing_MF",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "del": "moves.MF"
+   }
+  ],
+  "expect": [
+   {
+    "code": "missing",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "moves",
+    "contains": "MF"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "hero_id_mismatch",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "id",
+    "value": "other_id"
+   }
+  ],
+  "expect": [
+   {
+    "code": "id",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "id"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "hero_bad_kingdom",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "kingdom",
+    "value": "han"
+   }
+  ],
+  "expect": [
+   {
+    "code": "unknown-value",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "kingdom"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "hero_kingdom_vs_index",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "kingdom",
+    "value": "wei"
+   }
+  ],
+  "expect": [
+   {
+    "code": "kingdom",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "kingdom"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "hero_bad_gender",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "gender",
+    "value": "x"
+   }
+  ],
+  "expect": [
+   {
+    "code": "unknown-value",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "gender"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "hero_hp_range",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "stats.hp",
+    "value": 1000
+   }
+  ],
+  "expect": [
+   {
+    "code": "range",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "stats.hp"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "hero_speed_soft",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "stats.speed",
+    "value": 9.5
+   }
+  ],
+  "expect": [
+   {
+    "code": "range",
+    "severity": "warning",
+    "file": "fx_shu.json",
+    "path": "stats.speed"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "hero_palette_color",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "palette.main",
+    "value": "red"
+   }
+  ],
+  "expect": [
+   {
+    "code": "type",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "palette.main"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "hero_boss_stats_wide_ok",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "kingdom",
+    "value": "other"
+   },
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "stats.hp",
+    "value": 450
+   },
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "stats.speed",
+    "value": 4.4
+   }
+  ],
+  "expect": [
+   {
+    "code": "kingdom",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "kingdom"
+   },
+   {
+    "absent": {
+     "code": "range",
+     "severity": "error",
+     "file": "fx_shu.json",
+     "path": "stats.hp"
+    }
+   },
+   {
+    "absent": {
+     "code": "range",
+     "severity": "error",
+     "file": "fx_shu.json",
+     "path": "stats.speed"
+    }
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "hero_playable_hp_hard",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "stats.hp",
+    "value": 450
+   }
+  ],
+  "expect": [
+   {
+    "code": "range",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "stats.hp"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "hero_weapon_spin_ok",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.L1.keys[1].pose.sword",
+    "value": [
+     540,
+     0,
+     0
+    ]
+   }
+  ],
+  "expect": [
+   {
+    "clean": "fx_shu.json"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "hero_weapon_spin_too_big",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.L1.keys[1].pose.sword",
+    "value": [
+     9000,
+     0,
+     0
+    ]
+   }
+  ],
+  "expect": [
+   {
+    "code": "range",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "moves.L1.keys[1].pose.sword"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "hit_negative_knock_ok",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.L1.hits[0].knock",
+    "value": -6
+   }
+  ],
+  "expect": [
+   {
+    "clean": "fx_shu.json"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "hero_missing_quote",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "del": "quote_win"
+   }
+  ],
+  "expect": [
+   {
+    "code": "missing",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "",
+    "contains": "quote_win"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "hero_unknown_key",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "foo",
+    "value": 1
+   }
+  ],
+  "expect": [
+   {
+    "code": "unknown-key",
+    "severity": "warning",
+    "file": "fx_shu.json",
+    "path": "foo"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "hero_bad_stance",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "stance",
+    "value": "sword"
+   }
+  ],
+  "expect": [
+   {
+    "code": "unknown-value",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "stance"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "hero_bad_element",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "element",
+    "value": "plasma"
+   }
+  ],
+  "expect": [
+   {
+    "code": "unknown-value",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "element"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "hero_bad_flavor",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "musou_flavor",
+    "value": "gold"
+   }
+  ],
+  "expect": [
+   {
+    "code": "unknown-value",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "musou_flavor"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "hero_height_range",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "height",
+    "value": 3.0
+   }
+  ],
+  "expect": [
+   {
+    "code": "range",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "height"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "hero_difficulty_type",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "difficulty",
+    "value": 1.5
+   }
+  ],
+  "expect": [
+   {
+    "code": "type",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "difficulty"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "hero_bio_short",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "bio",
+    "value": "One sentence only."
+   }
+  ],
+  "expect": [
+   {
+    "code": "text",
+    "severity": "warning",
+    "file": "fx_shu.json",
+    "path": "bio"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "hero_guard_joint_typo",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "guard_pose.ua_rr",
+    "value": [
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "expect": [
+   {
+    "code": "unknown-joint",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "guard_pose.ua_rr"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "hero_pose_radians",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.L1.keys[1].pose.spine",
+    "value": [
+     1000,
+     0,
+     0
+    ]
+   }
+  ],
+  "expect": [
+   {
+    "code": "range",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "moves.L1.keys[1].pose.spine"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "hero_pose_vec",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.L1.keys[1].pose.spine",
+    "value": [
+     1,
+     2
+    ]
+   }
+  ],
+  "expect": [
+   {
+    "code": "type",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "moves.L1.keys[1].pose.spine"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "hero_ik_aim_zero",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.L1.keys[1].ik",
+    "value": {
+     "aim": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "expect": [
+   {
+    "code": "range",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "moves.L1.keys[1].ik.aim"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "hero_ik_unknown",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.L1.keys[1].ik",
+    "value": {
+     "grip_x": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "expect": [
+   {
+    "code": "unknown-joint",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "moves.L1.keys[1].ik.grip_x"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "hero_pose_ik_aim_zero",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.L1.keys[1].pose.aim",
+    "value": [
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "expect": [
+   {
+    "code": "range",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "moves.L1.keys[1].pose.aim"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "hero_pose_ik_ok",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.L1.keys[1].pose.grip_r",
+    "value": [
+     0.2,
+     1.0,
+     0.3
+    ]
+   },
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.L1.keys[1].pose.reach",
+    "value": 0.5
+   },
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "guard_pose.aim",
+    "value": [
+     0,
+     0,
+     1
+    ]
+   }
+  ],
+  "expect": [
+   {
+    "clean": "fx_shu.json"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "hero_guard_ik_typo",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "guard_pose.grip_rr",
+    "value": [
+     0,
+     1,
+     0
+    ]
+   }
+  ],
+  "expect": [
+   {
+    "code": "unknown-joint",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "guard_pose.grip_rr"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "weapon_missing_keys",
+  "ops": [
+   {
+    "write_file": "game/data/weapons/fx_wu.json",
+    "text": "{\"id\": \"fx_wu\"}"
+   }
+  ],
+  "expect": [
+   {
+    "code": "missing",
+    "severity": "error",
+    "file": "fx_wu.json",
+    "path": "",
+    "contains": "tiers"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_missing_keys",
+  "ops": [
+   {
+    "write_file": "game/data/campaigns/fx_camp_b.json",
+    "text": "{\"id\": \"fx_camp_b\"}"
+   }
+  ],
+  "expect": [
+   {
+    "code": "missing",
+    "severity": "error",
+    "file": "fx_camp_b.json",
+    "path": "",
+    "contains": "objectives"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "hero_appearance_empty",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "appearance",
+    "value": {}
+   }
+  ],
+  "expect": [
+   {
+    "code": "appearance-empty",
+    "severity": "warning",
+    "file": "fx_shu.json",
+    "path": "appearance"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "hero_texture_missing",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "appearance.materials.plate.tex",
+    "value": "char/tex/nope.png"
+   }
+  ],
+  "expect": [
+   {
+    "code": "asset",
+    "severity": "warning",
+    "file": "fx_shu.json",
+    "path": "appearance.materials.plate.tex"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "hero_res_missing_strict",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "appearance.face.map",
+    "value": "res://assets/heroes/nope.png"
+   }
+  ],
+  "expect": [
+   {
+    "code": "asset",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "appearance.face.map"
+   }
+  ],
+  "opts": {
+   "strict_assets": true
+  }
+ },
+ {
+  "name": "move_dur_negative",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.L1.dur",
+    "value": -1
+   }
+  ],
+  "expect": [
+   {
+    "code": "range",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "moves.L1.dur"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "move_hit_after_end",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.L1.hits[0].t",
+    "value": 5
+   }
+  ],
+  "expect": [
+   {
+    "code": "range",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "moves.L1.hits[0].t"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "move_hit_shape",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.L1.hits[0].shape",
+    "value": "cone"
+   }
+  ],
+  "expect": [
+   {
+    "code": "unknown-value",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "moves.L1.hits[0].shape"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "move_shape_field",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.L1.hits[0].shape",
+    "value": "line"
+   }
+  ],
+  "expect": [
+   {
+    "code": "missing",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "moves.L1.hits[0].width"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "move_light_dmg_far",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.L1.hits[0].dmg",
+    "value": 60
+   }
+  ],
+  "expect": [
+   {
+    "code": "balance",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "moves.L1.hits[0].dmg"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "move_light_dmg_soft",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.L1.hits[0].dmg",
+    "value": 18
+   }
+  ],
+  "expect": [
+   {
+    "code": "balance",
+    "severity": "warning",
+    "file": "fx_shu.json",
+    "path": "moves.L1.hits[0].dmg"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "move_heavy_low",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.H1.hits[0].dmg",
+    "value": 2
+   }
+  ],
+  "expect": [
+   {
+    "code": "balance",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "moves.H1.hits"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "move_mu_hit_high",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.MU.hits[2].dmg",
+    "value": 40
+   }
+  ],
+  "expect": [
+   {
+    "code": "balance",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "moves.MU.hits[2].dmg"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "move_l1_timing_soft",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.L1.hits[0].t",
+    "value": 0.3
+   }
+  ],
+  "expect": [
+   {
+    "code": "timing",
+    "severity": "warning",
+    "file": "fx_shu.json",
+    "path": "moves.L1.hits[0].t"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "move_l1_timing_hard",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.L1.hits[0].t",
+    "value": 0.4
+   }
+  ],
+  "expect": [
+   {
+    "code": "timing",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "moves.L1.hits[0].t"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "move_heavy_windup",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.H4.hits[0].t",
+    "value": 0.12
+   }
+  ],
+  "expect": [
+   {
+    "code": "timing",
+    "severity": "warning",
+    "file": "fx_shu.json",
+    "path": "moves.H4.hits[0].t"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "move_keys_unsorted",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.L1.keys[2].t",
+    "value": 0.01
+   }
+  ],
+  "expect": [
+   {
+    "code": "order",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "moves.L1.keys[2].t"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "move_keys_few",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "del": "moves.L1.keys[3]"
+   },
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "del": "moves.L1.keys[2]"
+   }
+  ],
+  "expect": [
+   {
+    "code": "few-keys",
+    "severity": "warning",
+    "file": "fx_shu.json",
+    "path": "moves.L1.keys"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "move_missing_fx",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "del": "moves.L1.fx"
+   }
+  ],
+  "expect": [
+   {
+    "code": "missing-default",
+    "severity": "warning",
+    "file": "fx_shu.json",
+    "path": "moves.L1",
+    "contains": "fx"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "hit_missing_knock",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "del": "moves.L1.hits[0].knock"
+   }
+  ],
+  "expect": [
+   {
+    "code": "missing-default",
+    "severity": "warning",
+    "file": "fx_shu.json",
+    "path": "moves.L1.hits[0]",
+    "contains": "knock"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "hit_break_large_ok",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.H5.hits[0].break",
+    "value": 60
+   }
+  ],
+  "expect": [
+   {
+    "clean": "fx_shu.json"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "proj_speed_zero_ok",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.L1.projectiles",
+    "value": [
+     {
+      "t": 0.1,
+      "kind": "orb",
+      "speed": 0,
+      "life": 1.5,
+      "radius": 0.4,
+      "count": 1,
+      "dmg": 12
+     }
+    ]
+   }
+  ],
+  "expect": [
+   {
+    "clean": "fx_shu.json"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "move_light_ref_missing",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.L1.light",
+    "value": "L9"
+   }
+  ],
+  "expect": [
+   {
+    "code": "combo-ref",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "moves.L1.light"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "move_unreachable",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "copy": "moves.H5",
+    "to": "moves.H6"
+   }
+  ],
+  "expect": [
+   {
+    "code": "combo-unreachable",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "moves.H6"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "move_cancel_after_dur",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.L2.cancel",
+    "value": 0.5
+   }
+  ],
+  "expect": [
+   {
+    "code": "timing",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "moves.L2.cancel"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "move_heavy_ref_convention",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.L1.heavy",
+    "value": "H3"
+   }
+  ],
+  "expect": [
+   {
+    "code": "combo-convention",
+    "severity": "warning",
+    "file": "fx_shu.json",
+    "path": "moves.L1.heavy"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "move_no_recovery",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.L2.hits[0].t",
+    "value": 0.46
+   }
+  ],
+  "expect": [
+   {
+    "code": "no-recovery",
+    "severity": "warning",
+    "file": "fx_shu.json",
+    "path": "moves.L2.hits"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "charge_ok",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "copy": "moves.H1",
+    "to": "moves.H1_1"
+   },
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "copy": "moves.H1",
+    "to": "moves.H1_2"
+   },
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.H1.charge",
+    "value": {
+     "t": 0.3,
+     "stages": [
+      0.5,
+      1.1
+     ],
+     "moves": [
+      "H1_1",
+      "H1_2"
+     ],
+     "walk": 2.0,
+     "armor_stage": 2,
+     "fx": [
+      {
+       "stage": 1,
+       "type": "crescent_flat"
+      },
+      {
+       "stage": 2,
+       "type": "crescent_flat"
+      }
+     ]
+    }
+   }
+  ],
+  "expect": [
+   {
+    "clean": "fx_shu.json"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "charge_move_missing",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "copy": "moves.H1",
+    "to": "moves.H1_1"
+   },
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "copy": "moves.H1",
+    "to": "moves.H1_2"
+   },
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.H1.charge",
+    "value": {
+     "t": 0.3,
+     "stages": [
+      0.5,
+      1.1
+     ],
+     "moves": [
+      "H1_1",
+      "H1_2"
+     ],
+     "walk": 2.0,
+     "armor_stage": 2,
+     "fx": [
+      {
+       "stage": 1,
+       "type": "crescent_flat"
+      },
+      {
+       "stage": 2,
+       "type": "crescent_flat"
+      }
+     ]
+    }
+   },
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.H1.charge.moves",
+    "value": [
+     "H1_1",
+     "H1_9"
+    ]
+   }
+  ],
+  "expect": [
+   {
+    "code": "combo-ref",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "moves.H1.charge.moves[1]"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "charge_too_few_moves",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "copy": "moves.H1",
+    "to": "moves.H1_1"
+   },
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "copy": "moves.H1",
+    "to": "moves.H1_2"
+   },
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.H1.charge",
+    "value": {
+     "t": 0.3,
+     "stages": [
+      0.5,
+      1.1
+     ],
+     "moves": [
+      "H1_1",
+      "H1_2"
+     ],
+     "walk": 2.0,
+     "armor_stage": 2,
+     "fx": [
+      {
+       "stage": 1,
+       "type": "crescent_flat"
+      },
+      {
+       "stage": 2,
+       "type": "crescent_flat"
+      }
+     ]
+    }
+   },
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.H1.charge.moves",
+    "value": [
+     "H1_1"
+    ]
+   }
+  ],
+  "expect": [
+   {
+    "code": "range",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "moves.H1.charge.moves"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "charge_fx_stage",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "copy": "moves.H1",
+    "to": "moves.H1_1"
+   },
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "copy": "moves.H1",
+    "to": "moves.H1_2"
+   },
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.H1.charge",
+    "value": {
+     "t": 0.3,
+     "stages": [
+      0.5,
+      1.1
+     ],
+     "moves": [
+      "H1_1",
+      "H1_2"
+     ],
+     "walk": 2.0,
+     "armor_stage": 2,
+     "fx": [
+      {
+       "stage": 1,
+       "type": "crescent_flat"
+      },
+      {
+       "stage": 2,
+       "type": "crescent_flat"
+      }
+     ]
+    }
+   },
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.H1.charge.fx[1].stage",
+    "value": 5
+   }
+  ],
+  "expect": [
+   {
+    "code": "range",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "moves.H1.charge.fx[1].stage"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "charge_t_range",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "copy": "moves.H1",
+    "to": "moves.H1_1"
+   },
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "copy": "moves.H1",
+    "to": "moves.H1_2"
+   },
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.H1.charge",
+    "value": {
+     "t": 0.3,
+     "stages": [
+      0.5,
+      1.1
+     ],
+     "moves": [
+      "H1_1",
+      "H1_2"
+     ],
+     "walk": 2.0,
+     "armor_stage": 2,
+     "fx": [
+      {
+       "stage": 1,
+       "type": "crescent_flat"
+      },
+      {
+       "stage": 2,
+       "type": "crescent_flat"
+      }
+     ]
+    }
+   },
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.H1.charge.t",
+    "value": 9
+   }
+  ],
+  "expect": [
+   {
+    "code": "range",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "moves.H1.charge.t"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "charge_unreachable_without_ref",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "copy": "moves.H1",
+    "to": "moves.H1_1"
+   }
+  ],
+  "expect": [
+   {
+    "code": "combo-unreachable",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "moves.H1_1"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "guard_counter_ok",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "guard_counter",
+    "value": {
+     "move": "H1",
+     "from": 0.14,
+     "dmg": 0.8,
+     "cooldown": 1.5
+    }
+   }
+  ],
+  "expect": [
+   {
+    "clean": "fx_shu.json"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "guard_counter_move",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "guard_counter",
+    "value": {
+     "move": "HX",
+     "from": 0.14,
+     "dmg": 0.8,
+     "cooldown": 1.5
+    }
+   }
+  ],
+  "expect": [
+   {
+    "code": "combo-ref",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "guard_counter.move"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "guard_counter_from",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "guard_counter",
+    "value": {
+     "move": "H1",
+     "from": 3.0,
+     "dmg": 0.8,
+     "cooldown": 1.5
+    }
+   }
+  ],
+  "expect": [
+   {
+    "code": "range",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "guard_counter.from"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "freeze_ok",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.MF.freeze",
+    "value": [
+     {
+      "t": 0.6,
+      "dur": 0.35,
+      "fx": [
+       {
+        "t": 0,
+        "type": "crescent_flat"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "expect": [
+   {
+    "clean": "fx_shu.json"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "freeze_t_range",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.MF.freeze",
+    "value": [
+     {
+      "t": 9,
+      "dur": 0.35
+     }
+    ]
+   }
+  ],
+  "expect": [
+   {
+    "code": "range",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "moves.MF.freeze[0].t"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "hit_delay_mark_ok",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.L1.hits[0].delay",
+    "value": 1.2
+   },
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.L1.hits[0].mark",
+    "value": true
+   },
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.L1.hits[0].trigger_marks",
+    "value": 6
+   }
+  ],
+  "expect": [
+   {
+    "clean": "fx_shu.json"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "proj_explode_ok",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.L1.projectiles",
+    "value": [
+     {
+      "t": 0.1,
+      "kind": "orb",
+      "speed": 8,
+      "life": 2,
+      "radius": 0.5,
+      "count": 1,
+      "dmg": 12,
+      "explode": 2.0,
+      "fuse": 1.0
+     }
+    ]
+   }
+  ],
+  "expect": [
+   {
+    "clean": "fx_shu.json"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "campaign_enemy_kingdom_ok",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "enemy_kingdom",
+    "value": "wu"
+   }
+  ],
+  "expect": [
+   {
+    "clean": "fx_camp_a.json"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "lose_until_ok",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "append": "lose",
+    "value": {
+     "type": "base_lost",
+     "target": "south_camp",
+     "until": "o1"
+    }
+   }
+  ],
+  "expect": [
+   {
+    "clean": "fx_camp_a.json"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "lose_until_unknown",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "append": "lose",
+    "value": {
+     "type": "base_lost",
+     "target": "south_camp",
+     "until": "zz"
+    }
+   }
+  ],
+  "expect": [
+   {
+    "code": "ref",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "lose[4].until"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "move_armor_type",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.L1.armor",
+    "value": "yes"
+   }
+  ],
+  "expect": [
+   {
+    "code": "type",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "moves.L1.armor"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "move_unknown_key",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.L1.speed_up",
+    "value": 1.2
+   }
+  ],
+  "expect": [
+   {
+    "code": "unknown-key",
+    "severity": "warning",
+    "file": "fx_shu.json",
+    "path": "moves.L1.speed_up"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "move_extra_id",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "copy": "moves.L1",
+    "to": "moves.XX"
+   }
+  ],
+  "expect": [
+   {
+    "code": "unknown-move",
+    "severity": "warning",
+    "file": "fx_shu.json",
+    "path": "moves.XX"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "mu_loop_missing",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "del": "moves.MU.loop"
+   }
+  ],
+  "expect": [
+   {
+    "code": "missing",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "moves.MU.loop"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "mu_spin_mismatch",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.MU.keys[3].spin",
+    "value": 1000
+   }
+  ],
+  "expect": [
+   {
+    "code": "loop-spin",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "moves.MU.keys"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "mu_no_hits_in_loop",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.MU.loop",
+    "value": [
+     1.85,
+     1.95
+    ]
+   }
+  ],
+  "expect": [
+   {
+    "code": "loop-hits",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "moves.MU.hits"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "mu_loop_beyond_dur",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.MU.loop",
+    "value": [
+     0.8,
+     5.0
+    ]
+   }
+  ],
+  "expect": [
+   {
+    "code": "range",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "moves.MU.loop"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "mf_has_loop",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.MF.loop",
+    "value": [
+     0.1,
+     0.5
+    ]
+   }
+  ],
+  "expect": [
+   {
+    "code": "type",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "moves.MF.loop"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "mf_dmg_low",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.MF.hits[0].dmg",
+    "value": 20
+   }
+  ],
+  "expect": [
+   {
+    "code": "balance",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "moves.MF.hits"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "mf_dmg_soft",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.MF.hits[0].dmg",
+    "value": 100
+   }
+  ],
+  "expect": [
+   {
+    "code": "balance",
+    "severity": "warning",
+    "file": "fx_shu.json",
+    "path": "moves.MF.hits"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "mf_sound_missing",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.MF.sfx",
+    "value": [
+     {
+      "t": 0.1,
+      "key": "swing_lblade_heavy"
+     }
+    ]
+   }
+  ],
+  "expect": [
+   {
+    "code": "finisher-sound",
+    "severity": "warning",
+    "file": "fx_shu.json",
+    "path": "moves.MF.sfx"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "fx_trail_style",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.L1.fx[0].style",
+    "value": "laser"
+   }
+  ],
+  "expect": [
+   {
+    "code": "unknown-value",
+    "severity": "warning",
+    "file": "fx_shu.json",
+    "path": "moves.L1.fx[0].style"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "fx_unknown_type",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "append": "moves.L1.fx",
+    "value": {
+     "t": 0.1,
+     "type": "explode_everything"
+    }
+   }
+  ],
+  "expect": [
+   {
+    "code": "unknown-value",
+    "severity": "warning",
+    "file": "fx_shu.json",
+    "path": "moves.L1.fx[1].type"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "fx_color_bad",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "append": "moves.L1.fx",
+    "value": {
+     "t": 0.1,
+     "type": "crescent_flat",
+     "color": "#12345"
+    }
+   }
+  ],
+  "expect": [
+   {
+    "code": "color",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "moves.L1.fx[1].color"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "fx_anchor_bad",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "append": "moves.L1.fx",
+    "value": {
+     "t": 0.1,
+     "type": "crescent_flat",
+     "at": "elbow"
+    }
+   }
+  ],
+  "expect": [
+   {
+    "code": "unknown-value",
+    "severity": "warning",
+    "file": "fx_shu.json",
+    "path": "moves.L1.fx[1].at"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "fx_time_negative",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "append": "moves.L1.fx",
+    "value": {
+     "t": -1,
+     "type": "crescent_flat"
+    }
+   }
+  ],
+  "expect": [
+   {
+    "code": "range",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "moves.L1.fx[1].t"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "sfx_voice_gender",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.H1.sfx[1].key",
+    "value": "vox_f_grunt_heavy"
+   }
+  ],
+  "expect": [
+   {
+    "code": "gender",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "moves.H1.sfx[1].key"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "sfx_unknown_key",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.L1.sfx[0].key",
+    "value": "swing_banana"
+   }
+  ],
+  "expect": [
+   {
+    "code": "unknown-value",
+    "severity": "warning",
+    "file": "fx_shu.json",
+    "path": "moves.L1.sfx[0].key"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "sfx_hit_sound",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.L1.sfx[0].key",
+    "value": "hit_flesh_light"
+   }
+  ],
+  "expect": [
+   {
+    "code": "hit-sound",
+    "severity": "warning",
+    "file": "fx_shu.json",
+    "path": "moves.L1.sfx[0].key"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "sfx_db_range",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.L1.sfx[0].db",
+    "value": 80
+   }
+  ],
+  "expect": [
+   {
+    "code": "range",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "moves.L1.sfx[0].db"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "proj_bad_kind",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.L1.projectiles",
+    "value": [
+     {
+      "t": 0.1,
+      "kind": "laser",
+      "speed": 24,
+      "life": 0.8,
+      "radius": 0.6,
+      "count": 1,
+      "dmg": 14
+     }
+    ]
+   }
+  ],
+  "expect": [
+   {
+    "code": "unknown-value",
+    "severity": "warning",
+    "file": "fx_shu.json",
+    "path": "moves.L1.projectiles[0].kind"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "proj_missing_speed",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "moves.L1.projectiles",
+    "value": [
+     {
+      "t": 0.1,
+      "kind": "arrow",
+      "life": 0.8,
+      "radius": 0.6,
+      "count": 1,
+      "dmg": 14
+     }
+    ]
+   }
+  ],
+  "expect": [
+   {
+    "code": "missing",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "moves.L1.projectiles[0].speed"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "hero_mesh_missing",
+  "ops": [
+   {
+    "delete_file": "game/assets/heroes/fx_shu.bin"
+   },
+   {
+    "delete_file": "game/assets/heroes/fx_shu.json"
+   }
+  ],
+  "expect": [
+   {
+    "code": "asset",
+    "severity": "warning",
+    "file": "fx_shu.json"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "hero_portrait_missing",
+  "ops": [
+   {
+    "delete_file": "game/assets/ui/portraits/fx_wei.png"
+   }
+  ],
+  "expect": [
+   {
+    "code": "asset",
+    "severity": "error",
+    "file": "fx_wei.json"
+   }
+  ],
+  "opts": {
+   "strict_assets": true
+  }
+ },
+ {
+  "name": "weapon_missing_file",
+  "ops": [
+   {
+    "delete_file": "game/data/weapons/fx_shu.json"
+   }
+  ],
+  "expect": [
+   {
+    "code": "missing-file",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "weapon"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "weapon_tiers_count",
+  "ops": [
+   {
+    "file": "game/data/weapons/fx_shu.json",
+    "del": "tiers[3]"
+   }
+  ],
+  "expect": [
+   {
+    "code": "tiers",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "tiers"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "weapon_atk_order",
+  "ops": [
+   {
+    "file": "game/data/weapons/fx_shu.json",
+    "set": "tiers[2].atk",
+    "value": 1.0
+   }
+  ],
+  "expect": [
+   {
+    "code": "tiers",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "tiers[2].atk"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "weapon_bad_skill",
+  "ops": [
+   {
+    "file": "game/data/weapons/fx_shu.json",
+    "set": "tiers[1].skill",
+    "value": "laser"
+   }
+  ],
+  "expect": [
+   {
+    "code": "unknown-skill",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "tiers[1].skill"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "weapon_cost_order",
+  "ops": [
+   {
+    "file": "game/data/weapons/fx_shu.json",
+    "set": "tiers[2].cost",
+    "value": 100
+   }
+  ],
+  "expect": [
+   {
+    "code": "tiers",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "tiers[2].cost"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "weapon_reach_down",
+  "ops": [
+   {
+    "file": "game/data/weapons/fx_shu.json",
+    "set": "tiers[3].reach",
+    "value": 0.9
+   }
+  ],
+  "expect": [
+   {
+    "code": "tiers",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "tiers[3].reach"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "weapon_hero_mismatch",
+  "ops": [
+   {
+    "file": "game/data/weapons/fx_shu.json",
+    "set": "hero",
+    "value": "fx_wei"
+   }
+  ],
+  "expect": [
+   {
+    "code": "weapon-hero",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "hero"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "weapon_dual_flag",
+  "ops": [
+   {
+    "file": "game/data/weapons/fx_wu.json",
+    "set": "dual",
+    "value": false
+   }
+  ],
+  "expect": [
+   {
+    "code": "consistency",
+    "severity": "error",
+    "file": "fx_wu.json",
+    "path": "dual"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "weapon_tint",
+  "ops": [
+   {
+    "file": "game/data/weapons/fx_shu.json",
+    "set": "tiers[0].tint",
+    "value": "blue"
+   }
+  ],
+  "expect": [
+   {
+    "code": "type",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "tiers[0].tint"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "weapon_bad_grip",
+  "ops": [
+   {
+    "file": "game/data/weapons/fx_shu.json",
+    "set": "grip",
+    "value": "claw"
+   }
+  ],
+  "expect": [
+   {
+    "code": "unknown-value",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "grip"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "weapon_stance_grip",
+  "ops": [
+   {
+    "file": "game/data/weapons/fx_shu.json",
+    "set": "grip",
+    "value": "bow"
+   },
+   {
+    "file": "game/data/weapons/fx_shu.json",
+    "set": "dual",
+    "value": false
+   }
+  ],
+  "expect": [
+   {
+    "code": "stance-grip",
+    "severity": "warning",
+    "file": "fx_shu.json",
+    "path": "stance"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "weapon_mesh_missing",
+  "ops": [
+   {
+    "delete_file": "game/assets/weapons/fx_shu.bin"
+   }
+  ],
+  "expect": [
+   {
+    "code": "asset",
+    "severity": "warning",
+    "file": "fx_shu.json"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "weapon_mesh_missing_strict",
+  "ops": [
+   {
+    "delete_file": "game/assets/weapons/fx_shu.bin"
+   }
+  ],
+  "expect": [
+   {
+    "code": "asset",
+    "severity": "error",
+    "file": "fx_shu.json"
+   }
+  ],
+  "opts": {
+   "strict_assets": true
+  }
+ },
+ {
+  "name": "weapon_left_mesh_missing",
+  "ops": [
+   {
+    "delete_file": "game/assets/weapons/fx_wu_l.bin"
+   }
+  ],
+  "expect": [
+   {
+    "code": "asset",
+    "severity": "warning",
+    "file": "fx_wu.json"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "index_duplicate_hero",
+  "ops": [
+   {
+    "file": "game/data/index.json",
+    "append": "heroes.shu",
+    "value": "fx_shu"
+   }
+  ],
+  "expect": [
+   {
+    "code": "duplicate",
+    "severity": "error",
+    "file": "index.json",
+    "path": "heroes.shu[1]"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "index_missing_hero_file",
+  "ops": [
+   {
+    "delete_file": "game/data/heroes/fx_wu.json"
+   }
+  ],
+  "expect": [
+   {
+    "code": "missing-file",
+    "severity": "error",
+    "file": "index.json",
+    "path": "heroes"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "index_hero_not_listed",
+  "ops": [
+   {
+    "copy_file": "game/data/heroes/fx_shu.json",
+    "to": "game/data/heroes/fx_extra.json"
+   },
+   {
+    "file": "game/data/heroes/fx_extra.json",
+    "set": "id",
+    "value": "fx_extra"
+   }
+  ],
+  "expect": [
+   {
+    "code": "not-in-index",
+    "severity": "error",
+    "file": "fx_extra.json"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "index_count",
+  "ops": [
+   {
+    "file": "game/data/index.json",
+    "del": "heroes.wu[0]"
+   }
+  ],
+  "expect": [
+   {
+    "code": "count",
+    "severity": "error",
+    "file": "index.json",
+    "path": "heroes.wu"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "index_unknown_key",
+  "ops": [
+   {
+    "file": "game/data/index.json",
+    "set": "extra",
+    "value": 1
+   }
+  ],
+  "expect": [
+   {
+    "code": "unknown-key",
+    "severity": "warning",
+    "file": "index.json",
+    "path": "extra"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "index_missing_campaigns",
+  "ops": [
+   {
+    "file": "game/data/index.json",
+    "del": "campaigns"
+   }
+  ],
+  "expect": [
+   {
+    "code": "missing",
+    "severity": "error",
+    "file": "index.json",
+    "path": "",
+    "contains": "campaigns"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "index_missing_campaign_file",
+  "ops": [
+   {
+    "delete_file": "game/data/campaigns/fx_camp_b.json"
+   }
+  ],
+  "expect": [
+   {
+    "code": "missing-file",
+    "severity": "error",
+    "file": "index.json",
+    "path": "campaigns"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "index_bad_id",
+  "ops": [
+   {
+    "file": "game/data/index.json",
+    "set": "heroes.other",
+    "value": [
+     "Bad-Id"
+    ]
+   }
+  ],
+  "expect": [
+   {
+    "code": "type",
+    "severity": "error",
+    "file": "index.json",
+    "path": "heroes.other[0]"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "json_syntax",
+  "ops": [
+   {
+    "write_file": "game/data/heroes/fx_shu.json",
+    "text": "{\"id\": \"fx_shu\",,}"
+   }
+  ],
+  "expect": [
+   {
+    "code": "json",
+    "severity": "error",
+    "file": "fx_shu.json"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "json_duplicate_key",
+  "ops": [
+   {
+    "write_file": "game/data/weapons/fx_wu.json",
+    "text": "{\"id\": \"fx_wu\", \"id\": \"fx_wu\"}"
+   }
+  ],
+  "expect": [
+   {
+    "code": "duplicate-key",
+    "severity": "error",
+    "file": "fx_wu.json"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "json_nan",
+  "ops": [
+   {
+    "write_file": "game/data/campaigns/fx_camp_b.json",
+    "text": "{\"order\": NaN}"
+   }
+  ],
+  "expect": [
+   {
+    "code": "json",
+    "severity": "error",
+    "file": "fx_camp_b.json"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "json_not_object",
+  "ops": [
+   {
+    "write_file": "game/data/weapons/fx_wu.json",
+    "text": "[1, 2]"
+   }
+  ],
+  "expect": [
+   {
+    "code": "type",
+    "severity": "error",
+    "file": "fx_wu.json"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "dup_keys",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_wei.json",
+    "set": "moves.L1.keys",
+    "from_file": "game/data/heroes/fx_shu.json",
+    "from_path": "moves.L1.keys"
+   }
+  ],
+  "expect": [
+   {
+    "code": "dup-keys",
+    "severity": "error",
+    "file": "fx_wei.json",
+    "path": "moves.L1.keys"
+   },
+   {
+    "code": "dup-keys",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "moves.L1.keys"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "dup_form",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_wei.json",
+    "set": "moves.L1.keys",
+    "from_file": "game/data/heroes/fx_shu.json",
+    "from_path": "moves.L1.keys"
+   },
+   {
+    "file": "game/data/heroes/fx_wei.json",
+    "set": "moves.L2.keys",
+    "from_file": "game/data/heroes/fx_shu.json",
+    "from_path": "moves.L2.keys"
+   },
+   {
+    "file": "game/data/heroes/fx_wei.json",
+    "set": "moves.L3.keys",
+    "from_file": "game/data/heroes/fx_shu.json",
+    "from_path": "moves.L3.keys"
+   },
+   {
+    "file": "game/data/heroes/fx_wei.json",
+    "set": "moves.H1.keys",
+    "from_file": "game/data/heroes/fx_shu.json",
+    "from_path": "moves.H1.keys"
+   }
+  ],
+  "expect": [
+   {
+    "code": "dup-form",
+    "severity": "error",
+    "file": "fx_wei.json",
+    "path": "moves"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "dup_appearance",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_wei.json",
+    "set": "appearance",
+    "from_file": "game/data/heroes/fx_shu.json",
+    "from_path": "appearance"
+   }
+  ],
+  "expect": [
+   {
+    "code": "dup-appearance",
+    "severity": "error",
+    "file": "fx_wei.json",
+    "path": "appearance"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "dup_mf_fx",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_wei.json",
+    "set": "moves.MF.fx",
+    "from_file": "game/data/heroes/fx_shu.json",
+    "from_path": "moves.MF.fx"
+   }
+  ],
+  "expect": [
+   {
+    "code": "dup-fx",
+    "severity": "error",
+    "file": "fx_wei.json",
+    "path": "moves.MF.fx"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "dup_name",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_wei.json",
+    "set": "name",
+    "value": "Fixture Shu"
+   }
+  ],
+  "expect": [
+   {
+    "code": "dup-text",
+    "severity": "error",
+    "file": "fx_wei.json",
+    "path": "name"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "dup_palette",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_wei.json",
+    "set": "palette.main",
+    "from_file": "game/data/heroes/fx_shu.json",
+    "from_path": "palette.main"
+   },
+   {
+    "file": "game/data/heroes/fx_wei.json",
+    "set": "palette.accent",
+    "from_file": "game/data/heroes/fx_shu.json",
+    "from_path": "palette.accent"
+   }
+  ],
+  "expect": [
+   {
+    "code": "dup-palette",
+    "severity": "warning",
+    "file": "fx_wei.json",
+    "path": "palette"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_order_mismatch",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "order",
+    "value": 2
+   }
+  ],
+  "expect": [
+   {
+    "code": "order",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "order"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_unknown_hero",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "default_heroes",
+    "value": [
+     "nobody"
+    ]
+   }
+  ],
+  "expect": [
+   {
+    "code": "unknown-hero",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "default_heroes[0]"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_empty_heroes",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "default_heroes",
+    "value": []
+   }
+  ],
+  "expect": [
+   {
+    "code": "empty",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "default_heroes"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_bad_theme",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "map.theme",
+    "value": "volcano"
+   }
+  ],
+  "expect": [
+   {
+    "code": "unknown-value",
+    "severity": "warning",
+    "file": "fx_camp_a.json",
+    "path": "map.theme"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_size_small",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "map.size",
+    "value": [
+     30,
+     30
+    ]
+   }
+  ],
+  "expect": [
+   {
+    "code": "range",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path_prefix": "map.size"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_sky_missing",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "map.sky",
+    "value": "volcano"
+   }
+  ],
+  "expect": [
+   {
+    "code": "unknown-value",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "map.sky"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_music_unknown",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "map.music",
+    "value": "battle_99"
+   }
+  ],
+  "expect": [
+   {
+    "code": "unknown-value",
+    "severity": "warning",
+    "file": "fx_camp_a.json",
+    "path": "map.music"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_weather_unknown",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "map.weather",
+    "value": "hail"
+   }
+  ],
+  "expect": [
+   {
+    "code": "unknown-value",
+    "severity": "warning",
+    "file": "fx_camp_a.json",
+    "path": "map.weather"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_unknown_key",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "foo",
+    "value": 1
+   }
+  ],
+  "expect": [
+   {
+    "code": "unknown-key",
+    "severity": "warning",
+    "file": "fx_camp_a.json",
+    "path": "foo"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_start_in_wall",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "start.pos",
+    "value": [
+     30,
+     10
+    ]
+   }
+  ],
+  "expect": [
+   {
+    "code": "blocked",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "start.pos"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_start_outside",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "start.pos",
+    "value": [
+     500,
+     0
+    ]
+   }
+  ],
+  "expect": [
+   {
+    "code": "bounds",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "start.pos"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_start_in_water",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "start.pos",
+    "value": [
+     30,
+     -40
+    ]
+   }
+  ],
+  "expect": [
+   {
+    "code": "blocked",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "start.pos"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_start_type",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "start.pos",
+    "value": [
+     0
+    ]
+   }
+  ],
+  "expect": [
+   {
+    "code": "type",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "start.pos"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_base_unreachable",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "append": "map.walls",
+    "value": {
+     "path": [
+      [
+       70,
+       50
+      ],
+      [
+       90,
+       50
+      ],
+      [
+       90,
+       70
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       70,
+       50
+      ]
+     ],
+     "style": "rammed"
+    }
+   },
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "bases[1].pos",
+    "value": [
+     80,
+     60
+    ]
+   }
+  ],
+  "expect": [
+   {
+    "code": "unreachable",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "bases[1].pos"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_base_behind_river",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "map.landmarks[0].type",
+    "value": "hall"
+   }
+  ],
+  "expect": [
+   {
+    "code": "unreachable",
+    "severity": "error",
+    "file": "fx_camp_a.json"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_gate_never_opens",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "del": "events[1]"
+   }
+  ],
+  "expect": [
+   {
+    "code": "unreachable",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "bases[1].pos"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_base_radius",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "bases[0].radius",
+    "value": 100
+   }
+  ],
+  "expect": [
+   {
+    "code": "range",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "bases[0].radius"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_base_dup",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "bases[1].id",
+    "value": "south_camp"
+   }
+  ],
+  "expect": [
+   {
+    "code": "duplicate",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "bases[1].id"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_officer_hero",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "officers[0].hero",
+    "value": "ghost"
+   }
+  ],
+  "expect": [
+   {
+    "code": "unknown-hero",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "officers[0].hero"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_officer_ai",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "officers[0].ai",
+    "value": "berserker"
+   }
+  ],
+  "expect": [
+   {
+    "code": "unknown-value",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "officers[0].ai"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_officer_pos_wall",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "officers[1].pos",
+    "value": [
+     -20,
+     10
+    ]
+   }
+  ],
+  "expect": [
+   {
+    "code": "blocked",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "officers[1].pos"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_officer_dup",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "officers[1].id",
+    "value": "boss_a"
+   }
+  ],
+  "expect": [
+   {
+    "code": "duplicate",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "officers[1].id"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_officer_no_generic",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "del": "officers[1].generic"
+   }
+  ],
+  "expect": [
+   {
+    "code": "missing",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "officers[1].generic"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_officer_line_long",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "officers[0].lines.taunt",
+    "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   }
+  ],
+  "expect": [
+   {
+    "code": "text",
+    "severity": "warning",
+    "file": "fx_camp_a.json",
+    "path": "officers[0].lines.taunt"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_event_never_spawns",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "del": "events[2].do[0]"
+   }
+  ],
+  "expect": [
+   {
+    "code": "unreachable",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path_prefix": "events[4]"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_event_cycle",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "append": "events",
+    "value": {
+     "id": "x1",
+     "when": {
+      "type": "objective",
+      "id": "p_a"
+     },
+     "do": [
+      {
+       "type": "objective_add",
+       "objective": {
+        "id": "p_b",
+        "text": "B",
+        "type": "kos",
+        "count": 5,
+        "main": false
+       }
+      }
+     ]
+    }
+   },
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "append": "events",
+    "value": {
+     "id": "x2",
+     "when": {
+      "type": "objective",
+      "id": "p_b"
+     },
+     "do": [
+      {
+       "type": "objective_add",
+       "objective": {
+        "id": "p_a",
+        "text": "A",
+        "type": "kos",
+        "count": 5,
+        "main": false
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "expect": [
+   {
+    "code": "never",
+    "severity": "warning",
+    "file": "fx_camp_a.json",
+    "path": "events[8].when"
+   },
+   {
+    "code": "never",
+    "severity": "warning",
+    "file": "fx_camp_a.json",
+    "path": "events[9].when"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_event_self_trigger",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "append": "events",
+    "value": {
+     "id": "x1",
+     "when": {
+      "type": "objective",
+      "id": "o1"
+     },
+     "do": [
+      {
+       "type": "objective_add",
+       "objective": {
+        "id": "o1",
+        "text": "Again",
+        "type": "kos",
+        "count": 5,
+        "main": false
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "expect": [
+   {
+    "code": "cycle",
+    "severity": "warning",
+    "file": "fx_camp_a.json",
+    "path": "events[8].when"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "unlock_hero_unobtainable",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_b.json",
+    "set": "default_heroes",
+    "value": [
+     "fx_wei"
+    ]
+   },
+   {
+    "file": "game/data/campaigns/fx_camp_b.json",
+    "set": "rewards.unlock_heroes",
+    "value": []
+   }
+  ],
+  "expect": [
+   {
+    "code": "unobtainable",
+    "severity": "warning",
+    "file": "index.json",
+    "path": "heroes.wu[0]"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "unlock_campaign_unobtainable",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "rewards.unlock_campaigns",
+    "value": []
+   }
+  ],
+  "expect": [
+   {
+    "code": "unobtainable",
+    "severity": "warning",
+    "file": "index.json",
+    "path": "campaigns[1]"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "brief_hero_gender",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "gender",
+    "value": "f"
+   }
+  ],
+  "expect": [
+   {
+    "code": "brief",
+    "severity": "error",
+    "file": "fx_shu.json",
+    "path": "gender"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "brief_hero_element",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "element",
+    "value": "fire"
+   }
+  ],
+  "expect": [
+   {
+    "code": "brief",
+    "severity": "warning",
+    "file": "fx_shu.json",
+    "path": "element"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "brief_hero_stats",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "stats.hp",
+    "value": 150
+   }
+  ],
+  "expect": [
+   {
+    "code": "brief",
+    "severity": "warning",
+    "file": "fx_shu.json",
+    "path": "stats.hp"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "brief_hero_height",
+  "ops": [
+   {
+    "file": "game/data/heroes/fx_shu.json",
+    "set": "height",
+    "value": 1.1
+   }
+  ],
+  "expect": [
+   {
+    "code": "brief",
+    "severity": "warning",
+    "file": "fx_shu.json",
+    "path": "height"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "brief_campaign_year",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "year",
+    "value": 210
+   }
+  ],
+  "expect": [
+   {
+    "code": "brief",
+    "severity": "warning",
+    "file": "fx_camp_a.json",
+    "path": "year"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "brief_campaign_theme",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "map.theme",
+    "value": "fortress"
+   }
+  ],
+  "expect": [
+   {
+    "code": "brief",
+    "severity": "warning",
+    "file": "fx_camp_a.json",
+    "path": "map.theme"
+   },
+   {
+    "code": "dup-theme",
+    "severity": "warning",
+    "file": "fx_camp_b.json",
+    "path": "map.theme"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "brief_unlock_heroes",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_b.json",
+    "set": "rewards.unlock_heroes",
+    "value": []
+   }
+  ],
+  "expect": [
+   {
+    "code": "brief",
+    "severity": "warning",
+    "file": "fx_camp_b.json",
+    "path": "rewards.unlock_heroes"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "dup_theme",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_b.json",
+    "set": "map.theme",
+    "value": "plains"
+   }
+  ],
+  "expect": [
+   {
+    "code": "dup-theme",
+    "severity": "warning",
+    "file": "fx_camp_b.json",
+    "path": "map.theme"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_action_unread_param",
+  "ops": [
+   {
+    "write_file": "game/scripts/battle/director.gd",
+    "text": "func _do(a: Dictionary) -> void:\n\tvar t: String = str(a.get(\"type\", \"\"))\n\tif t == \"say\":\n\t\tpass\n\telif t == \"message\":\n\t\tvar x = a.get(\"text\", \"\")\n\t\tvar y = a.get(\"kind\", \"info\")\n\telif t == \"morale\":\n\t\tpass\n"
+   },
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "events[0].do[1].delay",
+    "value": 5
+   }
+  ],
+  "expect": [
+   {
+    "code": "unread-param",
+    "severity": "warning",
+    "file": "fx_camp_a.json",
+    "path": "events[0].do[1].delay"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_action_read_param_ok",
+  "ops": [
+   {
+    "write_file": "game/scripts/battle/director.gd",
+    "text": "func _do(a: Dictionary) -> void:\n\tvar t: String = str(a.get(\"type\", \"\"))\n\tif t == \"say\":\n\t\tpass\n\telif t == \"message\":\n\t\tvar x = a.get(\"text\", \"\")\n\t\tvar y = a.get(\"kind\", \"info\")\n\telif t == \"morale\":\n\t\tpass\n"
+   }
+  ],
+  "expect": [
+   {
+    "clean": "fx_camp_b.json"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_officer_extra_key",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "officers[0].hp_floor",
+    "value": 0.2
+   },
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "officers[2].hp_floor",
+    "value": 0.3
+   }
+  ],
+  "expect": [
+   {
+    "code": "unknown-key",
+    "severity": "warning",
+    "file": "fx_camp_a.json",
+    "path": "officers[0].hp_floor",
+    "contains": "2 places"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_objective_extra_key",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "objectives[0].dest",
+    "value": "north_camp"
+   }
+  ],
+  "expect": [
+   {
+    "code": "unknown-key",
+    "severity": "warning",
+    "file": "fx_camp_a.json",
+    "path": "objectives[0].dest"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_when_unread_param",
+  "ops": [
+   {
+    "write_file": "game/scripts/battle/director.gd",
+    "text": "func _do(a: Dictionary) -> void:\n\tvar t: String = str(a.get(\"type\", \"\"))\n\tif t == \"say\":\n\t\tpass\n\telif t == \"message\":\n\t\tvar x = a.get(\"text\", \"\")\n\t\tvar y = a.get(\"kind\", \"info\")\n\telif t == \"morale\":\n\t\tpass\n"
+   },
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "events[0].when.cond",
+    "value": "x"
+   }
+  ],
+  "expect": [
+   {
+    "code": "unread-param",
+    "severity": "warning",
+    "file": "fx_camp_a.json",
+    "path": "events[0].when.cond"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_obj_after_missing",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "objectives[1].after",
+    "value": [
+     "zz"
+    ]
+   }
+  ],
+  "expect": [
+   {
+    "code": "ref",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "objectives[1].after"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_obj_cycle",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "objectives[0].after",
+    "value": [
+     "o2"
+    ]
+   }
+  ],
+  "expect": [
+   {
+    "code": "cycle",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "objectives"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_obj_unknown_type",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "objectives[3].type",
+    "value": "collect"
+   }
+  ],
+  "expect": [
+   {
+    "code": "unknown-value",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "objectives[3].type"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_obj_capture_target",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "objectives[0].target",
+    "value": "nowhere"
+   }
+  ],
+  "expect": [
+   {
+    "code": "ref",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "objectives[0].target"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_obj_defeat_target",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "objectives[1].target",
+    "value": "nobody"
+   }
+  ],
+  "expect": [
+   {
+    "code": "ref",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "objectives[1].target"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_obj_survive_time",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "del": "objectives[4].time"
+   }
+  ],
+  "expect": [
+   {
+    "code": "missing",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "objectives[4].time"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_obj_unwinnable",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "objectives[4].main",
+    "value": true
+   },
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "objectives[4].time",
+    "value": 1000
+   }
+  ],
+  "expect": [
+   {
+    "code": "unwinnable",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "objectives"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_obj_kos_count",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "del": "objectives[3].count"
+   }
+  ],
+  "expect": [
+   {
+    "code": "missing",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "objectives[3].count"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_obj_protect_enemy",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "objectives[2].target",
+    "value": "boss_a"
+   }
+  ],
+  "expect": [
+   {
+    "code": "ref",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "objectives[2].target"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_obj_duplicate",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "objectives[1].id",
+    "value": "o1"
+   }
+  ],
+  "expect": [
+   {
+    "code": "duplicate",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "objectives[1].id"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_obj_no_main",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "objectives[0].main",
+    "value": false
+   },
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "objectives[1].main",
+    "value": false
+   },
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "objectives[2].main",
+    "value": false
+   }
+  ],
+  "expect": [
+   {
+    "code": "no-main",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "objectives"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_obj_reach_target",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_b.json",
+    "set": "objectives[1].target",
+    "value": "nowhere"
+   }
+  ],
+  "expect": [
+   {
+    "code": "ref",
+    "severity": "error",
+    "file": "fx_camp_b.json",
+    "path": "objectives[1].target"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_lose_unknown",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "lose[2].target",
+    "value": "nobody"
+   }
+  ],
+  "expect": [
+   {
+    "code": "ref",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "lose[2].target"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_lose_type",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "lose[1].type",
+    "value": "hunger"
+   }
+  ],
+  "expect": [
+   {
+    "code": "unknown-value",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "lose[1].type"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_timer_before_par",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "lose[1].time",
+    "value": 300
+   }
+  ],
+  "expect": [
+   {
+    "code": "timing",
+    "severity": "warning",
+    "file": "fx_camp_a.json",
+    "path": "lose[1].time"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_event_when_type",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "events[1].when.type",
+    "value": "later"
+   }
+  ],
+  "expect": [
+   {
+    "code": "unknown-value",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "events[1].when.type"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_event_obj_ref",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "events[7].when.id",
+    "value": "o9"
+   }
+  ],
+  "expect": [
+   {
+    "code": "ref",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "events[7].when.id"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_event_dup_id",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "events[1].id",
+    "value": "e_start"
+   }
+  ],
+  "expect": [
+   {
+    "code": "duplicate",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "events[1].id"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_event_hp_ratio",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "events[5].when.ratio",
+    "value": 2
+   }
+  ],
+  "expect": [
+   {
+    "code": "range",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "events[5].when.ratio"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_event_late",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "events[1].when.t",
+    "value": 5000
+   }
+  ],
+  "expect": [
+   {
+    "code": "never",
+    "severity": "warning",
+    "file": "fx_camp_a.json",
+    "path": "events[1].when.t"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_event_area",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "events[4].when.area",
+    "value": "nowhere"
+   }
+  ],
+  "expect": [
+   {
+    "code": "ref",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "events[4].when.area"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_event_officer_dead",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "events[2].when.id",
+    "value": "nobody"
+   }
+  ],
+  "expect": [
+   {
+    "code": "ref",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "events[2].when.id"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_action_gate_unknown",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "events[1].do[0].id",
+    "value": "gate_x"
+   }
+  ],
+  "expect": [
+   {
+    "code": "ref",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "events[1].do[0]"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_action_unknown_type",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "events[0].do[1].type",
+    "value": "explode"
+   }
+  ],
+  "expect": [
+   {
+    "code": "unknown-value",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "events[0].do[1].type"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_action_wave_count",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "events[3].do[0].count",
+    "value": 500
+   }
+  ],
+  "expect": [
+   {
+    "code": "range",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "events[3].do[0].count"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_action_say_speaker",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "events[0].do[0].speaker",
+    "value": "ghost"
+   }
+  ],
+  "expect": [
+   {
+    "code": "ref",
+    "severity": "warning",
+    "file": "fx_camp_a.json",
+    "path": "events[0].do[0].speaker"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_action_say_long",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "events[0].do[0].text",
+    "value": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+   }
+  ],
+  "expect": [
+   {
+    "code": "text",
+    "severity": "warning",
+    "file": "fx_camp_a.json",
+    "path": "events[0].do[0].text"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_action_weather",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "events[2].do[1].weather",
+    "value": "hail"
+   }
+  ],
+  "expect": [
+   {
+    "code": "unknown-value",
+    "severity": "warning",
+    "file": "fx_camp_a.json",
+    "path": "events[2].do[1].weather"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_action_music",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "events[2].do[2].track",
+    "value": "nope"
+   }
+  ],
+  "expect": [
+   {
+    "code": "unknown-value",
+    "severity": "warning",
+    "file": "fx_camp_a.json",
+    "path": "events[2].do[2].track"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_action_wave_pos",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "events[3].do[0].pos",
+    "value": [
+     30,
+     10
+    ]
+   }
+  ],
+  "expect": [
+   {
+    "code": "blocked",
+    "severity": "warning",
+    "file": "fx_camp_a.json",
+    "path": "events[3].do[0].pos"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_action_ally_order",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "events[7].do[0].id",
+    "value": "boss_a"
+   }
+  ],
+  "expect": [
+   {
+    "code": "ref",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "events[7].do[0].id"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_action_timer",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "events[7].do[1].time",
+    "value": 0
+   }
+  ],
+  "expect": [
+   {
+    "code": "missing",
+    "severity": "warning",
+    "file": "fx_camp_a.json",
+    "path": "events[7].do[1].time"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_action_morale_delta",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "del": "events[3].do[1].delta"
+   }
+  ],
+  "expect": [
+   {
+    "code": "missing",
+    "severity": "warning",
+    "file": "fx_camp_a.json",
+    "path": "events[3].do[1].delta"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_action_objective_add",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "events[4].do[2].objective.after",
+    "value": [
+     "zz"
+    ]
+   }
+  ],
+  "expect": [
+   {
+    "code": "ref",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path_prefix": "events[4].do[2]"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_mix_sum",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "soldiers.mix.spear",
+    "value": 0.7
+   }
+  ],
+  "expect": [
+   {
+    "code": "mix-sum",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "soldiers.mix"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_soldiers_many",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "soldiers.enemy",
+    "value": 900
+   }
+  ],
+  "expect": [
+   {
+    "code": "range",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "soldiers.enemy"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_text_long",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "intro[0]",
+    "value": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+   }
+  ],
+  "expect": [
+   {
+    "code": "text",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "intro[0]"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_text_warn",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "outro_win[0]",
+    "value": "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+   }
+  ],
+  "expect": [
+   {
+    "code": "text",
+    "severity": "warning",
+    "file": "fx_camp_a.json",
+    "path": "outro_win[0]"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_intro_empty",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "intro",
+    "value": []
+   }
+  ],
+  "expect": [
+   {
+    "code": "text",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "intro"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_reward_unknown",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "rewards.unlock_heroes",
+    "value": [
+     "ghost"
+    ]
+   }
+  ],
+  "expect": [
+   {
+    "code": "ref",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "rewards.unlock_heroes[0]"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_reward_self",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "rewards.unlock_campaigns",
+    "value": [
+     "fx_camp_a"
+    ]
+   }
+  ],
+  "expect": [
+   {
+    "code": "ref",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "rewards.unlock_campaigns[0]"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_par_negative",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "par.time",
+    "value": -5
+   }
+  ],
+  "expect": [
+   {
+    "code": "range",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "par.time"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_par_kos_high",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "par.kos",
+    "value": 900
+   }
+  ],
+  "expect": [
+   {
+    "code": "balance",
+    "severity": "warning",
+    "file": "fx_camp_a.json",
+    "path": "par.kos"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_gate_at_range",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "map.walls[0].gates[0].at",
+    "value": 1.5
+   }
+  ],
+  "expect": [
+   {
+    "code": "range",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "map.walls[0].gates[0].at"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_wall_path",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "map.walls[0].path",
+    "value": [
+     [
+      0,
+      0
+     ]
+    ]
+   }
+  ],
+  "expect": [
+   {
+    "code": "missing",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "map.walls[0].path"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_wall_style",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "map.walls[0].style",
+    "value": "glass"
+   }
+  ],
+  "expect": [
+   {
+    "code": "unknown-value",
+    "severity": "warning",
+    "file": "fx_camp_a.json",
+    "path": "map.walls[0].style"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_gate_dup",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "append": "map.walls",
+    "value": {
+     "path": [
+      [
+       -60,
+       20
+      ],
+      [
+       60,
+       20
+      ]
+     ],
+     "gates": [
+      {
+       "id": "gate_n",
+       "at": 0.5,
+       "kind": "small"
+      }
+     ]
+    }
+   }
+  ],
+  "expect": [
+   {
+    "code": "duplicate",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path_prefix": "map.walls[1]"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_river_width",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "del": "map.water[0].width"
+   }
+  ],
+  "expect": [
+   {
+    "code": "missing",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "map.water[0].width"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_landmark_type",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "set": "map.landmarks[1].type",
+    "value": "castle_of_doom"
+   }
+  ],
+  "expect": [
+   {
+    "code": "unknown-value",
+    "severity": "warning",
+    "file": "fx_camp_a.json",
+    "path": "map.landmarks[1].type"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_scatter_count",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "append": "map.props",
+    "value": {
+     "type": "scatter",
+     "kind": "pine",
+     "in": {
+      "rect": [
+       -10,
+       -10,
+       10,
+       10
+      ]
+     }
+    }
+   }
+  ],
+  "expect": [
+   {
+    "code": "missing",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "map.props[1].count"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_scatter_area",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "append": "map.props",
+    "value": {
+     "type": "scatter",
+     "kind": "pine",
+     "count": 5,
+     "in": {
+      "rect": [
+       1,
+       2,
+       3
+      ]
+     }
+    }
+   }
+  ],
+  "expect": [
+   {
+    "code": "type",
+    "severity": "error",
+    "file": "fx_camp_a.json",
+    "path": "map.props[1].in.rect"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_scatter_avoid",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_a.json",
+    "append": "map.props",
+    "value": {
+     "type": "scatter",
+     "kind": "pine",
+     "count": 5,
+     "in": {
+      "circle": [
+       0,
+       0,
+       5
+      ]
+     },
+     "avoid": [
+      "rivers"
+     ]
+    }
+   }
+  ],
+  "expect": [
+   {
+    "code": "unknown-value",
+    "severity": "warning",
+    "file": "fx_camp_a.json",
+    "path": "map.props[1].avoid"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_not_in_index",
+  "ops": [
+   {
+    "copy_file": "game/data/campaigns/fx_camp_b.json",
+    "to": "game/data/campaigns/fx_camp_c.json"
+   },
+   {
+    "file": "game/data/campaigns/fx_camp_c.json",
+    "set": "id",
+    "value": "fx_camp_c"
+   }
+  ],
+  "expect": [
+   {
+    "code": "not-in-index",
+    "severity": "error",
+    "file": "fx_camp_c.json"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_id_mismatch",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_b.json",
+    "set": "id",
+    "value": "other"
+   }
+  ],
+  "expect": [
+   {
+    "code": "id",
+    "severity": "error",
+    "file": "fx_camp_b.json",
+    "path": "id"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_year_range",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_b.json",
+    "set": "year",
+    "value": 20
+   }
+  ],
+  "expect": [
+   {
+    "code": "range",
+    "severity": "error",
+    "file": "fx_camp_b.json",
+    "path": "year"
+   }
+  ],
+  "opts": {}
+ },
+ {
+  "name": "camp_bases_empty_goal",
+  "ops": [
+   {
+    "file": "game/data/campaigns/fx_camp_b.json",
+    "set": "objectives[0].target",
+    "value": "pass_gate"
+   },
+   {
+    "file": "game/data/campaigns/fx_camp_b.json",
+    "set": "bases[0].owner",
+    "value": "player"
+   }
+  ],
+  "expect": [
+   {
+    "code": "trivial",
+    "severity": "warning",
+    "file": "fx_camp_b.json",
+    "path": "objectives[0].target"
+   }
+  ],
+  "opts": {}
+ }
+]

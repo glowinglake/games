@@ -1,0 +1,113 @@
+{
+  "id": "zhou_yu",
+  "hero": "zhou_yu",
+  "name": "Flame Banner Lance",
+  "name_cn": "令旗槍",
+  "type": "lance",
+  "grip": "two",
+  "lore": "A command banner on a lance: Zhou Yu drew his orders in the air, and the fire obeyed. A slim leaf head, a gold flame crescent under it, and a crimson swallow-tail banner stitched in gold.",
+  "length": 2.4,
+  "dual": false,
+  "model": {
+    "type": "banner",
+    "head": {
+      "style": "leaf",
+      "length": 0.3,
+      "fire": true,
+      "flames": 1,
+      "flame_length": 0.14
+    },
+    "collar": {
+      "type": "plain"
+    },
+    "shaft": {
+      "length": 2.0,
+      "material": "lacquer",
+      "grip_at": 0.62,
+      "reach": 0.6,
+      "radius": 0.0155,
+      "bands": [
+        {
+          "at": 1.05,
+          "width": 0.035,
+          "material": "trim"
+        }
+      ]
+    },
+    "butt": {
+      "type": "cap"
+    },
+    "flag": {
+      "mode": "hang",
+      "shape": "swallow",
+      "width": 0.7,
+      "height": 1.0,
+      "notch": 0.3,
+      "emblem": "diamond",
+      "emblem_size": 0.09,
+      "border": 0.04,
+      "drop": 0.16
+    },
+    "tassel": {
+      "length": 0.3
+    },
+    "colors": {
+      "wrap": "#1a1410",
+      "tassel": "#14110f",
+      "lacquer": "#14110f",
+      "trim": "#c3a15a",
+      "cloth": "#a3202e"
+    }
+  },
+  "tiers": [
+    {
+      "name": "Plain Command Lance",
+      "atk": 1.0,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "none",
+      "glow": 0.0,
+      "cost": 0,
+      "tint": "#a3a7ad",
+      "name_cn": "素紋令槍"
+    },
+    {
+      "name": "Ember Banner Lance",
+      "atk": 1.08,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "fire",
+      "skill": "fire",
+      "glow": 0.2,
+      "cost": 800,
+      "tint": "#e0561f",
+      "name_cn": "熾焰令槍"
+    },
+    {
+      "name": "Chord Command Lance",
+      "atk": 1.16,
+      "reach": 1.08,
+      "speed": 1.0,
+      "element": "fire",
+      "skill": "range",
+      "glow": 0.4,
+      "cost": 2400,
+      "tint": "#c9a24a",
+      "name_cn": "雅韻令槍"
+    },
+    {
+      "name": "Chibi Pyre Banner",
+      "atk": 1.3,
+      "reach": 1.12,
+      "speed": 1.05,
+      "element": "fire",
+      "skill": "musou_gain",
+      "glow": 0.85,
+      "cost": 6000,
+      "tint": "#ff6a2b",
+      "name_cn": "赤壁焚天戟"
+    }
+  ],
+  "lore_cn": "令旗與長槍合鑄之帥旗槍，槍尖纖細，下設金色烈焰新月與金繡赤紅燕尾旗。周瑜揮旗於空，赤壁烈火隨令而起。"
+}

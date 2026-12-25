@@ -1,0 +1,1131 @@
+{
+ "map": {
+  "theme": "plains",
+  "size": [
+   220,
+   180
+  ],
+  "seed": 208,
+  "time": "dusk",
+  "sky": "plains",
+  "weather": "embers",
+  "legacy": "changban",
+  "ground": {
+   "base": "dry",
+   "trample": "mud",
+   "patch": "leaf",
+   "wet": 0.0,
+   "snow": 0.0
+  },
+  "terrain": [
+   {
+    "type": "hills",
+    "amp": 1.0
+   },
+   {
+    "type": "ridge",
+    "side": "all",
+    "height": 150,
+    "dist": 120
+   },
+   {
+    "type": "mound",
+    "pos": [
+     0,
+     -72
+    ],
+    "radius": 9,
+    "height": 6
+   }
+  ],
+  "roads": [
+   {
+    "path": [
+     [
+      -110,
+      -30
+     ],
+     [
+      -60,
+      -18
+     ],
+     [
+      0,
+      -4
+     ],
+     [
+      55,
+      6
+     ],
+     [
+      74.185546875,
+      12
+     ],
+     [
+      110,
+      18
+     ]
+    ],
+    "width": 4,
+    "ruts": true,
+    "paved": false
+   },
+   {
+    "path": [
+     [
+      -30,
+      -90
+     ],
+     [
+      -12,
+      -50
+     ],
+     [
+      0,
+      -4
+     ],
+     [
+      10,
+      30
+     ],
+     [
+      22,
+      90
+     ]
+    ],
+    "width": 3,
+    "ruts": true,
+    "paved": false
+   },
+   {
+    "path": [
+     [
+      -50,
+      20
+     ],
+     [
+      -34,
+      4
+     ],
+     [
+      -10,
+      -2
+     ]
+    ],
+    "width": 2.6,
+    "ruts": true,
+    "paved": false
+   },
+   {
+    "path": [
+     [
+      60,
+      40
+     ],
+     [
+      50,
+      20
+     ],
+     [
+      40,
+      8
+     ]
+    ],
+    "width": 2.6,
+    "ruts": true,
+    "paved": false
+   }
+  ],
+  "water": [
+   {
+    "kind": "river",
+    "path": [
+     [
+      84,
+      -95
+     ],
+     [
+      90,
+      -40
+     ],
+     [
+      86,
+      20
+     ],
+     [
+      90,
+      95
+     ]
+    ],
+    "width": 10,
+    "depth": 1.6,
+    "flow": [
+     0,
+     1
+    ],
+    "ways": []
+   }
+  ],
+  "walls": [
+   {
+    "id": "line_n",
+    "path": [
+     [
+      -34,
+      -56
+     ],
+     [
+      34,
+      -58
+     ]
+    ],
+    "style": "palisade",
+    "height": 3.6,
+    "towers": {
+     "every": 34,
+     "kind": "watch"
+    },
+    "broken": [
+     [
+      0.42,
+      0.56
+     ]
+    ]
+   },
+   {
+    "id": "line_w",
+    "path": [
+     [
+      -72,
+      -52
+     ],
+     [
+      -72,
+      10
+     ]
+    ],
+    "style": "palisade",
+    "height": 3.6,
+    "towers": {
+     "every": 40,
+     "kind": "watch"
+    },
+    "broken": [
+     [
+      0.2,
+      0.3
+     ],
+     [
+      0.4,
+      0.6
+     ]
+    ]
+   },
+   {
+    "id": "line_e",
+    "path": [
+     [
+      60,
+      -44
+     ],
+     [
+      62,
+      30
+     ]
+    ],
+    "style": "palisade",
+    "height": 3.6,
+    "towers": {
+     "every": 40,
+     "kind": "watch"
+    },
+    "broken": [
+     [
+      0.3,
+      0.4
+     ],
+     [
+      0.62,
+      0.74
+     ]
+    ]
+   },
+   {
+    "id": "hamlet_wall",
+    "path": [
+     [
+      -100,
+      -40
+     ],
+     [
+      -82,
+      -40
+     ],
+     [
+      -82,
+      -56
+     ]
+    ],
+    "style": "ruin",
+    "height": 4.4,
+    "thick": 3.0,
+    "broken": [
+     [
+      0.42,
+      0.55
+     ]
+    ]
+   },
+   {
+    "id": "camp_fence",
+    "path": [
+     [
+      -24,
+      60
+     ],
+     [
+      24,
+      62
+     ]
+    ],
+    "style": "fence",
+    "height": 1.4
+   }
+  ],
+  "landmarks": [
+   {
+    "id": "camp_west",
+    "type": "camp",
+    "pos": [
+     -50,
+     44
+    ],
+    "yaw": 0,
+    "seed": 3,
+    "params": {
+     "size": 40,
+     "tents": 14,
+     "palisade": true,
+     "color": "canvas"
+    }
+   },
+   {
+    "id": "cao_tent",
+    "type": "tent_big",
+    "pos": [
+     0,
+     -72
+    ],
+    "yaw": 180,
+    "team": 1
+   },
+   {
+    "id": "cao_beacon",
+    "type": "beacon",
+    "pos": [
+     -14,
+     -74
+    ],
+    "yaw": 0
+   },
+   {
+    "id": "bridge",
+    "type": "bridge_wood",
+    "pos": [
+     86.19,
+     12
+    ],
+    "yaw": 90,
+    "params": {
+     "length": 18,
+     "width": 5
+    }
+   },
+   {
+    "id": "well_h",
+    "type": "well",
+    "pos": [
+     -88,
+     -46
+    ],
+    "yaw": 0
+   },
+   {
+    "id": "hs_1",
+    "type": "house",
+    "pos": [
+     -96,
+     -62
+    ],
+    "yaw": 0,
+    "seed": 1,
+    "params": {
+     "variant": 0,
+     "ruined": true,
+     "burning": true
+    }
+   },
+   {
+    "id": "hs_2",
+    "type": "house",
+    "pos": [
+     -84,
+     -66
+    ],
+    "yaw": 20,
+    "seed": 2,
+    "params": {
+     "variant": 1,
+     "ruined": true,
+     "burning": true
+    }
+   },
+   {
+    "id": "hs_3",
+    "type": "house",
+    "pos": [
+     -66,
+     -64
+    ],
+    "yaw": 340,
+    "seed": 3,
+    "params": {
+     "variant": 2,
+     "ruined": true
+    }
+   },
+   {
+    "id": "stall_h",
+    "type": "stall",
+    "pos": [
+     -100,
+     -28
+    ],
+    "yaw": 90,
+    "params": {
+     "variant": 2
+    }
+   },
+   {
+    "id": "cart_h",
+    "type": "cart",
+    "pos": [
+     -92,
+     -30
+    ],
+    "yaw": 50,
+    "params": {
+     "broken": true
+    }
+   },
+   {
+    "id": "tent_e",
+    "type": "tent_big",
+    "pos": [
+     74,
+     -62
+    ],
+    "yaw": 180,
+    "team": 1
+   },
+   {
+    "id": "barr_1",
+    "type": "barricade",
+    "pos": [
+     -4,
+     -26
+    ],
+    "yaw": 0,
+    "params": {
+     "length": 12,
+     "style": "cheval"
+    }
+   },
+   {
+    "id": "barr_2",
+    "type": "barricade",
+    "pos": [
+     30,
+     6
+    ],
+    "yaw": 90,
+    "params": {
+     "length": 10,
+     "style": "cheval"
+    }
+   },
+   {
+    "id": "hay_1",
+    "type": "haystack",
+    "pos": [
+     -20,
+     76
+    ],
+    "yaw": 0
+   },
+   {
+    "id": "hay_2",
+    "type": "haystack",
+    "pos": [
+     40,
+     -30
+    ],
+    "yaw": 0,
+    "params": {
+     "burning": true
+    }
+   },
+   {
+    "id": "hay_3",
+    "type": "haystack",
+    "pos": [
+     -70,
+     14
+    ],
+    "yaw": 0
+   },
+   {
+    "id": "wreck_c",
+    "type": "wreck",
+    "pos": [
+     24,
+     -10
+    ],
+    "yaw": 30,
+    "params": {
+     "kind": "wagon"
+    }
+   },
+   {
+    "id": "wag_0",
+    "type": "wagon",
+    "pos": [
+     71.0,
+     54.0
+    ],
+    "yaw": 90.0,
+    "params": {
+     "loaded": false,
+     "broken": false
+    }
+   },
+   {
+    "id": "wag_1",
+    "type": "wagon",
+    "pos": [
+     68.43,
+     61.07
+    ],
+    "yaw": 50.0,
+    "params": {
+     "loaded": true,
+     "broken": false
+    }
+   },
+   {
+    "id": "wag_2",
+    "type": "wagon",
+    "pos": [
+     61.91,
+     64.83
+    ],
+    "yaw": 10.0,
+    "params": {
+     "loaded": true,
+     "broken": false
+    }
+   },
+   {
+    "id": "wag_3",
+    "type": "wagon",
+    "pos": [
+     54.5,
+     63.53
+    ],
+    "yaw": -29.999999999999986,
+    "params": {
+     "loaded": false,
+     "broken": false
+    }
+   },
+   {
+    "id": "wag_4",
+    "type": "wagon",
+    "pos": [
+     49.66,
+     57.76
+    ],
+    "yaw": -70.0,
+    "params": {
+     "loaded": true,
+     "broken": true
+    }
+   },
+   {
+    "id": "wag_5",
+    "type": "wagon",
+    "pos": [
+     49.66,
+     50.24
+    ],
+    "yaw": -110.0,
+    "params": {
+     "loaded": true,
+     "broken": false
+    }
+   },
+   {
+    "id": "wag_6",
+    "type": "wagon",
+    "pos": [
+     54.5,
+     44.47
+    ],
+    "yaw": -149.99999999999997,
+    "params": {
+     "loaded": false,
+     "broken": false
+    }
+   },
+   {
+    "id": "wag_7",
+    "type": "wagon",
+    "pos": [
+     61.91,
+     43.17
+    ],
+    "yaw": -190.0,
+    "params": {
+     "loaded": true,
+     "broken": false
+    }
+   },
+   {
+    "id": "wag_8",
+    "type": "wagon",
+    "pos": [
+     68.43,
+     46.93
+    ],
+    "yaw": -230.0,
+    "params": {
+     "loaded": true,
+     "broken": false
+    }
+   },
+   {
+    "id": "wag_cart_0",
+    "type": "cart",
+    "pos": [
+     63.5,
+     54.0
+    ],
+    "yaw": 0,
+    "params": {
+     "loaded": true
+    }
+   },
+   {
+    "id": "wag_cart_1",
+    "type": "cart",
+    "pos": [
+     58.23,
+     57.02
+    ],
+    "yaw": 40,
+    "params": {
+     "loaded": true
+    }
+   },
+   {
+    "id": "wag_cart_2",
+    "type": "cart",
+    "pos": [
+     58.28,
+     50.95
+    ],
+    "yaw": 80,
+    "params": {
+     "loaded": true
+    }
+   }
+  ],
+  "props": [
+   {
+    "type": "scatter",
+    "kind": "dead",
+    "count": 26,
+    "in": {
+     "ring": [
+      0,
+      0,
+      40,
+      100
+     ]
+    },
+    "avoid": [
+     "roads",
+     "water",
+     "walls",
+     "landmarks",
+     "center"
+    ],
+    "scale": [
+     0.8,
+     1.3
+    ],
+    "min_dist": 9,
+    "seed": 1
+   },
+   {
+    "type": "scatter",
+    "kind": "boulder",
+    "count": 34,
+    "in": {
+     "ring": [
+      0,
+      0,
+      34,
+      104
+     ]
+    },
+    "avoid": [
+     "roads",
+     "water",
+     "walls",
+     "landmarks",
+     "center"
+    ],
+    "scale": [
+     0.6,
+     1.5
+    ],
+    "min_dist": 6,
+    "seed": 2
+   },
+   {
+    "type": "scatter",
+    "kind": "rock_cluster",
+    "count": 6,
+    "in": {
+     "ring": [
+      0,
+      0,
+      50,
+      104
+     ]
+    },
+    "avoid": [
+     "roads",
+     "water",
+     "walls",
+     "landmarks",
+     "center"
+    ],
+    "scale": [
+     0.8,
+     1.3
+    ],
+    "min_dist": 22,
+    "seed": 3
+   },
+   {
+    "type": "scatter",
+    "kind": "bush",
+    "count": 70,
+    "in": {
+     "rect": [
+      -108,
+      -88,
+      82,
+      88
+     ]
+    },
+    "avoid": [
+     "roads",
+     "water",
+     "walls",
+     "landmarks",
+     "center"
+    ],
+    "scale": [
+     0.8,
+     1.3
+    ],
+    "min_dist": 4,
+    "seed": 4
+   },
+   {
+    "type": "scatter",
+    "kind": "reeds",
+    "count": 120,
+    "in": {
+     "poly": [
+      [
+       80,
+       -92
+      ],
+      [
+       80,
+       92
+      ],
+      [
+       84,
+       92
+      ],
+      [
+       84,
+       -92
+      ]
+     ]
+    },
+    "avoid": [
+     "water",
+     "landmarks"
+    ],
+    "scale": [
+     0.9,
+     1.2
+    ],
+    "min_dist": 1.2,
+    "seed": 5
+   },
+   {
+    "type": "scatter",
+    "kind": "arrows",
+    "count": 16,
+    "in": {
+     "rect": [
+      -70,
+      -50,
+      70,
+      30
+     ]
+    },
+    "avoid": [
+     "roads",
+     "walls",
+     "landmarks"
+    ],
+    "scale": [
+     1,
+     1
+    ],
+    "min_dist": 8,
+    "seed": 6
+   },
+   {
+    "type": "scatter",
+    "kind": "spears",
+    "count": 6,
+    "in": {
+     "rect": [
+      -60,
+      -40,
+      60,
+      30
+     ]
+    },
+    "avoid": [
+     "roads",
+     "walls",
+     "landmarks"
+    ],
+    "scale": [
+     1,
+     1
+    ],
+    "min_dist": 14,
+    "seed": 7
+   },
+   {
+    "type": "scatter",
+    "kind": "shields",
+    "count": 6,
+    "in": {
+     "rect": [
+      -60,
+      -40,
+      60,
+      30
+     ]
+    },
+    "avoid": [
+     "roads",
+     "walls",
+     "landmarks"
+    ],
+    "scale": [
+     1,
+     1
+    ],
+    "min_dist": 14,
+    "seed": 8
+   },
+   {
+    "type": "scatter",
+    "kind": "banner_pole",
+    "count": 7,
+    "in": {
+     "ring": [
+      -50,
+      44,
+      22,
+      28
+     ]
+    },
+    "avoid": [
+     "landmarks"
+    ],
+    "scale": [
+     1,
+     1
+    ],
+    "min_dist": 8,
+    "seed": 9
+   },
+   {
+    "type": "corpses_pile",
+    "pos": [
+     18,
+     -18
+    ],
+    "yaw": 40,
+    "params": {
+     "size": 1.2
+    }
+   },
+   {
+    "type": "corpses_pile",
+    "pos": [
+     -34,
+     -8
+    ],
+    "yaw": 120,
+    "params": {
+     "size": 1.0
+    }
+   },
+   {
+    "type": "corpses_pile",
+    "pos": [
+     52,
+     10
+    ],
+    "yaw": 0,
+    "params": {
+     "size": 1.5
+    }
+   },
+   {
+    "type": "barrel",
+    "pos": [
+     -90,
+     -34
+    ],
+    "yaw": 0,
+    "params": {
+     "count": 2
+    }
+   },
+   {
+    "type": "crate",
+    "pos": [
+     -78,
+     -50
+    ],
+    "yaw": 0,
+    "params": {
+     "count": 2
+    }
+   },
+   {
+    "type": "barrel",
+    "pos": [
+     66,
+     70
+    ],
+    "yaw": 0,
+    "params": {
+     "count": 3
+    }
+   },
+   {
+    "type": "crate",
+    "pos": [
+     52,
+     70
+    ],
+    "yaw": 0,
+    "params": {
+     "count": 2
+    }
+   },
+   {
+    "type": "brazier",
+    "pos": [
+     -6,
+     -70
+    ],
+    "yaw": 0
+   },
+   {
+    "type": "brazier",
+    "pos": [
+     6,
+     -70
+    ],
+    "yaw": 0
+   }
+  ],
+  "fires": [
+   {
+    "pos": [
+     -34.9,
+     55.51
+    ],
+    "radius": 2.0,
+    "kind": "camp"
+   },
+   {
+    "pos": [
+     -71.17,
+     67.99
+    ],
+    "radius": 2.0,
+    "kind": "camp"
+   },
+   {
+    "pos": [
+     -106.16,
+     54.26
+    ],
+    "radius": 2.0,
+    "kind": "camp"
+   },
+   {
+    "pos": [
+     -96.15,
+     25.84
+    ],
+    "radius": 2.0,
+    "kind": "camp"
+   },
+   {
+    "pos": [
+     -51.26,
+     22.8
+    ],
+    "radius": 2.0,
+    "kind": "camp"
+   },
+   {
+    "pos": [
+     0,
+     -2
+    ],
+    "radius": 2.0,
+    "kind": "camp"
+   },
+   {
+    "pos": [
+     -90,
+     -58
+    ],
+    "radius": 3.0,
+    "kind": "burn"
+   },
+   {
+    "pos": [
+     -80,
+     -62
+    ],
+    "radius": 2.5,
+    "kind": "burn"
+   },
+   {
+    "pos": [
+     40,
+     -30
+    ],
+    "radius": 2.5,
+    "kind": "burn"
+   },
+   {
+    "pos": [
+     30,
+     20
+    ],
+    "radius": 1.5,
+    "kind": "torch"
+   },
+   {
+    "pos": [
+     60,
+     54
+    ],
+    "radius": 2.0,
+    "kind": "camp"
+   }
+  ],
+  "music": "battle_02",
+  "ambience": "amb_plains"
+ },
+ "bases": [
+  {
+   "id": "camp_west",
+   "name": "Refugee Camp",
+   "pos": [
+    -50,
+    44
+   ],
+   "radius": 12,
+   "owner": "ally",
+   "captain": false,
+   "style": "camp"
+  },
+  {
+   "id": "hamlet",
+   "name": "Burnt Hamlet",
+   "pos": [
+    -88,
+    -50
+   ],
+   "radius": 10,
+   "owner": "enemy",
+   "captain": true,
+   "style": "flag"
+  },
+  {
+   "id": "wagon_ring",
+   "name": "Wagon Ring",
+   "pos": [
+    60,
+    54
+   ],
+   "radius": 10,
+   "owner": "enemy",
+   "captain": true,
+   "style": "camp"
+  },
+  {
+   "id": "bridge_head",
+   "name": "Bridge Head",
+   "pos": [
+    98.185546875,
+    12
+   ],
+   "radius": 9,
+   "owner": "ally",
+   "captain": false,
+   "style": "flag"
+  }
+ ],
+ "start": {
+  "pos": [
+   -8,
+   2
+  ],
+  "yaw": 90
+ }
+}

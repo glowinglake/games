@@ -1,0 +1,138 @@
+{
+  "id": "zhang_liao",
+  "hero": "zhang_liao",
+  "name": "Han Iron Ji",
+  "name_cn": "單枝戟",
+  "type": "ji",
+  "grip": "two",
+  "lore": "A plain single-branch bu-shaped ji: an ash haft of 2.3 m with an iron butt spike, a leaf blade, and one upturned crescent branch on the left side for hooking and pulling. A red horsehair tuft hangs at the head base. It is deliberately plainer than Lu Bu's two-branch fangtian ji. Its higher forms gain a hooked branch, a wedge-breaking edge, and at last the red glow of the banner that Cao Cao gave Zhang Liao after White Wolf Mountain.",
+  "length": 2.82,
+  "dual": false,
+  "model": {
+    "type": "ji",
+    "head": {
+      "style": "leaf",
+      "length": 0.32,
+      "width": 0.034,
+      "socket_len": 0.09,
+      "fullers": [
+        {
+          "from": 0.15,
+          "to": 0.82,
+          "width": 0.22,
+          "depth": 0.3,
+          "glow": true
+        }
+      ]
+    },
+    "side": {
+      "type": "crescent_fwd",
+      "count": 1,
+      "radius": 0.115,
+      "width": 0.034,
+      "thick": 0.0052,
+      "gap": 0.016
+    },
+    "collar": {
+      "type": "plain",
+      "size": 1.0
+    },
+    "shaft": {
+      "length": 2.2,
+      "grip_at": 0.9,
+      "reach": 0.62,
+      "material": "wood",
+      "radius": 0.0155,
+      "bands": [
+        {
+          "at": 1.55,
+          "width": 0.03,
+          "material": "trim"
+        },
+        {
+          "at": 2.05,
+          "width": 0.03,
+          "material": "trim"
+        }
+      ]
+    },
+    "butt": {
+      "type": "spike",
+      "material": "iron"
+    },
+    "tassel": {
+      "length": 0.34,
+      "size": 1.25
+    },
+    "pennant": {
+      "length": 0.5,
+      "width": 0.085,
+      "material": "cloth",
+      "wave": 0.15
+    },
+    "tier_min": {
+      "trim": 1,
+      "cloth": 3
+    },
+    "colors": {
+      "wood": "#a88a5a",
+      "wrap": "#2e4156",
+      "trim": "#8a7a58",
+      "tassel": "#a31f2b",
+      "cloth": "#a31f2b",
+      "steel": "#8fa0b4",
+      "iron": "#4a4f58"
+    }
+  },
+  "tiers": [
+    {
+      "name": "Han Iron Ji",
+      "name_cn": "漢鐵戟",
+      "atk": 1.0,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "none",
+      "glow": 0.0,
+      "cost": 0,
+      "tint": "#9fb0c4"
+    },
+    {
+      "name": "Hook-Branch Ji",
+      "name_cn": "鉤枝戟",
+      "atk": 1.1,
+      "reach": 1.08,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "guard_break",
+      "glow": 0.15,
+      "cost": 800,
+      "tint": "#b8c6d6"
+    },
+    {
+      "name": "Wedge-Breaker Ji",
+      "name_cn": "破陣戟",
+      "atk": 1.22,
+      "reach": 1.12,
+      "speed": 1.03,
+      "element": "none",
+      "skill": "wave_on_h4",
+      "glow": 0.4,
+      "cost": 2400,
+      "tint": "#dce3ec"
+    },
+    {
+      "name": "Hefei Banner Ji",
+      "name_cn": "合肥戟",
+      "atk": 1.36,
+      "reach": 1.15,
+      "speed": 1.06,
+      "element": "none",
+      "skill": "critical_ko",
+      "glow": 0.85,
+      "cost": 6000,
+      "tint": "#ff6a6a"
+    }
+  ],
+  "lore_cn": "制式單枝卜字鐵戟，兩公尺三白蠟木柄配鐵尾刺、柳葉主刃與左側鉤月側枝，下綴紅馬尾纓。進階後漸綻赤紅霞光，宛如曹操於白狼山賜予之戰旗。"
+}

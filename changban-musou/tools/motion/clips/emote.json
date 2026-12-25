@@ -1,0 +1,573 @@
+[
+ {
+  "name": "victory_1",
+  "src": "accad:Male2_D9_Victory1",
+  "frames": [
+   8,
+   64
+  ],
+  "tags": [
+   "emote",
+   "victory"
+  ],
+  "note": "both arms swing wide, then the right fist goes high and the arms open out; no hold baked in (the engine should hold the last pose)",
+  "use": "hero wins"
+ },
+ {
+  "name": "victory_2",
+  "src": "accad:Female1_D4_RandomStuff",
+  "frames": [
+   30,
+   100
+  ],
+  "tags": [
+   "emote",
+   "victory"
+  ],
+  "note": "arms spread, swing up overhead to a V, drop",
+  "use": "hero wins, triumphant",
+  "ground": 11.5
+ },
+ {
+  "name": "victory_3",
+  "src": "accad:Male2_D10_Victory2",
+  "frames": [
+   25,
+   110
+  ],
+  "tags": [
+   "emote",
+   "victory"
+  ],
+  "note": "fist to head, arm sweep, ends with arms thrown wide in a wide stance",
+  "use": "hero wins, proud roar"
+ },
+ {
+  "name": "victory_4",
+  "tags": [
+   "emote",
+   "victory"
+  ],
+  "src": "accad:Male2_D9_Victory1",
+  "frames": [
+   8,
+   64
+  ],
+  "mirror": true,
+  "note": "Victory salute hold, mirrored (ACCAD CC BY 3.0).",
+  "use": "hero wins, hold pose"
+ },
+ {
+  "name": "taunt_1",
+  "src": "accad:Male2_D11_ReadyToTaunt1ToReady",
+  "frames": [
+   35,
+   120
+  ],
+  "tags": [
+   "emote",
+   "taunt"
+  ],
+  "note": "right arm extended out toward the enemy, left fist at chest",
+  "use": "challenge the enemy"
+ },
+ {
+  "name": "taunt_2",
+  "src": "accad:Male2_D12_ReadyToTaunt1ToReady",
+  "frames": [
+   35,
+   120
+  ],
+  "tags": [
+   "emote",
+   "taunt"
+  ],
+  "note": "both arms spread wide, come-at-me",
+  "use": "challenge the enemy"
+ },
+ {
+  "name": "taunt_3",
+  "tags": [
+   "emote",
+   "taunt"
+  ],
+  "src": "ual2:Idle_No_Loop",
+  "frames": [
+   0,
+   58
+  ],
+  "speed": 0.9,
+  "note": "Dismissive challenge head-shake and gesture (UAL2 CC0).",
+  "use": "challenge the enemy"
+ },
+ {
+  "name": "taunt_4",
+  "src": "accad:Male2_D16_SwitchStanceMore",
+  "frames": [
+   20,
+   100
+  ],
+  "tags": [
+   "emote",
+   "taunt"
+  ],
+  "note": "lead hand beckons forward, other fist guards, loose wide stance",
+  "use": "challenge the enemy"
+ },
+ {
+  "name": "cheer_1",
+  "src": "accad:Female1_D2_Wait",
+  "frames": [
+   780,
+   880
+  ],
+  "tags": [
+   "emote",
+   "cheer"
+  ],
+  "note": "both arms rise straight up to a V overhead, held, then lowered",
+  "use": "soldiers cheer, hands up",
+  "ground": 6.5
+ },
+ {
+  "name": "cheer_2",
+  "tags": [
+   "emote",
+   "cheer"
+  ],
+  "src": "accad:Male2_D10_Victory2",
+  "frames": [
+   20,
+   105
+  ],
+  "mirror": true,
+  "note": "Raised-arm triumph cheer, mirrored (ACCAD CC BY 3.0).",
+  "use": "soldiers cheer"
+ },
+ {
+  "name": "cheer_3",
+  "tags": [
+   "emote",
+   "cheer",
+   "air"
+  ],
+  "src": "ual1:Jump_Start",
+  "frames": [
+   0,
+   28
+  ],
+  "speed": 0.9,
+  "in_place": true,
+  "note": "Crouch and leap upward in place (UAL1 CC0).",
+  "use": "soldiers cheer, jump"
+ },
+ {
+  "name": "cheer_4",
+  "src": "accad:Female1_D4_RandomStuff",
+  "frames": [
+   36,
+   98
+  ],
+  "mirror": true,
+  "speed": 1.3,
+  "tags": [
+   "emote",
+   "cheer"
+  ],
+  "note": "mirrored, faster variant of the V-arms hurrah",
+  "use": "soldiers cheer, quick",
+  "ground": 11.5
+ },
+ {
+  "name": "command_1",
+  "tags": [
+   "emote",
+   "command"
+  ],
+  "src": "ual2:Idle_Rail_Call",
+  "frames": [
+   0,
+   58
+  ],
+  "note": "Beckoning and rallying arm call (UAL2 CC0).",
+  "use": "officer orders"
+ },
+ {
+  "name": "command_2",
+  "tags": [
+   "emote",
+   "command"
+  ],
+  "src": "ual1:Idle_Talking_Loop",
+  "frames": [
+   0,
+   60
+  ],
+  "note": "Commanding speech gesture loop (UAL1 CC0).",
+  "use": "officer orders advance"
+ },
+ {
+  "name": "command_3",
+  "tags": [
+   "emote",
+   "command"
+  ],
+  "src": "ual2:Yes",
+  "frames": [
+   0,
+   55
+  ],
+  "mirror": true,
+  "note": "Affirmative nod and pointing sweep (UAL2 CC0).",
+  "use": "officer orders flank"
+ },
+ {
+  "name": "command_4",
+  "src": "ual1:Interact",
+  "mirror": true,
+  "tags": [
+   "emote",
+   "command"
+  ],
+  "note": "one arm reaches forward at shoulder height and returns",
+  "use": "officer points ahead"
+ },
+ {
+  "name": "salute",
+  "src": "accad:Male2_D8_BowToReady",
+  "frames": [
+   8,
+   75
+  ],
+  "tags": [
+   "emote",
+   "salute"
+  ],
+  "note": "fists come together at the chest with a short bow",
+  "use": "salute to a superior"
+ },
+ {
+  "name": "bow_greet",
+  "src": "accad:Male2_D7_WalkToBow",
+  "frames": [
+   60,
+   183
+  ],
+  "speed": 1.3,
+  "tags": [
+   "emote",
+   "bow"
+  ],
+  "note": "hands together, bow, rise, arms down",
+  "use": "polite greeting"
+ },
+ {
+  "name": "surrender",
+  "src": "accad:Female1_D2_Wait",
+  "frames": [
+   790,
+   850
+  ],
+  "hold_end": 1.2,
+  "tags": [
+   "emote",
+   "surrender"
+  ],
+  "note": "both hands thrown straight up and held up (hold baked in); no kneel",
+  "use": "enemy gives up",
+  "ground": 6.5
+ },
+ {
+  "name": "surrender_b",
+  "tags": [
+   "emote",
+   "surrender"
+  ],
+  "src": "ual1:Crouch_Idle_Loop",
+  "frames": [
+   0,
+   68
+  ],
+  "note": "Deep crouched surrender posture (UAL1 CC0).",
+  "use": "enemy cowers and gives up"
+ },
+ {
+  "name": "panic_run",
+  "src": "s100:Rushed_FR",
+  "frames": [
+   1500,
+   2300
+  ],
+  "loop": "auto",
+  "period": 0.65,
+  "speed": 1.35,
+  "tags": [
+   "emote",
+   "panic"
+  ],
+  "note": "hunched hurried run, arms bent and pumping",
+  "use": "fleeing soldier"
+ },
+ {
+  "name": "panic_run_b",
+  "src": "s100:Angry_FR",
+  "frames": [
+   1500,
+   2300
+  ],
+  "loop": "auto",
+  "period": 0.65,
+  "speed": 1.3,
+  "tags": [
+   "emote",
+   "panic"
+  ],
+  "note": "angry-style hunched hurried run, torso twisting",
+  "use": "fleeing soldier, variant"
+ },
+ {
+  "name": "panic_run_c",
+  "src": "s100:Heavyset_FR",
+  "frames": [
+   2300,
+   2950
+  ],
+  "loop": "auto",
+  "period": 0.75,
+  "speed": 1.25,
+  "tags": [
+   "emote",
+   "panic"
+  ],
+  "note": "heavy stooped run, arms held out from the body",
+  "use": "fleeing soldier, variant"
+ },
+ {
+  "name": "panic_idle",
+  "tags": [
+   "emote",
+   "panic"
+  ],
+  "src": "ual2:Zombie_Idle_Loop",
+  "frames": [
+   0,
+   32
+  ],
+  "loop": "auto",
+  "period": 1.2,
+  "note": "Hunched agitated sway loop (UAL2 CC0).",
+  "use": "panicking soldier"
+ },
+ {
+  "name": "defeat_kneel",
+  "src": "ual1:Fixing_Kneeling",
+  "frames": [
+   0,
+   40
+  ],
+  "hold_end": 1.5,
+  "tags": [
+   "emote",
+   "defeat"
+  ],
+  "note": "sinks onto one knee, torso bent, head down; held",
+  "use": "defeated officer",
+  "ground": -0.01
+ },
+ {
+  "name": "laugh",
+  "tags": [
+   "emote",
+   "laugh"
+  ],
+  "src": "accad:Female1_D3_ConversationGestures",
+  "frames": [
+   120,
+   240
+  ],
+  "note": "Animated expressive torso gesture (ACCAD CC BY 3.0).",
+  "use": "laugh / reaction"
+ },
+ {
+  "name": "idle_bored",
+  "src": "accad:Female1_D2_Wait",
+  "frames": [
+   300,
+   700
+  ],
+  "loop": "auto",
+  "period": 3.5,
+  "tags": [
+   "idle"
+  ],
+  "note": "waiting, hunched, arm fidgets",
+  "ground": 6.5
+ },
+ {
+  "name": "idle_look",
+  "tags": [
+   "idle"
+  ],
+  "src": "accad:Male2_A4_LookAround",
+  "frames": [
+   100,
+   500
+  ],
+  "loop": "auto",
+  "period": 3.5,
+  "note": "Wary standing look-around loop (ACCAD CC BY 3.0).",
+  "use": "guard looking around"
+ },
+ {
+  "name": "idle_talk_b",
+  "tags": [
+   "idle"
+  ],
+  "src": "accad:Female1_D3_ConversationGestures",
+  "frames": [
+   300,
+   480
+  ],
+  "loop": "auto",
+  "period": 4.0,
+  "note": "Animated conversation gestures loop (ACCAD CC BY 3.0).",
+  "use": "talking officer or villager"
+ },
+ {
+  "name": "idle_stretch",
+  "src": "accad:Male2_A3_SwingArms",
+  "frames": [
+   1,
+   320
+  ],
+  "loop": "auto",
+  "period": 3.0,
+  "tags": [
+   "idle"
+  ],
+  "note": "arm swing stretch"
+ },
+ {
+  "name": "idle_lean",
+  "src": "ual2:Idle_Rail_Loop",
+  "loop": true,
+  "tags": [
+   "idle"
+  ],
+  "note": "leans forward on a rail, elbows resting (needs a rail at hip height)"
+ },
+ {
+  "name": "idle_talk",
+  "src": "ual1:Idle_Talking_Loop",
+  "loop": true,
+  "tags": [
+   "idle"
+  ],
+  "note": "small talking gestures, forearms forward"
+ },
+ {
+  "name": "idle_torch",
+  "src": "ual1:Idle_Torch_Loop",
+  "loop": true,
+  "tags": [
+   "idle"
+  ],
+  "note": "left arm holds a torch out to the side"
+ },
+ {
+  "name": "idle_guard_spear",
+  "src": "s100:March_ID",
+  "loop": "auto",
+  "period": 2.6,
+  "tags": [
+   "idle"
+  ],
+  "note": "upright at attention, arms at the sides"
+ },
+ {
+  "name": "idle_sit_down",
+  "src": "ual1:Sitting_Idle_Loop",
+  "loop": true,
+  "tags": [
+   "idle"
+  ],
+  "note": "seated, hands on the thighs (needs a seat at about 0.5 m)"
+ },
+ {
+  "name": "idle_sit_talk",
+  "src": "ual1:Sitting_Talking_Loop",
+  "loop": true,
+  "tags": [
+   "idle"
+  ],
+  "note": "seated, talking with the hands (needs a seat)"
+ },
+ {
+  "name": "carry_walk",
+  "src": "ual2:Walk_Carry_Loop",
+  "loop": true,
+  "speed": 1.5,
+  "tags": [
+   "loco"
+  ],
+  "note": "walk with something held against the chest"
+ },
+ {
+  "name": "idle_fold_arms",
+  "src": "ual2:Idle_FoldArms_Loop",
+  "loop": true,
+  "tags": [
+   "idle"
+  ],
+  "note": "arms folded"
+ },
+ {
+  "name": "idle_lantern",
+  "src": "ual2:Idle_Lantern_Loop",
+  "loop": true,
+  "tags": [
+   "idle"
+  ],
+  "note": "right arm held out holding a lantern"
+ },
+ {
+  "name": "idle_proud",
+  "src": "s100:Proud_ID",
+  "loop": "auto",
+  "period": 2.0,
+  "tags": [
+   "idle"
+  ],
+  "note": "upright, chest out, breathing"
+ },
+ {
+  "name": "idle_slump",
+  "src": "s100:Depressed_ID",
+  "loop": "auto",
+  "period": 2.0,
+  "tags": [
+   "idle"
+  ],
+  "note": "slumped, head forward"
+ },
+ {
+  "name": "idle_relaxed",
+  "src": "s100:Neutral_ID",
+  "loop": "auto",
+  "period": 3.0,
+  "tags": [
+   "idle"
+  ],
+  "note": "neutral relaxed stand"
+ },
+ {
+  "name": "idle_wide",
+  "src": "s100:Heavyset_ID",
+  "loop": "auto",
+  "period": 2.0,
+  "tags": [
+   "idle"
+  ],
+  "note": "arms held away from the body, heavy stance"
+ }
+]

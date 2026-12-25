@@ -1,0 +1,80 @@
+{
+	"id": "zhou_yu",
+	"name": "Zhou Yu",
+	"name_cn": "周瑜",
+	"courtesy": "Gongjin",
+	"kingdom": "wu",
+	"gender": "m",
+	"title": "Commander of Red Cliffs",
+	"bio": "Zhou Yu, born to a noble family of Lujiang, was a friend of Sun Ce from youth and helped him win Jiangdong. His ear for music was so keen that he would turn his head at any wrong note, even after wine. In 208 he led the Wu fleet at Red Cliffs, where Huang Gai's fire ships broke Cao Cao's chained fleet. He fell ill while planning a push into Yi Province and died in 210 at thirty-six.",
+	"quote_start": "A wrong note, and the whole fleet would turn.",
+	"quote_win": "The fire has played its tune. Bow, everyone.",
+	"quote_defeat": "Why must the sky make Yu, and then Liang?",
+	"stats": {
+		"hp": 96,
+		"atk": 1.05,
+		"def": 0.9,
+		"speed": 6.7,
+		"musou": 1.3
+	},
+	"difficulty": 4,
+	"height": 1.03,
+	"weapon": "zhou_yu",
+	"stance": "one",
+	"element": "fire",
+	"palette": {
+		"main": "#b83a2e",
+		"accent": "#3b1d2a",
+		"metal": "#c49a6e",
+		"trim": "#e0b070",
+		"fx": "#ff8a3a",
+		"fx2": "#ffe2a0"
+	},
+	"moves": {
+		"L1": {
+			"name": "Chord Cut"
+		},
+		"L2": {
+			"name": "Soft Cadence"
+		},
+		"L3": {
+			"name": "Fire Seed"
+		},
+		"L4": {
+			"name": "Clean Pitch"
+		},
+		"L5": {
+			"name": "Red Sparks"
+		},
+		"H1": {
+			"name": "Flame Crescent"
+		},
+		"H2": {
+			"name": "Pyre Arc"
+		},
+		"H3": {
+			"name": "Rhythm Break"
+		},
+		"H4": {
+			"name": "Ember Waltz"
+		},
+		"H5": {
+			"name": "Crimson Crash"
+		},
+		"JL": {
+			"name": "Spark Hop"
+		},
+		"JH": {
+			"name": "Lantern Fall"
+		},
+		"DA": {
+			"name": "Ember Step"
+		},
+		"MU": {
+			"name": "Burning Fleet"
+		},
+		"MF": {
+			"name": "Red Cliff Aria"
+		}
+	}
+}

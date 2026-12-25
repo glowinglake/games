@@ -1,0 +1,57 @@
+{
+	"id": "guan_yu",
+	"hero": "guan_yu",
+	"name": "Green Dragon Crescent Blade",
+	"name_cn": "青龍偃月刀",
+	"type": "crescent_blade",
+	"grip": "two",
+	"lore": "A long pole topped with a crescent blade that weighs eighty-two jin in the novel. Few men can lift it, and fewer can swing it from a galloping horse.",
+	"length": 2.3,
+	"dual": false,
+	"tiers": [
+		{
+			"name": "Plain Crescent Blade",
+			"atk": 1.0,
+			"reach": 1.0,
+			"speed": 1.0,
+			"element": "none",
+			"skill": "none",
+			"glow": 0.0,
+			"cost": 0,
+			"tint": "#b9c4b4"
+		},
+		{
+			"name": "Moonwater Crescent",
+			"atk": 1.15,
+			"reach": 1.06,
+			"speed": 1.035,
+			"element": "none",
+			"skill": "critical_ko",
+			"glow": 0.1,
+			"cost": 600,
+			"tint": "#a0cca7"
+		},
+		{
+			"name": "Green Dragon Crescent",
+			"atk": 1.32,
+			"reach": 1.15,
+			"speed": 1.085,
+			"element": "none",
+			"skill": "guard_break",
+			"glow": 0.4,
+			"cost": 1500,
+			"tint": "#83d699"
+		},
+		{
+			"name": "Emerald Dragon Moonlit-Crescent Blade",
+			"atk": 1.55,
+			"reach": 1.26,
+			"speed": 1.135,
+			"element": "none",
+			"skill": "wave_on_h4",
+			"glow": 0.9,
+			"cost": 3200,
+			"tint": "#66e08a"
+		}
+	]
+}

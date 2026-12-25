@@ -1,0 +1,95 @@
+{
+ "id": "ex_guandao_dragon",
+ "hero": "example",
+ "name": "Green Dragon Crescent Blade",
+ "name_cn": "青龍偃月刀",
+ "type": "guandao",
+ "grip": "two",
+ "lore": "A great saber on a lacquered pole, a dragon collar and a toothed spine.",
+ "length": 2.6,
+ "dual": false,
+ "model": {
+  "type": "guandao",
+  "collar": {
+   "type": "dragon",
+   "size": 0.16
+  },
+  "head": {
+   "length": 0.68,
+   "width": 0.058,
+   "tail": {
+    "type": "hook"
+   }
+  },
+  "butt": {
+   "type": "ball",
+   "size": 1.4
+  },
+  "shaft": {
+   "length": 1.6,
+   "material": "lacquer",
+   "hoops": {
+    "every": 0.4,
+    "from": 0.3,
+    "to": 1.4,
+    "material": "trim"
+   }
+  },
+  "tassel": {
+   "length": 0.4,
+   "size": 1.6
+  },
+  "colors": {
+   "wrap": "#1f5a3a",
+   "tassel": "#2c8a50",
+   "lacquer": "#0e2d1c",
+   "trim": "#d0a838"
+  }
+ },
+ "tiers": [
+  {
+   "name": "Dragon Blade",
+   "atk": 1.0,
+   "reach": 1.0,
+   "speed": 1.0,
+   "element": "none",
+   "skill": "none",
+   "glow": 0.0,
+   "cost": 0,
+   "tint": "#c8d4d0"
+  },
+  {
+   "name": "Jade Dragon",
+   "atk": 1.25,
+   "reach": 1.04,
+   "speed": 1.03,
+   "element": "none",
+   "skill": "range",
+   "glow": 0.2,
+   "cost": 800,
+   "tint": "#a0e0c0"
+  },
+  {
+   "name": "Storm Dragon",
+   "atk": 1.55,
+   "reach": 1.08,
+   "speed": 1.06,
+   "element": "water",
+   "skill": "wave_on_h4",
+   "glow": 0.6,
+   "cost": 2400,
+   "tint": "#70d0ff"
+  },
+  {
+   "name": "Azure Dragon",
+   "atk": 1.9,
+   "reach": 1.12,
+   "speed": 1.09,
+   "element": "water",
+   "skill": "wave_on_h4",
+   "glow": 1.0,
+   "cost": 6000,
+   "tint": "#40ffc8"
+  }
+ ]
+}

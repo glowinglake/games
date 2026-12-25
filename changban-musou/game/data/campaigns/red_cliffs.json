@@ -1,0 +1,5614 @@
+{
+  "id": "red_cliffs",
+  "order": 5,
+  "title": "Red Cliffs",
+  "title_cn": "赤壁",
+  "year": 208,
+  "place": "The Yangtze at Red Cliffs",
+  "geo": [
+    113.88,
+    29.72
+  ],
+  "kingdom": "wu",
+  "default_heroes": [
+    "huang_gai"
+  ],
+  "intro": [
+    "Winter, 208. Cao Cao sails the Yangtze with a captured fleet and a host beyond counting.",
+    "His northerners are sick and seasick, so the ships are lashed bow to stern into one plain.",
+    "Old Huang Gai sees the flaw. He and Zhou Yu stage a quarrel, a flogging, a false yielding.",
+    "Tonight the wind must turn. Guard it, light the ships, and break the chain.",
+    "You are Huang Gai. Make the river burn."
+  ],
+  "outro_win": [
+    "The lashed ships became a bridge for flame. By dawn the river ran red from bank to bank.",
+    "Cao Cao crossed to shore in a small boat and fled north through the marshes of Huarong.",
+    "Hit by an arrow, Huang Gai fell in the river. Han Dang knew his voice and pulled him out.",
+    "The south was safe for a generation."
+  ],
+  "outro_lose": [
+    "The wind dropped, or the chains were cut. The fleet that should have burned drifted free.",
+    "At dawn Cao Cao's marines crossed the river. Wu had no second plan.",
+    "The ministers who begged for surrender were right, for one night."
+  ],
+  "map": {
+    "theme": "river_night",
+    "size": [
+      240,
+      200
+    ],
+    "seed": 20811,
+    "time": "night",
+    "sky": "river_night",
+    "sun": {
+      "elev": 30,
+      "azim": 130,
+      "color": "#86a0d8",
+      "energy": 0.35
+    },
+    "fog": {
+      "density": 0.0055,
+      "color": "#0c1322"
+    },
+    "weather": "fog",
+    "ground": {
+      "base": "sand",
+      "trample": "mud",
+      "patch": "gravel",
+      "wet": 0.5,
+      "tint": "#a2a8b4"
+    },
+    "terrain": [
+      {
+        "type": "hills",
+        "amp": 0.8
+      },
+      {
+        "type": "cliffs",
+        "side": "s",
+        "height": 60,
+        "inset": 0,
+        "terraces": 2
+      },
+      {
+        "type": "ridge",
+        "side": "s",
+        "height": 70,
+        "dist": 40
+      },
+      {
+        "type": "ridge",
+        "side": "n",
+        "height": 16,
+        "dist": 70
+      },
+      {
+        "type": "ridge",
+        "side": "e",
+        "height": 14,
+        "dist": 90
+      },
+      {
+        "type": "ridge",
+        "side": "w",
+        "height": 14,
+        "dist": 90
+      }
+    ],
+    "roads": [
+      {
+        "path": [
+          [
+            -96,
+            88
+          ],
+          [
+            -64,
+            82
+          ],
+          [
+            -30,
+            80
+          ],
+          [
+            25,
+            78
+          ],
+          [
+            60,
+            70
+          ],
+          [
+            84,
+            62
+          ]
+        ],
+        "width": 5,
+        "ruts": true,
+        "paved": false
+      },
+      {
+        "path": [
+          [
+            -92,
+            64
+          ],
+          [
+            -60,
+            60
+          ],
+          [
+            -30,
+            62
+          ],
+          [
+            0,
+            58
+          ]
+        ],
+        "width": 4,
+        "ruts": true,
+        "paved": false
+      }
+    ],
+    "water": [
+      {
+        "kind": "river",
+        "path": [
+          [
+            -170,
+            -14
+          ],
+          [
+            170,
+            -14
+          ]
+        ],
+        "width": 136,
+        "depth": 3,
+        "flow": [
+          1,
+          0.25
+        ],
+        "ways": [
+          [
+            53.0,
+            3.0,
+            107.0,
+            3.0,
+            3.0
+          ],
+          [
+            53.0,
+            8.6,
+            107.0,
+            8.6,
+            3.0
+          ],
+          [
+            53.0,
+            14.2,
+            107.0,
+            14.2,
+            3.0
+          ],
+          [
+            53.0,
+            19.8,
+            107.0,
+            19.8,
+            3.0
+          ],
+          [
+            53.0,
+            25.4,
+            107.0,
+            25.4,
+            3.0
+          ],
+          [
+            53.0,
+            31.0,
+            107.0,
+            31.0,
+            3.0
+          ],
+          [
+            -27.0,
+            3.0,
+            27.0,
+            3.0,
+            3.0
+          ],
+          [
+            -27.0,
+            8.6,
+            27.0,
+            8.6,
+            3.0
+          ],
+          [
+            -27.0,
+            14.2,
+            27.0,
+            14.2,
+            3.0
+          ],
+          [
+            -27.0,
+            19.8,
+            27.0,
+            19.8,
+            3.0
+          ],
+          [
+            -27.0,
+            25.4,
+            27.0,
+            25.4,
+            3.0
+          ],
+          [
+            -27.0,
+            31.0,
+            27.0,
+            31.0,
+            3.0
+          ],
+          [
+            -107.0,
+            3.0,
+            -53.0,
+            3.0,
+            3.0
+          ],
+          [
+            -107.0,
+            8.6,
+            -53.0,
+            8.6,
+            3.0
+          ],
+          [
+            -107.0,
+            14.2,
+            -53.0,
+            14.2,
+            3.0
+          ],
+          [
+            -107.0,
+            19.8,
+            -53.0,
+            19.8,
+            3.0
+          ],
+          [
+            -107.0,
+            25.4,
+            -53.0,
+            25.4,
+            3.0
+          ],
+          [
+            -107.0,
+            31.0,
+            -53.0,
+            31.0,
+            3.0
+          ],
+          [
+            53.0,
+            -45.0,
+            107.0,
+            -45.0,
+            3.0
+          ],
+          [
+            53.0,
+            -39.4,
+            107.0,
+            -39.4,
+            3.0
+          ],
+          [
+            53.0,
+            -33.8,
+            107.0,
+            -33.8,
+            3.0
+          ],
+          [
+            53.0,
+            -28.2,
+            107.0,
+            -28.2,
+            3.0
+          ],
+          [
+            53.0,
+            -22.6,
+            107.0,
+            -22.6,
+            3.0
+          ],
+          [
+            53.0,
+            -17.0,
+            107.0,
+            -17.0,
+            3.0
+          ],
+          [
+            -27.0,
+            -45.0,
+            27.0,
+            -45.0,
+            3.0
+          ],
+          [
+            -27.0,
+            -39.4,
+            27.0,
+            -39.4,
+            3.0
+          ],
+          [
+            -27.0,
+            -33.8,
+            27.0,
+            -33.8,
+            3.0
+          ],
+          [
+            -27.0,
+            -28.2,
+            27.0,
+            -28.2,
+            3.0
+          ],
+          [
+            -27.0,
+            -22.6,
+            27.0,
+            -22.6,
+            3.0
+          ],
+          [
+            -27.0,
+            -17.0,
+            27.0,
+            -17.0,
+            3.0
+          ],
+          [
+            -107.0,
+            -45.0,
+            -53.0,
+            -45.0,
+            3.0
+          ],
+          [
+            -107.0,
+            -39.4,
+            -53.0,
+            -39.4,
+            3.0
+          ],
+          [
+            -107.0,
+            -33.8,
+            -53.0,
+            -33.8,
+            3.0
+          ],
+          [
+            -107.0,
+            -28.2,
+            -53.0,
+            -28.2,
+            3.0
+          ],
+          [
+            -107.0,
+            -22.6,
+            -53.0,
+            -22.6,
+            3.0
+          ],
+          [
+            -107.0,
+            -17.0,
+            -53.0,
+            -17.0,
+            3.0
+          ],
+          [
+            -21.0,
+            -79.0,
+            21.0,
+            -79.0,
+            3.0
+          ],
+          [
+            -21.0,
+            -74.5,
+            21.0,
+            -74.5,
+            3.0
+          ],
+          [
+            -21.0,
+            -70.0,
+            21.0,
+            -70.0,
+            3.0
+          ],
+          [
+            -21.0,
+            -65.5,
+            21.0,
+            -65.5,
+            3.0
+          ],
+          [
+            -21.0,
+            -61.0,
+            21.0,
+            -61.0,
+            3.0
+          ],
+          [
+            -50.0,
+            17.0,
+            -30.0,
+            17.0,
+            3.0
+          ],
+          [
+            30.0,
+            17.0,
+            50.0,
+            17.0,
+            3.0
+          ],
+          [
+            -50.0,
+            -31.0,
+            -30.0,
+            -31.0,
+            3.0
+          ],
+          [
+            30.0,
+            -31.0,
+            50.0,
+            -31.0,
+            3.0
+          ],
+          [
+            -80.0,
+            -14.0,
+            -80.0,
+            -14.0,
+            3.0
+          ],
+          [
+            -80.0,
+            -9.33,
+            -80.0,
+            -9.33,
+            3.0
+          ],
+          [
+            -80.0,
+            -4.67,
+            -80.0,
+            -4.67,
+            3.0
+          ],
+          [
+            -80.0,
+            0.0,
+            -80.0,
+            0.0,
+            3.0
+          ],
+          [
+            0.0,
+            -14.0,
+            0.0,
+            -14.0,
+            3.0
+          ],
+          [
+            0.0,
+            -9.33,
+            0.0,
+            -9.33,
+            3.0
+          ],
+          [
+            0.0,
+            -4.67,
+            0.0,
+            -4.67,
+            3.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            3.0
+          ],
+          [
+            80.0,
+            -14.0,
+            80.0,
+            -14.0,
+            3.0
+          ],
+          [
+            80.0,
+            -9.33,
+            80.0,
+            -9.33,
+            3.0
+          ],
+          [
+            80.0,
+            -4.67,
+            80.0,
+            -4.67,
+            3.0
+          ],
+          [
+            80.0,
+            0.0,
+            80.0,
+            0.0,
+            3.0
+          ],
+          [
+            0.0,
+            -58.0,
+            0.0,
+            -58.0,
+            3.0
+          ],
+          [
+            0.0,
+            -53.0,
+            0.0,
+            -53.0,
+            3.0
+          ],
+          [
+            0.0,
+            -48.0,
+            0.0,
+            -48.0,
+            3.0
+          ],
+          [
+            80.0,
+            34.0,
+            80.0,
+            34.0,
+            3.0
+          ],
+          [
+            80.0,
+            39.0,
+            80.0,
+            39.0,
+            3.0
+          ],
+          [
+            80.0,
+            44.0,
+            80.0,
+            44.0,
+            3.0
+          ],
+          [
+            80.0,
+            49.0,
+            80.0,
+            49.0,
+            3.0
+          ],
+          [
+            80.0,
+            54.0,
+            80.0,
+            54.0,
+            3.0
+          ],
+          [
+            0.0,
+            34.0,
+            0.0,
+            34.0,
+            3.0
+          ],
+          [
+            0.0,
+            39.0,
+            0.0,
+            39.0,
+            3.0
+          ],
+          [
+            0.0,
+            44.0,
+            0.0,
+            44.0,
+            3.0
+          ],
+          [
+            0.0,
+            49.0,
+            0.0,
+            49.0,
+            3.0
+          ],
+          [
+            0.0,
+            54.0,
+            0.0,
+            54.0,
+            3.0
+          ],
+          [
+            -80.0,
+            34.0,
+            -80.0,
+            34.0,
+            3.0
+          ],
+          [
+            -80.0,
+            39.0,
+            -80.0,
+            39.0,
+            3.0
+          ],
+          [
+            -80.0,
+            44.0,
+            -80.0,
+            44.0,
+            3.0
+          ],
+          [
+            -80.0,
+            49.0,
+            -80.0,
+            49.0,
+            3.0
+          ],
+          [
+            -80.0,
+            54.0,
+            -80.0,
+            54.0,
+            3.0
+          ]
+        ]
+      }
+    ],
+    "walls": [
+      {
+        "id": "camp_wall",
+        "path": [
+          [
+            25,
+            48
+          ],
+          [
+            25,
+            100
+          ]
+        ],
+        "style": "palisade",
+        "height": 4.5,
+        "thick": 1.2,
+        "towers": {
+          "every": 30,
+          "kind": "watch"
+        },
+        "gates": [
+          {
+            "id": "camp_gate",
+            "at": 0.5769,
+            "kind": "town",
+            "open": false
+          }
+        ]
+      },
+      {
+        "id": "wulin_w",
+        "path": [
+          [
+            -120,
+            -99
+          ],
+          [
+            -14,
+            -99
+          ]
+        ],
+        "style": "palisade",
+        "towers": {
+          "every": 40,
+          "kind": "watch"
+        }
+      },
+      {
+        "id": "wulin_e",
+        "path": [
+          [
+            14,
+            -99
+          ],
+          [
+            120,
+            -99
+          ]
+        ],
+        "style": "palisade",
+        "towers": {
+          "every": 40,
+          "kind": "watch"
+        }
+      },
+      {
+        "id": "plank_c1_wall",
+        "path": [
+          [
+            77,
+            53.0
+          ],
+          [
+            83,
+            53.0
+          ]
+        ],
+        "style": "fence",
+        "height": 2.0,
+        "gates": [
+          {
+            "id": "plank_c1",
+            "at": 0.5,
+            "kind": "small",
+            "open": false
+          }
+        ]
+      },
+      {
+        "id": "plank_b1_wall",
+        "path": [
+          [
+            -3,
+            53.0
+          ],
+          [
+            3,
+            53.0
+          ]
+        ],
+        "style": "fence",
+        "height": 2.0,
+        "gates": [
+          {
+            "id": "plank_b1",
+            "at": 0.5,
+            "kind": "small",
+            "open": false
+          }
+        ]
+      },
+      {
+        "id": "plank_a1_wall",
+        "path": [
+          [
+            -83,
+            53.0
+          ],
+          [
+            -77,
+            53.0
+          ]
+        ],
+        "style": "fence",
+        "height": 2.0,
+        "gates": [
+          {
+            "id": "plank_a1",
+            "at": 0.5,
+            "kind": "small",
+            "open": false
+          }
+        ]
+      }
+    ],
+    "landmarks": [
+      {
+        "id": "seven_stars_altar",
+        "type": "altar",
+        "pos": [
+          -92,
+          78
+        ],
+        "yaw": 0,
+        "scale": 0.8
+      },
+      {
+        "id": "council_tent",
+        "type": "tent_big",
+        "pos": [
+          -40,
+          84
+        ],
+        "yaw": 180,
+        "team": 0
+      },
+      {
+        "id": "fire_pier_jetty",
+        "type": "pier",
+        "pos": [
+          84,
+          57
+        ],
+        "yaw": 180,
+        "params": {
+          "length": 12
+        }
+      },
+      {
+        "id": "wulin_tower_w",
+        "type": "watchtower",
+        "pos": [
+          -30,
+          -95
+        ],
+        "yaw": 0
+      },
+      {
+        "id": "wulin_tower_e",
+        "type": "watchtower",
+        "pos": [
+          30,
+          -95
+        ],
+        "yaw": 0
+      },
+      {
+        "id": "cao_boat",
+        "type": "boat",
+        "pos": [
+          0,
+          -93
+        ],
+        "yaw": 0
+      },
+      {
+        "id": "fire_ship_1",
+        "type": "warship_small",
+        "pos": [
+          62,
+          40
+        ],
+        "yaw": 90,
+        "team": 0
+      },
+      {
+        "id": "fire_ship_2",
+        "type": "warship_small",
+        "pos": [
+          62,
+          48
+        ],
+        "yaw": 90,
+        "team": 0
+      },
+      {
+        "id": "fire_ship_3",
+        "type": "warship_small",
+        "pos": [
+          98,
+          40
+        ],
+        "yaw": 90,
+        "team": 0
+      },
+      {
+        "id": "fire_ship_4",
+        "type": "warship_small",
+        "pos": [
+          98,
+          48
+        ],
+        "yaw": 90,
+        "team": 0
+      },
+      {
+        "id": "fire_ship_5",
+        "type": "warship_small",
+        "pos": [
+          112,
+          44
+        ],
+        "yaw": 90,
+        "team": 0
+      },
+      {
+        "id": "sampan_1",
+        "type": "boat",
+        "pos": [
+          40,
+          6
+        ],
+        "yaw": 20
+      },
+      {
+        "id": "sampan_2",
+        "type": "boat",
+        "pos": [
+          -40,
+          28
+        ],
+        "yaw": 85
+      },
+      {
+        "id": "sampan_3",
+        "type": "boat",
+        "pos": [
+          40,
+          -22
+        ],
+        "yaw": 160
+      },
+      {
+        "id": "sampan_4",
+        "type": "boat",
+        "pos": [
+          -40,
+          -42
+        ],
+        "yaw": 100
+      },
+      {
+        "id": "sampan_5",
+        "type": "boat",
+        "pos": [
+          -66,
+          40
+        ],
+        "yaw": 10
+      },
+      {
+        "id": "sampan_6",
+        "type": "boat",
+        "pos": [
+          66,
+          44
+        ],
+        "yaw": 70
+      },
+      {
+        "id": "sampan_7",
+        "type": "boat",
+        "pos": [
+          -14,
+          44
+        ],
+        "yaw": 150
+      },
+      {
+        "id": "sampan_8",
+        "type": "boat",
+        "pos": [
+          112,
+          6
+        ],
+        "yaw": 95
+      }
+    ],
+    "areas": [
+      {
+        "id": "camp_gate_zone",
+        "pos": [
+          25,
+          78
+        ],
+        "radius": 8
+      },
+      {
+        "id": "vanguard_raft",
+        "pos": [
+          80,
+          22
+        ],
+        "radius": 12
+      },
+      {
+        "id": "marine_raft",
+        "pos": [
+          -80,
+          -31
+        ],
+        "radius": 18
+      },
+      {
+        "id": "grain_barges",
+        "pos": [
+          80,
+          -31
+        ],
+        "radius": 18
+      },
+      {
+        "id": "flagship",
+        "pos": [
+          0,
+          -31
+        ],
+        "radius": 20
+      },
+      {
+        "id": "north_pier",
+        "pos": [
+          0,
+          -70
+        ],
+        "radius": 14
+      },
+      {
+        "id": "wulin_camp",
+        "pos": [
+          0,
+          -92
+        ],
+        "radius": 16
+      },
+      {
+        "id": "west_shore",
+        "pos": [
+          -70,
+          60
+        ],
+        "radius": 18
+      }
+    ],
+    "props": [
+      {
+        "type": "banner_pole",
+        "pos": [
+          62.0,
+          9.0
+        ],
+        "yaw": 90,
+        "scale": 1.9,
+        "team": 1,
+        "solid": true,
+        "r": 1.2,
+        "note": "mast"
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          98.0,
+          9.0
+        ],
+        "yaw": 90,
+        "scale": 1.9,
+        "team": 1,
+        "solid": true,
+        "r": 1.2,
+        "note": "mast"
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          62.0,
+          25.0
+        ],
+        "yaw": 90,
+        "scale": 1.9,
+        "team": 1,
+        "solid": true,
+        "r": 1.2,
+        "note": "mast"
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          98.0,
+          25.0
+        ],
+        "scale": 1.9,
+        "team": 1,
+        "solid": true,
+        "r": 1.2,
+        "note": "mast"
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          73.8,
+          28.2
+        ],
+        "oil": true,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          69.9,
+          9.7
+        ],
+        "yaw": 40,
+        "oil": true,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          83.9,
+          17.3
+        ],
+        "yaw": 80,
+        "oil": true,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          75.0,
+          17.4
+        ],
+        "yaw": 14,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          76.4,
+          11.7
+        ],
+        "yaw": 55,
+        "params": {
+          "count": 3
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          105.5,
+          8.5
+        ],
+        "yaw": 59,
+        "params": {
+          "count": 3
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          60.0,
+          16.6
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          90.2,
+          7.7
+        ]
+      },
+      {
+        "type": "spears",
+        "pos": [
+          90.9,
+          17.1
+        ],
+        "yaw": 261,
+        "params": {
+          "count": 6,
+          "radius": 1.6
+        }
+      },
+      {
+        "type": "shields",
+        "pos": [
+          55.6,
+          21.8
+        ],
+        "yaw": 217,
+        "params": {
+          "count": 5,
+          "radius": 1.4
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -18.0,
+          9.0
+        ],
+        "yaw": 90,
+        "scale": 1.9,
+        "team": 1,
+        "solid": true,
+        "r": 1.2,
+        "note": "mast"
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          18.0,
+          9.0
+        ],
+        "scale": 1.9,
+        "team": 1,
+        "solid": true,
+        "r": 1.2,
+        "note": "mast"
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -18.0,
+          25.0
+        ],
+        "yaw": 90,
+        "scale": 1.9,
+        "team": 1,
+        "solid": true,
+        "r": 1.2,
+        "note": "mast"
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          18.0,
+          25.0
+        ],
+        "scale": 1.9,
+        "team": 1,
+        "solid": true,
+        "r": 1.2,
+        "note": "mast"
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          5.1,
+          26.9
+        ],
+        "oil": true,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          1.6,
+          17.2
+        ],
+        "yaw": 40,
+        "oil": true,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          3.8,
+          11.4
+        ],
+        "oil": true,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          -7.5,
+          27.4
+        ],
+        "yaw": 76,
+        "params": {
+          "count": 3
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          9.1,
+          15.8
+        ],
+        "yaw": 64,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          23.0,
+          15.6
+        ],
+        "yaw": 35,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -5.3,
+          13.1
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          10.2,
+          9.3
+        ]
+      },
+      {
+        "type": "spears",
+        "pos": [
+          -11.0,
+          4.6
+        ],
+        "yaw": 327,
+        "params": {
+          "count": 6,
+          "radius": 1.6
+        }
+      },
+      {
+        "type": "shields",
+        "pos": [
+          -25.8,
+          28.4
+        ],
+        "yaw": 222,
+        "params": {
+          "count": 5,
+          "radius": 1.4
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -98.0,
+          9.0
+        ],
+        "scale": 1.9,
+        "team": 1,
+        "solid": true,
+        "r": 1.2,
+        "note": "mast"
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -62.0,
+          9.0
+        ],
+        "scale": 1.9,
+        "team": 1,
+        "solid": true,
+        "r": 1.2,
+        "note": "mast"
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -98.0,
+          25.0
+        ],
+        "yaw": 90,
+        "scale": 1.9,
+        "team": 1,
+        "solid": true,
+        "r": 1.2,
+        "note": "mast"
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -62.0,
+          25.0
+        ],
+        "scale": 1.9,
+        "team": 1,
+        "solid": true,
+        "r": 1.2,
+        "note": "mast"
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -71.9,
+          9.8
+        ],
+        "oil": true,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -80.4,
+          26.2
+        ],
+        "oil": true,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -60.9,
+          17.3
+        ],
+        "oil": true,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          -105.1,
+          15.2
+        ],
+        "yaw": 6,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          -86.2,
+          19.4
+        ],
+        "yaw": 27,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          -67.6,
+          29.2
+        ],
+        "yaw": 71,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -91.7,
+          14.7
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -76.5,
+          15.9
+        ]
+      },
+      {
+        "type": "spears",
+        "pos": [
+          -67.7,
+          16.8
+        ],
+        "yaw": 287,
+        "params": {
+          "count": 6,
+          "radius": 1.6
+        }
+      },
+      {
+        "type": "shields",
+        "pos": [
+          -72.8,
+          24.3
+        ],
+        "yaw": 250,
+        "params": {
+          "count": 5,
+          "radius": 1.4
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          62.0,
+          -39.0
+        ],
+        "scale": 1.9,
+        "team": 1,
+        "solid": true,
+        "r": 1.2,
+        "note": "mast"
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          98.0,
+          -39.0
+        ],
+        "scale": 1.9,
+        "team": 1,
+        "solid": true,
+        "r": 1.2,
+        "note": "mast"
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          62.0,
+          -23.0
+        ],
+        "scale": 1.9,
+        "team": 1,
+        "solid": true,
+        "r": 1.2,
+        "note": "mast"
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          98.0,
+          -23.0
+        ],
+        "scale": 1.9,
+        "team": 1,
+        "solid": true,
+        "r": 1.2,
+        "note": "mast"
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          88.7,
+          -40.2
+        ],
+        "oil": true,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          87.4,
+          -18.1
+        ],
+        "yaw": 80,
+        "oil": true,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          76.6,
+          -24.6
+        ],
+        "yaw": 40,
+        "oil": true,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          82.9,
+          -23.6
+        ],
+        "yaw": 84,
+        "params": {
+          "count": 3
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          70.5,
+          -34.3
+        ],
+        "yaw": 64,
+        "params": {
+          "count": 3
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          76.6,
+          -34.7
+        ],
+        "yaw": 71,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          99.1,
+          -30.8
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          66.0,
+          -28.9
+        ]
+      },
+      {
+        "type": "spears",
+        "pos": [
+          54.6,
+          -40.6
+        ],
+        "yaw": 146,
+        "params": {
+          "count": 6,
+          "radius": 1.6
+        }
+      },
+      {
+        "type": "shields",
+        "pos": [
+          74.4,
+          -42.4
+        ],
+        "yaw": 45,
+        "params": {
+          "count": 5,
+          "radius": 1.4
+        }
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          93.1,
+          -19.6
+        ],
+        "yaw": 149,
+        "note": "grain stack"
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          84.3,
+          -28.6
+        ],
+        "yaw": 267,
+        "note": "grain stack"
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          68.6,
+          -21.7
+        ],
+        "yaw": 248,
+        "note": "grain stack"
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          80.8,
+          -41.3
+        ],
+        "yaw": 254,
+        "note": "grain stack"
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          54.9,
+          -20.8
+        ],
+        "yaw": 281,
+        "note": "grain stack"
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          92.1,
+          -28.1
+        ],
+        "yaw": 93,
+        "note": "grain stack"
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -18.0,
+          -39.0
+        ],
+        "yaw": 90,
+        "scale": 1.9,
+        "team": 1,
+        "solid": true,
+        "r": 1.2,
+        "note": "mast"
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          18.0,
+          -39.0
+        ],
+        "yaw": 90,
+        "scale": 1.9,
+        "team": 1,
+        "solid": true,
+        "r": 1.2,
+        "note": "mast"
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -18.0,
+          -23.0
+        ],
+        "yaw": 90,
+        "scale": 1.9,
+        "team": 1,
+        "solid": true,
+        "r": 1.2,
+        "note": "mast"
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          18.0,
+          -23.0
+        ],
+        "scale": 1.9,
+        "team": 1,
+        "solid": true,
+        "r": 1.2,
+        "note": "mast"
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -12.0,
+          -39.8
+        ],
+        "yaw": 40,
+        "oil": true,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -2.8,
+          -33.1
+        ],
+        "oil": true,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -15.1,
+          -30.9
+        ],
+        "oil": true,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          12.7,
+          -31.1
+        ],
+        "yaw": 76,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          21.5,
+          -29.5
+        ],
+        "yaw": 24,
+        "params": {
+          "count": 3
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          0.5,
+          -39.8
+        ],
+        "yaw": 33,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -2.9,
+          -24.9
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          4.5,
+          -26.5
+        ]
+      },
+      {
+        "type": "spears",
+        "pos": [
+          4.5,
+          -20.3
+        ],
+        "yaw": 348,
+        "params": {
+          "count": 6,
+          "radius": 1.6
+        }
+      },
+      {
+        "type": "shields",
+        "pos": [
+          -14.4,
+          -18.1
+        ],
+        "yaw": 354,
+        "params": {
+          "count": 5,
+          "radius": 1.4
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          0.0,
+          -20.0
+        ],
+        "scale": 2.4,
+        "team": 1,
+        "note": "dragon banner"
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          10.8,
+          -36.7
+        ],
+        "note": "war drum",
+        "params": {
+          "count": 3
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -9.7,
+          -24.7
+        ],
+        "note": "war drum",
+        "params": {
+          "count": 3
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -98.0,
+          -39.0
+        ],
+        "scale": 1.9,
+        "team": 1,
+        "solid": true,
+        "r": 1.2,
+        "note": "mast"
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -62.0,
+          -39.0
+        ],
+        "yaw": 90,
+        "scale": 1.9,
+        "team": 1,
+        "solid": true,
+        "r": 1.2,
+        "note": "mast"
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -98.0,
+          -23.0
+        ],
+        "yaw": 90,
+        "scale": 1.9,
+        "team": 1,
+        "solid": true,
+        "r": 1.2,
+        "note": "mast"
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -62.0,
+          -23.0
+        ],
+        "scale": 1.9,
+        "team": 1,
+        "solid": true,
+        "r": 1.2,
+        "note": "mast"
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -68.6,
+          -21.9
+        ],
+        "yaw": 80,
+        "oil": true,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -73.7,
+          -36.6
+        ],
+        "yaw": 40,
+        "oil": true,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -103.9,
+          -37.6
+        ],
+        "yaw": 80,
+        "oil": true,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          -104.9,
+          -30.8
+        ],
+        "yaw": 82,
+        "params": {
+          "count": 3
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          -55.9,
+          -40.4
+        ],
+        "yaw": 52,
+        "params": {
+          "count": 3
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          -91.1,
+          -34.9
+        ],
+        "yaw": 46,
+        "params": {
+          "count": 3
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -90.9,
+          -18.3
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -82.6,
+          -32.5
+        ]
+      },
+      {
+        "type": "spears",
+        "pos": [
+          -90.5,
+          -42.8
+        ],
+        "yaw": 106,
+        "params": {
+          "count": 6,
+          "radius": 1.6
+        }
+      },
+      {
+        "type": "shields",
+        "pos": [
+          -74.6,
+          -24.4
+        ],
+        "yaw": 48,
+        "params": {
+          "count": 5,
+          "radius": 1.4
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -14.0,
+          -75.0
+        ],
+        "scale": 1.9,
+        "team": 1,
+        "solid": true,
+        "r": 1.2,
+        "note": "mast"
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          14.0,
+          -75.0
+        ],
+        "scale": 1.9,
+        "team": 1,
+        "solid": true,
+        "r": 1.2,
+        "note": "mast"
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -14.0,
+          -65.0
+        ],
+        "scale": 1.9,
+        "team": 1,
+        "solid": true,
+        "r": 1.2,
+        "note": "mast"
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          14.0,
+          -65.0
+        ],
+        "yaw": 90,
+        "scale": 1.9,
+        "team": 1,
+        "solid": true,
+        "r": 1.2,
+        "note": "mast"
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          7.9,
+          -72.7
+        ],
+        "yaw": 80,
+        "oil": true,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          5.1,
+          -66.1
+        ],
+        "yaw": 80,
+        "oil": true,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -7.1,
+          -69.9
+        ],
+        "oil": true,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          19.4,
+          -76.5
+        ],
+        "yaw": 76,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          -1.0,
+          -67.8
+        ],
+        "yaw": 13,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          -8.5,
+          -64.5
+        ],
+        "yaw": 66,
+        "params": {
+          "count": 3
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          4.4,
+          -77.8
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -3.0,
+          -74.4
+        ]
+      },
+      {
+        "type": "spears",
+        "pos": [
+          19.7,
+          -69.8
+        ],
+        "yaw": 127,
+        "params": {
+          "count": 6,
+          "radius": 1.6
+        }
+      },
+      {
+        "type": "shields",
+        "pos": [
+          -19.3,
+          -70.5
+        ],
+        "yaw": 256,
+        "params": {
+          "count": 5,
+          "radius": 1.4
+        }
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -112,
+          94
+        ],
+        "yaw": 180,
+        "team": 0
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -100,
+          94
+        ],
+        "yaw": 180,
+        "team": 0
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -88,
+          96
+        ],
+        "yaw": 180,
+        "team": 0
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -70,
+          95
+        ],
+        "yaw": 90,
+        "team": 0
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -58,
+          95
+        ],
+        "yaw": 180,
+        "team": 0
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -46,
+          96
+        ],
+        "yaw": 270,
+        "team": 0
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -26,
+          95
+        ],
+        "yaw": 180,
+        "team": 0
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -14,
+          95
+        ],
+        "yaw": 90,
+        "team": 0
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -2,
+          94
+        ],
+        "yaw": 180,
+        "team": 0
+      },
+      {
+        "type": "tent",
+        "pos": [
+          10,
+          94
+        ],
+        "yaw": 90,
+        "team": 0
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -114,
+          58
+        ],
+        "yaw": 180,
+        "team": 0
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -8,
+          60
+        ],
+        "yaw": 180,
+        "team": 0
+      },
+      {
+        "type": "tent",
+        "pos": [
+          8,
+          62
+        ],
+        "yaw": 180,
+        "team": 0
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -26,
+          62
+        ],
+        "team": 0
+      },
+      {
+        "type": "tent",
+        "pos": [
+          14,
+          88
+        ],
+        "yaw": 180,
+        "team": 0
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -114,
+          72
+        ],
+        "team": 0
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -80,
+          84
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -70,
+          62
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -52,
+          66
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -34,
+          76
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -20,
+          70
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -60,
+          88
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -106,
+          60
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          0,
+          78
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -30,
+          62
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          12,
+          70
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -84,
+          66
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -100,
+          88
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -72,
+          74
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -10,
+          88
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -46,
+          62
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -38.3,
+          76.1
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -43.9,
+          81.7
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -51.7,
+          79.7
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -53.7,
+          71.9
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -48.1,
+          66.3
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -40.3,
+          68.3
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -24,
+          82
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          6,
+          58
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          14,
+          80
+        ]
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -64,
+          70
+        ],
+        "scale": 1.2,
+        "team": 0
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -56,
+          80
+        ],
+        "scale": 1.2,
+        "team": 0
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -36,
+          66
+        ],
+        "scale": 1.2,
+        "team": 0
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -18,
+          78
+        ],
+        "scale": 1.2,
+        "team": 0
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -4,
+          70
+        ],
+        "scale": 1.2,
+        "team": 0
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -76,
+          90
+        ],
+        "scale": 1.2,
+        "team": 0
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -98,
+          70
+        ],
+        "scale": 1.2,
+        "team": 0
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -110,
+          80
+        ],
+        "scale": 1.2,
+        "team": 0
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -62,
+          92
+        ],
+        "yaw": 16,
+        "note": "supplies",
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -30,
+          92
+        ],
+        "yaw": 36,
+        "note": "war drum",
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          0,
+          90
+        ],
+        "yaw": 32,
+        "note": "supplies",
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -90,
+          92
+        ],
+        "yaw": 67,
+        "note": "war drum",
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -110,
+          66
+        ],
+        "yaw": 26,
+        "note": "supplies",
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -36,
+          58
+        ],
+        "yaw": 29,
+        "note": "supplies",
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          10,
+          66
+        ],
+        "yaw": 84,
+        "note": "supplies",
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -78,
+          58
+        ],
+        "yaw": 80,
+        "note": "supplies",
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          -44,
+          90
+        ],
+        "yaw": 30,
+        "params": {
+          "count": 3
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          -66,
+          82
+        ],
+        "yaw": 21,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          -14,
+          62
+        ],
+        "yaw": 40,
+        "params": {
+          "count": 3
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          -98,
+          62
+        ],
+        "yaw": 8,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          -84,
+          90
+        ],
+        "yaw": 29,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          8,
+          84
+        ],
+        "yaw": 9,
+        "params": {
+          "count": 3
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          -38,
+          94
+        ],
+        "yaw": 29,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          -104,
+          76
+        ],
+        "yaw": 62,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "spears",
+        "pos": [
+          -54,
+          74
+        ],
+        "yaw": 238,
+        "params": {
+          "count": 6
+        }
+      },
+      {
+        "type": "spears",
+        "pos": [
+          -24,
+          66
+        ],
+        "yaw": 97,
+        "params": {
+          "count": 6
+        }
+      },
+      {
+        "type": "spears",
+        "pos": [
+          -74,
+          66
+        ],
+        "yaw": 335,
+        "params": {
+          "count": 6
+        }
+      },
+      {
+        "type": "spears",
+        "pos": [
+          4,
+          76
+        ],
+        "yaw": 187,
+        "params": {
+          "count": 6
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -30,
+          70
+        ],
+        "oil": true,
+        "tutorial": true,
+        "note": "tutorial oil barrel",
+        "params": {
+          "count": 1
+        }
+      },
+      {
+        "type": "lantern_post",
+        "pos": [
+          -46,
+          82
+        ],
+        "params": {
+          "light": true
+        }
+      },
+      {
+        "type": "lantern_post",
+        "pos": [
+          -34,
+          86
+        ],
+        "params": {
+          "light": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          44,
+          62
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          56,
+          70
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          66,
+          86
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          96,
+          80
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          104,
+          90
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          48,
+          92
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          76,
+          94
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          110,
+          70
+        ]
+      },
+      {
+        "type": "crate",
+        "pos": [
+          40,
+          66
+        ],
+        "yaw": 9,
+        "params": {
+          "count": 3
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          92,
+          66
+        ],
+        "yaw": 84,
+        "params": {
+          "count": 3
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          72,
+          76
+        ],
+        "yaw": 56,
+        "params": {
+          "count": 3
+        }
+      },
+      {
+        "type": "tent",
+        "pos": [
+          100,
+          94
+        ],
+        "yaw": 180,
+        "team": 0
+      },
+      {
+        "type": "tent",
+        "pos": [
+          88,
+          96
+        ],
+        "yaw": 180,
+        "team": 0
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          60,
+          64
+        ],
+        "scale": 1.4,
+        "team": 0
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          108,
+          60
+        ],
+        "scale": 1.4,
+        "team": 0
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -44,
+          -92
+        ],
+        "team": 1,
+        "params": {
+          "color": "black"
+        }
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -30,
+          -90
+        ],
+        "team": 1,
+        "params": {
+          "color": "black"
+        }
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -16,
+          -92
+        ],
+        "team": 1,
+        "params": {
+          "color": "black"
+        }
+      },
+      {
+        "type": "tent",
+        "pos": [
+          16,
+          -92
+        ],
+        "team": 1,
+        "params": {
+          "color": "black"
+        }
+      },
+      {
+        "type": "tent",
+        "pos": [
+          30,
+          -90
+        ],
+        "team": 1,
+        "params": {
+          "color": "black"
+        }
+      },
+      {
+        "type": "tent",
+        "pos": [
+          44,
+          -92
+        ],
+        "team": 1,
+        "params": {
+          "color": "black"
+        }
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -64,
+          -91
+        ],
+        "team": 1,
+        "params": {
+          "color": "black"
+        }
+      },
+      {
+        "type": "tent",
+        "pos": [
+          64,
+          -91
+        ],
+        "team": 1,
+        "params": {
+          "color": "black"
+        }
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -84,
+          -92
+        ],
+        "team": 1,
+        "params": {
+          "color": "black"
+        }
+      },
+      {
+        "type": "tent",
+        "pos": [
+          84,
+          -92
+        ],
+        "team": 1,
+        "params": {
+          "color": "black"
+        }
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          -56,
+          -88
+        ],
+        "yaw": 151,
+        "note": "grain stack"
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          -70,
+          -94
+        ],
+        "yaw": 210,
+        "note": "grain stack"
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          56,
+          -88
+        ],
+        "yaw": 77,
+        "note": "grain stack"
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          70,
+          -94
+        ],
+        "yaw": 288,
+        "note": "grain stack"
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          -90,
+          -88
+        ],
+        "yaw": 54,
+        "note": "grain stack"
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          90,
+          -88
+        ],
+        "yaw": 293,
+        "note": "grain stack"
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -24,
+          -86
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          24,
+          -86
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -8,
+          -94
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          8,
+          -94
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -52,
+          -86
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          52,
+          -86
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -76,
+          -86
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          76,
+          -86
+        ]
+      },
+      {
+        "type": "scatter",
+        "kind": "reeds",
+        "count": 80,
+        "in": {
+          "rect": [
+            -118,
+            54,
+            118,
+            60
+          ]
+        },
+        "avoid": [
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "scale": [
+          0.9,
+          1.5
+        ],
+        "seed": 11
+      },
+      {
+        "type": "scatter",
+        "kind": "reeds",
+        "count": 50,
+        "in": {
+          "rect": [
+            -118,
+            -88,
+            118,
+            -82
+          ]
+        },
+        "avoid": [
+          "walls",
+          "landmarks"
+        ],
+        "scale": [
+          0.9,
+          1.5
+        ],
+        "seed": 12
+      },
+      {
+        "type": "scatter",
+        "kind": "willow",
+        "count": 12,
+        "in": {
+          "rect": [
+            -118,
+            -97,
+            118,
+            -86
+          ]
+        },
+        "avoid": [
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "seed": 13
+      },
+      {
+        "type": "scatter",
+        "kind": "rock_cluster",
+        "count": 14,
+        "in": {
+          "rect": [
+            -118,
+            92,
+            118,
+            98
+          ]
+        },
+        "avoid": [
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "seed": 14
+      },
+      {
+        "type": "scatter",
+        "kind": "boulder",
+        "count": 8,
+        "in": {
+          "rect": [
+            -118,
+            62,
+            118,
+            98
+          ]
+        },
+        "avoid": [
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "seed": 15
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 30,
+        "in": {
+          "rect": [
+            -118,
+            56,
+            118,
+            98
+          ]
+        },
+        "avoid": [
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "seed": 16
+      },
+      {
+        "type": "scatter",
+        "kind": "arrows",
+        "count": 14,
+        "in": {
+          "rect": [
+            -118,
+            56,
+            20,
+            70
+          ]
+        },
+        "avoid": [
+          "walls",
+          "landmarks"
+        ],
+        "seed": 17
+      }
+    ],
+    "fires": [
+      {
+        "pos": [
+          -60,
+          90
+        ],
+        "radius": 2.0,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          -20,
+          92
+        ],
+        "radius": 2.0,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          -100,
+          66
+        ],
+        "radius": 2.0,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          60,
+          72
+        ],
+        "radius": 2.0,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          -8,
+          -92
+        ],
+        "radius": 2.0,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          8,
+          -92
+        ],
+        "radius": 2.0,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          -108,
+          4
+        ],
+        "radius": 1.2,
+        "kind": "torch"
+      },
+      {
+        "pos": [
+          -52,
+          30
+        ],
+        "radius": 1.2,
+        "kind": "torch"
+      },
+      {
+        "pos": [
+          -28,
+          4
+        ],
+        "radius": 1.2,
+        "kind": "torch"
+      },
+      {
+        "pos": [
+          28,
+          30
+        ],
+        "radius": 1.2,
+        "kind": "torch"
+      },
+      {
+        "pos": [
+          52,
+          4
+        ],
+        "radius": 1.2,
+        "kind": "torch"
+      },
+      {
+        "pos": [
+          108,
+          30
+        ],
+        "radius": 1.2,
+        "kind": "torch"
+      },
+      {
+        "pos": [
+          -108,
+          -44
+        ],
+        "radius": 1.2,
+        "kind": "torch"
+      },
+      {
+        "pos": [
+          -52,
+          -18
+        ],
+        "radius": 1.2,
+        "kind": "torch"
+      },
+      {
+        "pos": [
+          52,
+          -44
+        ],
+        "radius": 1.2,
+        "kind": "torch"
+      },
+      {
+        "pos": [
+          108,
+          -18
+        ],
+        "radius": 1.2,
+        "kind": "torch"
+      },
+      {
+        "pos": [
+          -20,
+          -62
+        ],
+        "radius": 1.2,
+        "kind": "torch"
+      },
+      {
+        "pos": [
+          20,
+          -78
+        ],
+        "radius": 1.2,
+        "kind": "torch"
+      },
+      {
+        "pos": [
+          -26,
+          -44
+        ],
+        "radius": 1.2,
+        "kind": "torch"
+      },
+      {
+        "pos": [
+          26,
+          -18
+        ],
+        "radius": 1.2,
+        "kind": "torch"
+      }
+    ],
+    "music": "battle_05",
+    "ambience": "amb_river_night"
+  },
+  "start": {
+    "pos": [
+      -46,
+      74
+    ],
+    "yaw": 180
+  },
+  "soldiers": {
+    "enemy": 240,
+    "ally": 76,
+    "reserve": 220,
+    "mix": {
+      "spear": 0.4,
+      "sword": 0.25,
+      "archer": 0.3,
+      "captain": 0.05
+    },
+    "garrisons": [
+      {
+        "squad": "deck_c1",
+        "team": 1,
+        "pos": [
+          80.0,
+          17.0
+        ],
+        "count": 36,
+        "order": "hold",
+        "spread": 14
+      },
+      {
+        "squad": "deck_b1",
+        "team": 1,
+        "pos": [
+          0.0,
+          17.0
+        ],
+        "count": 46,
+        "order": "hold",
+        "spread": 14
+      },
+      {
+        "squad": "deck_a1",
+        "team": 1,
+        "pos": [
+          -80.0,
+          17.0
+        ],
+        "count": 26,
+        "order": "hold",
+        "spread": 14
+      },
+      {
+        "squad": "deck_c2",
+        "team": 1,
+        "pos": [
+          80.0,
+          -31.0
+        ],
+        "count": 30,
+        "order": "hold",
+        "spread": 14
+      },
+      {
+        "squad": "deck_b2",
+        "team": 1,
+        "pos": [
+          0.0,
+          -31.0
+        ],
+        "count": 50,
+        "order": "hold",
+        "spread": 14
+      },
+      {
+        "squad": "deck_a2",
+        "team": 1,
+        "pos": [
+          -80.0,
+          -31.0
+        ],
+        "count": 40,
+        "order": "hold",
+        "spread": 14
+      },
+      {
+        "squad": "deck_b3",
+        "team": 1,
+        "pos": [
+          0.0,
+          -70.0
+        ],
+        "count": 12,
+        "order": "hold",
+        "spread": 9
+      },
+      {
+        "squad": "altar_guard",
+        "team": 0,
+        "base": "wind_altar",
+        "count": 44,
+        "order": "base",
+        "spread": 12
+      },
+      {
+        "squad": "camp_guard",
+        "team": 0,
+        "base": "wind_altar",
+        "count": 20,
+        "order": "base",
+        "spread": 14
+      },
+      {
+        "squad": "pier_guard",
+        "team": 0,
+        "base": "fire_pier",
+        "count": 12,
+        "order": "hold",
+        "spread": 8
+      }
+    ]
+  },
+  "fire": {
+    "cell": 10,
+    "burn": 70,
+    "dps": 8,
+    "speed": {
+      "down": 2.4,
+      "side": 0.8,
+      "up": 0.25
+    },
+    "fields": [
+      {
+        "id": "wulin_reeds",
+        "poly": [
+          [
+            -110,
+            -97
+          ],
+          [
+            110,
+            -97
+          ],
+          [
+            110,
+            -84
+          ],
+          [
+            -110,
+            -84
+          ]
+        ]
+      }
+    ],
+    "nodes": [
+      {
+        "id": "C1",
+        "group": "decks",
+        "pos": [
+          80,
+          22
+        ],
+        "radius": 12,
+        "burn": 70,
+        "sink": 100
+      },
+      {
+        "id": "B1",
+        "group": "decks",
+        "pos": [
+          0,
+          17
+        ],
+        "radius": 12,
+        "burn": 70,
+        "sink": 120
+      },
+      {
+        "id": "A1",
+        "group": "decks",
+        "pos": [
+          -80,
+          17
+        ],
+        "radius": 12,
+        "burn": 70,
+        "sink": 120
+      },
+      {
+        "id": "C2",
+        "group": "decks",
+        "pos": [
+          80,
+          -31
+        ],
+        "radius": 12,
+        "burn": 70,
+        "sink": 120
+      },
+      {
+        "id": "B2",
+        "group": "decks",
+        "pos": [
+          0,
+          -31
+        ],
+        "radius": 12,
+        "burn": 70,
+        "sink": 300
+      },
+      {
+        "id": "A2",
+        "group": "decks",
+        "pos": [
+          -80,
+          -31
+        ],
+        "radius": 12,
+        "burn": 70,
+        "sink": 120
+      },
+      {
+        "id": "B3",
+        "group": "decks",
+        "pos": [
+          0,
+          -70
+        ],
+        "radius": 9,
+        "burn": 70,
+        "sink": 300
+      }
+    ],
+    "links": [
+      {
+        "id": "L1",
+        "a": "A1",
+        "b": "B1",
+        "down": 80,
+        "side": 105,
+        "up": 140,
+        "calm": 140
+      },
+      {
+        "id": "L2",
+        "a": "B1",
+        "b": "C1",
+        "down": 80,
+        "side": 105,
+        "up": 140,
+        "calm": 140,
+        "guard": "w_e",
+        "cut_after": 60
+      },
+      {
+        "id": "L3",
+        "a": "A2",
+        "b": "B2",
+        "down": 80,
+        "side": 105,
+        "up": 140,
+        "calm": 140,
+        "guard": "w_w",
+        "cut_after": 55
+      },
+      {
+        "id": "L4",
+        "a": "B2",
+        "b": "C2",
+        "down": 80,
+        "side": 105,
+        "up": 140,
+        "calm": 140
+      },
+      {
+        "id": "L5",
+        "a": "A1",
+        "b": "A2",
+        "down": 80,
+        "side": 105,
+        "up": 140,
+        "calm": 140
+      },
+      {
+        "id": "L6",
+        "a": "B1",
+        "b": "B2",
+        "down": 80,
+        "side": 105,
+        "up": 140,
+        "calm": 140,
+        "guard": "w_c",
+        "cut_after": 55
+      },
+      {
+        "id": "L7",
+        "a": "C1",
+        "b": "C2",
+        "down": 80,
+        "side": 105,
+        "up": 140,
+        "calm": 140
+      },
+      {
+        "id": "L8",
+        "a": "B2",
+        "b": "B3",
+        "down": 80,
+        "side": 105,
+        "up": 140,
+        "calm": 140,
+        "guard": "w_n",
+        "cut_after": 45
+      }
+    ]
+  },
+  "ally_rule": {
+    "retreat_at": 0.25,
+    "return_after": 20,
+    "heal_to": 0.7
+  },
+  "notes": "Chained fleet: decks are walkable rectangles over water (water.ways capsules until map.decks exists); plank gates are fence-wall gates; fire spreads along links with the wind (special, see docs/DIRECTOR.md); fallback objective o4 is a KO count.",
+  "bases": [
+    {
+      "id": "wind_altar",
+      "name": "Seven Stars Altar",
+      "pos": [
+        -92,
+        78
+      ],
+      "radius": 24,
+      "owner": "ally",
+      "captain": false,
+      "name_cn": "七星壇"
+    },
+    {
+      "id": "fire_pier",
+      "name": "Fire-Ship Pier",
+      "pos": [
+        84,
+        60
+      ],
+      "radius": 12,
+      "owner": "ally",
+      "captain": false,
+      "name_cn": "火船碼頭"
+    },
+    {
+      "id": "w_e",
+      "name": "East Chain Winch",
+      "pos": [
+        40,
+        17
+      ],
+      "radius": 6,
+      "owner": "enemy",
+      "captain": true,
+      "name_cn": "東鐵索絞盤"
+    },
+    {
+      "id": "w_c",
+      "name": "Centre Chain Winch",
+      "pos": [
+        0,
+        -7
+      ],
+      "radius": 6,
+      "owner": "enemy",
+      "captain": true,
+      "name_cn": "中鐵索絞盤"
+    },
+    {
+      "id": "w_w",
+      "name": "West Chain Winch",
+      "pos": [
+        -40,
+        -31
+      ],
+      "radius": 6,
+      "owner": "enemy",
+      "captain": true,
+      "name_cn": "西鐵索絞盤"
+    },
+    {
+      "id": "w_n",
+      "name": "North Chain Winch",
+      "pos": [
+        0,
+        -53
+      ],
+      "radius": 6,
+      "owner": "enemy",
+      "captain": true,
+      "name_cn": "北鐵索絞盤"
+    }
+  ],
+  "officers": [
+    {
+      "id": "zhuge_liang_1",
+      "hero": "zhuge_liang",
+      "team": "ally",
+      "pos": [
+        -92,
+        89
+      ],
+      "level": 1.4,
+      "ai": "guardian",
+      "arrive": "start",
+      "lines": {
+        "taunt": "Keep close to the altar, General. The flags must not fall.",
+        "low": "My hands shake... a few more breaths of wind, no more!",
+        "defeat": "The wind... slips away from me..."
+      },
+      "lines_cn": {
+        "taunt": "將軍守緊祭壇，切莫令壇上旌旗傾倒！",
+        "low": "吾手已微顫……再撐片刻，風便至矣！",
+        "defeat": "這股風……終究離我而去……"
+      }
+    },
+    {
+      "id": "han_dang_1",
+      "hero": null,
+      "generic": {
+        "name": "Han Dang",
+        "look": "Wu vanguard in blue lamellar with a boar-tooth helm",
+        "weapon": "long spear"
+      },
+      "team": "ally",
+      "pos": [
+        -84,
+        70
+      ],
+      "level": 1.3,
+      "ai": "guardian",
+      "arrive": "start",
+      "lines": {
+        "taunt": "Not a Wei boot touches these steps while I stand.",
+        "low": "Hold the line! The altar must not fall!",
+        "defeat": "Forgive me, Marshal... the line broke."
+      },
+      "lines_cn": {
+        "taunt": "只要韓某在此一日，休想讓魏軍踏上石階半步！",
+        "low": "穩住陣腳！決不可讓七星壇有失！",
+        "defeat": "大都督恕罪……防線潰了。"
+      }
+    },
+    {
+      "id": "zhang_yun_1",
+      "hero": null,
+      "generic": {
+        "name": "Zhang Yun",
+        "look": "Jing admiral in green lamellar with a jade sash",
+        "weapon": "boarding axe"
+      },
+      "team": "enemy",
+      "pos": [
+        -30,
+        62
+      ],
+      "level": 1.2,
+      "ai": "charger",
+      "arrive": "event",
+      "lines": {
+        "taunt": "A sorcerer's altar! Pull it down before the wind obeys him!",
+        "low": "Back to the boats! This beach is cursed!",
+        "defeat": "The river was my home... not this sand..."
+      },
+      "lines_cn": {
+        "taunt": "妖道設壇！趁風勢未起，速速拆毀！",
+        "low": "退回船上去！這片江灘透著邪門！",
+        "defeat": "江水方是吾之歸宿……豈料葬身此沙……"
+      }
+    },
+    {
+      "id": "cai_he_1",
+      "hero": null,
+      "generic": {
+        "name": "Cai He",
+        "look": "plain brown robe, shaved temples",
+        "weapon": "hidden dagger"
+      },
+      "team": "enemy",
+      "pos": [
+        104,
+        66
+      ],
+      "level": 1.0,
+      "ai": "coward",
+      "arrive": "event",
+      "lines": {
+        "taunt": "Wu's fire ships? Our lord will hear of this tonight!",
+        "low": "Wait! I can still be useful to you! Spare me!",
+        "defeat": "So the black flag drinks my blood..."
+      },
+      "lines_cn": {
+        "taunt": "東吳竟備有火船？今夜定教丞相知曉！",
+        "low": "慢著！小人於將軍還有大用！饒命啊！",
+        "defeat": "這面黑旗……竟真飲了吾血……"
+      }
+    },
+    {
+      "id": "cai_mao_1",
+      "hero": null,
+      "generic": {
+        "name": "Cai Mao",
+        "look": "Jing fleet admiral in bronze armour with a red plume",
+        "weapon": "curved sabre"
+      },
+      "team": "enemy",
+      "pos": [
+        -80,
+        -31
+      ],
+      "level": 1.3,
+      "ai": "tactician",
+      "arrive": "start",
+      "lines": {
+        "taunt": "I built this fleet. No Wu rat will burn it!",
+        "low": "Cut the chains! Let the lost ships go!",
+        "defeat": "I trained them for lakes, not for fire..."
+      },
+      "lines_cn": {
+        "taunt": "此艦隊乃吾一手操練，豈容江東鼠輩焚毀！",
+        "low": "快斷鐵索！棄去失火戰船！",
+        "defeat": "吾練兵以馳湖澤，未料葬身於烈焰……"
+      }
+    },
+    {
+      "id": "xu_chu_1",
+      "hero": "xu_chu",
+      "team": "enemy",
+      "pos": [
+        0,
+        6
+      ],
+      "level": 1.6,
+      "ai": "guardian",
+      "arrive": "start",
+      "lines": {
+        "taunt": "Come, old man. I have thrown bigger oxen than you.",
+        "low": "Ha! You hit me! Now I am angry!",
+        "defeat": "The tiger falls... on wet planks. What a shame."
+      },
+      "lines_cn": {
+        "taunt": "來吧，老頭兒！許某掀翻過比你更壯的公牛！",
+        "low": "哈！敢打俺？俺這回真動怒了！",
+        "defeat": "猛虎竟跌倒在濕甲板上……真是丟臉！"
+      }
+    },
+    {
+      "id": "xu_huang_1",
+      "hero": "xu_huang",
+      "team": "enemy",
+      "pos": [
+        80,
+        -31
+      ],
+      "level": 1.5,
+      "ai": "duelist",
+      "arrive": "start",
+      "lines": {
+        "taunt": "Not one sack of grain burns while I stand here!",
+        "low": "Water! Where is the water?",
+        "defeat": "My orders were to hold... I could not."
+      },
+      "lines_cn": {
+        "taunt": "有徐某在此，休想燒去一袋軍糧！",
+        "low": "水呢？速取水來撲火！",
+        "defeat": "末將奉命死守……終究力有未逮。"
+      }
+    },
+    {
+      "id": "zhang_liao_1",
+      "hero": "zhang_liao",
+      "team": "enemy",
+      "pos": [
+        8,
+        -44
+      ],
+      "level": 1.6,
+      "ai": "guardian",
+      "arrive": "start",
+      "lines": {
+        "taunt": "I will take the head of the man who burns my lord's fleet.",
+        "low": "My lord, go! I will hold the bridge!",
+        "defeat": "Enough... I fell for my lord. Tell him to run."
+      },
+      "lines_cn": {
+        "taunt": "敢焚丞相戰船者，張遼定取其首級！",
+        "low": "丞相速走！由末將斷後守橋！",
+        "defeat": "夠了……遼為丞相盡忠。速告丞相撤離。"
+      }
+    },
+    {
+      "id": "cao_cao_1",
+      "hero": "cao_cao",
+      "team": "enemy",
+      "pos": [
+        -6,
+        -40
+      ],
+      "level": 1.8,
+      "ai": "tactician",
+      "boss": true,
+      "arrive": "start",
+      "lines": {
+        "taunt": "So the traitor is a fire-lighter. You will hang from my mast.",
+        "low": "My ships burn... but I live to fight again.",
+        "defeat": "The river wins tonight, not Wu. I will return."
+      },
+      "lines_cn": {
+        "taunt": "原來詐降鼠輩是個縱火賊！定將爾懸於桅杆示眾！",
+        "low": "戰船雖焚……然曹操不死，終有再戰之日。",
+        "defeat": "今夜贏我者乃大江，非東吳也。曹某必當捲土重來！"
+      }
+    },
+    {
+      "id": "gan_ning_1",
+      "hero": "gan_ning",
+      "team": "ally",
+      "pos": [
+        92,
+        60
+      ],
+      "level": 1.5,
+      "ai": "charger",
+      "arrive": "event",
+      "lines": {
+        "taunt": "Hear the bells? That is the sound of Wei running!",
+        "low": "Hah! A scratch! Pirates bleed twice!",
+        "defeat": "Tell the Brocade Sails I went down laughing."
+      },
+      "lines_cn": {
+        "taunt": "聽見鈴聲了嗎？那便是魏軍奔逃之曲！",
+        "low": "哈！區區擦傷！好漢流兩回血也不妨！",
+        "defeat": "告訴錦帆弟兄們，甘某是笑著沉下去的。"
+      }
+    },
+    {
+      "id": "zhou_yu_1",
+      "hero": "zhou_yu",
+      "team": "ally",
+      "pos": [
+        0,
+        38
+      ],
+      "level": 1.6,
+      "ai": "tactician",
+      "arrive": "event",
+      "lines": {
+        "taunt": "Every plank here will burn. Show them what Wu fire can do.",
+        "low": "Do not let them reach the winches. I can still stand.",
+        "defeat": "I wanted to see the south... united..."
+      },
+      "lines_cn": {
+        "taunt": "此間寸板皆將成灰！讓他們見識東吳烈火之威！",
+        "low": "切莫讓敵軍逼近絞盤！瑜尚能一戰！",
+        "defeat": "瑜原想親眼得見……江東一統之日……"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Guard the Seven Stars Altar until the wind turns",
+      "type": "defend_base",
+      "target": "wind_altar",
+      "time": 150,
+      "main": true,
+      "after": [],
+      "text_cn": "守護七星壇，直至風向轉為東南"
+    },
+    {
+      "id": "o2",
+      "text": "Catch Cao's spy Cai He at the fire-ship pier",
+      "type": "defeat",
+      "target": "cai_he_1",
+      "count": 1,
+      "main": true,
+      "after": [
+        "o1"
+      ],
+      "text_cn": "於火船碼頭擒殺曹軍細作蔡和"
+    },
+    {
+      "id": "o3",
+      "text": "Take two chain winches before the Wei crews cut the chains",
+      "type": "capture",
+      "target": [
+        "w_e",
+        "w_c",
+        "w_w",
+        "w_n"
+      ],
+      "count": 2,
+      "main": true,
+      "after": [
+        "o2"
+      ],
+      "text_cn": "趕在魏軍斬斷鐵索前奪下兩處絞盤"
+    },
+    {
+      "id": "o4",
+      "text": "Burn the fleet: five of the seven decks aflame",
+      "type": "burn",
+      "target": "decks",
+      "count": 5,
+      "main": true,
+      "after": [
+        "o2"
+      ],
+      "text_cn": "火燒連營：令七座甲板中五座化為火海"
+    },
+    {
+      "id": "o5",
+      "text": "Defeat Admiral Cai Mao",
+      "type": "defeat",
+      "target": "cai_mao_1",
+      "count": 1,
+      "main": false,
+      "after": [
+        "o2"
+      ],
+      "text_cn": "擊敗水軍都督蔡瑁"
+    },
+    {
+      "id": "o6",
+      "text": "Break Cao Cao on the Dragon-Head flagship",
+      "type": "defeat",
+      "target": "cao_cao_1",
+      "count": 1,
+      "main": true,
+      "after": [
+        "o3",
+        "o4"
+      ],
+      "text_cn": "於龍頭旗艦上擊潰曹操"
+    },
+    {
+      "id": "o7",
+      "text": "Sink the crews: 250 KOs",
+      "type": "kos",
+      "count": 250,
+      "main": false,
+      "after": [
+        "o2"
+      ],
+      "text_cn": "沉敵水卒：達成 250 擊破"
+    },
+    {
+      "id": "o8",
+      "text": "Hold all four chain winches",
+      "type": "capture",
+      "target": [
+        "w_e",
+        "w_c",
+        "w_w",
+        "w_n"
+      ],
+      "count": 4,
+      "main": false,
+      "after": [
+        "o2"
+      ],
+      "text_cn": "同時控制全部四處鐵索絞盤"
+    }
+  ],
+  "lose": [
+    {
+      "type": "player_dead"
+    },
+    {
+      "type": "ally_dead",
+      "target": "zhuge_liang_1"
+    },
+    {
+      "type": "ally_dead",
+      "target": "zhou_yu_1"
+    },
+    {
+      "type": "timer",
+      "time": 1380
+    }
+  ],
+  "events": [
+    {
+      "id": "e_start",
+      "when": {
+        "type": "start"
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "camera",
+          "focus": "council_tent",
+          "time": 4
+        },
+        {
+          "type": "weather",
+          "weather": "fog",
+          "intensity": 0.5,
+          "wind": {
+            "dir": [
+              0.5,
+              0.6
+            ],
+            "speed": 0.3
+          }
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Zhou Yu",
+            "name_cn": "周瑜",
+            "hero": "zhou_yu",
+            "team": 0
+          },
+          "text": "Cao's ships are chained bow to stern. One spark, and the river becomes a furnace.",
+          "time": 6.1,
+          "text_cn": "曹軍戰船鐵索相連，首尾難分。只需一點火星，長江便成熔爐。"
+        }
+      ]
+    },
+    {
+      "id": "e_l2",
+      "when": {
+        "type": "time",
+        "t": 3.5
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "say",
+          "speaker": "player",
+          "text": "Then let an old man carry the spark. A clean surrender would fool nobody.",
+          "time": 5.8,
+          "text_cn": "那便讓老夫去送這點火星。無緣無故投降，誰肯相信？"
+        }
+      ]
+    },
+    {
+      "id": "e_l3",
+      "when": {
+        "type": "time",
+        "t": 7
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "say",
+          "speaker": "player",
+          "text": "Your plans are a boy's games, Zhou Yu! Wu will fall under such a commander!",
+          "time": 5.9,
+          "text_cn": "周瑜！你這計策簡直兒戲！東吳託付於汝，遲早覆亡！"
+        }
+      ]
+    },
+    {
+      "id": "e_l4",
+      "when": {
+        "type": "time",
+        "t": 10.5
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Zhou Yu",
+            "name_cn": "周瑜",
+            "hero": "zhou_yu",
+            "team": 0
+          },
+          "text": "Insolent! He shall be flogged, and let every tent see it. Drag him out.",
+          "time": 5.7,
+          "text_cn": "大膽狂徒！拖出帳外重責軍棍，叫合營將士都看個明白！"
+        }
+      ]
+    },
+    {
+      "id": "e_l5",
+      "when": {
+        "type": "time",
+        "t": 14
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Gan Ning",
+            "name_cn": "甘寧",
+            "hero": "gan_ning",
+            "team": 0
+          },
+          "text": "Commander, he is an old man who served your lord's father. Spare him!",
+          "time": 5.6,
+          "text_cn": "大都督，老將軍歷事三世，功勳卓著，還請網開一面！"
+        }
+      ]
+    },
+    {
+      "id": "e_l6",
+      "when": {
+        "type": "time",
+        "t": 17.5
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Zhou Yu",
+            "name_cn": "周瑜",
+            "hero": "zhou_yu",
+            "team": 0
+          },
+          "text": "Then the rod, not the axe. Strike!",
+          "time": 4.0,
+          "text_cn": "既如此，免其斬首，改施杖責！動手！"
+        }
+      ]
+    },
+    {
+      "id": "e_l7",
+      "when": {
+        "type": "time",
+        "t": 21
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "say",
+          "speaker": "player",
+          "text": "Good. The spies at the tent flap saw it all. The Bitter Ruse 苦肉計 is cast.",
+          "time": 5.8,
+          "text_cn": "好。帳外探子盡收眼底，這場苦肉計成了！"
+        }
+      ]
+    },
+    {
+      "id": "e_l8",
+      "when": {
+        "type": "time",
+        "t": 25
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Zhuge Liang",
+            "name_cn": "諸葛亮",
+            "hero": "zhuge_liang",
+            "team": 0
+          },
+          "text": "Everything is ready but the east wind. 萬事俱備，只欠東風. Guard my altar.",
+          "time": 5.4,
+          "text_cn": "萬事俱備，只欠東風。將軍，請護住吾之七星壇！"
+        }
+      ]
+    },
+    {
+      "id": "e_scouts",
+      "when": {
+        "type": "time",
+        "t": 7
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "count": 8,
+          "pos": [
+            -64,
+            64
+          ],
+          "spread": 5,
+          "order": "base",
+          "base": "wind_altar",
+          "mix": {
+            "sword": 0.5,
+            "spear": 0.5
+          }
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Wu Scout",
+            "name_cn": "",
+            "hero": "",
+            "team": 0
+          },
+          "text": "Wei scouts in the reeds! Keep them from the altar!",
+          "time": 4.8,
+          "text_cn": "蘆葦蕩中發現魏軍斥候！攔住他們，勿近祭壇！"
+        }
+      ]
+    },
+    {
+      "id": "e_raid1",
+      "when": {
+        "type": "time",
+        "t": 30
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "count": 24,
+          "pos": [
+            -100,
+            64
+          ],
+          "spread": 9,
+          "order": "base",
+          "base": "wind_altar",
+          "mix": {
+            "sword": 0.5,
+            "spear": 0.5
+          }
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Wu Scout",
+            "name_cn": "",
+            "hero": "",
+            "team": 0
+          },
+          "text": "Boats on the west shore! Wei marines are landing in force!",
+          "time": 5.1,
+          "text_cn": "西岸有戰船逼近！魏軍水師大舉登岸了！"
+        }
+      ]
+    },
+    {
+      "id": "e_reserve1",
+      "when": {
+        "type": "time",
+        "t": 54
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "spawn_wave",
+          "team": 0,
+          "count": 12,
+          "pos": [
+            -84,
+            84
+          ],
+          "spread": 6,
+          "order": "base",
+          "base": "wind_altar",
+          "mix": {
+            "spear": 0.5,
+            "sword": 0.5
+          }
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Wu Scout",
+            "name_cn": "",
+            "hero": "",
+            "team": 0
+          },
+          "text": "Marines from the camp! They will hold the altar steps.",
+          "time": 4.9,
+          "text_cn": "本營水師馳援已至，將死守祭壇石階！"
+        }
+      ]
+    },
+    {
+      "id": "e_raid2",
+      "when": {
+        "type": "time",
+        "t": 62
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "count": 28,
+          "pos": [
+            -30,
+            64
+          ],
+          "spread": 9,
+          "order": "base",
+          "base": "wind_altar",
+          "mix": {
+            "sword": 0.5,
+            "spear": 0.5
+          }
+        },
+        {
+          "type": "spawn_officer",
+          "officer": "zhang_yun_1"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Zhang Yun",
+            "name_cn": "",
+            "hero": "",
+            "team": 1
+          },
+          "text": "That altar is a sorcerer's trick. Pull it down!",
+          "time": 4.6,
+          "text_cn": "那座祭壇定是妖法詭計！給我推倒它！"
+        }
+      ]
+    },
+    {
+      "id": "e_raid3",
+      "when": {
+        "type": "time",
+        "t": 100
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "count": 30,
+          "pos": [
+            -60,
+            66
+          ],
+          "spread": 11,
+          "order": "hold",
+          "mix": {
+            "archer": 0.7,
+            "spear": 0.2,
+            "sword": 0.1
+          }
+        },
+        {
+          "type": "fire_attack",
+          "pos": [
+            -80,
+            66
+          ],
+          "radius": 3.5,
+          "time": 8,
+          "dps": 4,
+          "network": false
+        },
+        {
+          "type": "fire_attack",
+          "pos": [
+            -96,
+            70
+          ],
+          "radius": 3.5,
+          "time": 8,
+          "dps": 4,
+          "network": false
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Wu Scout",
+            "name_cn": "",
+            "hero": "",
+            "team": 0
+          },
+          "text": "Fire arrows! Keep clear of the burning patches, General!",
+          "time": 5.0,
+          "text_cn": "火箭來襲！將軍小心避開著火處！"
+        }
+      ]
+    },
+    {
+      "id": "e_reserve2",
+      "when": {
+        "type": "time",
+        "t": 96
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "spawn_wave",
+          "team": 0,
+          "count": 14,
+          "pos": [
+            -84,
+            84
+          ],
+          "spread": 6,
+          "order": "base",
+          "base": "wind_altar",
+          "mix": {
+            "spear": 0.4,
+            "sword": 0.4,
+            "archer": 0.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "e_reserve3",
+      "when": {
+        "type": "time",
+        "t": 122
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "spawn_wave",
+          "team": 0,
+          "count": 16,
+          "pos": [
+            -84,
+            84
+          ],
+          "spread": 6,
+          "order": "base",
+          "base": "wind_altar",
+          "mix": {
+            "spear": 0.4,
+            "sword": 0.4,
+            "archer": 0.2
+          }
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Wu Scout",
+            "name_cn": "",
+            "hero": "",
+            "team": 0
+          },
+          "text": "Last of the camp guard! Hold the flags, General!",
+          "time": 4.7,
+          "text_cn": "本營最後的守衛已上陣！將軍務必保住旌旗！"
+        }
+      ]
+    },
+    {
+      "id": "e_raid4",
+      "when": {
+        "type": "time",
+        "t": 128
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "count": 34,
+          "pos": [
+            -100,
+            64
+          ],
+          "spread": 9,
+          "order": "base",
+          "base": "wind_altar",
+          "mix": {
+            "sword": 0.45,
+            "spear": 0.4,
+            "captain": 0.15
+          }
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Zhuge Liang",
+            "name_cn": "諸葛亮",
+            "hero": "zhuge_liang",
+            "team": 0
+          },
+          "text": "The flags tremble. Not yet... hold a little longer.",
+          "time": 4.8,
+          "text_cn": "旌旗微動……尚未到時辰，再撐片刻！"
+        }
+      ]
+    },
+    {
+      "id": "e_wind",
+      "when": {
+        "type": "objective",
+        "id": "o1"
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Zhuge Liang",
+            "name_cn": "諸葛亮",
+            "hero": "zhuge_liang",
+            "team": 0
+          },
+          "text": "Do you feel it? The flags turn north-west. The wind is yours, General.",
+          "time": 5.7,
+          "text_cn": "感覺到了嗎？旌旗正轉向西北。這陣風，交由將軍了。"
+        },
+        {
+          "type": "weather",
+          "weather": "embers",
+          "intensity": 0.2,
+          "wind": {
+            "dir": [
+              -0.6,
+              -0.8
+            ],
+            "speed": 1.0
+          },
+          "ramp": 8
+        },
+        {
+          "type": "open_gate",
+          "id": "camp_gate"
+        },
+        {
+          "type": "ally_order",
+          "id": "zhuge_liang_1",
+          "order": "goto",
+          "pos": [
+            -112,
+            62
+          ]
+        },
+        {
+          "type": "spawn_officer",
+          "officer": "cai_he_1"
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "count": 26,
+          "pos": [
+            96,
+            70
+          ],
+          "spread": 9,
+          "order": "base",
+          "base": "fire_pier",
+          "mix": {
+            "sword": 0.5,
+            "spear": 0.5
+          }
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Zhou Yu",
+            "name_cn": "周瑜",
+            "hero": "zhou_yu",
+            "team": 0
+          },
+          "text": "The wind is true. Open the camp gate! Fire ships to the pier!",
+          "time": 5.2,
+          "delay": 4,
+          "text_cn": "風果然轉了！大開營門，火船齊赴碼頭！"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Zhuge Liang",
+            "name_cn": "諸葛亮",
+            "hero": "zhuge_liang",
+            "team": 0
+          },
+          "text": "My work here is done. I leave before the commander changes his mind.",
+          "time": 5.6,
+          "delay": 9,
+          "text_cn": "吾事已畢，趁都督尚未改意，就此別過。"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cai He",
+            "name_cn": "蔡和",
+            "hero": "",
+            "team": 1
+          },
+          "text": "Our lord must know the fire ships are ready. Light the beacon!",
+          "time": 5.3,
+          "delay": 14,
+          "text_cn": "必須速報丞相東吳備有火船！點燃烽火！"
+        }
+      ]
+    },
+    {
+      "id": "e_launch",
+      "when": {
+        "type": "objective",
+        "id": "o2"
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Zhou Yu",
+            "name_cn": "周瑜",
+            "hero": "zhou_yu",
+            "team": 0
+          },
+          "text": "That spy's blood will bless the black flag. Raise the sails!",
+          "time": 5.2,
+          "text_cn": "便以這細作之血祭黑旗！揚帆起航！"
+        },
+        {
+          "type": "camera",
+          "pos": [
+            84,
+            50
+          ],
+          "time": 4
+        },
+        {
+          "type": "weather",
+          "weather": "embers",
+          "intensity": 0.3
+        },
+        {
+          "type": "say",
+          "speaker": "player",
+          "text": "Raise the sails! All hands, shout it loud: we surrender! 黃蓋來降!",
+          "time": 5.3,
+          "delay": 4,
+          "text_cn": "扯起帆來！眾將士齊聲高喊：黃蓋來降！"
+        },
+        {
+          "type": "fire_attack",
+          "node": "C1",
+          "pos": [
+            80,
+            22
+          ],
+          "radius": 10,
+          "time": 40,
+          "dps": 8,
+          "spread": true,
+          "credit": "player",
+          "delay": 8
+        },
+        {
+          "type": "say",
+          "speaker": "player",
+          "text": "Torches to the oil! Over the side into the boats! Then hit them hard!",
+          "time": 5.6,
+          "delay": 8,
+          "text_cn": "火把點油！翻身跳入小舟！隨後殺他個片甲不留！"
+        },
+        {
+          "type": "open_gate",
+          "id": "plank_c1",
+          "delay": 12
+        },
+        {
+          "type": "spawn_officer",
+          "officer": "gan_ning_1",
+          "skip_if_player": true,
+          "delay": 12
+        },
+        {
+          "type": "spawn_wave",
+          "team": 0,
+          "count": 20,
+          "pos": [
+            88,
+            64
+          ],
+          "spread": 5,
+          "order": "hunt",
+          "mix": {
+            "sword": 1.0
+          },
+          "delay": 12
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Gan Ning",
+            "name_cn": "甘寧",
+            "hero": "gan_ning",
+            "team": 0
+          },
+          "text": "Bells on, brothers! The Brocade Sails board first!",
+          "time": 4.8,
+          "delay": 13,
+          "text_cn": "鈴鐺響起，弟兄們！錦帆軍先鋒登艦！"
+        },
+        {
+          "type": "morale",
+          "team": 1,
+          "delta": -0.1
+        }
+      ]
+    },
+    {
+      "id": "e_chain_alarm",
+      "when": {
+        "type": "enter",
+        "pos": [
+          70,
+          17
+        ],
+        "radius": 30
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cai Mao",
+            "name_cn": "蔡瑁",
+            "hero": "",
+            "team": 1
+          },
+          "text": "That is no grain fleet! Cut the chains! Save what you can!",
+          "time": 5.1,
+          "text_cn": "那絕非糧船！快斬斷鐵索！能救幾艘是幾艘！"
+        }
+      ]
+    },
+    {
+      "id": "e_zhou_yu",
+      "when": {
+        "type": "base_captured",
+        "id": "w_e"
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "open_gate",
+          "id": "plank_b1"
+        },
+        {
+          "type": "open_gate",
+          "id": "plank_a1"
+        },
+        {
+          "type": "spawn_officer",
+          "officer": "zhou_yu_1",
+          "skip_if_player": true
+        },
+        {
+          "type": "spawn_wave",
+          "team": 0,
+          "count": 36,
+          "pos": [
+            0,
+            30
+          ],
+          "spread": 4,
+          "order": "hunt",
+          "mix": {
+            "spear": 0.5,
+            "sword": 0.5
+          }
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Zhou Yu",
+            "name_cn": "周瑜",
+            "hero": "zhou_yu",
+            "team": 0
+          },
+          "text": "The first winch is ours. Marines, board! Leave no ship afloat.",
+          "time": 5.3,
+          "text_cn": "首處絞盤已入吾手！水師登艦，不留一船浮於江面！"
+        },
+        {
+          "type": "say",
+          "speaker": "player",
+          "text": "Hold the winches, lads! If they cut a chain, the fire dies at that gap.",
+          "time": 5.7,
+          "delay": 4,
+          "text_cn": "守緊絞盤，弟兄們！若讓他們斷了鐵索，火勢便止於此處！"
+        }
+      ]
+    },
+    {
+      "id": "e_grain",
+      "when": {
+        "type": "base_captured",
+        "id": "w_c"
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Gan Ning",
+            "name_cn": "甘寧",
+            "hero": "gan_ning",
+            "team": 0
+          },
+          "text": "The grain barges are mine! Look, Cao's rice makes a fine bonfire!",
+          "time": 5.4,
+          "text_cn": "這批糧船歸老夫了！瞧瞧，曹孟德的稻米燒起來多旺！"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Xu Huang",
+            "name_cn": "徐晃",
+            "hero": "xu_huang",
+            "team": 1
+          },
+          "text": "Hold the barges! Bring water... no, it is too late. Fall back!",
+          "time": 5.3,
+          "delay": 4,
+          "text_cn": "護住糧船！快取水……不，來不及了，全軍後撤！"
+        },
+        {
+          "type": "fire_attack",
+          "node": "C2",
+          "pos": [
+            80,
+            -31
+          ],
+          "radius": 10,
+          "time": 40,
+          "dps": 8,
+          "spread": true,
+          "credit": "player"
+        },
+        {
+          "type": "morale",
+          "team": 1,
+          "delta": -0.1
+        }
+      ]
+    },
+    {
+      "id": "e_cai_mao_dead",
+      "when": {
+        "type": "officer_dead",
+        "id": "cai_mao_1"
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "morale",
+          "team": 1,
+          "delta": -0.2
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Wei Captain",
+            "name_cn": "",
+            "hero": "",
+            "team": 1
+          },
+          "text": "The admiral is down! Every man for himself!",
+          "time": 4.4,
+          "text_cn": "蔡都督陣亡了！各顧性命啊！"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Wei Soldier",
+            "name_cn": "",
+            "hero": "",
+            "team": 1
+          },
+          "text": "Plague and fire! I cannot even lift my spear!",
+          "time": 4.5,
+          "delay": 4,
+          "text_cn": "疫病纏身，烈火焚天！我連長槍都舉不起來了！"
+        }
+      ]
+    },
+    {
+      "id": "e_chain_cut",
+      "when": {
+        "type": "fire",
+        "id": "*",
+        "state": "cut"
+      },
+      "once": false,
+      "do": [
+        {
+          "type": "message",
+          "text": "A Wei crew cut a chain. The fire cannot cross there.",
+          "kind": "warn",
+          "text_cn": "魏軍斬斷了一處鐵索，火勢無法蔓延過該缺口。"
+        }
+      ]
+    },
+    {
+      "id": "e_raft_sunk",
+      "when": {
+        "type": "fire",
+        "id": "*",
+        "state": "sunk"
+      },
+      "once": false,
+      "do": [
+        {
+          "type": "message",
+          "text": "A burning raft slips under the water.",
+          "kind": "info",
+          "text_cn": "一艘火筏沉入江水之中。"
+        }
+      ]
+    },
+    {
+      "id": "e_burn3",
+      "when": {
+        "type": "objective",
+        "id": "o4",
+        "progress": 3
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "morale",
+          "team": 1,
+          "delta": -0.1
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cao Cao",
+            "name_cn": "曹操",
+            "hero": "cao_cao",
+            "team": 1
+          },
+          "text": "Cut every chain! Save the flagship and the north pier!",
+          "time": 4.9,
+          "text_cn": "斬斷所有鐵索！死保旗艦與北岸碼頭！"
+        }
+      ]
+    },
+    {
+      "id": "e_rescue1",
+      "when": {
+        "type": "time",
+        "t": 540,
+        "every": 120,
+        "cond": [
+          "o2.done",
+          "!o4.done"
+        ]
+      },
+      "once": false,
+      "do": [
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Zhou Yu",
+            "name_cn": "周瑜",
+            "hero": "zhou_yu",
+            "team": 0
+          },
+          "text": "The chains hold the fire back. Light the west rafts from the water!",
+          "time": 5.5,
+          "text_cn": "鐵索擋住了火勢。從江面引燃西側火筏！"
+        },
+        {
+          "type": "fire_attack",
+          "node": "B1",
+          "pos": [
+            0,
+            17
+          ],
+          "radius": 10,
+          "time": 40,
+          "dps": 8,
+          "spread": true,
+          "credit": "player"
+        },
+        {
+          "type": "fire_attack",
+          "node": "A2",
+          "pos": [
+            -80,
+            -31
+          ],
+          "radius": 10,
+          "time": 40,
+          "dps": 8,
+          "spread": true,
+          "credit": "player",
+          "delay": 2
+        }
+      ]
+    },
+    {
+      "id": "e_rescue2",
+      "when": {
+        "type": "time",
+        "t": 690,
+        "every": 120,
+        "cond": [
+          "o2.done",
+          "!o4.done"
+        ]
+      },
+      "once": false,
+      "do": [
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Zhou Yu",
+            "name_cn": "周瑜",
+            "hero": "zhou_yu",
+            "team": 0
+          },
+          "text": "Second fleet! Fire pots on the last rafts. Burn them, all of them!",
+          "time": 5.5,
+          "text_cn": "第二隊跟上！以火罐擲向最後幾艘筏子，全數燒個精光！"
+        },
+        {
+          "type": "fire_attack",
+          "node": "A1",
+          "pos": [
+            -80,
+            17
+          ],
+          "radius": 10,
+          "time": 40,
+          "dps": 8,
+          "spread": true,
+          "credit": "player"
+        },
+        {
+          "type": "fire_attack",
+          "node": "B3",
+          "pos": [
+            0,
+            -70
+          ],
+          "radius": 8,
+          "time": 40,
+          "dps": 8,
+          "spread": true,
+          "credit": "player",
+          "delay": 2
+        }
+      ]
+    },
+    {
+      "id": "e_burn5",
+      "when": {
+        "type": "objective",
+        "id": "o4"
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "morale",
+          "team": 1,
+          "delta": -0.3
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "count": 30,
+          "pos": [
+            0,
+            -90
+          ],
+          "order": "advance",
+          "to": [
+            0,
+            -31
+          ],
+          "mix": {
+            "sword": 0.5,
+            "spear": 0.5
+          }
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cao Cao",
+            "name_cn": "曹操",
+            "hero": "cao_cao",
+            "team": 1
+          },
+          "text": "Half my ships burn and half my men are sick. I trusted my numbers too much. 吾自誤也.",
+          "time": 6.1,
+          "text_cn": "戰船半焚，士卒半病……吾自誤也，過度倚仗兵力之眾！"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Zhang Liao",
+            "name_cn": "張遼",
+            "hero": "zhang_liao",
+            "team": 1
+          },
+          "text": "My lord, a small boat waits at the north pier. Hurry!",
+          "time": 4.9,
+          "delay": 5,
+          "text_cn": "丞相，北岸碼頭備有小舟，速速登船！"
+        },
+        {
+          "type": "music",
+          "track": "boss"
+        }
+      ]
+    },
+    {
+      "id": "e_cao_flee",
+      "when": {
+        "type": "hp_below",
+        "target": "cao_cao_1",
+        "ratio": 0.35
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cao Cao",
+            "name_cn": "曹操",
+            "hero": "cao_cao",
+            "team": 1
+          },
+          "text": "Remember this fire, Huang Gai. Wei will come back with better ships.",
+          "time": 5.6,
+          "text_cn": "黃蓋，今日之火曹某記下了。他日捲土重來，必造更堅之艦！"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Zhang Liao",
+            "name_cn": "張遼",
+            "hero": "zhang_liao",
+            "team": 1
+          },
+          "text": "I will hold the bridge. Go, my lord!",
+          "time": 4.1,
+          "delay": 4,
+          "text_cn": "末將守住浮橋！丞相快走！"
+        },
+        {
+          "type": "fire_attack",
+          "at": [
+            -60,
+            -92
+          ],
+          "pos": [
+            -60,
+            -92
+          ],
+          "field": "wulin_reeds",
+          "radius": 6,
+          "time": 30,
+          "dps": 8,
+          "spread": true,
+          "delay": 3
+        },
+        {
+          "type": "fire_attack",
+          "at": [
+            60,
+            -92
+          ],
+          "pos": [
+            60,
+            -92
+          ],
+          "field": "wulin_reeds",
+          "radius": 6,
+          "time": 30,
+          "dps": 8,
+          "spread": true,
+          "delay": 3
+        },
+        {
+          "type": "weather",
+          "weather": "embers",
+          "intensity": 1.0
+        }
+      ]
+    },
+    {
+      "id": "e_end",
+      "when": {
+        "type": "objective",
+        "id": "o6"
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "camera",
+          "pos": [
+            0,
+            -20
+          ],
+          "time": 8
+        },
+        {
+          "type": "say",
+          "speaker": "player",
+          "text": "Look at the river. Tonight the old man's ruse was worth every stroke.",
+          "time": 5.6,
+          "text_cn": "放眼這萬里江面，老將軍今夜受的每一記軍棍，都值了！"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Zhou Yu",
+            "name_cn": "周瑜",
+            "hero": "zhou_yu",
+            "team": 0
+          },
+          "text": "A hundred li of fire. Let the wind drop whenever it wishes now.",
+          "time": 5.3,
+          "delay": 5,
+          "text_cn": "火燒赤壁百餘里。如今這風，想何時息便何時息吧。"
+        },
+        {
+          "type": "weather",
+          "weather": "embers",
+          "intensity": 1.0
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "gold": 1500,
+    "xp": 1000,
+    "unlock_heroes": [
+      "zhou_yu",
+      "gan_ning",
+      "xiao_qiao"
+    ],
+    "unlock_campaigns": [
+      "tong_gate"
+    ]
+  },
+  "par": {
+    "time": 1020,
+    "kos": 380
+  },
+  "intro_cn": [
+    "建安十三年冬，曹操盡收荊州水師，乘大軍順江東下，舳艫千里。",
+    "北軍久病水土，暈船難耐，乃以鐵索連舟，首尾相接，結為旱地。",
+    "老將黃蓋洞悉其弊，遂與周瑜設謀：佯裝爭執，當眾受杖，以行詐降。",
+    "今夜風向必轉。護住祭壇、點燃火船、斷絕鐵索之機！",
+    "汝今為黃蓋，放一把火，燒紅這萬里長江。"
+  ],
+  "outro_win_cn": [
+    "鐵索連舟化作火路。破曉之時，大江兩岸盡作赤色。",
+    "曹操乘小舟搶渡北岸，自華容泥沼狼狽北逃。",
+    "黃蓋中箭落水，幸得韓當聞聲辨認，自亂流中救起。",
+    "自此江東安寧，足保一世基業。"
+  ],
+  "outro_lose_cn": [
+    "或風勢驟歇，或鐵索先斷，本該化為灰燼的曹軍水師竟順流脫逃。",
+    "黎明時分，曹軍水師橫渡長江，江東再無第二條妙計。",
+    "昔日力主投降之群臣，竟在這一夜言中了結局。"
+  ],
+  "place_cn": "長江赤壁"
+}

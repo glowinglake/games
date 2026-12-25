@@ -1,0 +1,89 @@
+{
+	"id": "dingjun",
+	"order": 8,
+	"title": "The Battle of Mount Dingjun",
+	"title_cn": "定軍山之戰",
+	"year": 219,
+	"place": "Mount Dingjun, Hanzhong",
+	"kingdom": "shu",
+	"default_heroes": [
+		"huang_zhong",
+		"liu_bei"
+	],
+	"intro": [
+		"By 219 Liu Bei had taken Yi Province and was fighting Cao Cao for Hanzhong, the gateway to Shu. Cao Cao's general Xiahou Yuan held Mount Dingjun with fortified camps on the slopes.",
+		"Fa Zheng studied the ground and advised Liu Bei to strike from the heights. Huang Zhong, already past sixty, asked to lead the attack, and no one could talk him out of it.",
+		"When the drums sound, charge down the slope, burn the outer stockades, and cut down Xiahou Yuan. Fa Zheng waits on the hill and signals with a red flag."
+	],
+	"outro_win": [
+		"Xiahou Yuan falls, and Cao Cao's army loses its heart. Within months Cao Cao withdraws from Hanzhong, and Liu Bei takes the title King of Hanzhong.",
+		"Huang Zhong is named General of the Rear."
+	],
+	"outro_lose": [
+		"The charge fails on the broken slope, and Xiahou Yuan's archers cut down the line. Liu Bei falls back to Yangping Pass and waits for a better day."
+	],
+	"objectives": [
+		{
+			"id": "o1",
+			"text": "Burn the outer stockades",
+			"type": "capture",
+			"main": true,
+			"target": "outer_stockades",
+			"count": 0,
+			"time": 0
+		},
+		{
+			"id": "o2",
+			"text": "Defeat Xiahou Yuan",
+			"type": "defeat",
+			"main": true,
+			"target": "xiahou_yuan",
+			"count": 0,
+			"time": 0
+		},
+		{
+			"id": "o3",
+			"text": "Protect the strategist Fa Zheng",
+			"type": "protect",
+			"main": false,
+			"target": "fa_zheng",
+			"count": 0,
+			"time": 0
+		},
+		{
+			"id": "o4",
+			"text": "Defeat 340 soldiers",
+			"type": "kos",
+			"main": false,
+			"target": "",
+			"count": 340,
+			"time": 0
+		}
+	],
+	"rewards": {
+		"gold": 1300,
+		"xp": 1100,
+		"unlock_heroes": [
+			"lu_xun",
+			"sun_shangxiang"
+		],
+		"unlock_campaigns": [
+			"yiling"
+		]
+	},
+	"par": {
+		"time": 600,
+		"kos": 340
+	},
+	"map": {
+		"theme": "snow",
+		"size": [
+			220,
+			170
+		],
+		"seed": 219,
+		"time": "dawn",
+		"weather": "snow",
+		"music": "battle_08"
+	}
+}

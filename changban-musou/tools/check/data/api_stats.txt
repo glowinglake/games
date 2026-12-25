@@ -1,0 +1,77 @@
+Godot 4.8-stable (commit 6b1d9928daae3867beddb1110a99468b4b09cf34) API database statistics
+
+classes (api.classes)                                          1065
+  api_type core                                                988
+  api_type editor                                              77
+  singletons                                                   42
+  deprecated                                                   13
+  experimental                                                 90
+  instantiable True                                            849
+  instantiable False                                           216
+  instantiable None (unknown)                                  0
+  flag abstract                                                112
+  flag virtual                                                 47
+  flag internal                                                0
+  flag runtime                                                 0
+  flag custom_instance                                         12
+  flag editor                                                  77
+builtins (api.builtins)                                        38
+class methods                                                  17241
+builtin methods                                                1000
+class members                                                  6137
+builtin members                                                62
+class signals                                                  518
+builtin signals                                                0
+class constants                                                5341
+builtin constants                                              234
+class enums                                                    779
+builtin enums                                                  7
+class theme items                                              714
+builtin theme items                                            0
+builtin constructors                                           154
+builtin operators                                              353
+class methods: virtual                                         1461
+class methods: virtual required                                773
+class methods: static                                          119
+class methods: vararg                                          16
+class methods: const                                           8011
+class methods: deprecated                                      335
+class methods: synthetic property accessors (hidden in the XML) 7430
+class members overriding a parent property                     168
+class members read-only                                        1748
+global functions (@GlobalScope)                                114
+global constants (incl. @GDScript PI/TAU/INF/NAN)              533
+global enums                                                   22
+global singletons                                              42
+@GDScript functions                                            16
+@GDScript annotations                                          36
+@GDScript constants                                            4
+enum references (all spellings)                                8753
+enum references unresolvable (build-time enum_full missing)    0
+enum references unresolvable (resolve_enum with owner class)   0
+type references                                                44186
+distinct type strings unknown to the database                  22
+
+Type strings unknown to the database (native pointer types of GDExtension-only methods, etc.):
+  AudioFrame*                                   e.g. AudioEffectInstance._process(r_dst_buffer)
+  CaretInfo*                                    e.g. TextServerExtension._shaped_text_get_carets(r_caret)
+  PhysicsServer2DExtensionMotionResult*         e.g. PhysicsServer2DExtension._body_test_motion(r_result)
+  PhysicsServer2DExtensionRayResult*            e.g. PhysicsDirectSpaceState2DExtension._intersect_ray(r_result)
+  PhysicsServer2DExtensionShapeRestInfo*        e.g. PhysicsDirectSpaceState2DExtension._rest_info(r_rest_info)
+  PhysicsServer2DExtensionShapeResult*          e.g. PhysicsDirectSpaceState2DExtension._intersect_point(r_results)
+  PhysicsServer3DExtensionMotionResult*         e.g. PhysicsServer3DExtension._body_test_motion(r_result)
+  PhysicsServer3DExtensionRayResult*            e.g. PhysicsDirectSpaceState3DExtension._intersect_ray(r_result)
+  PhysicsServer3DExtensionShapeRestInfo*        e.g. PhysicsDirectSpaceState3DExtension._cast_motion(r_info)
+  PhysicsServer3DExtensionShapeResult*          e.g. PhysicsDirectSpaceState3DExtension._intersect_point(r_results)
+  ScriptLanguageExtensionProfilingInfo*         e.g. ScriptLanguageExtension._profiling_get_accumulated_data(info_array)
+  const AudioFrame*                             e.g. AudioEffectInstance._process(src_buffer)
+  const GDExtensionInitializationFunction*      e.g. GDExtensionManager.load_extension_from_function(init_func)
+  const Glyph*                                  e.g. TextServerExtension._shaped_text_get_ellipsis_glyphs (return)
+  const int32_t*                                e.g. MovieWriter._write_frame(audio_frame_block)
+  const uint8_t **                              e.g. MultiplayerPeerExtension._get_packet(r_buffer)
+  const uint8_t*                                e.g. MultiplayerPeerExtension._put_packet(buffer)
+  const void*                                   e.g. OpenXRAPIExtension.set_custom_play_space(space)
+  float*                                        e.g. PhysicsDirectSpaceState2DExtension._cast_motion(r_closest_safe)
+  int32_t*                                      e.g. MultiplayerPeerExtension._get_packet(r_buffer_size)
+  uint8_t*                                      e.g. StreamPeerExtension._get_data(r_buffer)
+  void*                                         e.g. PhysicsDirectSpaceState2DExtension._collide_shape(r_results)

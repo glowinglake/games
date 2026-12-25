@@ -1,0 +1,99 @@
+{
+  "id": "huang_yueying",
+  "hero": "huang_yueying",
+  "name": "Repeating Crossbow",
+  "name_cn": "元戎連弩",
+  "type": "repeating crossbow",
+  "grip": "bow",
+  "lore": "A pale wooden stock with a brass magazine box on top that holds ten iron bolts, and a side lever that cranks back and forth with a clack-clack. Brass gears show through a cut-out window in the box. Zhuge Liang improved the Yuanrong repeater; in his wife's workshop the two of them kept refining it, and she dips the bolt tips in poison.",
+  "length": 0.9,
+  "dual": false,
+  "model": {
+    "type": "crossbow",
+    "crossbow": {
+      "stock_length": 0.8,
+      "span": 0.5,
+      "limb_width": 0.032,
+      "stock_material": "bamboo",
+      "rail_material": "bronze",
+      "lock_material": "trim",
+      "limb_material": "wood",
+      "bolt": true,
+      "bolt_material": "glow"
+    },
+    "grip": {
+      "wrap": "bands",
+      "wrap_material": "leather"
+    },
+    "colors": {
+      "bronze": "#b5853a",
+      "trim": "#c89a40",
+      "glow": "#b6e04a",
+      "leather": "#5b3a21"
+    },
+    "tier_roles": {
+      "trim": "tint",
+      "bronze": "tint",
+      "wood": "tint"
+    },
+    "materials": {
+      "bamboo": {
+        "tex": "wood_light"
+      },
+      "wood": {
+        "tex": "wood_dark"
+      }
+    }
+  },
+  "tiers": [
+    {
+      "name": "Workshop Crossbow",
+      "name_cn": "工坊弩",
+      "atk": 1.0,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "none",
+      "glow": 0.0,
+      "cost": 0,
+      "tint": "#8a6a3f"
+    },
+    {
+      "name": "Brass-Gear Yuanrong",
+      "name_cn": "銅機元戎",
+      "atk": 1.1,
+      "reach": 1.05,
+      "speed": 1.15,
+      "element": "none",
+      "skill": "attack_speed",
+      "glow": 0.15,
+      "cost": 700,
+      "tint": "#b5853a"
+    },
+    {
+      "name": "Ten-Bolt Yuanrong",
+      "name_cn": "十矢元戎",
+      "atk": 1.2,
+      "reach": 1.1,
+      "speed": 1.15,
+      "element": "poison",
+      "skill": "poison",
+      "glow": 0.3,
+      "cost": 1800,
+      "tint": "#b6e04a"
+    },
+    {
+      "name": "Wooden-Ox Master Crossbow",
+      "name_cn": "木牛神弩",
+      "atk": 1.4,
+      "reach": 1.2,
+      "speed": 1.2,
+      "element": "poison",
+      "skill": "musou_gain",
+      "glow": 0.7,
+      "cost": 4200,
+      "tint": "#f2c14e"
+    }
+  ],
+  "lore_cn": "淺木弩身頂置黃銅箭匣，可容十枚鐵弩箭，扳動側桿便咔嗒連發，窗口可見齒輪嚙合。諸葛亮改良元戎連弩，黃月英更在工坊中精研機括並淬以劇毒。"
+}

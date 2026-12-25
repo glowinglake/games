@@ -1,0 +1,3020 @@
+{
+  "id": "yellow_turban",
+  "order": 1,
+  "title": "Fire at Changshe",
+  "title_cn": "長社火攻",
+  "year": 184,
+  "place": "Changshe, Yingchuan",
+  "geo": [
+    113.85,
+    34.22
+  ],
+  "kingdom": "wei",
+  "default_heroes": [
+    "cao_cao"
+  ],
+  "intro": [
+    "Summer, the first year of the Yellow Heaven. Yingchuan is a sea of yellow tents.",
+    "Huangfu Song holds Changshe with a few thousand men. The gate has been shut three days.",
+    "Bo Cai's army sleeps in dry reeds, camp touching camp. A west gale has risen.",
+    "A young cavalry commandant, Cao Cao, has an idea about the wind.",
+    "Take the torches out by the west lane. Fire runs with the wind."
+  ],
+  "outro_win": [
+    "The reeds of Changshe burn until the grey dawn. Bo Cai's army is smoke and dropped cloth.",
+    "On the altar the storm dies with the Great Teacher's voice. Liu Bei bows to Cao Cao.",
+    "Cao Cao watches the smoke and says nothing for a long time.",
+    "A cavalry commandant of Pei earned his first great merit that night.",
+    "The Han has won a battle. It has not won the age."
+  ],
+  "outro_lose": [
+    "The wind turned, the reeds stayed dry, and the gate stayed shut.",
+    "At dawn the yellow tents still stood. Huangfu Song counted his men and did not like it.",
+    "Fire is patient. Try again tonight."
+  ],
+  "map": {
+    "theme": "marsh",
+    "size": [
+      240,
+      160
+    ],
+    "seed": 184,
+    "time": "night",
+    "sky": "river_night",
+    "sun": {
+      "elev": 40,
+      "azim": 250,
+      "color": "#8fa8d8",
+      "energy": 0.42
+    },
+    "fog": {
+      "density": 0.006,
+      "color": "#1a2335"
+    },
+    "weather": "clear",
+    "ground": {
+      "base": "dry",
+      "trample": "mud",
+      "patch": "grass",
+      "wet": 0.15,
+      "snow": 0.0,
+      "tint": "#d8c98a"
+    },
+    "terrain": [
+      {
+        "type": "hills",
+        "amp": 1.0
+      },
+      {
+        "type": "ridge",
+        "side": "e",
+        "height": 40,
+        "dist": 38
+      },
+      {
+        "type": "ridge",
+        "side": "n",
+        "height": 14,
+        "dist": 40
+      },
+      {
+        "type": "ridge",
+        "side": "s",
+        "height": 12,
+        "dist": 40
+      }
+    ],
+    "roads": [
+      {
+        "path": [
+          [
+            -100,
+            0
+          ],
+          [
+            -86,
+            0
+          ]
+        ],
+        "width": 8,
+        "ruts": true,
+        "paved": false
+      },
+      {
+        "path": [
+          [
+            64,
+            6
+          ],
+          [
+            80,
+            10
+          ],
+          [
+            92,
+            10
+          ]
+        ],
+        "width": 6,
+        "ruts": true,
+        "paved": false
+      },
+      {
+        "path": [
+          [
+            92,
+            4
+          ],
+          [
+            94,
+            -20
+          ],
+          [
+            95,
+            -44
+          ]
+        ],
+        "width": 4,
+        "ruts": true,
+        "paved": false
+      },
+      {
+        "path": [
+          [
+            104,
+            80
+          ],
+          [
+            104,
+            52
+          ],
+          [
+            96,
+            26
+          ]
+        ],
+        "width": 4,
+        "ruts": true,
+        "paved": false
+      }
+    ],
+    "water": [
+      {
+        "kind": "river",
+        "path": [
+          [
+            -88,
+            -30
+          ],
+          [
+            68,
+            -30
+          ]
+        ],
+        "width": 6,
+        "depth": 1.5,
+        "flow": [
+          1,
+          0
+        ],
+        "ways": [
+          [
+            -70,
+            -35,
+            -70,
+            -25,
+            3.6
+          ],
+          [
+            0,
+            -35,
+            0,
+            -25,
+            3.6
+          ],
+          [
+            58,
+            -35,
+            58,
+            -25,
+            3.6
+          ]
+        ]
+      },
+      {
+        "kind": "river",
+        "path": [
+          [
+            -88,
+            30
+          ],
+          [
+            68,
+            30
+          ]
+        ],
+        "width": 6,
+        "depth": 1.5,
+        "flow": [
+          1,
+          0
+        ],
+        "ways": [
+          [
+            -70,
+            25,
+            -70,
+            35,
+            3.6
+          ],
+          [
+            0,
+            25,
+            0,
+            35,
+            3.6
+          ],
+          [
+            58,
+            25,
+            58,
+            35,
+            3.6
+          ]
+        ]
+      }
+    ],
+    "walls": [
+      {
+        "id": "town_wall",
+        "path": [
+          [
+            -100,
+            -80
+          ],
+          [
+            -100,
+            80
+          ]
+        ],
+        "style": "rammed",
+        "height": 7,
+        "thick": 4,
+        "towers": {
+          "every": 40,
+          "kind": "watch"
+        },
+        "gates": [
+          {
+            "id": "g_town",
+            "at": 0.5,
+            "kind": "great",
+            "open": true
+          }
+        ]
+      },
+      {
+        "id": "stockade",
+        "path": [
+          [
+            80,
+            -10
+          ],
+          [
+            108,
+            -10
+          ],
+          [
+            108,
+            30
+          ]
+        ],
+        "style": "palisade",
+        "height": 3.6,
+        "thick": 1.2
+      }
+    ],
+    "landmarks": [
+      {
+        "id": "lm_central",
+        "type": "camp",
+        "pos": [
+          0,
+          0
+        ],
+        "yaw": 90,
+        "params": {
+          "size": 36,
+          "tents": 14,
+          "lit": true,
+          "seed": 3
+        }
+      },
+      {
+        "id": "lm_north",
+        "type": "camp",
+        "pos": [
+          -14,
+          -56
+        ],
+        "yaw": 90,
+        "params": {
+          "size": 28,
+          "tents": 8,
+          "lit": true,
+          "seed": 4
+        }
+      },
+      {
+        "id": "lm_south",
+        "type": "camp",
+        "pos": [
+          -12,
+          56
+        ],
+        "yaw": 90,
+        "params": {
+          "size": 28,
+          "tents": 8,
+          "lit": true,
+          "seed": 5
+        }
+      },
+      {
+        "id": "cache_0",
+        "type": "haystack",
+        "pos": [
+          -85,
+          0
+        ],
+        "yaw": 0
+      },
+      {
+        "id": "cache_1",
+        "type": "haystack",
+        "pos": [
+          -85,
+          -56
+        ],
+        "yaw": 0
+      },
+      {
+        "id": "cache_2",
+        "type": "haystack",
+        "pos": [
+          -85,
+          56
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "bridge_wood",
+        "pos": [
+          -70,
+          -30
+        ],
+        "yaw": 0,
+        "params": {
+          "length": 12,
+          "width": 8
+        }
+      },
+      {
+        "type": "bridge_wood",
+        "pos": [
+          0,
+          -30
+        ],
+        "yaw": 0,
+        "params": {
+          "length": 12,
+          "width": 8
+        }
+      },
+      {
+        "type": "bridge_wood",
+        "pos": [
+          58,
+          -30
+        ],
+        "yaw": 0,
+        "params": {
+          "length": 12,
+          "width": 8
+        }
+      },
+      {
+        "type": "bridge_wood",
+        "pos": [
+          -70,
+          30
+        ],
+        "yaw": 0,
+        "params": {
+          "length": 12,
+          "width": 8
+        }
+      },
+      {
+        "type": "bridge_wood",
+        "pos": [
+          0,
+          30
+        ],
+        "yaw": 0,
+        "params": {
+          "length": 12,
+          "width": 8
+        }
+      },
+      {
+        "type": "bridge_wood",
+        "pos": [
+          58,
+          30
+        ],
+        "yaw": 0,
+        "params": {
+          "length": 12,
+          "width": 8
+        }
+      },
+      {
+        "type": "house",
+        "pos": [
+          -113,
+          -64
+        ],
+        "yaw": 90,
+        "params": {
+          "variant": 0
+        },
+        "seed": 10
+      },
+      {
+        "type": "house",
+        "pos": [
+          -113,
+          -44
+        ],
+        "yaw": 90,
+        "params": {
+          "variant": 1
+        },
+        "seed": 11
+      },
+      {
+        "type": "house",
+        "pos": [
+          -114,
+          44
+        ],
+        "yaw": 90,
+        "params": {
+          "variant": 2
+        },
+        "seed": 12
+      },
+      {
+        "type": "house",
+        "pos": [
+          -113,
+          64
+        ],
+        "yaw": 90,
+        "params": {
+          "variant": 0
+        },
+        "seed": 13
+      },
+      {
+        "type": "house",
+        "pos": [
+          -112,
+          -28
+        ],
+        "yaw": 90,
+        "params": {
+          "variant": 1
+        },
+        "seed": 14
+      },
+      {
+        "type": "house",
+        "pos": [
+          -112,
+          28
+        ],
+        "yaw": 90,
+        "params": {
+          "variant": 2
+        },
+        "seed": 15
+      },
+      {
+        "type": "well",
+        "pos": [
+          -112,
+          0
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "stall",
+        "pos": [
+          -108,
+          -14
+        ],
+        "yaw": 90,
+        "params": {
+          "variant": 0
+        }
+      },
+      {
+        "type": "stall",
+        "pos": [
+          -108,
+          14
+        ],
+        "yaw": 90,
+        "params": {
+          "variant": 2
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          -88,
+          -17
+        ],
+        "yaw": 90,
+        "params": {
+          "length": 10,
+          "style": "cheval"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          -88,
+          17
+        ],
+        "yaw": 90,
+        "params": {
+          "length": 10,
+          "style": "cheval"
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -90,
+          -24
+        ],
+        "yaw": 70,
+        "params": {
+          "broken": true
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -90,
+          24
+        ],
+        "yaw": 110,
+        "params": {
+          "loaded": true
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          86,
+          14
+        ],
+        "yaw": 0,
+        "params": {
+          "loaded": true
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          92,
+          20
+        ],
+        "yaw": 47,
+        "params": {
+          "loaded": true
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          98,
+          14
+        ],
+        "yaw": 94,
+        "params": {
+          "loaded": true
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          86,
+          26
+        ],
+        "yaw": 141,
+        "params": {
+          "loaded": true
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          100,
+          24
+        ],
+        "yaw": 8,
+        "params": {
+          "loaded": true
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          96,
+          6
+        ],
+        "yaw": 55,
+        "params": {
+          "loaded": true
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          104,
+          18
+        ],
+        "yaw": 102,
+        "params": {
+          "loaded": true
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          90,
+          2
+        ],
+        "yaw": 149,
+        "params": {
+          "loaded": true
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          84,
+          8
+        ],
+        "yaw": 16,
+        "params": {
+          "loaded": true
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          104,
+          4
+        ],
+        "yaw": 63,
+        "params": {
+          "loaded": true
+        }
+      },
+      {
+        "id": "lm_heaven",
+        "type": "altar",
+        "pos": [
+          95,
+          -56
+        ],
+        "yaw": 0,
+        "scale": 0.7
+      }
+    ],
+    "props": [
+      {
+        "type": "barrel",
+        "pos": [
+          -81,
+          -3
+        ],
+        "params": {
+          "count": 3
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -81,
+          3
+        ],
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -81,
+          0
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -81,
+          -59
+        ],
+        "params": {
+          "count": 3
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -81,
+          -53
+        ],
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -81,
+          -56
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -81,
+          53
+        ],
+        "params": {
+          "count": 3
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -81,
+          59
+        ],
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -81,
+          56
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          94,
+          12
+        ],
+        "params": {
+          "count": 3
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          100,
+          10
+        ],
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          76,
+          -68.5
+        ],
+        "params": {
+          "team": 1,
+          "height": 6.0
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          73.5,
+          -64.5
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          78.5,
+          -64.5
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          112,
+          -68.5
+        ],
+        "params": {
+          "team": 1,
+          "height": 6.0
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          109.5,
+          -64.5
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          114.5,
+          -64.5
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          94,
+          -32.5
+        ],
+        "params": {
+          "team": 1,
+          "height": 6.0
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          91.5,
+          -28.5
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          96.5,
+          -28.5
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "scatter",
+        "kind": "reeds",
+        "count": 1650,
+        "in": {
+          "poly": [
+            [
+              -82,
+              -80
+            ],
+            [
+              62,
+              -80
+            ],
+            [
+              62,
+              -34
+            ],
+            [
+              -82,
+              -34
+            ]
+          ]
+        },
+        "avoid": [
+          "water",
+          "walls",
+          "landmarks"
+        ],
+        "scale": [
+          0.9,
+          1.25
+        ],
+        "min_dist": 0.9,
+        "seed": 11
+      },
+      {
+        "type": "scatter",
+        "kind": "reeds",
+        "count": 1850,
+        "in": {
+          "poly": [
+            [
+              -82,
+              -26
+            ],
+            [
+              62,
+              -26
+            ],
+            [
+              62,
+              26
+            ],
+            [
+              -82,
+              26
+            ]
+          ]
+        },
+        "avoid": [
+          "water",
+          "walls",
+          "landmarks"
+        ],
+        "scale": [
+          0.9,
+          1.25
+        ],
+        "min_dist": 0.9,
+        "seed": 12
+      },
+      {
+        "type": "scatter",
+        "kind": "reeds",
+        "count": 1650,
+        "in": {
+          "poly": [
+            [
+              -82,
+              34
+            ],
+            [
+              62,
+              34
+            ],
+            [
+              62,
+              80
+            ],
+            [
+              -82,
+              80
+            ]
+          ]
+        },
+        "avoid": [
+          "water",
+          "walls",
+          "landmarks"
+        ],
+        "scale": [
+          0.9,
+          1.25
+        ],
+        "min_dist": 0.9,
+        "seed": 13
+      },
+      {
+        "type": "scatter",
+        "kind": "dead",
+        "count": 6,
+        "in": {
+          "rect": [
+            -86,
+            -39,
+            66,
+            -34
+          ]
+        },
+        "avoid": [
+          "water",
+          "landmarks",
+          "walls"
+        ],
+        "min_dist": 8,
+        "seed": 21
+      },
+      {
+        "type": "scatter",
+        "kind": "dead",
+        "count": 6,
+        "in": {
+          "rect": [
+            -86,
+            34,
+            66,
+            39
+          ]
+        },
+        "avoid": [
+          "water",
+          "landmarks",
+          "walls"
+        ],
+        "min_dist": 8,
+        "seed": 22
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 40,
+        "in": {
+          "rect": [
+            64,
+            -80,
+            118,
+            78
+          ]
+        },
+        "avoid": [
+          "landmarks",
+          "walls",
+          "roads"
+        ],
+        "min_dist": 4,
+        "seed": 23
+      },
+      {
+        "type": "scatter",
+        "kind": "banner_pole",
+        "count": 9,
+        "in": {
+          "ring": [
+            0,
+            0,
+            17,
+            23
+          ]
+        },
+        "avoid": [
+          "landmarks",
+          "water"
+        ],
+        "min_dist": 5,
+        "seed": 31
+      },
+      {
+        "type": "scatter",
+        "kind": "banner_pole",
+        "count": 9,
+        "in": {
+          "ring": [
+            -14,
+            -56,
+            17,
+            23
+          ]
+        },
+        "avoid": [
+          "landmarks",
+          "water"
+        ],
+        "min_dist": 5,
+        "seed": 31
+      },
+      {
+        "type": "scatter",
+        "kind": "banner_pole",
+        "count": 9,
+        "in": {
+          "ring": [
+            -12,
+            56,
+            17,
+            23
+          ]
+        },
+        "avoid": [
+          "landmarks",
+          "water"
+        ],
+        "min_dist": 5,
+        "seed": 31
+      },
+      {
+        "type": "scatter",
+        "kind": "banner_pole",
+        "count": 8,
+        "in": {
+          "ring": [
+            92,
+            10,
+            12,
+            16
+          ]
+        },
+        "avoid": [
+          "landmarks",
+          "walls"
+        ],
+        "min_dist": 5,
+        "seed": 36
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -104,
+          -70
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -96,
+          -78
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -104,
+          -54
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -96,
+          -62
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -104,
+          -38
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -96,
+          -46
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -104,
+          -22
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -96,
+          -30
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -104,
+          -6
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -96,
+          -14
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -104,
+          10
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -96,
+          2
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -104,
+          26
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -96,
+          18
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -104,
+          42
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -96,
+          34
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -104,
+          58
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -96,
+          50
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -104,
+          74
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -96,
+          66
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "scatter",
+        "kind": "arrows",
+        "count": 10,
+        "in": {
+          "rect": [
+            -98,
+            -30,
+            -80,
+            30
+          ]
+        },
+        "avoid": [
+          "landmarks",
+          "walls"
+        ],
+        "seed": 41
+      },
+      {
+        "type": "scatter",
+        "kind": "shields",
+        "count": 5,
+        "in": {
+          "rect": [
+            -98,
+            -30,
+            -80,
+            30
+          ]
+        },
+        "avoid": [
+          "landmarks",
+          "walls"
+        ],
+        "seed": 42
+      },
+      {
+        "type": "scatter",
+        "kind": "spears",
+        "count": 5,
+        "in": {
+          "rect": [
+            -98,
+            -30,
+            -80,
+            30
+          ]
+        },
+        "avoid": [
+          "landmarks",
+          "walls"
+        ],
+        "seed": 43
+      },
+      {
+        "type": "scatter",
+        "kind": "corpses_pile",
+        "count": 5,
+        "in": {
+          "rect": [
+            -96,
+            -26,
+            -82,
+            26
+          ]
+        },
+        "avoid": [
+          "landmarks",
+          "walls"
+        ],
+        "seed": 44
+      }
+    ],
+    "fires": [],
+    "areas": [
+      {
+        "id": "torch_mid",
+        "pos": [
+          -85,
+          0
+        ],
+        "radius": 4
+      },
+      {
+        "id": "torch_north",
+        "pos": [
+          -85,
+          -56
+        ],
+        "radius": 4
+      },
+      {
+        "id": "torch_south",
+        "pos": [
+          -85,
+          56
+        ],
+        "radius": 4
+      },
+      {
+        "id": "heaven_altar",
+        "pos": [
+          95,
+          -56
+        ],
+        "radius": 12
+      },
+      {
+        "id": "brothers_road",
+        "pos": [
+          118,
+          -10
+        ],
+        "radius": 6
+      },
+      {
+        "id": "zhu_road",
+        "pos": [
+          104,
+          52
+        ],
+        "radius": 6
+      }
+    ],
+    "music": "battle_01",
+    "ambience": "amb_marsh"
+  },
+  "start": {
+    "pos": [
+      -92,
+      0
+    ],
+    "yaw": 90
+  },
+  "soldiers": {
+    "enemy": 122,
+    "ally": 40,
+    "reserve": 120,
+    "mix": {
+      "spear": 0.5,
+      "sword": 0.35,
+      "archer": 0.1,
+      "captain": 0.05
+    },
+    "garrisons": [
+      {
+        "squad": "besiegers",
+        "team": 1,
+        "pos": [
+          -90,
+          0
+        ],
+        "count": 16,
+        "order": "hold",
+        "spread": 12
+      },
+      {
+        "squad": "g_central",
+        "team": 1,
+        "base": "central_camp",
+        "count": 30,
+        "mix": {
+          "spear": 0.45,
+          "sword": 0.3,
+          "archer": 0.15,
+          "captain": 0.1
+        },
+        "order": "hold",
+        "spread": 11
+      },
+      {
+        "squad": "g_north",
+        "team": 1,
+        "base": "north_camp",
+        "count": 24,
+        "mix": {
+          "spear": 0.45,
+          "sword": 0.3,
+          "archer": 0.15,
+          "captain": 0.1
+        },
+        "order": "hold",
+        "spread": 10
+      },
+      {
+        "squad": "g_south",
+        "team": 1,
+        "base": "south_camp",
+        "count": 22,
+        "mix": {
+          "spear": 0.45,
+          "sword": 0.3,
+          "archer": 0.15,
+          "captain": 0.1
+        },
+        "order": "hold",
+        "spread": 10
+      },
+      {
+        "squad": "g_east",
+        "team": 1,
+        "base": "east_stockade",
+        "count": 30,
+        "mix": {
+          "spear": 0.45,
+          "sword": 0.3,
+          "archer": 0.15,
+          "captain": 0.1
+        },
+        "order": "hold",
+        "spread": 11
+      },
+      {
+        "squad": "g_gate",
+        "team": 0,
+        "base": "changshe_gate",
+        "count": 40,
+        "order": "hold",
+        "spread": 8
+      }
+    ]
+  },
+  "fire": {
+    "cell": 10,
+    "burn": 35,
+    "dps": 8,
+    "speed": {
+      "down": 2.4,
+      "side": 0.8,
+      "up": 0.25
+    },
+    "fields": [
+      {
+        "id": "reed_n",
+        "poly": [
+          [
+            -82,
+            -80
+          ],
+          [
+            62,
+            -80
+          ],
+          [
+            62,
+            -34
+          ],
+          [
+            -82,
+            -34
+          ]
+        ]
+      },
+      {
+        "id": "reed_c",
+        "poly": [
+          [
+            -82,
+            -26
+          ],
+          [
+            62,
+            -26
+          ],
+          [
+            62,
+            26
+          ],
+          [
+            -82,
+            26
+          ]
+        ]
+      },
+      {
+        "id": "reed_s",
+        "poly": [
+          [
+            -82,
+            34
+          ],
+          [
+            62,
+            34
+          ],
+          [
+            62,
+            80
+          ],
+          [
+            -82,
+            80
+          ]
+        ]
+      }
+    ]
+  },
+  "ally_rule": {
+    "retreat_at": 0.25,
+    "return_after": 20,
+    "heal_to": 0.7
+  },
+  "bases": [
+    {
+      "id": "changshe_gate",
+      "name": "Changshe East Gate",
+      "pos": [
+        -100,
+        0
+      ],
+      "radius": 10,
+      "owner": "player",
+      "captain": false,
+      "style": "gate",
+      "gate": "g_town",
+      "name_cn": "長社東門"
+    },
+    {
+      "id": "central_camp",
+      "name": "Rebel Great Tent",
+      "pos": [
+        10,
+        0
+      ],
+      "radius": 14,
+      "owner": "enemy",
+      "captain": true,
+      "style": "camp",
+      "name_cn": "黃巾中軍大帳"
+    },
+    {
+      "id": "north_camp",
+      "name": "North Reed Camp",
+      "pos": [
+        -10,
+        -56
+      ],
+      "radius": 12,
+      "owner": "enemy",
+      "captain": true,
+      "style": "camp",
+      "name_cn": "北側蘆葦營"
+    },
+    {
+      "id": "south_camp",
+      "name": "South Reed Camp",
+      "pos": [
+        -8,
+        56
+      ],
+      "radius": 12,
+      "owner": "enemy",
+      "captain": true,
+      "style": "camp",
+      "name_cn": "南側蘆葦營"
+    },
+    {
+      "id": "east_stockade",
+      "name": "East Stockade",
+      "pos": [
+        92,
+        10
+      ],
+      "radius": 14,
+      "owner": "enemy",
+      "captain": true,
+      "style": "camp",
+      "name_cn": "東側鹿砦"
+    },
+    {
+      "id": "altar_1",
+      "name": "West Storm Altar",
+      "pos": [
+        76,
+        -66
+      ],
+      "radius": 6,
+      "owner": "enemy",
+      "captain": false,
+      "style": "flag",
+      "name_cn": "西側呼風壇"
+    },
+    {
+      "id": "altar_2",
+      "name": "East Storm Altar",
+      "pos": [
+        112,
+        -66
+      ],
+      "radius": 6,
+      "owner": "enemy",
+      "captain": false,
+      "style": "flag",
+      "name_cn": "東側呼風壇"
+    },
+    {
+      "id": "altar_3",
+      "name": "South Storm Altar",
+      "pos": [
+        94,
+        -30
+      ],
+      "radius": 6,
+      "owner": "enemy",
+      "captain": false,
+      "style": "flag",
+      "name_cn": "南側呼風壇"
+    }
+  ],
+  "officers": [
+    {
+      "id": "huangfu_song_1",
+      "generic": {
+        "name": "Huangfu Song",
+        "name_cn": "皇甫嵩",
+        "look": "old Han general, black lamellar armour, red helmet plume, calm grey beard",
+        "weapon": "long halberd (ji)"
+      },
+      "hero": null,
+      "team": "player",
+      "pos": [
+        -106,
+        0
+      ],
+      "level": 1.0,
+      "ai": "guardian",
+      "boss": false,
+      "arrive": "start",
+      "lines": {
+        "taunt": "Steady. The gate holds while the torches go out.",
+        "low": "I am old, not finished!",
+        "defeat": "Tell Luoyang... we held."
+      },
+      "lines_cn": {
+        "taunt": "穩住陣腳！火把出城之前，務必死守城門！",
+        "low": "老夫雖老，尚未力竭！",
+        "defeat": "稟告洛陽……我們盡力了。"
+      }
+    },
+    {
+      "id": "bo_cai_1",
+      "generic": {
+        "name": "Bo Cai",
+        "name_cn": "波才",
+        "look": "stocky rebel chief, yellow-lacquered scale armour, gold-wrapped headband, fur collar",
+        "weapon": "heavy two-hand battle axe"
+      },
+      "hero": null,
+      "team": "enemy",
+      "pos": [
+        92,
+        13
+      ],
+      "level": 1.0,
+      "ai": "duelist",
+      "boss": false,
+      "arrive": "start",
+      "lines": {
+        "taunt": "Sheep in my lane! Come and be skinned!",
+        "low": "My reeds... my men... all burning!",
+        "defeat": "Great Teacher... forgive me..."
+      },
+      "lines_cn": {
+        "taunt": "羊群自投羅網！來受死吧！",
+        "low": "我的蘆葦……我的弟兄……全燒起來了！",
+        "defeat": "大賢良師……恕罪……"
+      }
+    },
+    {
+      "id": "zhang_bao_1",
+      "generic": {
+        "name": "Zhang Bao",
+        "name_cn": "張寶",
+        "look": "lean sorcerer-general, loose hair, yellow robe over leather, talisman strips on the belt",
+        "weapon": "talisman-tassel sword"
+      },
+      "hero": null,
+      "team": "enemy",
+      "pos": [
+        -12,
+        -60
+      ],
+      "level": 0.9,
+      "ai": "charger",
+      "boss": false,
+      "arrive": "start",
+      "lines": {
+        "taunt": "The winds of Heaven obey the Zhang! Kneel!",
+        "low": "My charms... they fail!",
+        "defeat": "Brother... the wind left me."
+      },
+      "lines_cn": {
+        "taunt": "九天之風盡聽我張氏號令！還不跪下！",
+        "low": "我的符咒……竟失靈了！",
+        "defeat": "大哥……風離我而去了。"
+      }
+    },
+    {
+      "id": "zhang_liang_1",
+      "generic": {
+        "name": "Zhang Liang",
+        "name_cn": "張梁",
+        "look": "tall rebel archer-chief, yellow sash, quiver of white feathers",
+        "weapon": "short bow and cleaver"
+      },
+      "hero": null,
+      "team": "enemy",
+      "pos": [
+        -6,
+        60
+      ],
+      "level": 0.9,
+      "ai": "ranger",
+      "boss": false,
+      "arrive": "start",
+      "lines": {
+        "taunt": "Arrows first, blades after. Stay in the reeds!",
+        "low": "Too much smoke! I cannot see!",
+        "defeat": "Brother... I counted my defeats... seven."
+      },
+      "lines_cn": {
+        "taunt": "先放箭，再揮刀！死守蘆葦叢！",
+        "low": "煙太濃了！什麼都看不見！",
+        "defeat": "大哥……我算過了，已敗……七場。"
+      }
+    },
+    {
+      "id": "zhu_jun_1",
+      "generic": {
+        "name": "Zhu Jun",
+        "name_cn": "朱儁",
+        "look": "veteran Han general, blue-black armour, white horse-tail helmet plume",
+        "weapon": "long Han sword"
+      },
+      "hero": null,
+      "team": "player",
+      "pos": [
+        104,
+        52
+      ],
+      "level": 1.0,
+      "ai": "charger",
+      "boss": false,
+      "arrive": "event",
+      "lines": {
+        "taunt": "Bo Cai beat me once. Not twice!",
+        "low": "Hold the line!",
+        "defeat": "Take the east lane... Commandant..."
+      },
+      "lines_cn": {
+        "taunt": "波才贏過我一次，絕無第二次！",
+        "low": "頂住陣線！",
+        "defeat": "取道東巷……都尉，交給你了……"
+      }
+    },
+    {
+      "id": "zhang_jiao_1",
+      "hero": "zhang_jiao",
+      "team": "enemy",
+      "pos": [
+        95,
+        -44
+      ],
+      "level": 1.1,
+      "ai": "tactician",
+      "boss": true,
+      "arrive": "event",
+      "shield": {
+        "until": "o4"
+      },
+      "lines": {
+        "taunt": "蒼天已死，黃天當立！",
+        "low": "My storm... listen to me...",
+        "defeat": "Heaven... I was only... your mouth..."
+      },
+      "lines_cn": {
+        "taunt": "蒼天已死，黃天當立！",
+        "low": "我的風暴……聽我號令……",
+        "defeat": "蒼天……我不過是……你的一張嘴……"
+      }
+    },
+    {
+      "id": "liu_bei_1",
+      "hero": "liu_bei",
+      "team": "player",
+      "pos": [
+        118,
+        -10
+      ],
+      "level": 1.0,
+      "ai": "duelist",
+      "boss": false,
+      "arrive": "event",
+      "lines": {
+        "taunt": "Rebels, lay down the yellow cloth!",
+        "low": "Brothers, close up!",
+        "defeat": "Forgive... the people..."
+      },
+      "lines_cn": {
+        "taunt": "叛賊，放下黃巾吧！",
+        "low": "二弟三弟，靠攏過來！",
+        "defeat": "愧對……天下蒼生……"
+      }
+    },
+    {
+      "id": "guan_yu_1",
+      "hero": "guan_yu",
+      "team": "player",
+      "pos": [
+        118,
+        -6
+      ],
+      "level": 1.0,
+      "ai": "duelist",
+      "boss": false,
+      "arrive": "event",
+      "lines": {
+        "taunt": "My blade is thirsty for your altar.",
+        "low": "Not yet.",
+        "defeat": "Unworthy... end."
+      },
+      "lines_cn": {
+        "taunt": "某的刀，正渴飲汝之祭壇。",
+        "low": "還未到時候。",
+        "defeat": "有負……此生。"
+      }
+    },
+    {
+      "id": "zhang_fei_1",
+      "hero": "zhang_fei",
+      "team": "player",
+      "pos": [
+        118,
+        -14
+      ],
+      "level": 1.0,
+      "ai": "charger",
+      "boss": false,
+      "arrive": "event",
+      "lines": {
+        "taunt": "Who is the storm? Show me his belly!",
+        "low": "Hah, that tickled!",
+        "defeat": "Brothers... carry on..."
+      },
+      "lines_cn": {
+        "taunt": "誰是什麼風暴？叫他滾出來見爺爺的矛！",
+        "low": "哈，癢得正好！",
+        "defeat": "大哥二哥……替俺撐住……"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Light the middle torch cache at the west edge of the reeds",
+      "type": "reach",
+      "target": "torch_mid",
+      "fallback_after": 90,
+      "main": true,
+      "after": [],
+      "text_cn": "點燃蘆葦叢西側的中路火堆"
+    },
+    {
+      "id": "o2a",
+      "text": "Light the north torch cache (each creek-bound field needs its own fire)",
+      "type": "reach",
+      "target": "torch_north",
+      "fallback_after": 120,
+      "main": true,
+      "after": [
+        "o1"
+      ],
+      "text_cn": "點燃北路火堆（溪水阻火，各區須分別縱火）"
+    },
+    {
+      "id": "o2b",
+      "text": "Light the south torch cache",
+      "type": "reach",
+      "target": "torch_south",
+      "fallback_after": 120,
+      "main": true,
+      "after": [
+        "o1"
+      ],
+      "text_cn": "點燃南路火堆"
+    },
+    {
+      "id": "o3",
+      "text": "Catch Bo Cai at the East Stockade",
+      "type": "defeat",
+      "target": "bo_cai_1",
+      "count": 1,
+      "fallback_after": 180,
+      "main": true,
+      "after": [
+        "o2a",
+        "o2b"
+      ],
+      "text_cn": "於東寨攔截波才"
+    },
+    {
+      "id": "o4",
+      "text": "Break the storm: capture the three Heaven altars",
+      "type": "capture",
+      "target": [
+        "altar_1",
+        "altar_2",
+        "altar_3"
+      ],
+      "count": 3,
+      "fallback_after": 240,
+      "main": true,
+      "after": [
+        "o3"
+      ],
+      "text_cn": "破除妖風：奪取三座呼風祭壇"
+    },
+    {
+      "id": "o5",
+      "text": "Defeat Zhang Jiao",
+      "type": "defeat",
+      "target": "zhang_jiao_1",
+      "count": 1,
+      "fallback_after": 240,
+      "main": true,
+      "after": [
+        "o4"
+      ],
+      "text_cn": "擊敗張角"
+    },
+    {
+      "id": "o6",
+      "text": "Bonus: 100 rebels fall (fire kills count for you)",
+      "type": "kos",
+      "count": 100,
+      "main": false,
+      "after": [],
+      "text_cn": "額外目標：殲滅100名黃巾賊（火攻擊殺亦計入）"
+    }
+  ],
+  "lose": [
+    {
+      "type": "player_dead"
+    },
+    {
+      "type": "timer",
+      "time": 900
+    }
+  ],
+  "events": [
+    {
+      "id": "e_open",
+      "when": {
+        "type": "start"
+      },
+      "do": [
+        {
+          "type": "weather",
+          "weather": "clear",
+          "wind": {
+            "dir": [
+              1,
+              0
+            ],
+            "speed": 1.0
+          },
+          "ramp": 0.1
+        },
+        {
+          "type": "camera",
+          "mode": "pan",
+          "pos": [
+            -30,
+            0
+          ],
+          "time": 5
+        },
+        {
+          "type": "say",
+          "speaker": "huangfu_song_1",
+          "text": "They sleep in dry reeds, camp touching camp. Our gate has been shut three days.",
+          "time": 6.1,
+          "text_cn": "賊軍依草紮營，連帳相接。我軍城門已閉三日。"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cao Cao",
+            "name_cn": "曹操",
+            "hero": "cao_cao",
+            "team": 0
+          },
+          "text": "Dry reeds and a west gale. Heaven has laid the table, General.",
+          "time": 5.3,
+          "text_cn": "乾草配西風——將軍，上天已擺好這盤棋了。"
+        },
+        {
+          "type": "say",
+          "speaker": "huangfu_song_1",
+          "text": "Take the torch party out by the west lane. Light them from behind.",
+          "time": 5.5,
+          "text_cn": "領火把隊由西巷出城，自其後方縱火。"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cao Cao",
+            "name_cn": "曹操",
+            "hero": "cao_cao",
+            "team": 0
+          },
+          "text": "Their camp leans on dry grass and the wind is hard. Time for fire.",
+          "time": 5.5,
+          "text_cn": "賊營倚草，夜風正急，正是火攻之時。"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cao Cao",
+            "name_cn": "曹操",
+            "hero": "cao_cao",
+            "team": 0
+          },
+          "text": "賊營倚草，夜風正急，火攻之時。",
+          "time": 3.2,
+          "text_cn": "賊營倚草，夜風正急，火攻之時。"
+        },
+        {
+          "type": "message",
+          "text": "Wind: west. Fire runs east. Light the reeds from the west edge.",
+          "kind": "info",
+          "text_cn": "風向：西風。火勢東延。自西側邊緣點燃蘆葦。"
+        }
+      ]
+    },
+    {
+      "id": "e_scouts",
+      "when": {
+        "type": "time",
+        "t": 14
+      },
+      "do": [
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "pos": [
+            -94,
+            -42
+          ],
+          "count": 10,
+          "mix": {
+            "sword": 1.0
+          },
+          "order": "base",
+          "base": "changshe_gate"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Rebel scout",
+            "name_cn": "",
+            "hero": "",
+            "team": 1
+          },
+          "text": "Han men at the gate! Ring the gong, wake the camp!",
+          "time": 4.8,
+          "text_cn": "漢軍出城了！鳴鑼，喚醒全營！"
+        },
+        {
+          "type": "say",
+          "speaker": "huangfu_song_1",
+          "text": "Cut them down at the lane. Do not chase them into the reeds.",
+          "time": 5.2,
+          "text_cn": "在巷口截殺他們！切莫追進蘆葦叢！"
+        }
+      ]
+    },
+    {
+      "id": "e_hint",
+      "when": {
+        "type": "time",
+        "t": 75,
+        "cond": "o1.active"
+      },
+      "do": [
+        {
+          "type": "say",
+          "speaker": "huangfu_song_1",
+          "text": "The torch cache at the lane's end is yours. Light it, then step back.",
+          "time": 5.6,
+          "text_cn": "巷口盡頭的火堆就在眼前。點燃後立刻退開！"
+        }
+      ]
+    },
+    {
+      "id": "e_hint_n",
+      "when": {
+        "type": "time",
+        "t": 70,
+        "cond": "o2a.active"
+      },
+      "do": [
+        {
+          "type": "say",
+          "speaker": "huangfu_song_1",
+          "text": "The north cache lies up the lane, past the creek's end. Light that field too.",
+          "time": 6.0,
+          "text_cn": "北路火堆沿巷北上，越過溪頭便是。那片草場也須點燃。"
+        }
+      ]
+    },
+    {
+      "id": "e_hint_s",
+      "when": {
+        "type": "time",
+        "t": 100,
+        "cond": "o2b.active"
+      },
+      "do": [
+        {
+          "type": "say",
+          "speaker": "huangfu_song_1",
+          "text": "The south cache is as far to the south. One torch for each field.",
+          "time": 5.4,
+          "text_cn": "南路火堆在南側同等距離處。每片草場各需一把火。"
+        }
+      ]
+    },
+    {
+      "id": "e_fire_mid",
+      "when": {
+        "type": "enter",
+        "area": "torch_mid"
+      },
+      "do": [
+        {
+          "type": "fire_attack",
+          "pos": [
+            -80,
+            0
+          ],
+          "field": "reed_c",
+          "radius": 4,
+          "spread": true,
+          "credit": "player"
+        },
+        {
+          "type": "weather",
+          "weather": "embers",
+          "intensity": 0.5,
+          "ramp": 6
+        },
+        {
+          "type": "morale",
+          "team": 1,
+          "delta": -0.2
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cao Cao",
+            "name_cn": "曹操",
+            "hero": "cao_cao",
+            "team": 0
+          },
+          "text": "Fire! Let the wind carry it!",
+          "time": 3.8,
+          "text_cn": "放火！借風燒過去！"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cao Cao",
+            "name_cn": "曹操",
+            "hero": "cao_cao",
+            "team": 0
+          },
+          "text": "火起！借風而行！",
+          "time": 2.9,
+          "text_cn": "火起！借風而行！"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Rebel sentry",
+            "name_cn": "",
+            "hero": "",
+            "team": 1
+          },
+          "text": "Smoke! The reeds! The reeds are burning! Out of the tents!",
+          "time": 5.1,
+          "text_cn": "起煙了！蘆葦燒起來了！快衝出營帳！"
+        },
+        {
+          "type": "say",
+          "speaker": "huangfu_song_1",
+          "text": "Drums! Sally out and strike while they run!",
+          "time": 4.4,
+          "text_cn": "擂鼓！殺出城去，趁亂擊之！"
+        }
+      ]
+    },
+    {
+      "id": "e_sally",
+      "when": {
+        "type": "objective",
+        "id": "o1"
+      },
+      "do": [
+        {
+          "type": "spawn_wave",
+          "team": 0,
+          "pos": "changshe_gate",
+          "count": 24,
+          "mix": {
+            "spear": 0.5,
+            "sword": 0.5
+          },
+          "order": "advance",
+          "to": "central_camp",
+          "goal": "central_camp",
+          "avoid_fire": true,
+          "tag": "sally"
+        },
+        {
+          "type": "spawn_wave",
+          "team": 0,
+          "pos": [
+            -104,
+            0
+          ],
+          "count": 20,
+          "mix": {
+            "spear": 0.4,
+            "sword": 0.4,
+            "archer": 0.2
+          },
+          "order": "hold",
+          "spread": 6,
+          "tag": "gate_guard"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cao Cao",
+            "name_cn": "曹操",
+            "hero": "cao_cao",
+            "team": 0
+          },
+          "text": "See how they run. And do not stand in the flame yourself.",
+          "time": 5.1,
+          "text_cn": "瞧他們抱頭鼠竄！切記莫站在火中。"
+        },
+        {
+          "type": "say",
+          "speaker": "huangfu_song_1",
+          "text": "Two fields left, Commandant. A creek stops fire; each field needs its own torch.",
+          "time": 6.1,
+          "text_cn": "還剩兩片草場，都尉。溪水斷火，須逐一縱火。"
+        },
+        {
+          "type": "message",
+          "text": "Fire stops at creeks. Light the north and south fields too.",
+          "kind": "info",
+          "text_cn": "火勢止於溪流，請一併點燃南北兩處草場。"
+        }
+      ]
+    },
+    {
+      "id": "e_fire_north",
+      "when": {
+        "type": "enter",
+        "area": "torch_north"
+      },
+      "do": [
+        {
+          "type": "fire_attack",
+          "pos": [
+            -80,
+            -56
+          ],
+          "field": "reed_n",
+          "radius": 4,
+          "spread": true,
+          "credit": "player"
+        },
+        {
+          "type": "morale",
+          "team": 1,
+          "delta": -0.15
+        },
+        {
+          "type": "say",
+          "speaker": "zhang_bao_1",
+          "text": "Wind demon, answer me! ...Why will the wind not turn?",
+          "time": 4.9,
+          "text_cn": "風神聽令，快回答我！……為何風向不轉？"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cao Cao",
+            "name_cn": "曹操",
+            "hero": "cao_cao",
+            "team": 0
+          },
+          "text": "No charm turns a night wind, young sorcerer.",
+          "time": 4.5,
+          "text_cn": "小道士，區區符咒焉能逆轉夜風。"
+        }
+      ]
+    },
+    {
+      "id": "e_fire_south",
+      "when": {
+        "type": "enter",
+        "area": "torch_south"
+      },
+      "do": [
+        {
+          "type": "fire_attack",
+          "pos": [
+            -80,
+            56
+          ],
+          "field": "reed_s",
+          "radius": 4,
+          "spread": true,
+          "credit": "player"
+        },
+        {
+          "type": "morale",
+          "team": 1,
+          "delta": -0.15
+        },
+        {
+          "type": "say",
+          "speaker": "zhang_liang_1",
+          "text": "My archers are choking! Fall back, run for the east lane!",
+          "time": 5.1,
+          "text_cn": "弓手都嗆得睜不開眼了！撤退，往東巷跑！"
+        }
+      ]
+    },
+    {
+      "id": "e_bocai_runs",
+      "when": {
+        "type": "base_captured",
+        "id": "central_camp"
+      },
+      "do": [
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "pos": [
+            90,
+            8
+          ],
+          "count": 20,
+          "mix": {
+            "spear": 0.6,
+            "archer": 0.4
+          },
+          "order": "hold",
+          "goal": "east_stockade"
+        },
+        {
+          "type": "spawn_officer",
+          "officer": "zhu_jun_1"
+        },
+        {
+          "type": "spawn_wave",
+          "team": 0,
+          "pos": [
+            104,
+            52
+          ],
+          "count": 25,
+          "mix": {
+            "spear": 0.6,
+            "sword": 0.4
+          },
+          "order": "advance",
+          "to": "east_stockade",
+          "goal": "east_stockade",
+          "avoid_fire": true
+        },
+        {
+          "type": "say",
+          "speaker": "bo_cai_1",
+          "text": "Back! Fall back to the east stockade! Leave the tents, leave the grain!",
+          "time": 5.7,
+          "text_cn": "退！退往東寨！帳篷不要了，糧草也不要了！"
+        },
+        {
+          "type": "say",
+          "speaker": "zhu_jun_1",
+          "text": "Zhu Jun's column is up! Bo Cai beat me once. Not twice.",
+          "time": 5.0,
+          "text_cn": "朱儁兵馬到了！波才贏過我一次，絕不會有第二次！"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cao Cao",
+            "name_cn": "曹操",
+            "hero": "cao_cao",
+            "team": 0
+          },
+          "text": "Zhu Jun, take the south edge. I take the lane. Bo Cai holds the east.",
+          "time": 5.6,
+          "text_cn": "朱儁守南側，我封巷道。波才就在東寨負隅頑抗。"
+        },
+        {
+          "type": "message",
+          "text": "The rebels rally at the East Stockade.",
+          "kind": "info",
+          "text_cn": "黃巾賊正於東寨重整旗鼓。"
+        }
+      ]
+    },
+    {
+      "id": "e_wind_fades",
+      "when": {
+        "type": "time",
+        "t": 540
+      },
+      "do": [
+        {
+          "type": "weather",
+          "weather": "embers",
+          "wind": {
+            "dir": [
+              1,
+              0
+            ],
+            "speed": 0.5
+          },
+          "ramp": 20
+        },
+        {
+          "type": "say",
+          "speaker": "huangfu_song_1",
+          "text": "The wind is dying. Finish it before the dawn!",
+          "time": 4.5,
+          "text_cn": "風勢將歇！趁天明前了結此戰！"
+        }
+      ]
+    },
+    {
+      "id": "e_storm",
+      "when": {
+        "type": "objective",
+        "id": "o3"
+      },
+      "do": [
+        {
+          "type": "weather",
+          "weather": "rain",
+          "intensity": 0.9,
+          "wind": {
+            "dir": [
+              1,
+              0
+            ],
+            "speed": 0.0
+          },
+          "ramp": 8
+        },
+        {
+          "type": "music",
+          "track": "boss"
+        },
+        {
+          "type": "camera",
+          "mode": "cinematic",
+          "pos": [
+            95,
+            -52
+          ],
+          "time": 4
+        },
+        {
+          "type": "spawn_officer",
+          "officer": "zhang_jiao_1",
+          "pos": [
+            95,
+            -44
+          ]
+        },
+        {
+          "type": "spawn_officer",
+          "officer": "zhu_jun_1"
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "pos": [
+            95,
+            -45
+          ],
+          "count": 18,
+          "mix": {
+            "sword": 0.5,
+            "spear": 0.5
+          },
+          "order": "hold",
+          "spread": 6,
+          "goal": "heaven_altar"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cao Cao",
+            "name_cn": "曹操",
+            "hero": "cao_cao",
+            "team": 0
+          },
+          "text": "Bo Cai is down. But the wind... it turns, and the sky is closing.",
+          "time": 5.4,
+          "text_cn": "波才已倒……但風向變了，天色驟暗！"
+        },
+        {
+          "type": "say",
+          "speaker": "zhang_jiao_1",
+          "text": "蒼天已死，黃天當立！",
+          "time": 3.0,
+          "text_cn": "蒼天已死，黃天當立！"
+        },
+        {
+          "type": "say",
+          "speaker": "zhang_jiao_1",
+          "text": "Child of Han, your fire is a spark. My storm will drown the world.",
+          "time": 5.5,
+          "text_cn": "漢室小兒，爾等火光不過螢火。吾之雷霆將淹沒天下！"
+        },
+        {
+          "type": "say",
+          "speaker": "zhu_jun_1",
+          "text": "Old stories say filth and blood break sorcery. Smash the altars!",
+          "time": 5.4,
+          "text_cn": "古書有云，穢血可破妖法！給我搗毀祭壇！"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cao Cao",
+            "name_cn": "曹操",
+            "hero": "cao_cao",
+            "team": 0
+          },
+          "text": "Three altars hold his storm up. We take them down one by one.",
+          "time": 5.2,
+          "text_cn": "三座祭壇支撐著妖風。我們逐一摧毀！"
+        }
+      ]
+    },
+    {
+      "id": "e_altar_1",
+      "when": {
+        "type": "objective",
+        "id": "o4",
+        "progress": 1
+      },
+      "do": [
+        {
+          "type": "morale",
+          "team": 1,
+          "delta": -0.1
+        },
+        {
+          "type": "weather",
+          "weather": "rain",
+          "intensity": 0.6,
+          "ramp": 3
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cao Cao",
+            "name_cn": "曹操",
+            "hero": "cao_cao",
+            "team": 0
+          },
+          "text": "One altar down. Hear that? The rain is thinning.",
+          "time": 4.7,
+          "text_cn": "已破一壇！聽見了嗎？雨勢變小了。"
+        },
+        {
+          "type": "say",
+          "speaker": "zhang_jiao_1",
+          "text": "Stop! Those poles are sacred!",
+          "time": 3.8,
+          "text_cn": "住手！那些法桿乃神聖之物！"
+        }
+      ]
+    },
+    {
+      "id": "e_altar_2",
+      "when": {
+        "type": "objective",
+        "id": "o4",
+        "progress": 2
+      },
+      "do": [
+        {
+          "type": "morale",
+          "team": 1,
+          "delta": -0.1
+        },
+        {
+          "type": "weather",
+          "weather": "rain",
+          "intensity": 0.3,
+          "ramp": 3
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cao Cao",
+            "name_cn": "曹操",
+            "hero": "cao_cao",
+            "team": 0
+          },
+          "text": "Two! His thunder has lost its rhythm.",
+          "time": 4.2,
+          "text_cn": "第二壇！他的雷聲已亂了章法。"
+        }
+      ]
+    },
+    {
+      "id": "e_altar_3",
+      "when": {
+        "type": "objective",
+        "id": "o4",
+        "progress": 3
+      },
+      "do": [
+        {
+          "type": "morale",
+          "team": 1,
+          "delta": -0.1
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cao Cao",
+            "name_cn": "曹操",
+            "hero": "cao_cao",
+            "team": 0
+          },
+          "text": "Three! His storm has no roof now.",
+          "time": 4.0,
+          "text_cn": "第三壇！他的妖風再無遮攔！"
+        }
+      ]
+    },
+    {
+      "id": "e_brothers",
+      "when": {
+        "type": "objective",
+        "id": "o4"
+      },
+      "do": [
+        {
+          "type": "weather",
+          "weather": "clear",
+          "intensity": 0.0,
+          "ramp": 6
+        },
+        {
+          "type": "spawn_officer",
+          "officer": "liu_bei_1",
+          "skip_if_player": true
+        },
+        {
+          "type": "spawn_officer",
+          "officer": "guan_yu_1",
+          "skip_if_player": true
+        },
+        {
+          "type": "spawn_officer",
+          "officer": "zhang_fei_1",
+          "skip_if_player": true
+        },
+        {
+          "type": "camera",
+          "pos": [
+            118,
+            -10
+          ],
+          "time": 3
+        },
+        {
+          "type": "say",
+          "speaker": "liu_bei_1",
+          "text": "We saw the flames from five li away. Are we late?",
+          "time": 4.7,
+          "text_cn": "五里外便見沖天火光，我等可算來遲了？"
+        },
+        {
+          "type": "say",
+          "speaker": "zhang_fei_1",
+          "text": "Late? I smell burnt reeds and no heads. Is anything left for my spear?",
+          "time": 5.7,
+          "text_cn": "來遲？俺只聞到焦草味，卻沒見著半顆人頭。俺這丈八蛇矛還能不能開葷？"
+        },
+        {
+          "type": "say",
+          "speaker": "guan_yu_1",
+          "text": "Our blades are yours for the last act, Commandant.",
+          "time": 4.8,
+          "text_cn": "都尉，最後這一幕，某兄弟三人願為前驅。"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cao Cao",
+            "name_cn": "曹操",
+            "hero": "cao_cao",
+            "team": 0
+          },
+          "text": "Welcome. The master of the storm stands on that platform.",
+          "time": 5.1,
+          "text_cn": "來得正好！喚起雷暴的妖人便在高臺之上。"
+        },
+        {
+          "type": "say",
+          "speaker": "zhang_jiao_1",
+          "text": "Three more rats at my altar? Then die in the thunder!",
+          "time": 4.9,
+          "text_cn": "又來了三隻闖壇的老鼠？那便葬身雷火吧！"
+        }
+      ]
+    },
+    {
+      "id": "e_jiao_low",
+      "when": {
+        "type": "hp_below",
+        "target": "zhang_jiao_1",
+        "ratio": 0.4
+      },
+      "do": [
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "pos": [
+            95,
+            -48
+          ],
+          "count": 12,
+          "mix": {
+            "sword": 0.6,
+            "spear": 0.4
+          },
+          "order": "hunt"
+        },
+        {
+          "type": "music",
+          "track": "boss",
+          "intensity": 1.0
+        },
+        {
+          "type": "say",
+          "speaker": "zhang_jiao_1",
+          "text": "Rise, my believers! The Yellow Heaven is not finished!",
+          "time": 4.9,
+          "text_cn": "起來吧，眾教徒！黃天未絕，死戰到底！"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cao Cao",
+            "name_cn": "曹操",
+            "hero": "cao_cao",
+            "team": 0
+          },
+          "text": "Cut through the guards. The old man falls first.",
+          "time": 4.7,
+          "text_cn": "殺穿護衛！先取那老道首級！"
+        }
+      ]
+    },
+    {
+      "id": "e_win",
+      "when": {
+        "type": "officer_dead",
+        "id": "zhang_jiao_1"
+      },
+      "do": [
+        {
+          "type": "camera",
+          "focus": "zhang_jiao_1",
+          "time": 3
+        },
+        {
+          "type": "say",
+          "speaker": "huangfu_song_1",
+          "text": "The rebellion breaks here. But its seed lies in every hungry village.",
+          "time": 5.6,
+          "text_cn": "此地之亂已平，然飢荒村野間，亂世火種仍在。"
+        },
+        {
+          "type": "say",
+          "speaker": "liu_bei_1",
+          "text": "Commandant, we will meet again. Heaven has not finished with us.",
+          "time": 5.4,
+          "text_cn": "都尉，他日必再相逢。上天尚未了結你我之事。"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cao Cao",
+            "name_cn": "曹操",
+            "hero": "cao_cao",
+            "team": 0
+          },
+          "text": "Remember this night, Xuande. The fire was only the first spark.",
+          "time": 5.3,
+          "text_cn": "記住今夜吧，玄德。這場火，不過是第一點火星。"
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "gold": 400,
+    "xp": 250,
+    "unlock_heroes": [
+      "guan_yu",
+      "zhang_fei",
+      "liu_bei",
+      "zhang_jiao"
+    ],
+    "unlock_campaigns": [
+      "hulao_gate"
+    ]
+  },
+  "par": {
+    "time": 540,
+    "kos": 150
+  },
+  "intro_cn": [
+    "中平元年夏，黃天初起，潁川四野盡是黃巾營帳。",
+    "皇甫嵩僅以數千殘兵死守長社，城門緊閉已逾三日。",
+    "波才大軍依草結營，連綿不絕。此刻西風驟起，勢若怒濤。",
+    "年輕的騎都尉曹操，於風聲中瞧出了破敵之機。",
+    "循西巷暗出火把——順風縱火，燒盡賊營！"
+  ],
+  "outro_win_cn": [
+    "長社荒草燃至天色微白，波才大軍化作漫天焦煙與殘破黃巾。",
+    "祭壇之上，狂風隨大賢良師之聲漸歇。劉備向曹操拱手一禮。",
+    "曹操凝望餘煙，良久不語。",
+    "那一夜，沛國騎都尉立下了平生首功。",
+    "大漢贏了這一仗，卻贏不下這個亂世。"
+  ],
+  "outro_lose_cn": [
+    "風向驟轉，荒草未燃，城門仍緊緊閉著。",
+    "天明時黃巾營帳依舊矗立。皇甫嵩點算殘兵，面色鐵青。",
+    "火勢從不急躁。今夜再戰！"
+  ],
+  "place_cn": "穎川長社"
+}

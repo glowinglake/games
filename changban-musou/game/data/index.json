@@ -1,0 +1,9 @@
+{
+  "heroes": {
+    "shu": ["zhao_yun", "guan_yu", "zhang_fei", "zhuge_liang", "ma_chao", "huang_zhong", "liu_bei", "huang_yueying", "zhurong", "meng_huo"],
+    "wei": ["cao_cao", "xiahou_dun", "zhang_liao", "xu_chu", "dian_wei", "xu_huang", "cao_ren", "sima_yi", "zhen_ji", "cai_wenji"],
+    "wu": ["sun_ce", "zhou_yu", "sun_quan", "taishi_ci", "gan_ning", "huang_gai", "lu_xun", "sun_shangxiang", "da_qiao", "xiao_qiao"],
+    "other": ["lu_bu", "dong_zhuo", "zhang_jiao", "yuan_shao", "hua_xiong", "yan_liang"]
+  },
+  "campaigns": ["yellow_turban", "hulao_gate", "guandu", "changban", "red_cliffs", "tong_gate", "hefei", "dingjun", "yiling", "wuzhang"]
+}

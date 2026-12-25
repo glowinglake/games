@@ -1,0 +1,80 @@
+{
+	"id": "lu_bu",
+	"name": "Lu Bu",
+	"name_cn": "呂布",
+	"courtesy": "Fengxian",
+	"kingdom": "other",
+	"gender": "m",
+	"title": "The Flying General",
+	"bio": "Lu Bu of Wuyuan was called the finest fighter of his age and rode the horse Red Hare with a halberd in hand. He killed his foster father Ding Yuan for Dong Zhuo, then killed Dong Zhuo for Wang Yun in 192. Over the next years he seized Yan and Xu, lost them, and trusted no one while few trusted him. At Xiapi in 198 his own officers bound him, and Cao Cao had him put to death.",
+	"quote_start": "Who among you can stand before me?",
+	"quote_win": "Of course I won. Was there doubt?",
+	"quote_defeat": "Betrayed again... then I was right to trust no one.",
+	"stats": {
+		"hp": 140,
+		"atk": 1.3,
+		"def": 1.0,
+		"speed": 7.0,
+		"musou": 1.2
+	},
+	"difficulty": 5,
+	"height": 1.15,
+	"weapon": "lu_bu",
+	"stance": "two",
+	"element": "dark",
+	"palette": {
+		"main": "#2a1a22",
+		"accent": "#a01c2a",
+		"metal": "#888e98",
+		"trim": "#b8903a",
+		"fx": "#ff3a4a",
+		"fx2": "#ffc0c8"
+	},
+	"moves": {
+		"L1": {
+			"name": "Peak Thrust"
+		},
+		"L2": {
+			"name": "Flying Cut"
+		},
+		"L3": {
+			"name": "Fang Rake"
+		},
+		"L4": {
+			"name": "Twin Moon"
+		},
+		"L5": {
+			"name": "Rampage Step"
+		},
+		"H1": {
+			"name": "Sky Ripper"
+		},
+		"H2": {
+			"name": "Warlord's Crush"
+		},
+		"H3": {
+			"name": "Gate Hammer"
+		},
+		"H4": {
+			"name": "Peerless Wheel"
+		},
+		"H5": {
+			"name": "Betrayer's Edge"
+		},
+		"JL": {
+			"name": "Stork Leap"
+		},
+		"JH": {
+			"name": "Meteor Fall"
+		},
+		"DA": {
+			"name": "Hare Stampede"
+		},
+		"MU": {
+			"name": "Scarlet Cyclone"
+		},
+		"MF": {
+			"name": "Ten Thousand Fall"
+		}
+	}
+}

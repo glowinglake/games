@@ -1,0 +1,80 @@
+{
+	"id": "taishi_ci",
+	"name": "Taishi Ci",
+	"name_cn": "太史慈",
+	"courtesy": "Ziyi",
+	"kingdom": "wu",
+	"gender": "m",
+	"title": "Archer of Donglai",
+	"bio": "Taishi Ci was a man of Donglai who became famed as an archer and a loyal fighter. He fought Sun Ce to a standstill at Shenting in 195, was taken, and then gave Sun Ce his full loyalty. He held Haihun for Sun Ce until he died at forty-one in 206.",
+	"quote_start": "A good bow keeps a man's word.",
+	"quote_win": "Look at the post: the arrow is there.",
+	"quote_defeat": "I came to serve, and I gave all I had.",
+	"stats": {
+		"hp": 100,
+		"atk": 1.15,
+		"def": 0.9,
+		"speed": 6.6,
+		"musou": 1.0
+	},
+	"difficulty": 3,
+	"height": 1.05,
+	"weapon": "taishi_ci",
+	"stance": "bow",
+	"element": "wind",
+	"palette": {
+		"main": "#7a3a25",
+		"accent": "#c8603a",
+		"metal": "#a98863",
+		"trim": "#cf9d62",
+		"fx": "#ffa060",
+		"fx2": "#ffe0c0"
+	},
+	"moves": {
+		"L1": {
+			"name": "Wild Draw"
+		},
+		"L2": {
+			"name": "Double Nock"
+		},
+		"L3": {
+			"name": "Quiver Dance"
+		},
+		"L4": {
+			"name": "Backhand Arrow"
+		},
+		"L5": {
+			"name": "Hunter's Turn"
+		},
+		"H1": {
+			"name": "Long Draw"
+		},
+		"H2": {
+			"name": "Seam Piercer"
+		},
+		"H3": {
+			"name": "Heavy Fletch"
+		},
+		"H4": {
+			"name": "Duel Shot"
+		},
+		"H5": {
+			"name": "Shenting Challenge"
+		},
+		"JL": {
+			"name": "Stag Leap"
+		},
+		"JH": {
+			"name": "Dive Volley"
+		},
+		"DA": {
+			"name": "Swerve Step"
+		},
+		"MU": {
+			"name": "Arrow Gale"
+		},
+		"MF": {
+			"name": "Hundred Feathers"
+		}
+	}
+}

@@ -1,0 +1,590 @@
+[
+ {
+  "name": "idle_unarmed",
+  "src": "accad:Male2_E8_Bounce",
+  "tags": [
+   "loco",
+   "idle"
+  ],
+  "note": "Boxer ready bounce, fists up, wide planted stance",
+  "use": "unarmed / fist heroes idle",
+  "frames": [
+   20,
+   215
+  ],
+  "loop": "auto",
+  "period": 1.65,
+  "arms": "free"
+ },
+ {
+  "name": "idle_1h",
+  "src": "ual1:Sword_Idle",
+  "tags": [
+   "loco",
+   "idle"
+  ],
+  "note": "One-handed sword combat idle, low stance with weight bob",
+  "use": "1h sword idle",
+  "loop": true,
+  "arms": "free"
+ },
+ {
+  "name": "idle_2h",
+  "src": "accad:Male2_D16_SwitchStanceMore",
+  "tags": [
+   "loco",
+   "idle"
+  ],
+  "note": "Staggered wide fighting stance, low weight, for two-handed weapons",
+  "use": "2h / polearm idle (hero overrides arms)",
+  "frames": [
+   72,
+   140
+  ],
+  "loop": "auto",
+  "period": 1.8,
+  "arms": "free"
+ },
+ {
+  "name": "idle_female",
+  "src": "accad:Female1_D2_Wait",
+  "tags": [
+   "loco",
+   "idle"
+  ],
+  "note": "Female weight-shift idle",
+  "use": "female hero idle",
+  "frames": [
+   1,
+   600
+  ],
+  "loop": "auto",
+  "period": 2.5,
+  "ground": 6.0
+ },
+ {
+  "name": "idle_alert",
+  "src": "accad:Male2_A2_Sway",
+  "tags": [
+   "loco",
+   "idle"
+  ],
+  "note": "Soldier waiting, weight shifts",
+  "use": "soldier / officer waiting idle",
+  "frames": [
+   1,
+   400
+  ],
+  "loop": "auto",
+  "period": 3.0
+ },
+ {
+  "name": "walk",
+  "src": "accad:Male2_B3_Walk",
+  "tags": [
+   "loco",
+   "walk"
+  ],
+  "note": "Natural male walk, sped up",
+  "use": "walk 2 m/s",
+  "frames": [
+   1,
+   531
+  ],
+  "loop": "auto",
+  "period": 1.1,
+  "speed": 1.3
+ },
+ {
+  "name": "walk_back",
+  "src": "accad:Male2_B5_WalkBackwards",
+  "tags": [
+   "loco",
+   "walk"
+  ],
+  "note": "Backwards walk",
+  "use": "walk backwards",
+  "frames": [
+   1,
+   190
+  ],
+  "loop": "auto",
+  "period": 1.2,
+  "speed": 1.3
+ },
+ {
+  "name": "walk_female",
+  "src": "accad:Female1_B03_Walk1",
+  "tags": [
+   "loco",
+   "walk"
+  ],
+  "note": "Female walk",
+  "use": "female walk",
+  "frames": [
+   1,
+   230
+  ],
+  "loop": "auto",
+  "period": 1.2,
+  "speed": 1.7,
+  "ground": 4.8
+ },
+ {
+  "name": "strafe_walk_l",
+  "src": "s100:Neutral_SW",
+  "tags": [
+   "loco",
+   "walk"
+  ],
+  "note": "Side step walk to the left",
+  "use": "strafe left walk",
+  "frames": [
+   600,
+   1500
+  ],
+  "loop": "auto",
+  "period": 1.2,
+  "speed": 2.0
+ },
+ {
+  "name": "strafe_walk_r",
+  "src": "s100:Neutral_SW",
+  "tags": [
+   "loco",
+   "walk"
+  ],
+  "note": "Side step walk to the right (mirror)",
+  "use": "strafe right walk",
+  "frames": [
+   600,
+   1500
+  ],
+  "loop": "auto",
+  "period": 1.2,
+  "speed": 2.0,
+  "mirror": true
+ },
+ {
+  "name": "march",
+  "src": "s100:March_FW",
+  "tags": [
+   "loco",
+   "walk"
+  ],
+  "note": "Soldier march",
+  "use": "soldier march",
+  "frames": [
+   600,
+   1800
+  ],
+  "loop": "auto",
+  "period": 1.1,
+  "speed": 1.5
+ },
+ {
+  "name": "crouch_walk",
+  "src": "ual1:Crouch_Fwd_Loop",
+  "tags": [
+   "loco",
+   "walk"
+  ],
+  "note": "Crouched walk",
+  "use": "sneak",
+  "loop": true,
+  "speed": 1.5
+ },
+ {
+  "name": "run",
+  "src": "ual1:Jog_Fwd_Loop",
+  "tags": [
+   "loco",
+   "run"
+  ],
+  "note": "Athletic run loop, forward lean",
+  "use": "run 5 m/s",
+  "loop": true,
+  "contact_h": 0.08,
+  "contact_v": 1.0,
+  "arms": "free"
+ },
+ {
+  "name": "run_fast",
+  "src": "ual1:Jog_Fwd_Loop",
+  "tags": [
+   "loco",
+   "run"
+  ],
+  "note": "Athletic run loop at 1.3x speed (no foot skating at 6.5 m/s)",
+  "use": "sprint 6.5 m/s",
+  "loop": true,
+  "speed": 1.27,
+  "contact_h": 0.08,
+  "contact_v": 1.0,
+  "arms": "free"
+ },
+ {
+  "name": "run_female",
+  "src": "accad:Female1_C27_CrouchToRun1",
+  "tags": [
+   "loco",
+   "run"
+  ],
+  "note": "Female run (steady part of crouch-to-run)",
+  "use": "female run variant",
+  "frames": [
+   58,
+   82
+  ],
+  "loop": "auto",
+  "period": 0.7,
+  "speed": 1.2,
+  "ground": -4,
+  "contact_h": 0.08,
+  "contact_v": 1.0
+ },
+ {
+  "name": "run_back",
+  "src": "accad:Male2_C7_RunBackwards",
+  "tags": [
+   "loco",
+   "run"
+  ],
+  "note": "Backwards run",
+  "use": "run backwards",
+  "frames": [
+   1,
+   78
+  ],
+  "loop": "auto",
+  "period": 0.7,
+  "speed": 1.25,
+  "contact_h": 0.08,
+  "contact_v": 1.0
+ },
+ {
+  "name": "strafe_run_l",
+  "src": "s100:Neutral_SR",
+  "tags": [
+   "loco",
+   "run"
+  ],
+  "note": "Side step run to the left",
+  "use": "strafe left run",
+  "frames": [
+   600,
+   1500
+  ],
+  "loop": "auto",
+  "period": 0.7,
+  "speed": 1.4
+ },
+ {
+  "name": "strafe_run_r",
+  "src": "s100:Neutral_SR",
+  "tags": [
+   "loco",
+   "run"
+  ],
+  "note": "Side step run to the right (mirror)",
+  "use": "strafe right run",
+  "frames": [
+   600,
+   1500
+  ],
+  "loop": "auto",
+  "period": 0.7,
+  "speed": 1.4,
+  "mirror": true
+ },
+ {
+  "name": "start_run",
+  "src": "accad:Male1_C01_StandToRun",
+  "tags": [
+   "loco",
+   "trans"
+  ],
+  "note": "Stand to run acceleration",
+  "use": "start sprint",
+  "frames": [
+   38,
+   72
+  ],
+  "speed": 1.9
+ },
+ {
+  "name": "stop_run",
+  "src": "accad:Male2_C2_RunToStand",
+  "tags": [
+   "loco",
+   "trans"
+  ],
+  "note": "Run to stand",
+  "use": "stop from run",
+  "frames": [
+   20,
+   62
+  ],
+  "speed": 2.4
+ },
+ {
+  "name": "stop_walk",
+  "src": "accad:Male2_B2_WalkToStand",
+  "tags": [
+   "loco",
+   "trans"
+  ],
+  "note": "Walk to stand",
+  "use": "stop from walk",
+  "frames": [
+   265,
+   401
+  ],
+  "speed": 2.0
+ },
+ {
+  "name": "turn_l_90",
+  "src": "accad:Male2_B9_WalkTurnLeft90",
+  "tags": [
+   "loco",
+   "trans"
+  ],
+  "note": "Walking turn 90 left",
+  "use": "turn left",
+  "frames": [
+   66,
+   122
+  ],
+  "speed": 3.0,
+  "sigma": 0.1
+ },
+ {
+  "name": "turn_r_90",
+  "src": "accad:Male2_B12_WalkTurnRight90",
+  "tags": [
+   "loco",
+   "trans"
+  ],
+  "note": "Walking turn 90 right",
+  "use": "turn right",
+  "frames": [
+   62,
+   116
+  ],
+  "speed": 2.9,
+  "sigma": 0.1
+ },
+ {
+  "name": "combat_step_f",
+  "src": "accad:Male2_E4_QuickAdvance",
+  "tags": [
+   "loco",
+   "trans"
+  ],
+  "note": "Boxer advance step",
+  "use": "combat step forward",
+  "frames": [
+   18,
+   50
+  ],
+  "speed": 2.2,
+  "react_dir": 53
+ },
+ {
+  "name": "combat_step_b",
+  "src": "accad:Male2_E6_QuickRetreat",
+  "tags": [
+   "loco",
+   "trans"
+  ],
+  "note": "Boxer retreat step",
+  "use": "combat step back",
+  "frames": [
+   62,
+   100
+  ],
+  "speed": 2.8,
+  "react_dir": 43
+ },
+ {
+  "name": "combat_step_l",
+  "src": "accad:Male2_E9_SideStepLeft",
+  "tags": [
+   "loco",
+   "trans"
+  ],
+  "note": "Boxer side step left",
+  "use": "combat step left",
+  "frames": [
+   12,
+   50
+  ],
+  "speed": 2.6,
+  "react_dir": 35
+ },
+ {
+  "name": "combat_step_r",
+  "src": "accad:Male2_E9_SideStepLeft",
+  "tags": [
+   "loco",
+   "trans"
+  ],
+  "note": "Boxer side step left, mirrored to the right",
+  "use": "combat step right",
+  "frames": [
+   12,
+   50
+  ],
+  "speed": 2.6,
+  "mirror": true,
+  "react_dir": -35
+ },
+ {
+  "name": "jump_start",
+  "src": "ual1:Jump_Start",
+  "tags": [
+   "loco",
+   "air"
+  ],
+  "note": "Take-off crouch and push",
+  "use": "jump",
+  "frames": [
+   0,
+   12
+  ],
+  "speed": 1.1,
+  "contact_h": -1
+ },
+ {
+  "name": "jump_air",
+  "src": "ual1:Jump_Loop",
+  "tags": [
+   "loco",
+   "air"
+  ],
+  "note": "Held air pose, one knee tucked",
+  "use": "jump hold",
+  "loop": true,
+  "contact_h": -1
+ },
+ {
+  "name": "jump_land",
+  "src": "ual1:Jump_Land",
+  "tags": [
+   "loco",
+   "air"
+  ],
+  "note": "Landing absorb",
+  "use": "land",
+  "frames": [
+   0,
+   16
+  ],
+  "speed": 1.25
+ },
+ {
+  "name": "air_fall",
+  "src": "ual2:NinjaJump_Idle_Loop",
+  "tags": [
+   "loco",
+   "air"
+  ],
+  "note": "Tucked fall pose",
+  "use": "falling",
+  "loop": true,
+  "contact_h": -1
+ },
+ {
+  "name": "roll",
+  "src": "ual1:Roll_RM",
+  "tags": [
+   "loco",
+   "air",
+   "dodge"
+  ],
+  "note": "Forward dodge roll",
+  "use": "dodge roll",
+  "speed": 1.8,
+  "plant": false
+ },
+ {
+  "name": "dodge_l",
+  "src": "accad:Male2_C24_QuickSidestepLeft",
+  "tags": [
+   "loco",
+   "dodge"
+  ],
+  "note": "Quick side step left",
+  "use": "dodge left",
+  "frames": [
+   3,
+   36
+  ],
+  "speed": 2.2
+ },
+ {
+  "name": "dodge_r",
+  "src": "accad:Male2_C25_QuickSidestepRight",
+  "tags": [
+   "loco",
+   "dodge"
+  ],
+  "note": "Quick side step right",
+  "use": "dodge right",
+  "frames": [
+   3,
+   36
+  ],
+  "speed": 2.2
+ },
+ {
+  "name": "dodge_b",
+  "src": "accad:Male2_E6_QuickRetreat",
+  "tags": [
+   "loco",
+   "dodge"
+  ],
+  "note": "Quick retreat",
+  "use": "dodge back",
+  "frames": [
+   62,
+   98
+  ],
+  "speed": 2.6
+ },
+ {
+  "name": "dodge_f",
+  "src": "ual2:Sword_Dash_RM",
+  "tags": [
+   "loco",
+   "dodge"
+  ],
+  "note": "Low forward dash",
+  "use": "dodge forward",
+  "frames": [
+   2,
+   26
+  ],
+  "speed": 2.2,
+  "sigma_yaw": 1.0
+ },
+ {
+  "name": "run_b",
+  "src": "accad:Male2_C3_Run",
+  "tags": [
+   "loco",
+   "run"
+  ],
+  "note": "Male2 mocap run, sped up",
+  "use": "run variant",
+  "frames": [
+   1,
+   58
+  ],
+  "loop": "auto",
+  "period": 0.7,
+  "speed": 1.3,
+  "contact_h": 0.08,
+  "contact_v": 1.0
+ }
+]

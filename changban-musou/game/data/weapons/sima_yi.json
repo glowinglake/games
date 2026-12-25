@@ -1,0 +1,185 @@
+{
+  "id": "sima_yi",
+  "hero": "sima_yi",
+  "name": "Command Tally Staff",
+  "name_cn": "節杖",
+  "type": "staff",
+  "grip": "staff",
+  "lore": "A Han tally of authority: a bamboo-brown pole about as long as a tall man, with bronze ferrules at both ends and three tiers of yak-tail tassels at the top, crimson fading to black-violet. Under the tassels hangs a small silver bell that does not ring. In the old courts such a tally let its bearer speak with the voice of the throne. In Sima Yi's hands it draws sigils on the ground and waits.",
+  "length": 1.8,
+  "dual": false,
+  "model": {
+    "type": "staff",
+    "top": {
+      "type": "ferrule",
+      "material": "bronze"
+    },
+    "bottom": {
+      "type": "ferrule",
+      "material": "bronze"
+    },
+    "shaft": {
+      "length": 1.65,
+      "grip_at": 0.6,
+      "reach": 0.5,
+      "radius": 0.0155,
+      "taper": 0.0,
+      "material": "bamboo",
+      "wrap": {
+        "type": "rings",
+        "material": "leather"
+      },
+      "bands": [
+        {
+          "at": 0.3,
+          "width": 0.012,
+          "material": "bamboo",
+          "bulge": 1.14
+        },
+        {
+          "at": 0.86,
+          "width": 0.012,
+          "material": "bamboo",
+          "bulge": 1.14
+        },
+        {
+          "at": 1.36,
+          "width": 0.012,
+          "material": "bamboo",
+          "bulge": 1.14
+        },
+        {
+          "at": 0.045,
+          "width": 0.012,
+          "material": "glow",
+          "bulge": 1.28
+        },
+        {
+          "at": 1.58,
+          "width": 0.01,
+          "material": "glow",
+          "bulge": 1.28
+        },
+        {
+          "at": 1.505,
+          "width": 0.05,
+          "material": "tassel",
+          "bulge": 2.7
+        },
+        {
+          "at": 1.415,
+          "width": 0.05,
+          "material": "hair",
+          "bulge": 2.7
+        },
+        {
+          "at": 1.325,
+          "width": 0.05,
+          "material": "string",
+          "bulge": 2.7
+        },
+        {
+          "at": 1.265,
+          "width": 0.014,
+          "material": "silver",
+          "bulge": 1.7
+        },
+        {
+          "at": 1.25,
+          "width": 0.016,
+          "material": "silver",
+          "bulge": 2.3
+        },
+        {
+          "at": 1.232,
+          "width": 0.016,
+          "material": "silver",
+          "bulge": 3.0
+        },
+        {
+          "at": 1.222,
+          "width": 0.008,
+          "material": "gem",
+          "bulge": 3.1
+        }
+      ]
+    },
+    "tassel": {
+      "length": 0.42,
+      "size": 1.3,
+      "width": [
+        0.03,
+        0.14
+      ],
+      "material": "tassel"
+    },
+    "colors": {
+      "bamboo": "#4a3626",
+      "bronze": "#8a6a3a",
+      "silver": "#b4b2c4",
+      "tassel": "#a01a2c",
+      "cloth": "#5e102c",
+      "cloth_trim": "#2a1040",
+      "glow": "#9b5cff",
+      "gem": "#9b5cff",
+      "leather": "#2a2018",
+      "hair": "#5c1236",
+      "string": "#2e1248"
+    },
+    "tier_min": {
+      "glow": 1,
+      "gem": 2
+    }
+  },
+  "tiers": [
+    {
+      "name": "Plain Tally",
+      "name_cn": "素節",
+      "atk": 1.0,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "dark",
+      "skill": "none",
+      "glow": 0.0,
+      "cost": 0,
+      "tint": "#6b5a4a"
+    },
+    {
+      "name": "Silent Bell Tally",
+      "name_cn": "靜鈴節",
+      "atk": 1.05,
+      "reach": 1.05,
+      "speed": 1.0,
+      "element": "dark",
+      "skill": "range",
+      "glow": 0.2,
+      "cost": 600,
+      "tint": "#8a6fb0"
+    },
+    {
+      "name": "Tally of Three Reigns",
+      "name_cn": "三朝節",
+      "atk": 1.15,
+      "reach": 1.1,
+      "speed": 1.0,
+      "element": "dark",
+      "skill": "lifesteal",
+      "glow": 0.45,
+      "cost": 1400,
+      "tint": "#7a3fc0"
+    },
+    {
+      "name": "Wolf-Gaze Tally",
+      "name_cn": "狼顧節",
+      "atk": 1.3,
+      "reach": 1.15,
+      "speed": 1.0,
+      "element": "dark",
+      "skill": "musou_gain",
+      "glow": 0.85,
+      "cost": 2800,
+      "tint": "#9b5cff"
+    }
+  ],
+  "lore_cn": "漢制節杖，高與人齊，竹褐長桿兩端包青銅箍，頂懸三層由紅漸黑紫之犛牛尾流蘇，下綴一枚無聲銀鈴。司馬懿以節杖繪陣於地，靜待時機。"
+}

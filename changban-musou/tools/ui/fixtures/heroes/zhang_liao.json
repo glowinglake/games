@@ -1,0 +1,80 @@
+{
+	"id": "zhang_liao",
+	"name": "Zhang Liao",
+	"name_cn": "張遼",
+	"courtesy": "Wenyuan",
+	"kingdom": "wei",
+	"gender": "m",
+	"title": "Terror of Xiaoyao Ford",
+	"bio": "Zhang Liao served Ding Yuan, Dong Zhuo, and Lu Bu before he surrendered to Cao Cao at Xiapi in 198. In 215, with some eight hundred picked men, he sallied out of Hefei and broke Sun Quan's far larger camp. Wu soldiers feared his name for years.",
+	"quote_start": "Eight hundred is enough if the gate is open.",
+	"quote_win": "Let Wu remember who rode through their camp.",
+	"quote_defeat": "The ford is behind me... carry on.",
+	"stats": {
+		"hp": 104,
+		"atk": 1.1,
+		"def": 1.0,
+		"speed": 7.2,
+		"musou": 1.0
+	},
+	"difficulty": 3,
+	"height": 1.03,
+	"weapon": "zhang_liao",
+	"stance": "two",
+	"element": "wind",
+	"palette": {
+		"main": "#2c5a9a",
+		"accent": "#172c52",
+		"metal": "#d4dce8",
+		"trim": "#c7d2e2",
+		"fx": "#6ee0ff",
+		"fx2": "#e1fbff"
+	},
+	"moves": {
+		"L1": {
+			"name": "Sortie Thrust"
+		},
+		"L2": {
+			"name": "Ford Rider"
+		},
+		"L3": {
+			"name": "Narrow Pass"
+		},
+		"L4": {
+			"name": "Halberd Fan"
+		},
+		"L5": {
+			"name": "Night Raider"
+		},
+		"H1": {
+			"name": "Charge Splitter"
+		},
+		"H2": {
+			"name": "Wing Blade"
+		},
+		"H3": {
+			"name": "Crescent Rake"
+		},
+		"H4": {
+			"name": "Fear Maker"
+		},
+		"H5": {
+			"name": "Sweeping Gallop"
+		},
+		"JL": {
+			"name": "Spear Bird"
+		},
+		"JH": {
+			"name": "Hawk Plunge"
+		},
+		"DA": {
+			"name": "Xiaoyao Dash"
+		},
+		"MU": {
+			"name": "Gate Hurricane"
+		},
+		"MF": {
+			"name": "Eight Hundred Strong"
+		}
+	}
+}

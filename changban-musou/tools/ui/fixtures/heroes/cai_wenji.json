@@ -1,0 +1,80 @@
+{
+	"id": "cai_wenji",
+	"name": "Cai Wenji",
+	"name_cn": "蔡文姬",
+	"courtesy": "Zhaoji",
+	"kingdom": "wei",
+	"gender": "f",
+	"title": "The Exiled Songstress",
+	"bio": "Cai Wenji was the learned daughter of Cai Yong and was carried off by Xiongnu raiders after Dong Zhuo's fall. After about twelve years in the north, Cao Cao ransomed her. At his request she wrote out hundreds of her father's lost essays from memory.",
+	"quote_start": "I have wandered far; let me sing it home.",
+	"quote_win": "The notes remember what the people forgot.",
+	"quote_defeat": "The last verse is yours to write.",
+	"stats": {
+		"hp": 82,
+		"atk": 0.8,
+		"def": 0.85,
+		"speed": 6.6,
+		"musou": 1.4
+	},
+	"difficulty": 5,
+	"height": 0.92,
+	"weapon": "cai_wenji",
+	"stance": "caster",
+	"element": "light",
+	"palette": {
+		"main": "#7f98c2",
+		"accent": "#3f4f78",
+		"metal": "#cdd7e6",
+		"trim": "#d6dfec",
+		"fx": "#c2d8ff",
+		"fx2": "#fffbe8"
+	},
+	"moves": {
+		"L1": {
+			"name": "Plucked Note"
+		},
+		"L2": {
+			"name": "Low String"
+		},
+		"L3": {
+			"name": "Echo Chord"
+		},
+		"L4": {
+			"name": "Falling Notes"
+		},
+		"L5": {
+			"name": "Quiet Refrain"
+		},
+		"H1": {
+			"name": "Bow Across"
+		},
+		"H2": {
+			"name": "Sorrow Wave"
+		},
+		"H3": {
+			"name": "Homeward Air"
+		},
+		"H4": {
+			"name": "Long Lament"
+		},
+		"H5": {
+			"name": "Mourning Crash"
+		},
+		"JL": {
+			"name": "Reed Glide"
+		},
+		"JH": {
+			"name": "Chord Drop"
+		},
+		"DA": {
+			"name": "Sliding Pluck"
+		},
+		"MU": {
+			"name": "Endless Verse"
+		},
+		"MF": {
+			"name": "Eighteen Songs"
+		}
+	}
+}

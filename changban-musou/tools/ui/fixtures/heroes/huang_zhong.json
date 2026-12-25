@@ -1,0 +1,80 @@
+{
+	"id": "huang_zhong",
+	"name": "Huang Zhong",
+	"name_cn": "黃忠",
+	"courtesy": "Hansheng",
+	"kingdom": "shu",
+	"gender": "m",
+	"title": "Archer of Mount Dingjun",
+	"bio": "Huang Zhong began as an officer in Jing Province under Liu Biao and joined Liu Bei when he took the south. Despite his gray hair he led the charge at Mount Dingjun in 219 and killed Xiahou Yuan. He was named General of the Rear soon after, and he died in 220.",
+	"quote_start": "Age is only a long draw. I am not done.",
+	"quote_win": "One arrow, one old man, and the drums were enough.",
+	"quote_defeat": "The bow felt heavy today, my lord.",
+	"stats": {
+		"hp": 112,
+		"atk": 1.2,
+		"def": 0.95,
+		"speed": 5.9,
+		"musou": 1.1
+	},
+	"difficulty": 3,
+	"height": 1.02,
+	"weapon": "huang_zhong",
+	"stance": "bow",
+	"element": "fire",
+	"palette": {
+		"main": "#6c5a3a",
+		"accent": "#3a5f33",
+		"metal": "#a39a86",
+		"trim": "#c9a24a",
+		"fx": "#ffb347",
+		"fx2": "#ffe3a8"
+	},
+	"moves": {
+		"L1": {
+			"name": "Quiet Draw"
+		},
+		"L2": {
+			"name": "Twin Arrow"
+		},
+		"L3": {
+			"name": "Triple Notch"
+		},
+		"L4": {
+			"name": "Old Hand"
+		},
+		"L5": {
+			"name": "Veteran Volley"
+		},
+		"H1": {
+			"name": "Heavy Shaft"
+		},
+		"H2": {
+			"name": "Pinning Shot"
+		},
+		"H3": {
+			"name": "Gate Piercer"
+		},
+		"H4": {
+			"name": "Rain of Cinders"
+		},
+		"H5": {
+			"name": "Hundred Paces"
+		},
+		"JL": {
+			"name": "Falling Hawk"
+		},
+		"JH": {
+			"name": "Roof Shot"
+		},
+		"DA": {
+			"name": "Hillside Dodge"
+		},
+		"MU": {
+			"name": "Ember Barrage"
+		},
+		"MF": {
+			"name": "Dingjun Drumbeat"
+		}
+	}
+}

@@ -1,0 +1,175 @@
+{
+  "id": "xu_huang",
+  "hero": "xu_huang",
+  "name": "Mountain-Splitting Axe",
+  "name_cn": "開山大斧",
+  "type": "axe",
+  "grip": "two",
+  "lore": "One broad crescent bit sits on a plain ash haft, a short back spike behind it and an iron band every hand's breadth down the shaft. A strip of undyed linen and a rust-coloured cord hang from the butt cap where other men tie a tassel. Xu Huang kept it clean and balanced, and swung it only in straight lines, as if the haft were a plumb line and the camp ground a ruled page. The orange in its edge is heat and shattered stone, nothing more.",
+  "length": 1.6,
+  "dual": false,
+  "model": {
+    "preset": "axe_bearded",
+    "type": "axe",
+    "head": {
+      "style": "crescent",
+      "material": "blade",
+      "edge_len": 0.4,
+      "neck": 0.1,
+      "edge_w": 0.6,
+      "bulge": 0.0,
+      "hollow": 0.26,
+      "horn": 0.06,
+      "beard": -0.35,
+      "thick": 0.014,
+      "flare_power": 2.0,
+      "shift": -0.14,
+      "back": "spike",
+      "back_material": "iron",
+      "spike": 0.04,
+      "spike_material": "iron",
+      "socket_material": "iron",
+      "double": false
+    },
+    "shaft": {
+      "length": 1.52,
+      "grip_at": 0.5,
+      "reach": 0.4,
+      "radius": 0.0165,
+      "taper": 0.04,
+      "material": "wood",
+      "wrap": {
+        "type": "spiral",
+        "length": 0.14,
+        "material": "leather"
+      },
+      "bands": [
+        {
+          "at": 0.1,
+          "width": 0.024,
+          "material": "iron",
+          "bulge": 1.25
+        },
+        {
+          "at": 0.4,
+          "width": 0.024,
+          "material": "iron",
+          "bulge": 1.25
+        },
+        {
+          "at": 0.7,
+          "width": 0.024,
+          "material": "iron",
+          "bulge": 1.25
+        },
+        {
+          "at": 1.0,
+          "width": 0.024,
+          "material": "iron",
+          "bulge": 1.25
+        },
+        {
+          "at": 1.3,
+          "width": 0.024,
+          "material": "iron",
+          "bulge": 1.25
+        }
+      ]
+    },
+    "butt": {
+      "type": "cap",
+      "material": "iron",
+      "size": 0.7
+    },
+    "tassel": {
+      "length": 0.3,
+      "material": "tassel",
+      "size": 1.0,
+      "width": [
+        0.014,
+        0.03
+      ]
+    },
+    "pennant": {
+      "length": 0.6,
+      "width": 0.09,
+      "material": "cloth",
+      "wave": 0.02,
+      "taper": 0.8
+    },
+    "colors": {
+      "wood": "#ffffff",
+      "iron": "#59616b",
+      "wrap": "#a8522a",
+      "tassel": "#a8522a",
+      "cloth": "#d8c9a3",
+      "leather": "#4a382a"
+    },
+    "materials": {
+      "wood": {
+        "tex": "wood_light",
+        "tint": "#ffffff",
+        "metal": 0.0
+      },
+      "blade": {
+        "tex": "bronze_hammered",
+        "tint": "#c8d0dc",
+        "uv": [
+          3,
+          3
+        ]
+      }
+    }
+  },
+  "tiers": [
+    {
+      "name": "Plain Iron Axe",
+      "name_cn": "平鐵斧",
+      "atk": 1.0,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "none",
+      "glow": 0.0,
+      "cost": 0,
+      "tint": "#8c939c"
+    },
+    {
+      "name": "Camp-Rule Axe",
+      "name_cn": "營規斧",
+      "atk": 1.1,
+      "reach": 1.0,
+      "speed": 1.05,
+      "element": "none",
+      "skill": "guard_break",
+      "glow": 0.15,
+      "cost": 600,
+      "tint": "#b8a27a"
+    },
+    {
+      "name": "Four-Mounds Axe",
+      "name_cn": "四冢斧",
+      "atk": 1.25,
+      "reach": 1.05,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "wave_on_h4",
+      "glow": 0.4,
+      "cost": 1400,
+      "tint": "#e07a2c"
+    },
+    {
+      "name": "Mountain-Splitting Axe",
+      "name_cn": "開山大斧",
+      "atk": 1.45,
+      "reach": 1.15,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "critical_ko",
+      "glow": 0.8,
+      "cost": 2800,
+      "tint": "#ff8a2a"
+    }
+  ],
+  "lore_cn": "單枚寬闊新月大斧嵌於白蠟木柄，背生短刺、柄箍鐵環，尾端不繫流蘇而綴素麻布與鏽紅繩。徐晃愛惜兵器、力求平衡，揮斧皆走直線，如準繩劃界。"
+}

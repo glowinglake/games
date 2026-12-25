@@ -1,0 +1,1676 @@
+{
+ "_note": "gate_s is open; gate_n, gate_e, gate_w and gate_keep start closed (Director open_gate)",
+ "map": {
+  "theme": "castle_town",
+  "size": [
+   260,
+   220
+  ],
+  "seed": 9307,
+  "time": "noon",
+  "sky": "castle_town",
+  "weather": "leaves",
+  "ground": {
+   "base": "cobble",
+   "trample": "mud",
+   "patch": "grass",
+   "wet": 0.0,
+   "snow": 0.0
+  },
+  "terrain": [
+   {
+    "type": "hills",
+    "amp": 0.7
+   },
+   {
+    "type": "ridge",
+    "side": "n",
+    "height": 120,
+    "dist": 90
+   },
+   {
+    "type": "ridge",
+    "side": "e",
+    "height": 90,
+    "dist": 100
+   },
+   {
+    "type": "ridge",
+    "side": "w",
+    "height": 90,
+    "dist": 100
+   },
+   {
+    "type": "ridge",
+    "side": "s",
+    "height": 60,
+    "dist": 120
+   }
+  ],
+  "roads": [
+   {
+    "path": [
+     [
+      0,
+      -84
+     ],
+     [
+      0,
+      84
+     ]
+    ],
+    "width": 10,
+    "ruts": false,
+    "paved": true
+   },
+   {
+    "path": [
+     [
+      -104,
+      0
+     ],
+     [
+      104,
+      0
+     ]
+    ],
+    "width": 10,
+    "ruts": false,
+    "paved": true
+   },
+   {
+    "path": [
+     [
+      0,
+      84
+     ],
+     [
+      0,
+      118
+     ]
+    ],
+    "width": 8,
+    "ruts": true,
+    "paved": false
+   },
+   {
+    "path": [
+     [
+      0,
+      -84
+     ],
+     [
+      0,
+      -108
+     ]
+    ],
+    "width": 8,
+    "ruts": true,
+    "paved": false
+   },
+   {
+    "path": [
+     [
+      104,
+      0
+     ],
+     [
+      130,
+      4
+     ]
+    ],
+    "width": 6,
+    "ruts": true,
+    "paved": false
+   },
+   {
+    "path": [
+     [
+      -104,
+      0
+     ],
+     [
+      -130,
+      -4
+     ]
+    ],
+    "width": 6,
+    "ruts": true,
+    "paved": false
+   },
+   {
+    "path": [
+     [
+      0,
+      84
+     ],
+     [
+      -40,
+      96
+     ],
+     [
+      -86,
+      94
+     ]
+    ],
+    "width": 4,
+    "ruts": true,
+    "paved": false
+   },
+   {
+    "path": [
+     [
+      60,
+      0
+     ],
+     [
+      60,
+      28
+     ]
+    ],
+    "width": 3,
+    "ruts": false,
+    "paved": true
+   }
+  ],
+  "water": [
+   {
+    "kind": "river",
+    "path": [
+     [
+      -140,
+      -97
+     ],
+     [
+      -60,
+      -95
+     ],
+     [
+      0,
+      -97
+     ],
+     [
+      60,
+      -95
+     ],
+     [
+      140,
+      -97
+     ]
+    ],
+    "width": 14,
+    "depth": 2.0,
+    "flow": [
+     1,
+     0
+    ],
+    "ways": []
+   }
+  ],
+  "walls": [
+   {
+    "id": "town_wall",
+    "path": [
+     [
+      -100,
+      -80
+     ],
+     [
+      100,
+      -80
+     ],
+     [
+      100,
+      80
+     ],
+     [
+      -100,
+      80
+     ],
+     [
+      -100,
+      -80
+     ]
+    ],
+    "style": "brick",
+    "height": 9,
+    "thick": 3.4,
+    "towers": {
+     "every": 70,
+     "kind": "corner"
+    },
+    "gates": [
+     {
+      "id": "gate_n",
+      "at": 0.1389,
+      "kind": "town",
+      "open": false
+     },
+     {
+      "id": "gate_e",
+      "at": 0.3889,
+      "kind": "town",
+      "open": false
+     },
+     {
+      "id": "gate_s",
+      "at": 0.6389,
+      "kind": "great",
+      "open": true
+     },
+     {
+      "id": "gate_w",
+      "at": 0.8889,
+      "kind": "town",
+      "open": false
+     }
+    ],
+    "stairs": [
+     0.06,
+     0.31,
+     0.56,
+     0.81
+    ],
+    "seed": 5
+   },
+   {
+    "id": "keep_wall",
+    "path": [
+     [
+      22,
+      -70
+     ],
+     [
+      90,
+      -70
+     ],
+     [
+      90,
+      -18
+     ],
+     [
+      22,
+      -18
+     ],
+     [
+      22,
+      -70
+     ]
+    ],
+    "style": "brick",
+    "height": 8,
+    "thick": 3.0,
+    "towers": {
+     "every": 80,
+     "kind": "corner",
+     "ids": [
+      "kt_1",
+      "kt_2",
+      "kt_3",
+      "kt_4"
+     ]
+    },
+    "gates": [
+     {
+      "id": "gate_keep",
+      "at": 0.8917,
+      "kind": "town",
+      "open": true
+     }
+    ],
+    "seed": 6
+   }
+  ],
+  "landmarks": [
+   {
+    "id": "palace",
+    "type": "palace",
+    "pos": [
+     68,
+     -44
+    ],
+    "yaw": 270
+   },
+   {
+    "id": "lion_k1",
+    "type": "stone_lion",
+    "pos": [
+     46,
+     -52
+    ],
+    "yaw": 270,
+    "seed": 1
+   },
+   {
+    "id": "lion_k2",
+    "type": "stone_lion",
+    "pos": [
+     46,
+     -36
+    ],
+    "yaw": 270,
+    "seed": 2
+   },
+   {
+    "id": "stele_k",
+    "type": "stele",
+    "pos": [
+     30,
+     -28
+    ],
+    "yaw": 90
+   },
+   {
+    "id": "well_k",
+    "type": "well",
+    "pos": [
+     32,
+     -62
+    ],
+    "yaw": 0
+   },
+   {
+    "id": "hall_t",
+    "type": "hall",
+    "pos": [
+     -52,
+     -44
+    ],
+    "yaw": 0,
+    "seed": 1,
+    "params": {
+     "bays": 5,
+     "depth": 4
+    }
+   },
+   {
+    "id": "lion_t1",
+    "type": "stone_lion",
+    "pos": [
+     -62,
+     -20
+    ],
+    "yaw": 0,
+    "seed": 1
+   },
+   {
+    "id": "lion_t2",
+    "type": "stone_lion",
+    "pos": [
+     -42,
+     -20
+    ],
+    "yaw": 0,
+    "seed": 2
+   },
+   {
+    "id": "stele_t",
+    "type": "stele",
+    "pos": [
+     -30,
+     -30
+    ],
+    "yaw": 0
+   },
+   {
+    "id": "paifang_n",
+    "type": "paifang",
+    "pos": [
+     0,
+     -26
+    ],
+    "yaw": 0
+   },
+   {
+    "id": "paifang_s",
+    "type": "paifang",
+    "pos": [
+     0,
+     28
+    ],
+    "yaw": 0
+   },
+   {
+    "id": "well_p",
+    "type": "well",
+    "pos": [
+     11,
+     11
+    ],
+    "yaw": 0
+   },
+   {
+    "id": "well_p2",
+    "type": "well",
+    "pos": [
+     -11,
+     -11
+    ],
+    "yaw": 0
+   },
+   {
+    "id": "stall_n0",
+    "type": "stall",
+    "pos": [
+     22,
+     -9.5
+    ],
+    "yaw": 0,
+    "seed": 1,
+    "params": {
+     "variant": 0
+    }
+   },
+   {
+    "id": "stall_s0",
+    "type": "stall",
+    "pos": [
+     26,
+     9.5
+    ],
+    "yaw": 180,
+    "seed": 11,
+    "params": {
+     "variant": 1
+    }
+   },
+   {
+    "id": "stall_n1",
+    "type": "stall",
+    "pos": [
+     31,
+     -9.5
+    ],
+    "yaw": 0,
+    "seed": 2,
+    "params": {
+     "variant": 1
+    }
+   },
+   {
+    "id": "stall_s1",
+    "type": "stall",
+    "pos": [
+     35,
+     9.5
+    ],
+    "yaw": 180,
+    "seed": 12,
+    "params": {
+     "variant": 2
+    }
+   },
+   {
+    "id": "stall_n2",
+    "type": "stall",
+    "pos": [
+     40,
+     -9.5
+    ],
+    "yaw": 0,
+    "seed": 3,
+    "params": {
+     "variant": 2
+    }
+   },
+   {
+    "id": "stall_s2",
+    "type": "stall",
+    "pos": [
+     44,
+     9.5
+    ],
+    "yaw": 180,
+    "seed": 13,
+    "params": {
+     "variant": 0
+    }
+   },
+   {
+    "id": "stall_n3",
+    "type": "stall",
+    "pos": [
+     49,
+     -9.5
+    ],
+    "yaw": 0,
+    "seed": 4,
+    "params": {
+     "variant": 0
+    }
+   },
+   {
+    "id": "stall_s3",
+    "type": "stall",
+    "pos": [
+     53,
+     9.5
+    ],
+    "yaw": 180,
+    "seed": 14,
+    "params": {
+     "variant": 1
+    }
+   },
+   {
+    "id": "stall_n4",
+    "type": "stall",
+    "pos": [
+     58,
+     -9.5
+    ],
+    "yaw": 0,
+    "seed": 5,
+    "params": {
+     "variant": 1
+    }
+   },
+   {
+    "id": "stall_s4",
+    "type": "stall",
+    "pos": [
+     62,
+     9.5
+    ],
+    "yaw": 180,
+    "seed": 15,
+    "params": {
+     "variant": 2
+    }
+   },
+   {
+    "id": "stall_n5",
+    "type": "stall",
+    "pos": [
+     67,
+     -9.5
+    ],
+    "yaw": 0,
+    "seed": 6,
+    "params": {
+     "variant": 2
+    }
+   },
+   {
+    "id": "stall_s5",
+    "type": "stall",
+    "pos": [
+     71,
+     9.5
+    ],
+    "yaw": 180,
+    "seed": 16,
+    "params": {
+     "variant": 0
+    }
+   },
+   {
+    "id": "stall_n6",
+    "type": "stall",
+    "pos": [
+     76,
+     -9.5
+    ],
+    "yaw": 0,
+    "seed": 7,
+    "params": {
+     "variant": 0
+    }
+   },
+   {
+    "id": "stall_s6",
+    "type": "stall",
+    "pos": [
+     80,
+     9.5
+    ],
+    "yaw": 180,
+    "seed": 17,
+    "params": {
+     "variant": 1
+    }
+   },
+   {
+    "id": "stall_n7",
+    "type": "stall",
+    "pos": [
+     85,
+     -9.5
+    ],
+    "yaw": 0,
+    "seed": 8,
+    "params": {
+     "variant": 1
+    }
+   },
+   {
+    "id": "stall_s7",
+    "type": "stall",
+    "pos": [
+     89,
+     9.5
+    ],
+    "yaw": 180,
+    "seed": 18,
+    "params": {
+     "variant": 2
+    }
+   },
+   {
+    "id": "shop_n0",
+    "type": "shop",
+    "pos": [
+     -18,
+     -12.5
+    ],
+    "yaw": 0,
+    "seed": 1,
+    "params": {
+     "variant": 0
+    }
+   },
+   {
+    "id": "shop_s0",
+    "type": "shop",
+    "pos": [
+     -22,
+     12.5
+    ],
+    "yaw": 180,
+    "seed": 7,
+    "params": {
+     "variant": 1
+    }
+   },
+   {
+    "id": "shop_n1",
+    "type": "shop",
+    "pos": [
+     -30,
+     -12.5
+    ],
+    "yaw": 0,
+    "seed": 2,
+    "params": {
+     "variant": 1
+    }
+   },
+   {
+    "id": "shop_s1",
+    "type": "shop",
+    "pos": [
+     -34,
+     12.5
+    ],
+    "yaw": 180,
+    "seed": 8,
+    "params": {
+     "variant": 2
+    }
+   },
+   {
+    "id": "shop_n2",
+    "type": "shop",
+    "pos": [
+     -42,
+     -12.5
+    ],
+    "yaw": 0,
+    "seed": 3,
+    "params": {
+     "variant": 2
+    }
+   },
+   {
+    "id": "shop_s2",
+    "type": "shop",
+    "pos": [
+     -46,
+     12.5
+    ],
+    "yaw": 180,
+    "seed": 9,
+    "params": {
+     "variant": 0
+    }
+   },
+   {
+    "id": "shop_n3",
+    "type": "shop",
+    "pos": [
+     -54,
+     -12.5
+    ],
+    "yaw": 0,
+    "seed": 4,
+    "params": {
+     "variant": 0
+    }
+   },
+   {
+    "id": "shop_s3",
+    "type": "shop",
+    "pos": [
+     -58,
+     12.5
+    ],
+    "yaw": 180,
+    "seed": 10,
+    "params": {
+     "variant": 1
+    }
+   },
+   {
+    "id": "shop_n4",
+    "type": "shop",
+    "pos": [
+     -66,
+     -12.5
+    ],
+    "yaw": 0,
+    "seed": 5,
+    "params": {
+     "variant": 1
+    }
+   },
+   {
+    "id": "shop_s4",
+    "type": "shop",
+    "pos": [
+     -70,
+     12.5
+    ],
+    "yaw": 180,
+    "seed": 11,
+    "params": {
+     "variant": 2
+    }
+   },
+   {
+    "id": "pagoda_t",
+    "type": "pagoda",
+    "pos": [
+     72,
+     52
+    ],
+    "yaw": 0,
+    "params": {
+     "tiers": 4
+    }
+   },
+   {
+    "id": "shrine_s",
+    "type": "shrine",
+    "pos": [
+     -72,
+     50
+    ],
+    "yaw": 0,
+    "seed": 4
+   },
+   {
+    "id": "shrine_n",
+    "type": "shrine",
+    "pos": [
+     -78,
+     -50
+    ],
+    "yaw": 0,
+    "seed": 5
+   },
+   {
+    "id": "hb_1",
+    "type": "house_big",
+    "pos": [
+     -64,
+     30
+    ],
+    "yaw": 0,
+    "seed": 11
+   },
+   {
+    "id": "hb_2",
+    "type": "house_big",
+    "pos": [
+     62,
+     30
+    ],
+    "yaw": 0,
+    "seed": 12
+   },
+   {
+    "id": "h_22_-17",
+    "type": "house",
+    "pos": [
+     -18,
+     22
+    ],
+    "yaw": 180,
+    "seed": 6,
+    "params": {
+     "variant": 0
+    }
+   },
+   {
+    "id": "h_22_28",
+    "type": "house",
+    "pos": [
+     29,
+     22
+    ],
+    "yaw": 180,
+    "seed": 8,
+    "params": {
+     "variant": 2
+    }
+   },
+   {
+    "id": "h_22_43",
+    "type": "house",
+    "pos": [
+     42,
+     22
+    ],
+    "yaw": 180,
+    "seed": 9,
+    "params": {
+     "variant": 0
+    }
+   },
+   {
+    "id": "h_22_88",
+    "type": "house",
+    "pos": [
+     87,
+     22
+    ],
+    "yaw": 180,
+    "seed": 12,
+    "params": {
+     "variant": 0
+    }
+   },
+   {
+    "id": "h_44_-32",
+    "type": "house",
+    "pos": [
+     -31,
+     44
+    ],
+    "yaw": 0,
+    "seed": 17,
+    "params": {
+     "variant": 2
+    }
+   },
+   {
+    "id": "h_44_-17",
+    "type": "house",
+    "pos": [
+     -18,
+     44
+    ],
+    "yaw": 0,
+    "seed": 18,
+    "params": {
+     "variant": 0
+    }
+   },
+   {
+    "id": "h_44_28",
+    "type": "house",
+    "pos": [
+     29,
+     44
+    ],
+    "yaw": 0,
+    "seed": 20,
+    "params": {
+     "variant": 2
+    }
+   },
+   {
+    "id": "h_44_43",
+    "type": "house",
+    "pos": [
+     42,
+     44
+    ],
+    "yaw": 0,
+    "seed": 21,
+    "params": {
+     "variant": 0
+    }
+   },
+   {
+    "id": "h_44_88",
+    "type": "house",
+    "pos": [
+     87,
+     44
+    ],
+    "yaw": 0,
+    "seed": 24,
+    "params": {
+     "variant": 0
+    }
+   },
+   {
+    "id": "h_62_-62",
+    "type": "house",
+    "pos": [
+     -63,
+     62
+    ],
+    "yaw": 180,
+    "seed": 27,
+    "params": {
+     "variant": 0
+    }
+   },
+   {
+    "id": "h_62_-47",
+    "type": "house",
+    "pos": [
+     -47,
+     62
+    ],
+    "yaw": 180,
+    "seed": 28,
+    "params": {
+     "variant": 1
+    }
+   },
+   {
+    "id": "h_62_-32",
+    "type": "house",
+    "pos": [
+     -31,
+     62
+    ],
+    "yaw": 180,
+    "seed": 29,
+    "params": {
+     "variant": 2
+    }
+   },
+   {
+    "id": "h_62_-17",
+    "type": "house",
+    "pos": [
+     -18,
+     62
+    ],
+    "yaw": 180,
+    "seed": 30,
+    "params": {
+     "variant": 0
+    }
+   },
+   {
+    "id": "h_62_28",
+    "type": "house",
+    "pos": [
+     29,
+     62
+    ],
+    "yaw": 180,
+    "seed": 32,
+    "params": {
+     "variant": 2
+    }
+   },
+   {
+    "id": "h_62_43",
+    "type": "house",
+    "pos": [
+     42,
+     62
+    ],
+    "yaw": 180,
+    "seed": 33,
+    "params": {
+     "variant": 0
+    }
+   },
+   {
+    "id": "h_62_58",
+    "type": "house",
+    "pos": [
+     58,
+     62
+    ],
+    "yaw": 180,
+    "seed": 34,
+    "params": {
+     "variant": 1
+    }
+   },
+   {
+    "id": "h_62_88",
+    "type": "house",
+    "pos": [
+     87,
+     62
+    ],
+    "yaw": 180,
+    "seed": 36,
+    "params": {
+     "variant": 0
+    }
+   },
+   {
+    "id": "hn_-77",
+    "type": "house",
+    "pos": [
+     -77,
+     -22
+    ],
+    "yaw": 0,
+    "seed": 38,
+    "params": {
+     "variant": 2
+    }
+   },
+   {
+    "id": "hn2_-77",
+    "type": "house",
+    "pos": [
+     -77,
+     -66
+    ],
+    "yaw": 0,
+    "seed": 40,
+    "params": {
+     "variant": 1
+    }
+   },
+   {
+    "id": "hn2_-62",
+    "type": "house",
+    "pos": [
+     -62,
+     -66
+    ],
+    "yaw": 0,
+    "seed": 41,
+    "params": {
+     "variant": 2
+    }
+   },
+   {
+    "id": "hn2_-47",
+    "type": "house",
+    "pos": [
+     -47,
+     -66
+    ],
+    "yaw": 0,
+    "seed": 42,
+    "params": {
+     "variant": 0
+    }
+   },
+   {
+    "id": "hn2_-32",
+    "type": "house",
+    "pos": [
+     -32,
+     -66
+    ],
+    "yaw": 0,
+    "seed": 43,
+    "params": {
+     "variant": 1
+    }
+   },
+   {
+    "id": "well_-20_-50",
+    "type": "well",
+    "pos": [
+     -20,
+     -50
+    ],
+    "yaw": 0
+   },
+   {
+    "id": "bridge_n",
+    "type": "bridge_stone",
+    "pos": [
+     0,
+     -95.5
+    ],
+    "yaw": 0,
+    "params": {
+     "length": 20,
+     "width": 7
+    }
+   },
+   {
+    "id": "hay_o1",
+    "type": "haystack",
+    "pos": [
+     -50,
+     100
+    ],
+    "yaw": 0
+   },
+   {
+    "id": "hay_o2",
+    "type": "haystack",
+    "pos": [
+     70,
+     96
+    ],
+    "yaw": 0
+   },
+   {
+    "id": "cart_o",
+    "type": "cart",
+    "pos": [
+     20,
+     96
+    ],
+    "yaw": 80,
+    "params": {
+     "loaded": true
+    }
+   },
+   {
+    "id": "camp_out",
+    "type": "camp",
+    "pos": [
+     -88,
+     97
+    ],
+    "yaw": 90,
+    "seed": 41,
+    "params": {
+     "size": 22,
+     "tents": 5,
+     "palisade": false,
+     "color": "blue"
+    }
+   }
+  ],
+  "props": [
+   {
+    "type": "scatter",
+    "kind": "willow",
+    "count": 26,
+    "in": {
+     "rect": [
+      -98,
+      -78,
+      98,
+      78
+     ]
+    },
+    "avoid": [
+     "roads",
+     "water",
+     "walls",
+     "landmarks",
+     "center"
+    ],
+    "scale": [
+     0.9,
+     1.3
+    ],
+    "min_dist": 12,
+    "seed": 1
+   },
+   {
+    "type": "scatter",
+    "kind": "broadleaf",
+    "count": 36,
+    "in": {
+     "rect": [
+      -128,
+      84,
+      128,
+      108
+     ]
+    },
+    "avoid": [
+     "roads",
+     "water",
+     "walls",
+     "landmarks",
+     "center"
+    ],
+    "scale": [
+     0.9,
+     1.4
+    ],
+    "min_dist": 12,
+    "seed": 2
+   },
+   {
+    "type": "scatter",
+    "kind": "broadleaf",
+    "count": 24,
+    "in": {
+     "rect": [
+      -128,
+      -108,
+      128,
+      -86
+     ]
+    },
+    "avoid": [
+     "roads",
+     "water",
+     "walls",
+     "landmarks",
+     "center"
+    ],
+    "scale": [
+     0.9,
+     1.4
+    ],
+    "min_dist": 12,
+    "seed": 3
+   },
+   {
+    "type": "scatter",
+    "kind": "broadleaf",
+    "count": 18,
+    "in": {
+     "rect": [
+      104,
+      -80,
+      128,
+      84
+     ]
+    },
+    "avoid": [
+     "roads",
+     "water",
+     "walls",
+     "landmarks",
+     "center"
+    ],
+    "scale": [
+     0.8,
+     1.3
+    ],
+    "min_dist": 12,
+    "seed": 4
+   },
+   {
+    "type": "scatter",
+    "kind": "broadleaf",
+    "count": 18,
+    "in": {
+     "rect": [
+      -128,
+      -80,
+      -104,
+      84
+     ]
+    },
+    "avoid": [
+     "roads",
+     "water",
+     "walls",
+     "landmarks",
+     "center"
+    ],
+    "scale": [
+     0.8,
+     1.3
+    ],
+    "min_dist": 12,
+    "seed": 5
+   },
+   {
+    "type": "scatter",
+    "kind": "bush",
+    "count": 60,
+    "in": {
+     "rect": [
+      -98,
+      -78,
+      98,
+      78
+     ]
+    },
+    "avoid": [
+     "roads",
+     "water",
+     "walls",
+     "landmarks",
+     "center"
+    ],
+    "scale": [
+     0.8,
+     1.3
+    ],
+    "min_dist": 4,
+    "seed": 6
+   },
+   {
+    "type": "scatter",
+    "kind": "crops",
+    "count": 12,
+    "in": {
+     "rect": [
+      -124,
+      84,
+      -30,
+      108
+     ]
+    },
+    "avoid": [
+     "roads",
+     "landmarks"
+    ],
+    "scale": [
+     1,
+     1.4
+    ],
+    "min_dist": 14,
+    "seed": 7
+   },
+   {
+    "type": "scatter",
+    "kind": "crops",
+    "count": 12,
+    "in": {
+     "rect": [
+      30,
+      84,
+      124,
+      108
+     ]
+    },
+    "avoid": [
+     "roads",
+     "landmarks"
+    ],
+    "scale": [
+     1,
+     1.4
+    ],
+    "min_dist": 14,
+    "seed": 8
+   },
+   {
+    "type": "scatter",
+    "kind": "reeds",
+    "count": 120,
+    "in": {
+     "poly": [
+      [
+       -125,
+       -105
+      ],
+      [
+       125,
+       -105
+      ],
+      [
+       125,
+       -103
+      ],
+      [
+       -125,
+       -103
+      ]
+     ]
+    },
+    "avoid": [
+     "water",
+     "landmarks"
+    ],
+    "scale": [
+     0.8,
+     1.3
+    ],
+    "min_dist": 1.2,
+    "seed": 9
+   },
+   {
+    "type": "lantern_post",
+    "pos": [
+     -60,
+     6.5
+    ],
+    "yaw": 0
+   },
+   {
+    "type": "lantern_post",
+    "pos": [
+     -40,
+     6.5
+    ],
+    "yaw": 0
+   },
+   {
+    "type": "lantern_post",
+    "pos": [
+     -20,
+     6.5
+    ],
+    "yaw": 0
+   },
+   {
+    "type": "lantern_post",
+    "pos": [
+     20,
+     6.5
+    ],
+    "yaw": 0
+   },
+   {
+    "type": "lantern_post",
+    "pos": [
+     40,
+     6.5
+    ],
+    "yaw": 0
+   },
+   {
+    "type": "lantern_post",
+    "pos": [
+     60,
+     6.5
+    ],
+    "yaw": 0
+   },
+   {
+    "type": "lantern_post",
+    "pos": [
+     6.5,
+     -64
+    ],
+    "yaw": 0
+   },
+   {
+    "type": "lantern_post",
+    "pos": [
+     6.5,
+     -44
+    ],
+    "yaw": 0
+   },
+   {
+    "type": "lantern_post",
+    "pos": [
+     6.5,
+     -24
+    ],
+    "yaw": 0
+   },
+   {
+    "type": "lantern_post",
+    "pos": [
+     6.5,
+     16
+    ],
+    "yaw": 0
+   },
+   {
+    "type": "lantern_post",
+    "pos": [
+     6.5,
+     36
+    ],
+    "yaw": 0
+   },
+   {
+    "type": "lantern_post",
+    "pos": [
+     6.5,
+     56
+    ],
+    "yaw": 0
+   },
+   {
+    "type": "banner_pole",
+    "pos": [
+     -9,
+     72
+    ],
+    "yaw": 0,
+    "params": {
+     "team": 0
+    }
+   },
+   {
+    "type": "banner_pole",
+    "pos": [
+     9,
+     72
+    ],
+    "yaw": 0,
+    "params": {
+     "team": 0
+    }
+   },
+   {
+    "type": "banner_pole",
+    "pos": [
+     9,
+     -20
+    ],
+    "yaw": 0,
+    "params": {
+     "team": 1
+    }
+   },
+   {
+    "type": "banner_pole",
+    "pos": [
+     -9,
+     -72
+    ],
+    "yaw": 0,
+    "params": {
+     "team": 1
+    }
+   },
+   {
+    "type": "barrel",
+    "pos": [
+     10,
+     5
+    ],
+    "yaw": 0,
+    "params": {
+     "count": 2
+    }
+   },
+   {
+    "type": "crate",
+    "pos": [
+     80,
+     -6
+    ],
+    "yaw": 0,
+    "params": {
+     "count": 2
+    }
+   },
+   {
+    "type": "brazier",
+    "pos": [
+     -8,
+     72
+    ],
+    "yaw": 0
+   },
+   {
+    "type": "brazier",
+    "pos": [
+     8,
+     72
+    ],
+    "yaw": 0
+   }
+  ],
+  "fires": [],
+  "music": "battle_03",
+  "ambience": "amb_castle_town"
+ },
+ "bases": [
+  {
+   "id": "south_gate",
+   "name": "South Gate",
+   "pos": [
+    0,
+    68
+   ],
+   "radius": 11,
+   "owner": "ally",
+   "captain": false,
+   "style": "gate",
+   "gate": "gate_s"
+  },
+  {
+   "id": "market",
+   "name": "East Market",
+   "pos": [
+    40,
+    0
+   ],
+   "radius": 12,
+   "owner": "enemy",
+   "captain": true,
+   "style": "flag"
+  },
+  {
+   "id": "east_gate",
+   "name": "East Gate",
+   "pos": [
+    90,
+    0
+   ],
+   "radius": 10,
+   "owner": "enemy",
+   "captain": true,
+   "style": "gate",
+   "gate": "gate_e"
+  },
+  {
+   "id": "keep",
+   "name": "The Keep Court",
+   "pos": [
+    34,
+    -44
+   ],
+   "radius": 9,
+   "owner": "enemy",
+   "captain": true,
+   "style": "camp"
+  }
+ ],
+ "start": {
+  "pos": [
+   0,
+   98
+  ],
+  "yaw": 180
+ }
+}

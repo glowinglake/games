@@ -1,0 +1,1348 @@
+[
+ {
+  "name": "title_entrance_t0.9",
+  "script": "res://scripts/ui/screens/title_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 0.9
+ },
+ {
+  "name": "title_entrance_t1.8",
+  "script": "res://scripts/ui/screens/title_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.8
+ },
+ {
+  "name": "title_default",
+  "script": "res://scripts/ui/screens/title_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 4.5
+ },
+ {
+  "name": "title_pad",
+  "script": "res://scripts/ui/screens/title_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 5.0,
+  "pad_mode": true
+ },
+ {
+  "name": "title_2580x1080",
+  "script": "res://scripts/ui/screens/title_screen.gd",
+  "size": [
+   2580,
+   1080
+  ],
+  "t": 4.5
+ },
+ {
+  "name": "title_1920x1440",
+  "script": "res://scripts/ui/screens/title_screen.gd",
+  "size": [
+   1920,
+   1440
+  ],
+  "t": 4.5
+ },
+ {
+  "name": "title_1280x720",
+  "script": "res://scripts/ui/screens/title_screen.gd",
+  "size": [
+   1280,
+   720
+  ],
+  "t": 4.5
+ },
+ {
+  "name": "menu_new_profile",
+  "script": "res://scripts/ui/screens/menu_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 2.5,
+  "ctx": {
+   "tip": 7
+  }
+ },
+ {
+  "name": "menu_entrance_t0.3",
+  "script": "res://scripts/ui/screens/menu_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 0.3,
+  "profile": {
+   "gold": 12450,
+   "unlocked_heroes": [
+    "zhao_yun",
+    "guan_yu",
+    "zhang_fei",
+    "ma_chao",
+    "huang_zhong",
+    "cao_cao",
+    "xiahou_dun",
+    "zhang_liao",
+    "xu_chu",
+    "sun_ce",
+    "zhou_yu",
+    "taishi_ci",
+    "sun_shangxiang",
+    "gan_ning"
+   ],
+   "unlocked_campaigns": [
+    "yellow_turban",
+    "hulao_gate",
+    "guandu",
+    "changban",
+    "red_cliffs"
+   ],
+   "cleared": [
+    "yellow_turban",
+    "hulao_gate",
+    "guandu",
+    "changban"
+   ],
+   "best": {
+    "yellow_turban": {
+     "rank": "S"
+    },
+    "hulao_gate": {
+     "rank": "A"
+    },
+    "guandu": {
+     "rank": "B"
+    },
+    "changban": {
+     "rank": "C"
+    }
+   },
+   "stats": {
+    "battles": 27,
+    "wins": 21,
+    "kos": 18342,
+    "play_time": 14320.0
+   }
+  },
+  "ctx": {
+   "tip": 7
+  }
+ },
+ {
+  "name": "menu_progress",
+  "script": "res://scripts/ui/screens/menu_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 2.5,
+  "profile": {
+   "gold": 12450,
+   "unlocked_heroes": [
+    "zhao_yun",
+    "guan_yu",
+    "zhang_fei",
+    "ma_chao",
+    "huang_zhong",
+    "cao_cao",
+    "xiahou_dun",
+    "zhang_liao",
+    "xu_chu",
+    "sun_ce",
+    "zhou_yu",
+    "taishi_ci",
+    "sun_shangxiang",
+    "gan_ning"
+   ],
+   "unlocked_campaigns": [
+    "yellow_turban",
+    "hulao_gate",
+    "guandu",
+    "changban",
+    "red_cliffs"
+   ],
+   "cleared": [
+    "yellow_turban",
+    "hulao_gate",
+    "guandu",
+    "changban"
+   ],
+   "best": {
+    "yellow_turban": {
+     "rank": "S"
+    },
+    "hulao_gate": {
+     "rank": "A"
+    },
+    "guandu": {
+     "rank": "B"
+    },
+    "changban": {
+     "rank": "C"
+    }
+   },
+   "stats": {
+    "battles": 27,
+    "wins": 21,
+    "kos": 18342,
+    "play_time": 14320.0
+   }
+  },
+  "ctx": {
+   "tip": 9
+  }
+ },
+ {
+  "name": "menu_progress_focus_quit",
+  "script": "res://scripts/ui/screens/menu_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 2.5,
+  "profile": {
+   "gold": 12450,
+   "unlocked_heroes": [
+    "zhao_yun",
+    "guan_yu",
+    "zhang_fei",
+    "ma_chao",
+    "huang_zhong",
+    "cao_cao",
+    "xiahou_dun",
+    "zhang_liao",
+    "xu_chu",
+    "sun_ce",
+    "zhou_yu",
+    "taishi_ci",
+    "sun_shangxiang",
+    "gan_ning"
+   ],
+   "unlocked_campaigns": [
+    "yellow_turban",
+    "hulao_gate",
+    "guandu",
+    "changban",
+    "red_cliffs"
+   ],
+   "cleared": [
+    "yellow_turban",
+    "hulao_gate",
+    "guandu",
+    "changban"
+   ],
+   "best": {
+    "yellow_turban": {
+     "rank": "S"
+    },
+    "hulao_gate": {
+     "rank": "A"
+    },
+    "guandu": {
+     "rank": "B"
+    },
+    "changban": {
+     "rank": "C"
+    }
+   },
+   "stats": {
+    "battles": 27,
+    "wins": 21,
+    "kos": 18342,
+    "play_time": 14320.0
+   }
+  },
+  "focus": "quit",
+  "ctx": {
+   "tip": 2
+  }
+ },
+ {
+  "name": "menu_notice",
+  "script": "res://scripts/ui/screens/menu_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 2.5,
+  "profile": {
+   "gold": 12450,
+   "unlocked_heroes": [
+    "zhao_yun",
+    "guan_yu",
+    "zhang_fei",
+    "ma_chao",
+    "huang_zhong",
+    "cao_cao",
+    "xiahou_dun",
+    "zhang_liao",
+    "xu_chu",
+    "sun_ce",
+    "zhou_yu",
+    "taishi_ci",
+    "sun_shangxiang",
+    "gan_ning"
+   ],
+   "unlocked_campaigns": [
+    "yellow_turban",
+    "hulao_gate",
+    "guandu",
+    "changban",
+    "red_cliffs"
+   ],
+   "cleared": [
+    "yellow_turban",
+    "hulao_gate",
+    "guandu",
+    "changban"
+   ],
+   "best": {
+    "yellow_turban": {
+     "rank": "S"
+    },
+    "hulao_gate": {
+     "rank": "A"
+    },
+    "guandu": {
+     "rank": "B"
+    },
+    "changban": {
+     "rank": "C"
+    }
+   },
+   "stats": {
+    "battles": 27,
+    "wins": 21,
+    "kos": 18342,
+    "play_time": 14320.0
+   }
+  },
+  "focus": "settings",
+  "ctx": {
+   "tip": 14,
+   "notice": "The save file was damaged. The last backup was restored."
+  }
+ },
+ {
+  "name": "menu_modal_quit",
+  "script": "res://scripts/ui/screens/menu_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 2.5,
+  "profile": {
+   "gold": 12450,
+   "unlocked_heroes": [
+    "zhao_yun",
+    "guan_yu",
+    "zhang_fei",
+    "ma_chao",
+    "huang_zhong",
+    "cao_cao",
+    "xiahou_dun",
+    "zhang_liao",
+    "xu_chu",
+    "sun_ce",
+    "zhou_yu",
+    "taishi_ci",
+    "sun_shangxiang",
+    "gan_ning"
+   ],
+   "unlocked_campaigns": [
+    "yellow_turban",
+    "hulao_gate",
+    "guandu",
+    "changban",
+    "red_cliffs"
+   ],
+   "cleared": [
+    "yellow_turban",
+    "hulao_gate",
+    "guandu",
+    "changban"
+   ],
+   "best": {
+    "yellow_turban": {
+     "rank": "S"
+    },
+    "hulao_gate": {
+     "rank": "A"
+    },
+    "guandu": {
+     "rank": "B"
+    },
+    "changban": {
+     "rank": "C"
+    }
+   },
+   "stats": {
+    "battles": 27,
+    "wins": 21,
+    "kos": 18342,
+    "play_time": 14320.0
+   }
+  },
+  "calls": [
+   [
+    "show_modal",
+    [
+     "quit",
+     "Quit?",
+     "Leave the game? Your progress is saved.",
+     "Quit",
+     "Stay"
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "menu_maxed",
+  "script": "res://scripts/ui/screens/menu_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 2.5,
+  "profile": {
+   "gold": 9999999,
+   "unlocked_heroes": [
+    "zhao_yun",
+    "guan_yu",
+    "zhang_fei",
+    "zhuge_liang",
+    "ma_chao",
+    "huang_zhong",
+    "liu_bei",
+    "huang_yueying",
+    "zhurong",
+    "meng_huo",
+    "cao_cao",
+    "xiahou_dun",
+    "zhang_liao",
+    "xu_chu",
+    "dian_wei",
+    "xu_huang",
+    "cao_ren",
+    "sima_yi",
+    "zhen_ji",
+    "cai_wenji",
+    "sun_ce",
+    "zhou_yu",
+    "sun_quan",
+    "taishi_ci",
+    "gan_ning",
+    "huang_gai",
+    "lu_xun",
+    "sun_shangxiang",
+    "da_qiao",
+    "xiao_qiao"
+   ],
+   "unlocked_campaigns": [
+    "yellow_turban",
+    "hulao_gate",
+    "guandu",
+    "changban",
+    "red_cliffs",
+    "tong_gate",
+    "hefei",
+    "dingjun",
+    "yiling",
+    "wuzhang"
+   ],
+   "cleared": [
+    "yellow_turban",
+    "hulao_gate",
+    "guandu",
+    "changban",
+    "red_cliffs",
+    "tong_gate",
+    "hefei",
+    "dingjun",
+    "yiling",
+    "wuzhang"
+   ],
+   "best": {
+    "yellow_turban": {
+     "rank": "S"
+    },
+    "hulao_gate": {
+     "rank": "S"
+    },
+    "guandu": {
+     "rank": "A"
+    },
+    "changban": {
+     "rank": "S"
+    },
+    "red_cliffs": {
+     "rank": "B"
+    },
+    "tong_gate": {
+     "rank": "A"
+    },
+    "hefei": {
+     "rank": "C"
+    },
+    "dingjun": {
+     "rank": "S"
+    },
+    "yiling": {
+     "rank": "A"
+    },
+    "wuzhang": {
+     "rank": "S"
+    }
+   },
+   "stats": {
+    "battles": 312,
+    "wins": 288,
+    "kos": 1234567,
+    "play_time": 311320.0
+   }
+  },
+  "ctx": {
+   "tip": 21
+  }
+ },
+ {
+  "name": "menu_pad",
+  "script": "res://scripts/ui/screens/menu_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 2.5,
+  "profile": {
+   "gold": 12450,
+   "unlocked_heroes": [
+    "zhao_yun",
+    "guan_yu",
+    "zhang_fei",
+    "ma_chao",
+    "huang_zhong",
+    "cao_cao",
+    "xiahou_dun",
+    "zhang_liao",
+    "xu_chu",
+    "sun_ce",
+    "zhou_yu",
+    "taishi_ci",
+    "sun_shangxiang",
+    "gan_ning"
+   ],
+   "unlocked_campaigns": [
+    "yellow_turban",
+    "hulao_gate",
+    "guandu",
+    "changban",
+    "red_cliffs"
+   ],
+   "cleared": [
+    "yellow_turban",
+    "hulao_gate",
+    "guandu",
+    "changban"
+   ],
+   "best": {
+    "yellow_turban": {
+     "rank": "S"
+    },
+    "hulao_gate": {
+     "rank": "A"
+    },
+    "guandu": {
+     "rank": "B"
+    },
+    "changban": {
+     "rank": "C"
+    }
+   },
+   "stats": {
+    "battles": 27,
+    "wins": 21,
+    "kos": 18342,
+    "play_time": 14320.0
+   }
+  },
+  "pad_mode": true,
+  "ctx": {
+   "tip": 4
+  }
+ },
+ {
+  "name": "menu_2580x1080",
+  "script": "res://scripts/ui/screens/menu_screen.gd",
+  "size": [
+   2580,
+   1080
+  ],
+  "t": 2.5,
+  "profile": {
+   "gold": 12450,
+   "unlocked_heroes": [
+    "zhao_yun",
+    "guan_yu",
+    "zhang_fei",
+    "ma_chao",
+    "huang_zhong",
+    "cao_cao",
+    "xiahou_dun",
+    "zhang_liao",
+    "xu_chu",
+    "sun_ce",
+    "zhou_yu",
+    "taishi_ci",
+    "sun_shangxiang",
+    "gan_ning"
+   ],
+   "unlocked_campaigns": [
+    "yellow_turban",
+    "hulao_gate",
+    "guandu",
+    "changban",
+    "red_cliffs"
+   ],
+   "cleared": [
+    "yellow_turban",
+    "hulao_gate",
+    "guandu",
+    "changban"
+   ],
+   "best": {
+    "yellow_turban": {
+     "rank": "S"
+    },
+    "hulao_gate": {
+     "rank": "A"
+    },
+    "guandu": {
+     "rank": "B"
+    },
+    "changban": {
+     "rank": "C"
+    }
+   },
+   "stats": {
+    "battles": 27,
+    "wins": 21,
+    "kos": 18342,
+    "play_time": 14320.0
+   }
+  },
+  "ctx": {
+   "tip": 9
+  }
+ },
+ {
+  "name": "menu_1920x1440",
+  "script": "res://scripts/ui/screens/menu_screen.gd",
+  "size": [
+   1920,
+   1440
+  ],
+  "t": 2.5,
+  "profile": {
+   "gold": 12450,
+   "unlocked_heroes": [
+    "zhao_yun",
+    "guan_yu",
+    "zhang_fei",
+    "ma_chao",
+    "huang_zhong",
+    "cao_cao",
+    "xiahou_dun",
+    "zhang_liao",
+    "xu_chu",
+    "sun_ce",
+    "zhou_yu",
+    "taishi_ci",
+    "sun_shangxiang",
+    "gan_ning"
+   ],
+   "unlocked_campaigns": [
+    "yellow_turban",
+    "hulao_gate",
+    "guandu",
+    "changban",
+    "red_cliffs"
+   ],
+   "cleared": [
+    "yellow_turban",
+    "hulao_gate",
+    "guandu",
+    "changban"
+   ],
+   "best": {
+    "yellow_turban": {
+     "rank": "S"
+    },
+    "hulao_gate": {
+     "rank": "A"
+    },
+    "guandu": {
+     "rank": "B"
+    },
+    "changban": {
+     "rank": "C"
+    }
+   },
+   "stats": {
+    "battles": 27,
+    "wins": 21,
+    "kos": 18342,
+    "play_time": 14320.0
+   }
+  },
+  "ctx": {
+   "tip": 9
+  }
+ },
+ {
+  "name": "menu_1280x720",
+  "script": "res://scripts/ui/screens/menu_screen.gd",
+  "size": [
+   1280,
+   720
+  ],
+  "t": 2.5,
+  "profile": {
+   "gold": 12450,
+   "unlocked_heroes": [
+    "zhao_yun",
+    "guan_yu",
+    "zhang_fei",
+    "ma_chao",
+    "huang_zhong",
+    "cao_cao",
+    "xiahou_dun",
+    "zhang_liao",
+    "xu_chu",
+    "sun_ce",
+    "zhou_yu",
+    "taishi_ci",
+    "sun_shangxiang",
+    "gan_ning"
+   ],
+   "unlocked_campaigns": [
+    "yellow_turban",
+    "hulao_gate",
+    "guandu",
+    "changban",
+    "red_cliffs"
+   ],
+   "cleared": [
+    "yellow_turban",
+    "hulao_gate",
+    "guandu",
+    "changban"
+   ],
+   "best": {
+    "yellow_turban": {
+     "rank": "S"
+    },
+    "hulao_gate": {
+     "rank": "A"
+    },
+    "guandu": {
+     "rank": "B"
+    },
+    "changban": {
+     "rank": "C"
+    }
+   },
+   "stats": {
+    "battles": 27,
+    "wins": 21,
+    "kos": 18342,
+    "play_time": 14320.0
+   }
+  },
+  "ctx": {
+   "tip": 9
+  }
+ },
+ {
+  "name": "credits_start",
+  "script": "res://scripts/ui/screens/credits_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 0.4
+ },
+ {
+  "name": "credits_builtin_only",
+  "script": "res://scripts/ui/screens/credits_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 14.0
+ },
+ {
+  "name": "credits_assets_mid",
+  "script": "res://scripts/ui/screens/credits_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 22.0,
+  "ctx": {
+   "markdown": "# Asset credits\n\nAll third-party assets are free for commercial use. Each entry names the asset, the author, the license, and where the game uses it.\n\n## Audio\n- **Orchestral string loops** by Example Author, CC0, from [OpenGameArt](https://opengameart.org/content/example-orchestral-pack). Used in the menu music.\n- `Taiko drum samples` by Sample Studio, CC-BY 4.0. Used in the battle music.\n- Sword and armor impacts by Foley Team, CC0, [source](https://example.org/foley).\n\n## Textures and models\n| Asset | Author | License |\n|---|---|---|\n| Rock albedo and normal maps | Texture Archive | CC0 |\n| Sky panoramas | HDRI Archive | CC0 |\n| Avatar bodies | Research Lab | MIT |\n\n## Fonts\n- The menus use the fonts that are installed on the player's computer.\n"
+  }
+ },
+ {
+  "name": "credits_assets_end",
+  "script": "res://scripts/ui/screens/credits_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 70.0,
+  "ctx": {
+   "markdown": "# Asset credits\n\nAll third-party assets are free for commercial use. Each entry names the asset, the author, the license, and where the game uses it.\n\n## Audio\n- **Orchestral string loops** by Example Author, CC0, from [OpenGameArt](https://opengameart.org/content/example-orchestral-pack). Used in the menu music.\n- `Taiko drum samples` by Sample Studio, CC-BY 4.0. Used in the battle music.\n- Sword and armor impacts by Foley Team, CC0, [source](https://example.org/foley).\n\n## Textures and models\n| Asset | Author | License |\n|---|---|---|\n| Rock albedo and normal maps | Texture Archive | CC0 |\n| Sky panoramas | HDRI Archive | CC0 |\n| Avatar bodies | Research Lab | MIT |\n\n## Fonts\n- The menus use the fonts that are installed on the player's computer.\n"
+  }
+ },
+ {
+  "name": "credits_worst_case",
+  "script": "res://scripts/ui/screens/credits_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 40.0,
+  "ctx": {
+   "markdown": "# Asset credits and licenses for the whole project, including every pack that the game uses in the field\n\n<!-- a comment that the player must never see -->\n\nA very long line without any markdown: this line has no author and no license, it only repeats words so that the wrap code has to break it into several lines of the same width without ever touching the border of the scroll panel or the fade at the top and at the bottom edge of the box. It also contains the address https://example.org/assets/packs/orchestral/strings/very/long/path/to/the/archive/file_name_without_any_space_0123456789.zip which has no space at all.\n\n## 音樂 and sound with a very long section title that needs more than one line in the panel\n- [A link label that is long](https://example.org/x) followed by `code` and **bold** words, and a second [link](https://example.org/y).\n- 趙雲單騎救主,張飛據水斷橋。這一行是中文,沒有空格,但是很長很長很長很長很長很長很長很長很長很長很長很長很長很長很長很長很長很長很長。\n- Supercalifragilisticexpialidocious_Supercalifragilisticexpialidocious_Supercalifragilisticexpialidocious_Supercalifragilisticexpialidocious\n\n```\ncode fence lines are dropped, their content stays\n```\n\n---\n\n## Short\n- one\n- two\n"
+  }
+ },
+ {
+  "name": "credits_by_hand",
+  "script": "res://scripts/ui/screens/credits_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 3.0,
+  "ctx": {
+   "markdown": "# Asset credits\n\nAll third-party assets are free for commercial use. Each entry names the asset, the author, the license, and where the game uses it.\n\n## Audio\n- **Orchestral string loops** by Example Author, CC0, from [OpenGameArt](https://opengameart.org/content/example-orchestral-pack). Used in the menu music.\n- `Taiko drum samples` by Sample Studio, CC-BY 4.0. Used in the battle music.\n- Sword and armor impacts by Foley Team, CC0, [source](https://example.org/foley).\n\n## Textures and models\n| Asset | Author | License |\n|---|---|---|\n| Rock albedo and normal maps | Texture Archive | CC0 |\n| Sky panoramas | HDRI Archive | CC0 |\n| Avatar bodies | Research Lab | MIT |\n\n## Fonts\n- The menus use the fonts that are installed on the player's computer.\n"
+  },
+  "calls": [
+   [
+    "on_scroll",
+    [
+     1
+    ]
+   ],
+   [
+    "on_scroll",
+    [
+     1
+    ]
+   ],
+   [
+    "on_scroll",
+    [
+     1
+    ]
+   ],
+   [
+    "on_scroll",
+    [
+     1
+    ]
+   ],
+   [
+    "on_scroll",
+    [
+     1
+    ]
+   ],
+   [
+    "on_scroll",
+    [
+     1
+    ]
+   ],
+   [
+    "on_scroll",
+    [
+     1
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "credits_pad",
+  "script": "res://scripts/ui/screens/credits_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 10.0,
+  "ctx": {
+   "markdown": "# Asset credits\n\nAll third-party assets are free for commercial use. Each entry names the asset, the author, the license, and where the game uses it.\n\n## Audio\n- **Orchestral string loops** by Example Author, CC0, from [OpenGameArt](https://opengameart.org/content/example-orchestral-pack). Used in the menu music.\n- `Taiko drum samples` by Sample Studio, CC-BY 4.0. Used in the battle music.\n- Sword and armor impacts by Foley Team, CC0, [source](https://example.org/foley).\n\n## Textures and models\n| Asset | Author | License |\n|---|---|---|\n| Rock albedo and normal maps | Texture Archive | CC0 |\n| Sky panoramas | HDRI Archive | CC0 |\n| Avatar bodies | Research Lab | MIT |\n\n## Fonts\n- The menus use the fonts that are installed on the player's computer.\n"
+  },
+  "pad_mode": true
+ },
+ {
+  "name": "credits_2580x1080",
+  "script": "res://scripts/ui/screens/credits_screen.gd",
+  "size": [
+   2580,
+   1080
+  ],
+  "t": 22.0,
+  "ctx": {
+   "markdown": "# Asset credits\n\nAll third-party assets are free for commercial use. Each entry names the asset, the author, the license, and where the game uses it.\n\n## Audio\n- **Orchestral string loops** by Example Author, CC0, from [OpenGameArt](https://opengameart.org/content/example-orchestral-pack). Used in the menu music.\n- `Taiko drum samples` by Sample Studio, CC-BY 4.0. Used in the battle music.\n- Sword and armor impacts by Foley Team, CC0, [source](https://example.org/foley).\n\n## Textures and models\n| Asset | Author | License |\n|---|---|---|\n| Rock albedo and normal maps | Texture Archive | CC0 |\n| Sky panoramas | HDRI Archive | CC0 |\n| Avatar bodies | Research Lab | MIT |\n\n## Fonts\n- The menus use the fonts that are installed on the player's computer.\n"
+  }
+ },
+ {
+  "name": "credits_1920x1440",
+  "script": "res://scripts/ui/screens/credits_screen.gd",
+  "size": [
+   1920,
+   1440
+  ],
+  "t": 22.0,
+  "ctx": {
+   "markdown": "# Asset credits\n\nAll third-party assets are free for commercial use. Each entry names the asset, the author, the license, and where the game uses it.\n\n## Audio\n- **Orchestral string loops** by Example Author, CC0, from [OpenGameArt](https://opengameart.org/content/example-orchestral-pack). Used in the menu music.\n- `Taiko drum samples` by Sample Studio, CC-BY 4.0. Used in the battle music.\n- Sword and armor impacts by Foley Team, CC0, [source](https://example.org/foley).\n\n## Textures and models\n| Asset | Author | License |\n|---|---|---|\n| Rock albedo and normal maps | Texture Archive | CC0 |\n| Sky panoramas | HDRI Archive | CC0 |\n| Avatar bodies | Research Lab | MIT |\n\n## Fonts\n- The menus use the fonts that are installed on the player's computer.\n"
+  }
+ },
+ {
+  "name": "credits_1280x720",
+  "script": "res://scripts/ui/screens/credits_screen.gd",
+  "size": [
+   1280,
+   720
+  ],
+  "t": 22.0,
+  "ctx": {
+   "markdown": "# Asset credits\n\nAll third-party assets are free for commercial use. Each entry names the asset, the author, the license, and where the game uses it.\n\n## Audio\n- **Orchestral string loops** by Example Author, CC0, from [OpenGameArt](https://opengameart.org/content/example-orchestral-pack). Used in the menu music.\n- `Taiko drum samples` by Sample Studio, CC-BY 4.0. Used in the battle music.\n- Sword and armor impacts by Foley Team, CC0, [source](https://example.org/foley).\n\n## Textures and models\n| Asset | Author | License |\n|---|---|---|\n| Rock albedo and normal maps | Texture Archive | CC0 |\n| Sky panoramas | HDRI Archive | CC0 |\n| Avatar bodies | Research Lab | MIT |\n\n## Fonts\n- The menus use the fonts that are installed on the player's computer.\n"
+  }
+ },
+ {
+  "name": "loading_start",
+  "script": "res://scripts/ui/screens/loading_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 0.5,
+  "ctx": {
+   "cfg": {
+    "campaign": "changban",
+    "hero": "zhao_yun",
+    "weapon": 1,
+    "difficulty": "normal",
+    "mode": "campaign"
+   }
+  },
+  "pre_calls": [
+   [
+    "set_progress",
+    [
+     0.02,
+     ""
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "loading_42",
+  "script": "res://scripts/ui/screens/loading_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 4.0,
+  "ctx": {
+   "cfg": {
+    "campaign": "changban",
+    "hero": "zhao_yun",
+    "weapon": 2,
+    "difficulty": "hard",
+    "mode": "campaign"
+   }
+  },
+  "pre_calls": [
+   [
+    "set_progress",
+    [
+     0.42,
+     "Building the battlefield"
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "loading_87_tip_fade",
+  "script": "res://scripts/ui/screens/loading_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 7.4,
+  "ctx": {
+   "cfg": {
+    "campaign": "guandu",
+    "hero": "cao_cao",
+    "weapon": 0,
+    "difficulty": "easy",
+    "mode": "campaign"
+   }
+  },
+  "pre_calls": [
+   [
+    "set_progress",
+    [
+     0.87,
+     ""
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "loading_99_not_full",
+  "script": "res://scripts/ui/screens/loading_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 4.0,
+  "ctx": {
+   "cfg": {
+    "campaign": "hulao_gate",
+    "hero": "lu_bu",
+    "weapon": 3,
+    "difficulty": "nightmare",
+    "mode": "campaign"
+   }
+  },
+  "pre_calls": [
+   [
+    "set_progress",
+    [
+     0.9995,
+     "Almost ready"
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "loading_done_100",
+  "script": "res://scripts/ui/screens/loading_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 4.0,
+  "ctx": {
+   "cfg": {
+    "campaign": "hefei",
+    "hero": "xu_chu",
+    "weapon": 1,
+    "difficulty": "normal",
+    "mode": "campaign"
+   }
+  },
+  "pre_calls": [
+   [
+    "set_progress",
+    [
+     1.0,
+     "Ready"
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "loading_worst_case",
+  "script": "res://scripts/ui/screens/loading_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 4.0,
+  "ctx": {
+   "cfg": {
+    "campaign": "red_cliffs",
+    "hero": "huang_yueying",
+    "weapon": 2,
+    "difficulty": "normal",
+    "mode": "campaign"
+   }
+  },
+  "pre_calls": [
+   [
+    "set_progress",
+    [
+     0.63,
+     "Loading the terrain, the walls, the water, the soldiers, and the officers of the allied fleet at the Red Cliffs"
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "loading_no_data",
+  "script": "res://scripts/ui/screens/loading_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 3.0,
+  "ctx": {
+   "cfg": {
+    "campaign": "nowhere",
+    "hero": "nobody",
+    "weapon": 9
+   }
+  },
+  "pre_calls": [
+   [
+    "set_progress",
+    [
+     0.3,
+     ""
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "loading_cn_only",
+  "script": "res://scripts/ui/screens/loading_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 4.0,
+  "ctx": {
+   "cfg": {
+    "campaign": "yiling",
+    "hero": "sun_shangxiang",
+    "weapon": 1,
+    "difficulty": "normal",
+    "mode": "campaign"
+   }
+  },
+  "pre_calls": [
+   [
+    "set_progress",
+    [
+     0.5,
+     ""
+    ]
+   ]
+  ],
+  "profile": {
+   "settings": {
+    "name_lang": "cn"
+   }
+  }
+ },
+ {
+  "name": "loading_2580x1080",
+  "script": "res://scripts/ui/screens/loading_screen.gd",
+  "size": [
+   2580,
+   1080
+  ],
+  "t": 4.0,
+  "ctx": {
+   "cfg": {
+    "campaign": "changban",
+    "hero": "zhao_yun",
+    "weapon": 2,
+    "difficulty": "normal",
+    "mode": "campaign"
+   }
+  },
+  "pre_calls": [
+   [
+    "set_progress",
+    [
+     0.42,
+     ""
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "loading_1920x1440",
+  "script": "res://scripts/ui/screens/loading_screen.gd",
+  "size": [
+   1920,
+   1440
+  ],
+  "t": 4.0,
+  "ctx": {
+   "cfg": {
+    "campaign": "changban",
+    "hero": "zhao_yun",
+    "weapon": 2,
+    "difficulty": "normal",
+    "mode": "campaign"
+   }
+  },
+  "pre_calls": [
+   [
+    "set_progress",
+    [
+     0.42,
+     ""
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "loading_1280x720",
+  "script": "res://scripts/ui/screens/loading_screen.gd",
+  "size": [
+   1280,
+   720
+  ],
+  "t": 4.0,
+  "ctx": {
+   "cfg": {
+    "campaign": "changban",
+    "hero": "zhao_yun",
+    "weapon": 2,
+    "difficulty": "normal",
+    "mode": "campaign"
+   }
+  },
+  "pre_calls": [
+   [
+    "set_progress",
+    [
+     0.42,
+     ""
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "error_default",
+  "script": "res://scripts/ui/screens/error_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.0,
+  "ctx": {
+   "title": "",
+   "message": "",
+   "detail": ""
+  }
+ },
+ {
+  "name": "error_with_detail",
+  "script": "res://scripts/ui/screens/error_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.0,
+  "ctx": {
+   "title": "Could not load the battle",
+   "message": "The battle data is missing or damaged. Your progress is safe. Go back to the menu and try another battle.",
+   "detail": "res://data/campaigns/changban.json: parse error at line 42: unexpected token '}'\nFileAccess.open returned 7 (ERR_FILE_CORRUPT)"
+  }
+ },
+ {
+  "name": "error_worst_case",
+  "script": "res://scripts/ui/screens/error_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.0,
+  "ctx": {
+   "title": "Something went really wrong while loading the battle map",
+   "message": "The game could not build the battle. This text is far too long on purpose, so that the panel has to handle five full lines of plain English without shrinking too hard. The player should still understand what to do next: go back to the menu, and then try the same battle again, or pick another hero or another map from the list. If the problem stays, restart the game.",
+   "detail": "Error at res://scripts/battle/battle.gd:1234 in function setup: Invalid call. Nonexistent function 'build_map' in base 'Node3D (World)'. Stack: battle.gd:1234 <- app.gd:456 <- main.gd:12 <- /Users/someone/very/long/path/to/the/project/next/game/scripts/world/world_props.gd:998877 <- another frame with more words so that the detail box has more than six lines to cut with an ellipsis at the end of the sixth line of the box"
+  }
+ },
+ {
+  "name": "error_short_title_msg",
+  "script": "res://scripts/ui/screens/error_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.0,
+  "ctx": {
+   "title": "Save failed",
+   "message": "The game could not write your save file. Check the free space on your disk.",
+   "detail": "user://profile.json: ERR_FILE_CANT_WRITE"
+  }
+ },
+ {
+  "name": "error_pad",
+  "script": "res://scripts/ui/screens/error_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.0,
+  "pad_mode": true,
+  "ctx": {
+   "title": "Save failed",
+   "message": "The game could not write your save file.",
+   "detail": ""
+  }
+ },
+ {
+  "name": "error_2580x1080",
+  "script": "res://scripts/ui/screens/error_screen.gd",
+  "size": [
+   2580,
+   1080
+  ],
+  "t": 1.0,
+  "ctx": {
+   "title": "Could not load the battle",
+   "message": "The battle data is missing or damaged. Your progress is safe.",
+   "detail": "res://data/campaigns/changban.json: parse error"
+  }
+ },
+ {
+  "name": "error_1920x1440",
+  "script": "res://scripts/ui/screens/error_screen.gd",
+  "size": [
+   1920,
+   1440
+  ],
+  "t": 1.0,
+  "ctx": {
+   "title": "Could not load the battle",
+   "message": "The battle data is missing or damaged. Your progress is safe.",
+   "detail": "res://data/campaigns/changban.json: parse error"
+  }
+ },
+ {
+  "name": "error_1280x720",
+  "script": "res://scripts/ui/screens/error_screen.gd",
+  "size": [
+   1280,
+   720
+  ],
+  "t": 1.0,
+  "ctx": {
+   "title": "Could not load the battle",
+   "message": "The battle data is missing or damaged. Your progress is safe.",
+   "detail": "res://data/campaigns/changban.json: parse error"
+  }
+ }
+]

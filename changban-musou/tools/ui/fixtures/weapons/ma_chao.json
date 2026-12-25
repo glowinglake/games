@@ -1,0 +1,57 @@
+{
+	"id": "ma_chao",
+	"hero": "ma_chao",
+	"name": "Tiger-Head Spear",
+	"name_cn": "虎頭長槍",
+	"type": "spear",
+	"grip": "one",
+	"lore": "A long cavalry lance with a gilded tiger-head collar, made for the open grass of the west. It is balanced to hit hardest at full gallop.",
+	"length": 2.2,
+	"dual": false,
+	"tiers": [
+		{
+			"name": "Cavalry Lance",
+			"atk": 1.0,
+			"reach": 1.0,
+			"speed": 1.0,
+			"element": "none",
+			"skill": "none",
+			"glow": 0.0,
+			"cost": 0,
+			"tint": "#e1e6ea"
+		},
+		{
+			"name": "Xiliang Lance",
+			"atk": 1.16,
+			"reach": 1.06,
+			"speed": 1.035,
+			"element": "none",
+			"skill": "attack_speed",
+			"glow": 0.1,
+			"cost": 600,
+			"tint": "#d4eaf0"
+		},
+		{
+			"name": "Tiger-Head Spear",
+			"atk": 1.33,
+			"reach": 1.15,
+			"speed": 1.085,
+			"element": "ice",
+			"skill": "critical_ko",
+			"glow": 0.4,
+			"cost": 1500,
+			"tint": "#c5eef8"
+		},
+		{
+			"name": "Silver Tiger Thunder Lance",
+			"atk": 1.56,
+			"reach": 1.26,
+			"speed": 1.135,
+			"element": "ice",
+			"skill": "ice",
+			"glow": 0.9,
+			"cost": 3200,
+			"tint": "#b6f2ff"
+		}
+	]
+}

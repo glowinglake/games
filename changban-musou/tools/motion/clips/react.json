@@ -1,0 +1,522 @@
+[
+ {
+  "name": "hit_f",
+  "src": "ual1:Hit_Chest",
+  "tags": [
+   "react"
+  ],
+  "note": "Hit_Chest flinch plus an added recoil: chest and head rock back about 24 / 17 degrees, free arm thrown out, 5 cm dip (the capture alone moved 4 degrees).",
+  "use": "light hit front",
+  "speed": 0.9,
+  "react_add": {
+   "peak": 0.25,
+   "spine": [
+    -24,
+    0,
+    0
+   ],
+   "head": [
+    -17,
+    0,
+    0
+   ],
+   "ua_l": [
+    -30,
+    0,
+    45
+   ],
+   "la_l": [
+    -30,
+    0,
+    0
+   ],
+   "ua_r": [
+    -18,
+    0,
+    -28
+   ],
+   "la_r": [
+    -20,
+    0,
+    0
+   ],
+   "dip": 0.05
+  }
+ },
+ {
+  "name": "hit_head",
+  "src": "ual1:Hit_Head",
+  "tags": [
+   "react"
+  ],
+  "note": "Hit_Head flick plus an added recoil: head snaps back about 26 degrees, chest 14 degrees.",
+  "use": "hit to the head",
+  "react_add": {
+   "peak": 0.25,
+   "spine": [
+    -14,
+    0,
+    0
+   ],
+   "head": [
+    -26,
+    0,
+    0
+   ],
+   "ua_l": [
+    -20,
+    0,
+    35
+   ],
+   "la_l": [
+    -25,
+    0,
+    0
+   ],
+   "dip": 0.03
+  }
+ },
+ {
+  "name": "hit_l",
+  "src": "accad:Male2_E22_DuckRight",
+  "frames": [
+   20,
+   52
+  ],
+  "speed": 1.8,
+  "tags": [
+   "react"
+  ],
+  "note": "body jerks to its right (boxer lean), from a left hit Recoil doubled (react_gain 2).",
+  "use": "hit from the left",
+  "plant": false,
+  "react_gain": 2.0
+ },
+ {
+  "name": "hit_r",
+  "src": "accad:Male2_E21_DuckLeft",
+  "frames": [
+   14,
+   46
+  ],
+  "speed": 1.8,
+  "tags": [
+   "react"
+  ],
+  "note": "body jerks to its left, from a right hit Recoil doubled (react_gain 2).",
+  "use": "hit from the right",
+  "plant": false,
+  "react_gain": 2.0
+ },
+ {
+  "name": "hit_b",
+  "src": "accad:Male2_E22_DuckRight",
+  "frames": [
+   22,
+   54
+  ],
+  "speed": 1.8,
+  "plant": false,
+  "tags": [
+   "react"
+  ],
+  "note": "pitches forward and bends the knees, from a hit behind Recoil doubled (react_gain 2).",
+  "use": "hit from behind",
+  "mirror": true,
+  "react_gain": 2.0
+ },
+ {
+  "name": "hit_heavy_f",
+  "src": "ual1:Hit_Chest",
+  "speed": 0.7,
+  "tags": [
+   "react"
+  ],
+  "note": "UAL1 Hit_Chest slowed to x0.7 with a large added recoil: chest back about 40 degrees, head 28, both arms thrown out, 10 cm dip; recovers to the guard pose. (The first plan, UAL2 Hit_Knockback, is a full fall: it lies down by 0.3 s.)",
+  "use": "heavy hit from the front",
+  "plant": true,
+  "hold_end": 0.12,
+  "react_add": {
+   "peak": 0.3,
+   "spine": [
+    -40,
+    0,
+    0
+   ],
+   "head": [
+    -28,
+    0,
+    0
+   ],
+   "ua_l": [
+    -40,
+    0,
+    55
+   ],
+   "la_l": [
+    -40,
+    0,
+    0
+   ],
+   "ua_r": [
+    -22,
+    0,
+    -35
+   ],
+   "la_r": [
+    -30,
+    0,
+    0
+   ],
+   "dip": 0.1
+  }
+ },
+ {
+  "name": "stagger_1",
+  "src": "ual2:Idle_Shield_Break",
+  "speed": 1.0,
+  "mirror": true,
+  "tags": [
+   "react"
+  ],
+  "react_gain": {
+   "spine": [
+    2.2,
+    1.0,
+    1.6
+   ],
+   "head": [
+    2.0,
+    1.0,
+    1.4
+   ],
+   "pelvis_rot": 1.3,
+   "arms": 1.4,
+   "dip": 1.5
+  },
+  "note": "Shield-break stagger: torso twists about 60 degrees and the head follows; bend and arms boosted (react_gain)."
+ },
+ {
+  "name": "stagger_2",
+  "src": "accad:Male2_E6_QuickRetreat",
+  "speed": 1.35,
+  "tags": [
+   "react"
+  ],
+  "mirror": false,
+  "frames": [
+   58,
+   92
+  ],
+  "react_add": {
+   "peak": 0.3,
+   "spine": [
+    -36,
+    0,
+    0
+   ],
+   "head": [
+    -42,
+    0,
+    0
+   ],
+   "ua_l": [
+    -30,
+    0,
+    50
+   ],
+   "la_l": [
+    -30,
+    0,
+    0
+   ],
+   "ua_r": [
+    -20,
+    0,
+    -30
+   ],
+   "la_r": [
+    -25,
+    0,
+    0
+   ],
+   "dip": 0.04
+  },
+  "note": "Two retreat steps of a boxer (ACCAD E6 QuickRetreat) with an added strong backward lean, head up and arms thrown out.",
+  "use": "stumble back"
+ },
+ {
+  "name": "stun_loop",
+  "src": "ual2:Zombie_Idle_Loop",
+  "loop": true,
+  "tags": [
+   "react"
+  ]
+ },
+ {
+  "name": "knockback",
+  "src": "ual2:Hit_Knockback_RM",
+  "speed": 0.85,
+  "plant": false,
+  "tags": [
+   "react"
+  ]
+ },
+ {
+  "name": "knockdown_back",
+  "src": "ual2:Hit_Knockback",
+  "plant": false,
+  "tags": [
+   "react"
+  ]
+ },
+ {
+  "name": "knockdown_front",
+  "tags": [
+   "react"
+  ],
+  "src": "ual2:Hit_Knockback",
+  "frames": [
+   0,
+   20
+  ],
+  "speed": 0.9,
+  "plant": false,
+  "note": "Hit knockback falling forward/down (UAL2 CC0).",
+  "use": "knockdown"
+ },
+ {
+  "name": "knockdown_side",
+  "tags": [
+   "react"
+  ],
+  "src": "ual2:Hit_Knockback",
+  "frames": [
+   0,
+   20
+  ],
+  "speed": 0.85,
+  "mirror": true,
+  "plant": false,
+  "note": "Sideways hit knockback fall (UAL2 CC0).",
+  "use": "knockdown side"
+ },
+ {
+  "name": "lying_back",
+  "src": "ual2:Hit_Knockback",
+  "frames": [
+   17,
+   20
+  ],
+  "loop": true,
+  "speed": 0.07,
+  "plant": false,
+  "tags": [
+   "react"
+  ]
+ },
+ {
+  "name": "lying_front",
+  "tags": [
+   "react"
+  ],
+  "src": "accad:Male2_A9_Lie",
+  "frames": [
+   10,
+   90
+  ],
+  "loop": "auto",
+  "period": 1.5,
+  "plant": false,
+  "note": "Lying prone breathing loop (ACCAD CC BY 3.0).",
+  "use": "lying loop"
+ },
+ {
+  "name": "getup_back",
+  "src": "ual2:LayToIdle",
+  "tags": [
+   "react"
+  ]
+ },
+ {
+  "name": "getup_front",
+  "tags": [
+   "react"
+  ],
+  "src": "ual2:LayToIdle",
+  "frames": [
+   0,
+   37
+  ],
+  "speed": 1.1,
+  "plant": false,
+  "note": "Push up from the ground to standing (UAL2 CC0).",
+  "use": "get up"
+ },
+ {
+  "name": "getup_roll",
+  "src": "ual1:Roll",
+  "frames": [
+   12,
+   44
+  ],
+  "speed": 1.1,
+  "plant": false,
+  "tags": [
+   "react"
+  ]
+ },
+ {
+  "name": "death_1",
+  "src": "ual1:Death01",
+  "plant": false,
+  "tags": [
+   "react",
+   "death"
+  ]
+ },
+ {
+  "name": "death_2",
+  "tags": [
+   "react",
+   "death",
+   "fall"
+  ],
+  "src": "ual1:Death01",
+  "frames": [
+   0,
+   58
+  ],
+  "speed": 1.0,
+  "mirror": true,
+  "plant": false,
+  "note": "Stagger and collapse death (UAL1 CC0, mirrored).",
+  "use": "death"
+ },
+ {
+  "name": "death_3",
+  "tags": [
+   "react",
+   "death"
+  ],
+  "src": "accad:Male1_A8_CrouchToLie",
+  "frames": [
+   25,
+   190
+  ],
+  "speed": 2.3,
+  "plant": false,
+  "note": "Drop down and collapse to the ground (ACCAD CC BY 3.0).",
+  "use": "death"
+ },
+ {
+  "name": "death_4",
+  "tags": [
+   "react",
+   "death"
+  ],
+  "src": "accad:Male2_A8_CrouchToLie",
+  "frames": [
+   20,
+   165
+  ],
+  "speed": 2.2,
+  "plant": false,
+  "note": "Drop to crouch then collapse flat (ACCAD CC BY 3.0).",
+  "use": "death"
+ },
+ {
+  "name": "death_5",
+  "src": "ual2:Hit_Knockback_RM",
+  "speed": 0.7,
+  "plant": false,
+  "tags": [
+   "react",
+   "death",
+   "fall"
+  ]
+ },
+ {
+  "name": "death_6",
+  "src": "ual1:Death01",
+  "mirror": true,
+  "speed": 1.25,
+  "plant": false,
+  "tags": [
+   "react",
+   "death"
+  ]
+ },
+ {
+  "name": "death_7",
+  "src": "ual2:LayToIdle",
+  "reverse": true,
+  "speed": 1.2,
+  "plant": false,
+  "tags": [
+   "react",
+   "death"
+  ]
+ },
+ {
+  "name": "death_8",
+  "tags": [
+   "react",
+   "death"
+  ],
+  "src": "accad:Female1_A08_CrouchToLie",
+  "frames": [
+   25,
+   185
+  ],
+  "speed": 2.2,
+  "plant": false,
+  "note": "Fold down and collapse to the ground (ACCAD CC BY 3.0).",
+  "use": "death"
+ },
+ {
+  "name": "block_raise",
+  "src": "accad:Male2_E17_BlockMiddleHigh",
+  "frames": [
+   8,
+   22
+  ],
+  "speed": 1.8,
+  "tags": [
+   "react"
+  ]
+ },
+ {
+  "name": "block_hold",
+  "src": "accad:Male2_E17_BlockMiddleHigh",
+  "frames": [
+   22,
+   48
+  ],
+  "loop": "auto",
+  "period": 0.8,
+  "tags": [
+   "react"
+  ]
+ },
+ {
+  "name": "block_hit",
+  "src": "accad:Male2_E18_BlockMiddleLow",
+  "frames": [
+   22,
+   44
+  ],
+  "speed": 1.9,
+  "tags": [
+   "react"
+  ]
+ },
+ {
+  "name": "guard_break",
+  "src": "ual2:Idle_Shield_Break",
+  "speed": 1.2,
+  "tags": [
+   "react"
+  ]
+ }
+]

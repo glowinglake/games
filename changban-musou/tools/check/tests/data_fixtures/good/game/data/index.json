@@ -1,0 +1,18 @@
+{
+ "heroes": {
+  "shu": [
+   "fx_shu"
+  ],
+  "wei": [
+   "fx_wei"
+  ],
+  "wu": [
+   "fx_wu"
+  ],
+  "other": []
+ },
+ "campaigns": [
+  "fx_camp_a",
+  "fx_camp_b"
+ ]
+}

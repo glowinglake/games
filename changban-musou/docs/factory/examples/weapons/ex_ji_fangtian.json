@@ -1,0 +1,95 @@
+{
+ "id": "ex_ji_fangtian",
+ "hero": "example",
+ "name": "Sky Piercer Halberd",
+ "name_cn": "方天畫戟",
+ "type": "ji",
+ "grip": "two",
+ "lore": "Two crescent blades beside a leaf head, a dragon butt and a long tassel.",
+ "length": 2.7,
+ "dual": false,
+ "model": {
+  "type": "ji",
+  "head": {
+   "style": "leaf",
+   "length": 0.38
+  },
+  "side": {
+   "type": "crescent",
+   "count": 2,
+   "radius": 0.11
+  },
+  "collar": {
+   "type": "flange"
+  },
+  "shaft": {
+   "length": 2.1,
+   "material": "lacquer",
+   "hoops": {
+    "every": 0.38,
+    "from": 0.25,
+    "to": 1.7
+   }
+  },
+  "butt": {
+   "type": "dragon",
+   "size": 0.8
+  },
+  "tassel": {
+   "length": 0.4,
+   "size": 1.5
+  },
+  "colors": {
+   "wrap": "#8e1b17",
+   "tassel": "#c02a1c",
+   "lacquer": "#4a0b08",
+   "trim": "#e0b040"
+  }
+ },
+ "tiers": [
+  {
+   "name": "Halberd",
+   "atk": 1.0,
+   "reach": 1.0,
+   "speed": 1.0,
+   "element": "none",
+   "skill": "none",
+   "glow": 0.0,
+   "cost": 0,
+   "tint": "#d0d4dc"
+  },
+  {
+   "name": "Heaven Halberd",
+   "atk": 1.25,
+   "reach": 1.04,
+   "speed": 1.03,
+   "element": "none",
+   "skill": "guard_break",
+   "glow": 0.2,
+   "cost": 800,
+   "tint": "#ffd8a0"
+  },
+  {
+   "name": "Thunder Halberd",
+   "atk": 1.55,
+   "reach": 1.08,
+   "speed": 1.06,
+   "element": "lightning",
+   "skill": "lightning",
+   "glow": 0.6,
+   "cost": 2400,
+   "tint": "#ffe870"
+  },
+  {
+   "name": "Sky Piercer",
+   "atk": 1.9,
+   "reach": 1.12,
+   "speed": 1.09,
+   "element": "lightning",
+   "skill": "lightning",
+   "glow": 1.0,
+   "cost": 6000,
+   "tint": "#ffffa0"
+  }
+ ]
+}

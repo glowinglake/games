@@ -1,0 +1,90 @@
+{
+	"id": "changban",
+	"order": 4,
+	"title": "The Battle of Changban",
+	"title_cn": "長坂之戰",
+	"year": 208,
+	"place": "Changban Slope, Dangyang",
+	"kingdom": "shu",
+	"default_heroes": [
+		"zhao_yun",
+		"zhang_fei"
+	],
+	"intro": [
+		"In the autumn of 208 Liu Biao died, and his son handed Jing Province to Cao Cao. Liu Bei fled south with his officers and a vast crowd of civilians who refused to be left behind.",
+		"Cao Cao sent his fastest riders after them and caught the column at Changban. In the chaos Liu Bei's wife and infant son were left behind, and the line of refugees was cut apart.",
+		"Zhao Yun turns back alone to search for the family, and Zhang Fei prepares to hold the bridge at Dangyang. Gain time and bring the young heir home."
+	],
+	"outro_win": [
+		"Zhao Yun carries the infant Liu Shan out of the lines, and Zhang Fei's roar stops the pursuit at the bridge. Liu Bei crosses the river to join Guan Yu's boats.",
+		"Cao Cao's army pays for its haste, and the road to Jiangxia lies open."
+	],
+	"outro_lose": [
+		"The column is scattered and Liu Bei's family is lost in the dust. Cao Cao's riders reach the river before the boats do."
+	],
+	"objectives": [
+		{
+			"id": "o1",
+			"text": "Find the young heir and bring him out",
+			"type": "escort",
+			"main": true,
+			"target": "liu_shan",
+			"count": 0,
+			"time": 0
+		},
+		{
+			"id": "o2",
+			"text": "Hold the bridge at Dangyang",
+			"type": "defend_base",
+			"main": true,
+			"target": "dangyang_bridge",
+			"count": 0,
+			"time": 0
+		},
+		{
+			"id": "o3",
+			"text": "Defeat the pursuit leader Cao Chun",
+			"type": "defeat",
+			"main": false,
+			"target": "cao_chun",
+			"count": 0,
+			"time": 0
+		},
+		{
+			"id": "o4",
+			"text": "Keep the refugees alive until the boats leave",
+			"type": "protect",
+			"main": false,
+			"target": "refugees",
+			"count": 0,
+			"time": 420
+		}
+	],
+	"rewards": {
+		"gold": 900,
+		"xp": 650,
+		"unlock_heroes": [
+			"zhuge_liang",
+			"huang_yueying",
+			"huang_zhong"
+		],
+		"unlock_campaigns": [
+			"red_cliffs"
+		]
+	},
+	"par": {
+		"time": 600,
+		"kos": 380
+	},
+	"map": {
+		"theme": "plains",
+		"size": [
+			260,
+			180
+		],
+		"seed": 208,
+		"time": "dusk",
+		"weather": "clear",
+		"music": "battle_04"
+	}
+}

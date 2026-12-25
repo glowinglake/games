@@ -1,0 +1,112 @@
+{
+  "id": "zhang_fei",
+  "hero": "zhang_fei",
+  "name": "Serpent Spear",
+  "name_cn": "丈八蛇矛",
+  "type": "spear",
+  "grip": "two",
+  "lore": "One zhang and eight chi of black-lacquer shaft, ringed with brass bands, ending in a wavy blade shaped like a snake in the grass. A red tassel hangs under the blade and an iron cap closes the butt. The novel puts it in Zhang Fei's fist at the Changban bridge. It is made for straight thrusts and wide flat sweeps, and when he roars the steel hums with violet light.",
+  "length": 3.6,
+  "dual": false,
+  "model": {
+    "type": "spear",
+    "head": {
+      "style": "serpent",
+      "length": 0.68,
+      "width": 0.048,
+      "wave": {
+        "n": 3,
+        "amp": 0.03
+      },
+      "fullers": [
+        {
+          "from": 0.1,
+          "to": 0.85,
+          "width": 0.2,
+          "depth": 0.4,
+          "glow": true
+        }
+      ]
+    },
+    "collar": {
+      "type": "rings"
+    },
+    "shaft": {
+      "length": 3.05,
+      "grip_at": 0.85,
+      "reach": 1.2,
+      "material": "lacquer",
+      "hoops": {
+        "every": 0.45,
+        "from": 0.2,
+        "to": 2.7,
+        "material": "trim"
+      },
+      "radius": 0.0165
+    },
+    "butt": {
+      "type": "cap"
+    },
+    "tassel": {
+      "length": 0.34,
+      "size": 1.3
+    },
+    "colors": {
+      "wrap": "#202024",
+      "lacquer": "#14121a",
+      "trim": "#a77b2e",
+      "tassel": "#8a2a2d"
+    }
+  },
+  "tiers": [
+    {
+      "name": "Iron Spear",
+      "name_cn": "鐵矛",
+      "atk": 1.0,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "none",
+      "glow": 0.0,
+      "cost": 0,
+      "tint": "#7d8290"
+    },
+    {
+      "name": "Yan-Land Wave Spear",
+      "name_cn": "燕地波矛",
+      "atk": 1.12,
+      "reach": 1.08,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "range",
+      "glow": 0.15,
+      "cost": 800,
+      "tint": "#8d86b0"
+    },
+    {
+      "name": "Serpent Spear",
+      "name_cn": "丈八蛇矛",
+      "atk": 1.28,
+      "reach": 1.12,
+      "speed": 1.0,
+      "element": "lightning",
+      "skill": "lightning",
+      "glow": 0.45,
+      "cost": 2200,
+      "tint": "#a98bff"
+    },
+    {
+      "name": "Thunder Serpent Spear",
+      "name_cn": "雷霆蛇矛",
+      "atk": 1.5,
+      "reach": 1.2,
+      "speed": 1.02,
+      "element": "lightning",
+      "skill": "musou_gain",
+      "glow": 0.9,
+      "cost": 5200,
+      "tint": "#c8b4ff"
+    }
+  ],
+  "lore_cn": "長達一丈八尺之黑漆蛇矛，黃銅箍環，矛刃蜿蜒如草中長蛇，下垂紅纓、尾套鐵帽。張飛憑此鎮守長坂橋，一聲怒喝便令長矛嗡鳴紫電。"
+}

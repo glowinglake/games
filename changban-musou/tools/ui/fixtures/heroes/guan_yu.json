@@ -1,0 +1,80 @@
+{
+	"id": "guan_yu",
+	"name": "Guan Yu",
+	"name_cn": "關羽",
+	"courtesy": "Yunchang",
+	"kingdom": "shu",
+	"gender": "m",
+	"title": "Guardian of the Oath",
+	"bio": "Guan Yu fled his home after a killing and swore brotherhood with Liu Bei and Zhang Fei. Cao Cao held him for a time, yet he slew Yan Liang at Baima and went back to Liu Bei. In 219 he flooded the Han at Fancheng, then lost Jing Province and his life to Wu.",
+	"quote_start": "My oath was made in a peach garden, and it holds.",
+	"quote_win": "Let the wine be poured. The road is long yet.",
+	"quote_defeat": "I kept my word. Let my brothers keep theirs.",
+	"stats": {
+		"hp": 130,
+		"atk": 1.2,
+		"def": 1.1,
+		"speed": 6.0,
+		"musou": 1.1
+	},
+	"difficulty": 2,
+	"height": 1.12,
+	"weapon": "guan_yu",
+	"stance": "two",
+	"element": "none",
+	"palette": {
+		"main": "#2f6b3a",
+		"accent": "#1d4527",
+		"metal": "#b9c4b4",
+		"trim": "#d4a73c",
+		"fx": "#66e08a",
+		"fx2": "#e9ffd0"
+	},
+	"moves": {
+		"L1": {
+			"name": "Moon Draw"
+		},
+		"L2": {
+			"name": "Autumn Edge"
+		},
+		"L3": {
+			"name": "Long Cut"
+		},
+		"L4": {
+			"name": "Reaping Arc"
+		},
+		"L5": {
+			"name": "Beard Sweep"
+		},
+		"H1": {
+			"name": "Heavy Moon"
+		},
+		"H2": {
+			"name": "Gate Splitter"
+		},
+		"H3": {
+			"name": "Tiger Cleave"
+		},
+		"H4": {
+			"name": "Jade Wheel"
+		},
+		"H5": {
+			"name": "Unbent Crescent"
+		},
+		"JL": {
+			"name": "Falling Leaf"
+		},
+		"JH": {
+			"name": "Mountain Drop"
+		},
+		"DA": {
+			"name": "Red Hare Rush"
+		},
+		"MU": {
+			"name": "Green Eddy"
+		},
+		"MF": {
+			"name": "Eastward River"
+		}
+	}
+}

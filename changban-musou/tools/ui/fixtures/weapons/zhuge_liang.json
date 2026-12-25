@@ -1,0 +1,57 @@
+{
+	"id": "zhuge_liang",
+	"hero": "zhuge_liang",
+	"name": "Crane Feather Fan",
+	"name_cn": "鶴羽扇",
+	"type": "fan",
+	"grip": "fan",
+	"lore": "A fan of white crane feathers that its owner waved to mark the change of a plan. In his hand it signals wind, fire, and the next move of a whole army.",
+	"length": 0.7,
+	"dual": false,
+	"tiers": [
+		{
+			"name": "Plain Feather Fan",
+			"atk": 1.0,
+			"reach": 1.0,
+			"speed": 1.0,
+			"element": "none",
+			"skill": "none",
+			"glow": 0.0,
+			"cost": 0,
+			"tint": "#d3dccb"
+		},
+		{
+			"name": "White Crane Fan",
+			"atk": 1.14,
+			"reach": 1.06,
+			"speed": 1.025,
+			"element": "none",
+			"skill": "range",
+			"glow": 0.1,
+			"cost": 600,
+			"tint": "#bde6ca"
+		},
+		{
+			"name": "Eight Winds Fan",
+			"atk": 1.31,
+			"reach": 1.15,
+			"speed": 1.075,
+			"element": "wind",
+			"skill": "musou_gain",
+			"glow": 0.4,
+			"cost": 1500,
+			"tint": "#a4f3ca"
+		},
+		{
+			"name": "East Wind Fan",
+			"atk": 1.54,
+			"reach": 1.26,
+			"speed": 1.125,
+			"element": "wind",
+			"skill": "wind",
+			"glow": 0.9,
+			"cost": 3200,
+			"tint": "#8affc9"
+		}
+	]
+}

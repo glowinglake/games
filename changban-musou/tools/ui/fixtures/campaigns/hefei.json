@@ -1,0 +1,89 @@
+{
+	"id": "hefei",
+	"order": 7,
+	"title": "The Defense of Hefei",
+	"title_cn": "合肥之戰",
+	"year": 215,
+	"place": "Hefei, on the Huai River",
+	"kingdom": "wei",
+	"default_heroes": [
+		"zhang_liao"
+	],
+	"intro": [
+		"In 215 Cao Cao marched west to Hanzhong and left only a small garrison at Hefei, under Zhang Liao, Li Dian, and Yue Jin. Sun Quan saw his chance and brought a very large army against the city.",
+		"Cao Cao had left a sealed order. It told the officers to sally out against the enemy if Sun Quan came. Zhang Liao read it and chose to strike before the Wu army could settle in.",
+		"At dawn eight hundred picked men follow him out of the gate. Cut your way to Sun Quan's banner, break the first camp, and make the Wu army feel the city's teeth."
+	],
+	"outro_win": [
+		"Sun Quan flees to a hill, then crosses back at Xiaoyao Ford with his guards falling around him. For years afterward, Wu parents are said to have frightened their children with the general's name.",
+		"Cao Cao raises Zhang Liao to high rank."
+	],
+	"outro_lose": [
+		"The sortie is cut off and the gate is shut behind it. Hefei falls, and the line of the Huai River collapses."
+	],
+	"objectives": [
+		{
+			"id": "o1",
+			"text": "Reach the banner of Sun Quan",
+			"type": "reach",
+			"main": true,
+			"target": "wu_banner",
+			"count": 0,
+			"time": 0
+		},
+		{
+			"id": "o2",
+			"text": "Defeat the Wu vanguard captain Ling Tong",
+			"type": "defeat",
+			"main": true,
+			"target": "ling_tong",
+			"count": 0,
+			"time": 0
+		},
+		{
+			"id": "o3",
+			"text": "Keep the gate of Hefei open",
+			"type": "defend_base",
+			"main": false,
+			"target": "hefei_gate",
+			"count": 0,
+			"time": 0
+		},
+		{
+			"id": "o4",
+			"text": "Defeat 350 soldiers",
+			"type": "kos",
+			"main": false,
+			"target": "",
+			"count": 350,
+			"time": 0
+		}
+	],
+	"rewards": {
+		"gold": 1200,
+		"xp": 1000,
+		"unlock_heroes": [
+			"taishi_ci",
+			"zhen_ji",
+			"cai_wenji"
+		],
+		"unlock_campaigns": [
+			"dingjun"
+		]
+	},
+	"par": {
+		"time": 540,
+		"kos": 350
+	},
+	"map": {
+		"theme": "castle_town",
+		"size": [
+			220,
+			170
+		],
+		"seed": 215,
+		"time": "dawn",
+		"weather": "fog",
+		"music": "battle_07"
+	}
+}

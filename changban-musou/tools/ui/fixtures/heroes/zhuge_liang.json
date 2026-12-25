@@ -1,0 +1,80 @@
+{
+	"id": "zhuge_liang",
+	"name": "Zhuge Liang",
+	"name_cn": "諸葛亮",
+	"courtesy": "Kongming",
+	"kingdom": "shu",
+	"gender": "m",
+	"title": "The Sleeping Dragon of Longzhong Hills",
+	"bio": "Zhuge Liang farmed near Longzhong until Liu Bei called on him three times in 207. He planned the alliance with Wu, ran the Shu state as chancellor, and led army after army north against Wei. He fell sick in camp on the Wuzhang Plains and died there in 234.",
+	"quote_start": "Every wind answers to a plan made early.",
+	"quote_win": "It went as the chart said. Rest now.",
+	"quote_defeat": "The scroll is unfinished. Another must write it.",
+	"stats": {
+		"hp": 82,
+		"atk": 0.9,
+		"def": 0.8,
+		"speed": 6.3,
+		"musou": 1.4
+	},
+	"difficulty": 4,
+	"height": 0.98,
+	"weapon": "zhuge_liang",
+	"stance": "fan",
+	"element": "wind",
+	"palette": {
+		"main": "#e9efe2",
+		"accent": "#3d7a55",
+		"metal": "#d3dccb",
+		"trim": "#d9b45a",
+		"fx": "#8affc9",
+		"fx2": "#e8fff4"
+	},
+	"moves": {
+		"L1": {
+			"name": "Feather Flick"
+		},
+		"L2": {
+			"name": "Silk Breeze"
+		},
+		"L3": {
+			"name": "Crane Fan"
+		},
+		"L4": {
+			"name": "Star Chart"
+		},
+		"L5": {
+			"name": "Cloud Weave"
+		},
+		"H1": {
+			"name": "Gust Press"
+		},
+		"H2": {
+			"name": "Eight Winds"
+		},
+		"H3": {
+			"name": "Hidden Gate"
+		},
+		"H4": {
+			"name": "Borrowed Gale"
+		},
+		"H5": {
+			"name": "Sleeping Tempest"
+		},
+		"JL": {
+			"name": "Drifting Plume"
+		},
+		"JH": {
+			"name": "Dragon Glide"
+		},
+		"DA": {
+			"name": "Whispering Step"
+		},
+		"MU": {
+			"name": "Array of Eight"
+		},
+		"MF": {
+			"name": "East Wind Rises"
+		}
+	}
+}

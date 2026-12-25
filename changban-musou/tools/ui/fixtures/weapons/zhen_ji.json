@@ -1,0 +1,57 @@
+{
+	"id": "zhen_ji",
+	"hero": "zhen_ji",
+	"name": "Luo River Flute",
+	"name_cn": "洛水玉簫",
+	"type": "flute",
+	"grip": "staff",
+	"lore": "A flute of white jade cut from a single stem and tied with a blue silk cord. People say its low note chills the water of the Luo.",
+	"length": 0.8,
+	"dual": false,
+	"tiers": [
+		{
+			"name": "Bamboo Flute",
+			"atk": 1.0,
+			"reach": 1.0,
+			"speed": 1.0,
+			"element": "none",
+			"skill": "none",
+			"glow": 0.0,
+			"cost": 0,
+			"tint": "#dfe8f2"
+		},
+		{
+			"name": "Jade Flute",
+			"atk": 1.14,
+			"reach": 1.06,
+			"speed": 1.025,
+			"element": "none",
+			"skill": "ice",
+			"glow": 0.1,
+			"cost": 600,
+			"tint": "#d0e9f6"
+		},
+		{
+			"name": "Luo River Flute",
+			"atk": 1.31,
+			"reach": 1.15,
+			"speed": 1.075,
+			"element": "ice",
+			"skill": "musou_gain",
+			"glow": 0.4,
+			"cost": 1500,
+			"tint": "#bfe9fa"
+		},
+		{
+			"name": "Moonlit Luo Jade Flute",
+			"atk": 1.54,
+			"reach": 1.26,
+			"speed": 1.125,
+			"element": "ice",
+			"skill": "heal_on_ko",
+			"glow": 0.9,
+			"cost": 3200,
+			"tint": "#aeeaff"
+		}
+	]
+}

@@ -1,0 +1,178 @@
+{
+  "id": "guan_yu",
+  "hero": "guan_yu",
+  "name": "Green Dragon Crescent Blade",
+  "name_cn": "青龍偃月刀",
+  "type": "guandao",
+  "grip": "two",
+  "lore": "A broad single-edged crescent blade on a long shaft wrapped in green leather. A dragon bites the root of the blade, a hooked spike stands out on its back, and a green tassel hangs under the collar. The novel says Guan Yu had it forged at 82 jin; the real type is Song, but the stage and the story have made it his. In this game its edge carries the glow of river water: pale at first, then deep jade.",
+  "length": 2.2,
+  "dual": false,
+  "model": {
+    "type": "guandao",
+    "roll": 180,
+    "collar": {
+      "type": "dragon",
+      "size": 0.16
+    },
+    "head": {
+      "length": 0.7,
+      "width": 0.075,
+      "socket_len": 0.06,
+      "socket_material": "iron",
+      "tail": {
+        "type": "hook",
+        "material": "iron"
+      },
+      "teeth": {
+        "n": 5,
+        "depth": 0.02,
+        "from": 0.2,
+        "to": 0.85,
+        "shape": "fin"
+      },
+      "fullers": [
+        {
+          "from": 0.1,
+          "to": 0.8,
+          "width": 0.15,
+          "depth": 0.4,
+          "glow": true
+        },
+        {
+          "from": 0.22,
+          "to": 0.76,
+          "width": 0.055,
+          "depth": 0.5,
+          "at": 0.9,
+          "glow": true
+        }
+      ],
+      "curve": 0.14,
+      "tip": "point",
+      "tip_len": 0.26,
+      "shape": [
+        [
+          0,
+          0.55
+        ],
+        [
+          0.25,
+          0.85
+        ],
+        [
+          0.55,
+          1.0
+        ],
+        [
+          0.85,
+          0.8
+        ],
+        [
+          1,
+          0.2
+        ]
+      ]
+    },
+    "butt": {
+      "type": "spike"
+    },
+    "tassel": {
+      "length": 0.42,
+      "size": 1.5
+    },
+    "shaft": {
+      "length": 1.4,
+      "grip_at": 0.55,
+      "reach": 0.9,
+      "material": "lacquer",
+      "hoops": {
+        "every": 0.7,
+        "from": 0.35,
+        "to": 1.4,
+        "material": "trim"
+      },
+      "wrap": {
+        "type": "spiral",
+        "length": 0.17,
+        "material": "wrap",
+        "extra": [
+          {
+            "from": 0.12,
+            "to": 1.36,
+            "type": "spiral",
+            "pitch": 0.04
+          }
+        ]
+      }
+    },
+    "colors": {
+      "wrap": "#1f4a35",
+      "lacquer": "#2f6b4f",
+      "leather": "#2f6b4f",
+      "trim": "#d8b45a",
+      "tassel": "#2f6b4f"
+    },
+    "materials": {
+      "lacquer": {
+        "tint": [
+          0.3,
+          0.95,
+          0.55
+        ],
+        "gray": 1.0
+      }
+    }
+  },
+  "tiers": [
+    {
+      "name": "Iron Crescent Blade",
+      "name_cn": "鐵偃月刀",
+      "atk": 1.0,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "none",
+      "glow": 0.0,
+      "cost": 0,
+      "tint": "#8e9aa0"
+    },
+    {
+      "name": "Cold Beauty Saw",
+      "name_cn": "冷艷鋸",
+      "atk": 1.12,
+      "reach": 1.08,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "range",
+      "glow": 0.15,
+      "cost": 800,
+      "tint": "#7ab5a3"
+    },
+    {
+      "name": "Jingzhou Tide Blade",
+      "name_cn": "荊州潮刀",
+      "atk": 1.28,
+      "reach": 1.12,
+      "speed": 1.0,
+      "element": "water",
+      "skill": "guard_break",
+      "glow": 0.4,
+      "cost": 2200,
+      "tint": "#3fb8a4"
+    },
+    {
+      "name": "Green Dragon Crescent Blade",
+      "name_cn": "青龍偃月刀",
+      "atk": 1.48,
+      "reach": 1.2,
+      "speed": 1.05,
+      "element": "water",
+      "skill": "wave_on_h4",
+      "glow": 0.85,
+      "cost": 5200,
+      "tint": "#34c9b0"
+    }
+  ],
+  "lore_cn": "長柄綠革纏握之青龍偃月刀，吞口雕龍噬刃，刀背立倒鉤，箍下垂青穗。演義載其重八十二斤；此作之中，刀鋒隨境界泛起江水青玉之光。"
+}

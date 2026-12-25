@@ -1,0 +1,80 @@
+{
+	"id": "hua_xiong",
+	"name": "Hua Xiong",
+	"name_cn": "華雄",
+	"courtesy": "",
+	"kingdom": "other",
+	"gender": "m",
+	"title": "Guardian of Sishui Gate",
+	"bio": "Hua Xiong was a fierce general under Dong Zhuo who held Sishui Gate against the coalition in 190. The histories credit Sun Jian with beating him. The novel instead has him cut down by Guan Yu before a cup of warmed wine went cold.",
+	"quote_start": "I guard this gate. Send me anyone.",
+	"quote_win": "Who else wants a taste of this pass?",
+	"quote_defeat": "The wine... is still warm...",
+	"stats": {
+		"hp": 124,
+		"atk": 1.2,
+		"def": 1.1,
+		"speed": 6.0,
+		"musou": 0.95
+	},
+	"difficulty": 2,
+	"height": 1.1,
+	"weapon": "hua_xiong",
+	"stance": "two",
+	"element": "none",
+	"palette": {
+		"main": "#3d3d3d",
+		"accent": "#5a2a2a",
+		"metal": "#868686",
+		"trim": "#9a7a3a",
+		"fx": "#ff9a4a",
+		"fx2": "#ffe0b0"
+	},
+	"moves": {
+		"L1": {
+			"name": "Pass Guard"
+		},
+		"L2": {
+			"name": "Arrogant Slash"
+		},
+		"L3": {
+			"name": "Heavy Saber"
+		},
+		"L4": {
+			"name": "Warm Welcome"
+		},
+		"L5": {
+			"name": "Rough Roll"
+		},
+		"H1": {
+			"name": "Western Cleave"
+		},
+		"H2": {
+			"name": "Stout Swing"
+		},
+		"H3": {
+			"name": "Gate Crusher"
+		},
+		"H4": {
+			"name": "Pike Breaker"
+		},
+		"H5": {
+			"name": "Sishui Hammer"
+		},
+		"JL": {
+			"name": "Mount Pounce"
+		},
+		"JH": {
+			"name": "Tower Fall"
+		},
+		"DA": {
+			"name": "Charging Guard"
+		},
+		"MU": {
+			"name": "Bladed Gale"
+		},
+		"MF": {
+			"name": "Vanguard's Pride"
+		}
+	}
+}

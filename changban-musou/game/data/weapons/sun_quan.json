@@ -1,0 +1,102 @@
+{
+  "id": "sun_quan",
+  "hero": "sun_quan",
+  "name": "Tiger Fork",
+  "name_cn": "虎叉",
+  "type": "trident",
+  "grip": "two",
+  "lore": "A hunting trident for the tiger. The three tines read as claws: a straight centre tine and two barbed side tines that curve outward, on a dark ironwood haft wrapped in green cord, with a gilt tiger-head collar and a purple tassel.",
+  "length": 2.0,
+  "dual": false,
+  "model": {
+    "type": "spear",
+    "head": {
+      "style": "trident",
+      "length": 0.35,
+      "spread": 0.1,
+      "prong_length": 0.3,
+      "prong_width": 0.032,
+      "prong_thick": 0.012
+    },
+    "collar": {
+      "type": "dragon",
+      "size": 0.13,
+      "material": "trim"
+    },
+    "shaft": {
+      "length": 1.3,
+      "material": "wood",
+      "grip_at": 0.55,
+      "reach": 0.5,
+      "radius": 0.0155,
+      "wrap": {
+        "type": "spiral",
+        "length": 0.17,
+        "material": "wrap"
+      }
+    },
+    "butt": {
+      "type": "spike"
+    },
+    "tassel": {
+      "length": 0.32
+    },
+    "colors": {
+      "wrap": "#2d5a3d",
+      "trim": "#b89b4e",
+      "tassel": "#5a2a86",
+      "wood": "#1a1410"
+    }
+  },
+  "tiers": [
+    {
+      "name": "Hunter's Iron Fork",
+      "atk": 1.0,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "none",
+      "glow": 0.0,
+      "cost": 0,
+      "tint": "#7b7f86",
+      "name_cn": "獵戶鐵叉"
+    },
+    {
+      "name": "Bronze Tiger Fork",
+      "atk": 1.08,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "guard_break",
+      "glow": 0.15,
+      "cost": 800,
+      "tint": "#b89b4e",
+      "name_cn": "青銅虎叉"
+    },
+    {
+      "name": "Purple-Cord Tiger Fork",
+      "atk": 1.18,
+      "reach": 1.05,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "armor",
+      "glow": 0.3,
+      "cost": 2400,
+      "tint": "#5a2a86",
+      "name_cn": "紫纓虎叉"
+    },
+    {
+      "name": "Jiangdong King's Tiger Fork",
+      "atk": 1.3,
+      "reach": 1.1,
+      "speed": 1.08,
+      "element": "none",
+      "skill": "critical_ko",
+      "glow": 0.7,
+      "cost": 6000,
+      "tint": "#f2a526",
+      "name_cn": "江東王虎叉"
+    }
+  ],
+  "lore_cn": "獵虎三股叉，中鋒筆直、雙側倒鉤外揚如虎爪，烏鐵木桿纏綠繩，配鎏金虎頭吞口與紫穗。"
+}

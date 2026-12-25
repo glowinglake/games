@@ -1,0 +1,57 @@
+{
+	"id": "meng_huo",
+	"hero": "meng_huo",
+	"name": "Boar-Tusk Gauntlets",
+	"name_cn": "獠牙鐵拳",
+	"type": "fist",
+	"grip": "fist",
+	"lore": "A pair of iron gauntlets studded with boar tusks, made for a king who prefers a brawl to a duel. The weight alone can crack a shield.",
+	"length": 0.6,
+	"dual": false,
+	"tiers": [
+		{
+			"name": "Bone Knuckles",
+			"atk": 1.0,
+			"reach": 1.0,
+			"speed": 1.0,
+			"element": "none",
+			"skill": "none",
+			"glow": 0.0,
+			"cost": 0,
+			"tint": "#b0a68a"
+		},
+		{
+			"name": "Tusk Knuckles",
+			"atk": 1.16,
+			"reach": 1.06,
+			"speed": 1.025,
+			"element": "none",
+			"skill": "armor",
+			"glow": 0.1,
+			"cost": 600,
+			"tint": "#aab77c"
+		},
+		{
+			"name": "Boar-Tusk Gauntlets",
+			"atk": 1.33,
+			"reach": 1.15,
+			"speed": 1.075,
+			"element": "poison",
+			"skill": "poison",
+			"glow": 0.4,
+			"cost": 1500,
+			"tint": "#a2cc6b"
+		},
+		{
+			"name": "Nanman King's Bone Gauntlets",
+			"atk": 1.56,
+			"reach": 1.26,
+			"speed": 1.125,
+			"element": "poison",
+			"skill": "lifesteal",
+			"glow": 0.9,
+			"cost": 3200,
+			"tint": "#9be05a"
+		}
+	]
+}

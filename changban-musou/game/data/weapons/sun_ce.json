@@ -1,0 +1,92 @@
+{
+  "id": "sun_ce",
+  "hero": "sun_ce",
+  "name": "Three-Section Staff",
+  "name_cn": "三節棍",
+  "type": "chain",
+  "grip": "two",
+  "lore": "A rod that folds into a whip and unfolds into a rod. Three ironwood sections on short chains, banded in gold, with iron caps. Sun Ce swings it faster than the eye follows.",
+  "length": 1.9,
+  "dual": false,
+  "model": {
+    "type": "chain",
+    "sections": {
+      "count": 3,
+      "length": 0.6,
+      "joint_length": 0.05,
+      "radius": 0.0155,
+      "material": "lacquer",
+      "cap_material": "trim",
+      "wrap": "rings",
+      "wrap_material": "leather",
+      "bend": 0,
+      "grip_at": 0.7,
+      "reach": 0.5,
+      "section": "octagon"
+    },
+    "colors": {
+      "trim": "#e3a72f",
+      "wrap": "#1d1815",
+      "tassel": "#b8321f",
+      "wood": "#7a4a2c",
+      "lacquer": "#8c2a1a"
+    },
+    "materials": {
+      "lacquer": {
+        "tint": "#b8321f",
+        "gray": 1.0
+      }
+    }
+  },
+  "tiers": [
+    {
+      "name": "Ironwood Three-Section",
+      "atk": 1.0,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "none",
+      "glow": 0.0,
+      "cost": 0,
+      "tint": "#8a8f98",
+      "name_cn": "鐵木三節棍"
+    },
+    {
+      "name": "Tiger-Band Staff",
+      "atk": 1.08,
+      "reach": 1.0,
+      "speed": 1.1,
+      "element": "none",
+      "skill": "attack_speed",
+      "glow": 0.15,
+      "cost": 800,
+      "tint": "#c9a24a",
+      "name_cn": "虎紋三節棍"
+    },
+    {
+      "name": "Jiangdong Sun-Ring Staff",
+      "atk": 1.18,
+      "reach": 1.05,
+      "speed": 1.12,
+      "element": "none",
+      "skill": "lifesteal",
+      "glow": 0.35,
+      "cost": 2400,
+      "tint": "#e3a72f",
+      "name_cn": "江東日輪棍"
+    },
+    {
+      "name": "Overlord's Dawn-Chain",
+      "atk": 1.3,
+      "reach": 1.1,
+      "speed": 1.2,
+      "element": "none",
+      "skill": "wave_on_h4",
+      "glow": 0.8,
+      "cost": 6000,
+      "tint": "#ffd24a",
+      "name_cn": "霸王曉鏈"
+    }
+  ],
+  "lore_cn": "收可如鞭、展可如棍之三節鐵木短棍，以短鏈相連，箍金包鐵。孫策揮舞如疾風閃電，快得令敵目不暇給。"
+}

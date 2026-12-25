@@ -1,0 +1,57 @@
+{
+	"id": "sun_shangxiang",
+	"hero": "sun_shangxiang",
+	"name": "Bridal Rapier",
+	"name_cn": "新婚細劍",
+	"type": "rapier",
+	"grip": "one",
+	"lore": "A slim rapier given to the sister of Sun Quan by the family armorer, who made it for a bride who would not stay at home. It is light, fast, and sharper than any court ornament. Its owner carried it into her brother's halls and into her husband's camps with equal ease.",
+	"length": 1.0,
+	"dual": false,
+	"tiers": [
+		{
+			"name": "Maiden Rapier",
+			"atk": 1.0,
+			"reach": 1.0,
+			"speed": 1.0,
+			"element": "none",
+			"skill": "none",
+			"glow": 0.0,
+			"cost": 0,
+			"tint": "#c79f78"
+		},
+		{
+			"name": "Bridal Rapier",
+			"atk": 1.17,
+			"reach": 1.06,
+			"speed": 1.025,
+			"element": "none",
+			"skill": "attack_speed",
+			"glow": 0.1,
+			"cost": 600,
+			"tint": "#d89a74"
+		},
+		{
+			"name": "Rapier of Two Houses",
+			"atk": 1.34,
+			"reach": 1.15,
+			"speed": 1.075,
+			"element": "none",
+			"skill": "critical_ko",
+			"glow": 0.4,
+			"cost": 1500,
+			"tint": "#eb956f"
+		},
+		{
+			"name": "Two Houses Bridal Rapier",
+			"atk": 1.57,
+			"reach": 1.26,
+			"speed": 1.125,
+			"element": "none",
+			"skill": "wind",
+			"glow": 0.9,
+			"cost": 3200,
+			"tint": "#ff8f6a"
+		}
+	]
+}

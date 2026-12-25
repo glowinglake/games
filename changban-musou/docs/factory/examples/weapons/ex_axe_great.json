@@ -1,0 +1,76 @@
+{
+ "id": "ex_axe_great",
+ "hero": "example",
+ "name": "Executioner Axe",
+ "name_cn": "開山大斧",
+ "type": "axe",
+ "grip": "two",
+ "lore": "A huge single-bitted axe with a hammer back.",
+ "length": 1.7,
+ "dual": false,
+ "model": {
+  "type": "axe",
+  "head": {
+   "style": "executioner",
+   "back": "hammer"
+  },
+  "shaft": {
+   "length": 1.55,
+   "grip_at": 0.4,
+   "reach": 0.6,
+   "radius": 0.0175
+  },
+  "butt": {
+   "type": "cap"
+  },
+  "colors": {
+   "wrap": "#2a2a30"
+  }
+ },
+ "tiers": [
+  {
+   "name": "Great Axe",
+   "atk": 1.0,
+   "reach": 1.0,
+   "speed": 1.0,
+   "element": "none",
+   "skill": "none",
+   "glow": 0.0,
+   "cost": 0,
+   "tint": "#9a9ea8"
+  },
+  {
+   "name": "Mountain Splitter",
+   "atk": 1.25,
+   "reach": 1.04,
+   "speed": 1.03,
+   "element": "none",
+   "skill": "armor",
+   "glow": 0.1,
+   "cost": 800,
+   "tint": "#b8b0a0"
+  },
+  {
+   "name": "Earth Splitter",
+   "atk": 1.55,
+   "reach": 1.08,
+   "speed": 1.06,
+   "element": "none",
+   "skill": "critical_ko",
+   "glow": 0.5,
+   "cost": 2400,
+   "tint": "#e0b878"
+  },
+  {
+   "name": "Sky Splitter",
+   "atk": 1.9,
+   "reach": 1.12,
+   "speed": 1.09,
+   "element": "none",
+   "skill": "critical_ko",
+   "glow": 1.0,
+   "cost": 6000,
+   "tint": "#ff9858"
+  }
+ ]
+}

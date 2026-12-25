@@ -1,0 +1,3189 @@
+{
+  "id": "tong_gate",
+  "order": 6,
+  "title": "Tong Gate",
+  "title_cn": "潼關",
+  "year": 211,
+  "place": "The south bank of the Wei, near Tong Pass",
+  "geo": [
+    110.25,
+    34.55
+  ],
+  "kingdom": "wei",
+  "enemy_kingdom": "other",
+  "default_heroes": [
+    "xu_chu"
+  ],
+  "intro": [
+    "Autumn, 211. Ma Chao and Han Sui hold the Wei plain with the horse of Liang.",
+    "Cao Cao is over the river, but the south bank is sand, and sand will not stand as a wall.",
+    "A hermit says the first frost can help: pour water, and the north wind turns it to stone.",
+    "You are Xu Chu, the Tiger Fool. Raise the wall, hold the gate, bring Cao Cao to the boat."
+  ],
+  "outro_win": [
+    "The boat crossed the grey river with a torn saddle on its bow and Xu Chu at the pole.",
+    "Cao Cao's letter to Han Sui, full of crossed-out words, made the Liang lords doubt.",
+    "By winter the league had broken. Ma Chao and Han Sui fled west, and Guanzhong was Wei's."
+  ],
+  "outro_lose": [
+    "The sand fell like dust, and the riders poured through the gate.",
+    "Cao Cao's red robe lay in the snow, and the Liang horns sounded over the river.",
+    "Wei would try again in spring."
+  ],
+  "map": {
+    "theme": "snow",
+    "size": [
+      240,
+      200
+    ],
+    "seed": 211,
+    "time": "noon",
+    "sky": "snow",
+    "sun": {
+      "elev": 34,
+      "azim": 185,
+      "color": "#c7ccd4",
+      "energy": 0.8
+    },
+    "fog": {
+      "density": 0.009,
+      "color": "#aab1ba"
+    },
+    "weather": "snow",
+    "ground": {
+      "base": "snow",
+      "trample": "loess",
+      "patch": "gravel",
+      "snow": 0.5,
+      "tint": "#e6eaf2"
+    },
+    "terrain": [
+      {
+        "type": "hills",
+        "amp": 0.9
+      },
+      {
+        "type": "ridge",
+        "side": "s",
+        "height": 85,
+        "dist": 60
+      },
+      {
+        "type": "ridge",
+        "side": "e",
+        "height": 38,
+        "dist": 55
+      },
+      {
+        "type": "ridge",
+        "side": "w",
+        "height": 24,
+        "dist": 70
+      },
+      {
+        "type": "ridge",
+        "side": "n",
+        "height": 20,
+        "dist": 80
+      }
+    ],
+    "roads": [
+      {
+        "path": [
+          [
+            0,
+            -12
+          ],
+          [
+            0,
+            30
+          ],
+          [
+            0,
+            70
+          ],
+          [
+            0,
+            98
+          ]
+        ],
+        "width": 7,
+        "ruts": true,
+        "paved": false
+      },
+      {
+        "path": [
+          [
+            -45,
+            -66
+          ],
+          [
+            -80,
+            -66
+          ],
+          [
+            -108,
+            -66
+          ]
+        ],
+        "width": 8,
+        "ruts": true,
+        "paved": false
+      }
+    ],
+    "water": [
+      {
+        "kind": "river",
+        "path": [
+          [
+            -170,
+            -88
+          ],
+          [
+            170,
+            -88
+          ]
+        ],
+        "width": 24,
+        "depth": 3,
+        "flow": [
+          1,
+          0
+        ],
+        "ways": []
+      }
+    ],
+    "walls": [
+      {
+        "id": "w_w",
+        "path": [
+          [
+            -45,
+            -55
+          ],
+          [
+            -45,
+            -13
+          ]
+        ],
+        "style": "rammed",
+        "height": 4.5,
+        "thick": 2.8,
+        "start": "down"
+      },
+      {
+        "id": "w_s1",
+        "path": [
+          [
+            -45,
+            -13
+          ],
+          [
+            -6,
+            -13
+          ]
+        ],
+        "style": "rammed",
+        "height": 4.5,
+        "thick": 2.8,
+        "start": "down"
+      },
+      {
+        "id": "w_s2",
+        "path": [
+          [
+            6,
+            -13
+          ],
+          [
+            45,
+            -13
+          ]
+        ],
+        "style": "rammed",
+        "height": 4.5,
+        "thick": 2.8,
+        "start": "down"
+      },
+      {
+        "id": "w_e",
+        "path": [
+          [
+            45,
+            -76
+          ],
+          [
+            45,
+            -13
+          ]
+        ],
+        "style": "rammed",
+        "height": 4.5,
+        "thick": 2.8,
+        "start": "down"
+      },
+      {
+        "id": "lane_gate_wall",
+        "path": [
+          [
+            -45,
+            -76
+          ],
+          [
+            -45,
+            -55
+          ]
+        ],
+        "style": "palisade",
+        "height": 3.0,
+        "thick": 1.4,
+        "gates": [
+          {
+            "id": "lane_gate",
+            "at": 0.5,
+            "kind": "town",
+            "open": false
+          }
+        ]
+      },
+      {
+        "id": "lane_wall",
+        "path": [
+          [
+            -45,
+            -55
+          ],
+          [
+            -100,
+            -55
+          ],
+          [
+            -104,
+            -48
+          ]
+        ],
+        "style": "fence",
+        "height": 1.8,
+        "thick": 1.0
+      }
+    ],
+    "landmarks": [
+      {
+        "id": "command_tent",
+        "type": "tent_big",
+        "pos": [
+          0,
+          -62
+        ],
+        "yaw": 0,
+        "team": 0
+      },
+      {
+        "id": "han_sui_camp",
+        "type": "camp",
+        "pos": [
+          -80,
+          62
+        ],
+        "yaw": 0,
+        "params": {
+          "size": 34,
+          "tents": 10,
+          "round": 2,
+          "color": "red",
+          "seed": 3
+        }
+      },
+      {
+        "id": "ma_chao_camp",
+        "type": "camp",
+        "pos": [
+          75,
+          66
+        ],
+        "yaw": 180,
+        "params": {
+          "size": 38,
+          "tents": 12,
+          "round": 3,
+          "color": "red",
+          "seed": 5
+        }
+      },
+      {
+        "id": "ferry_pier",
+        "type": "pier",
+        "pos": [
+          -108,
+          -74
+        ],
+        "yaw": 180,
+        "params": {
+          "length": 12
+        }
+      },
+      {
+        "id": "ferry_boat",
+        "type": "boat",
+        "pos": [
+          -108,
+          -90
+        ],
+        "yaw": 90
+      },
+      {
+        "id": "skiff_1",
+        "type": "boat",
+        "pos": [
+          -98,
+          -86
+        ],
+        "yaw": 100
+      },
+      {
+        "id": "skiff_2",
+        "type": "boat",
+        "pos": [
+          -116,
+          -84
+        ],
+        "yaw": 80
+      },
+      {
+        "id": "stakes_1",
+        "type": "barricade",
+        "pos": [
+          -58,
+          -52.5
+        ],
+        "yaw": 90,
+        "params": {
+          "length": 8,
+          "style": "stakes"
+        }
+      },
+      {
+        "id": "stakes_2",
+        "type": "barricade",
+        "pos": [
+          -74,
+          -52.5
+        ],
+        "yaw": 90,
+        "params": {
+          "length": 8,
+          "style": "stakes"
+        }
+      },
+      {
+        "id": "stakes_3",
+        "type": "barricade",
+        "pos": [
+          -90,
+          -52.5
+        ],
+        "yaw": 90,
+        "params": {
+          "length": 8,
+          "style": "stakes"
+        }
+      },
+      {
+        "id": "stakes_4",
+        "type": "barricade",
+        "pos": [
+          -108,
+          -40
+        ],
+        "yaw": 0,
+        "params": {
+          "length": 8,
+          "style": "stakes"
+        }
+      }
+    ],
+    "areas": [
+      {
+        "id": "sally_gate_zone",
+        "pos": [
+          0,
+          -12
+        ],
+        "radius": 8
+      },
+      {
+        "id": "lane_gate_zone",
+        "pos": [
+          -45,
+          -66
+        ],
+        "radius": 8
+      },
+      {
+        "id": "wagon_lane",
+        "pos": [
+          -72,
+          -66
+        ],
+        "radius": 12
+      },
+      {
+        "id": "charge_ground",
+        "pos": [
+          0,
+          40
+        ],
+        "radius": 40
+      },
+      {
+        "id": "duel_ring",
+        "pos": [
+          0,
+          6
+        ],
+        "radius": 14
+      },
+      {
+        "id": "boat_landing",
+        "pos": [
+          -108,
+          -74
+        ],
+        "radius": 6
+      }
+    ],
+    "props": [
+      {
+        "type": "tent",
+        "pos": [
+          -18,
+          -74
+        ],
+        "team": 0
+      },
+      {
+        "type": "tent",
+        "pos": [
+          18,
+          -68
+        ],
+        "team": 0
+      },
+      {
+        "type": "tent",
+        "pos": [
+          30,
+          -64
+        ],
+        "team": 0
+      },
+      {
+        "type": "tent",
+        "pos": [
+          34,
+          -50
+        ],
+        "team": 0
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -12,
+          -24
+        ],
+        "team": 0
+      },
+      {
+        "type": "tent",
+        "pos": [
+          12,
+          -30
+        ],
+        "team": 0
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -8,
+          -56
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          8,
+          -56
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          22,
+          -56
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          30,
+          -38
+        ]
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -30,
+          -20
+        ]
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -37.0,
+          -73.5
+        ],
+        "note": "water barrel",
+        "params": {
+          "count": 1
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -33.8,
+          -73.5
+        ],
+        "note": "water barrel",
+        "params": {
+          "count": 1
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -30.6,
+          -73.5
+        ],
+        "note": "water barrel",
+        "params": {
+          "count": 1
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -27.4,
+          -73.5
+        ],
+        "note": "water barrel",
+        "params": {
+          "count": 1
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -24.2,
+          -73.5
+        ],
+        "note": "water barrel",
+        "params": {
+          "count": 1
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -21.0,
+          -73.5
+        ],
+        "note": "water barrel",
+        "params": {
+          "count": 1
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -17.8,
+          -73.5
+        ],
+        "note": "water barrel",
+        "params": {
+          "count": 1
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -14.6,
+          -73.5
+        ],
+        "note": "water barrel",
+        "params": {
+          "count": 1
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -11.4,
+          -73.5
+        ],
+        "note": "water barrel",
+        "params": {
+          "count": 1
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -8.2,
+          -73.5
+        ],
+        "note": "water barrel",
+        "params": {
+          "count": 1
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -5.0,
+          -73.5
+        ],
+        "note": "water barrel",
+        "params": {
+          "count": 1
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -1.8,
+          -73.5
+        ],
+        "note": "water barrel",
+        "params": {
+          "count": 1
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          1.4,
+          -73.5
+        ],
+        "note": "water barrel",
+        "params": {
+          "count": 1
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          4.6,
+          -73.5
+        ],
+        "note": "water barrel",
+        "params": {
+          "count": 1
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          7.8,
+          -73.5
+        ],
+        "note": "water barrel",
+        "params": {
+          "count": 1
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          11.0,
+          -73.5
+        ],
+        "note": "water barrel",
+        "params": {
+          "count": 1
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          14.2,
+          -73.5
+        ],
+        "note": "water barrel",
+        "params": {
+          "count": 1
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          17.4,
+          -73.5
+        ],
+        "note": "water barrel",
+        "params": {
+          "count": 1
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          20.6,
+          -73.5
+        ],
+        "note": "water barrel",
+        "params": {
+          "count": 1
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          23.8,
+          -73.5
+        ],
+        "note": "water barrel",
+        "params": {
+          "count": 1
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          27.0,
+          -73.5
+        ],
+        "note": "water barrel",
+        "params": {
+          "count": 1
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          30.2,
+          -73.5
+        ],
+        "note": "water barrel",
+        "params": {
+          "count": 1
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          33.4,
+          -73.5
+        ],
+        "note": "water barrel",
+        "params": {
+          "count": 1
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          36.6,
+          -73.5
+        ],
+        "note": "water barrel",
+        "params": {
+          "count": 1
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          26,
+          -42
+        ],
+        "yaw": 289,
+        "params": {
+          "loaded": true
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          14,
+          -38
+        ],
+        "yaw": 182,
+        "params": {
+          "loaded": true
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -8,
+          -73
+        ],
+        "yaw": 123,
+        "params": {
+          "loaded": true
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          6,
+          -72
+        ],
+        "yaw": 10,
+        "params": {
+          "loaded": true
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          38,
+          -60
+        ],
+        "yaw": 160,
+        "params": {
+          "loaded": true
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -24,
+          -20
+        ],
+        "yaw": 323,
+        "params": {
+          "loaded": true
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          20,
+          -24
+        ],
+        "yaw": 280,
+        "params": {
+          "loaded": true
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -4,
+          -34
+        ],
+        "yaw": 333,
+        "params": {
+          "loaded": true
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          4,
+          -48
+        ],
+        "yaw": 316,
+        "params": {
+          "loaded": true
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -40,
+          -20
+        ],
+        "yaw": 175,
+        "params": {
+          "loaded": true
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          40,
+          -30
+        ],
+        "yaw": 291,
+        "params": {
+          "loaded": true
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -40,
+          -30
+        ],
+        "scale": 1.3,
+        "team": 0
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -13,
+          -16
+        ],
+        "scale": 1.3,
+        "team": 0
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          13,
+          -16
+        ],
+        "scale": 1.3,
+        "team": 0
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          41,
+          -38
+        ],
+        "scale": 1.3,
+        "team": 0
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -36.5,
+          -31
+        ],
+        "note": "water bags",
+        "params": {
+          "count": 3
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          -41.5,
+          -37
+        ],
+        "note": "sand sacks",
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -23.5,
+          -16
+        ],
+        "note": "water bags",
+        "params": {
+          "count": 3
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          -28.5,
+          -22
+        ],
+        "note": "sand sacks",
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          28.5,
+          -16
+        ],
+        "note": "water bags",
+        "params": {
+          "count": 3
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          23.5,
+          -22
+        ],
+        "note": "sand sacks",
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          41.5,
+          -41
+        ],
+        "note": "water bags",
+        "params": {
+          "count": 3
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          36.5,
+          -47
+        ],
+        "note": "sand sacks",
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -45.0,
+          -55.0
+        ],
+        "params": {
+          "loaded": false,
+          "broken": false
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -47.4,
+          -55.0
+        ],
+        "params": {
+          "loaded": true,
+          "broken": false
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -49.8,
+          -55.0
+        ],
+        "params": {
+          "loaded": true,
+          "broken": false
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -52.2,
+          -55.0
+        ],
+        "params": {
+          "loaded": false,
+          "broken": false
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -54.6,
+          -55.0
+        ],
+        "params": {
+          "loaded": true,
+          "broken": false
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -57.0,
+          -55.0
+        ],
+        "params": {
+          "loaded": true,
+          "broken": true
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -59.4,
+          -55.0
+        ],
+        "params": {
+          "loaded": false,
+          "broken": false
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -61.8,
+          -55.0
+        ],
+        "params": {
+          "loaded": true,
+          "broken": false
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -64.2,
+          -55.0
+        ],
+        "params": {
+          "loaded": true,
+          "broken": false
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -66.6,
+          -55.0
+        ],
+        "params": {
+          "loaded": false,
+          "broken": false
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -69.0,
+          -55.0
+        ],
+        "params": {
+          "loaded": true,
+          "broken": false
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -71.4,
+          -55.0
+        ],
+        "params": {
+          "loaded": true,
+          "broken": false
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -73.8,
+          -55.0
+        ],
+        "params": {
+          "loaded": false,
+          "broken": false
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -76.2,
+          -55.0
+        ],
+        "params": {
+          "loaded": true,
+          "broken": false
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -78.6,
+          -55.0
+        ],
+        "params": {
+          "loaded": true,
+          "broken": false
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -81.0,
+          -55.0
+        ],
+        "params": {
+          "loaded": false,
+          "broken": false
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -83.4,
+          -55.0
+        ],
+        "params": {
+          "loaded": true,
+          "broken": true
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -85.8,
+          -55.0
+        ],
+        "params": {
+          "loaded": true,
+          "broken": false
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -88.2,
+          -55.0
+        ],
+        "params": {
+          "loaded": false,
+          "broken": false
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -90.6,
+          -55.0
+        ],
+        "params": {
+          "loaded": true,
+          "broken": false
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -93.0,
+          -55.0
+        ],
+        "params": {
+          "loaded": true,
+          "broken": false
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -95.4,
+          -55.0
+        ],
+        "params": {
+          "loaded": false,
+          "broken": false
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -97.8,
+          -55.0
+        ],
+        "params": {
+          "loaded": true,
+          "broken": false
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -100.1,
+          -54.8
+        ],
+        "yaw": 60.3,
+        "params": {
+          "loaded": true,
+          "broken": false
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -101.3,
+          -52.7
+        ],
+        "yaw": 60.3,
+        "params": {
+          "loaded": false,
+          "broken": false
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -102.5,
+          -50.7
+        ],
+        "yaw": 60.3,
+        "params": {
+          "loaded": true,
+          "broken": false
+        }
+      },
+      {
+        "type": "cart",
+        "pos": [
+          -103.7,
+          -48.6
+        ],
+        "yaw": 60.3,
+        "params": {
+          "loaded": true,
+          "broken": false
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -47.5,
+          -58
+        ],
+        "scale": 1.3,
+        "team": 0
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 46,
+        "in": {
+          "rect": [
+            -118,
+            -6,
+            118,
+            98
+          ]
+        },
+        "avoid": [
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "scale": [
+          0.6,
+          1.1
+        ],
+        "seed": 21
+      },
+      {
+        "type": "scatter",
+        "kind": "boulder",
+        "count": 8,
+        "in": {
+          "rect": [
+            -118,
+            0,
+            118,
+            98
+          ]
+        },
+        "avoid": [
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "seed": 22
+      },
+      {
+        "type": "scatter",
+        "kind": "pine_snow",
+        "count": 30,
+        "in": {
+          "rect": [
+            -118,
+            86,
+            118,
+            98
+          ]
+        },
+        "avoid": [
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "seed": 23
+      },
+      {
+        "type": "scatter",
+        "kind": "pine_snow",
+        "count": 14,
+        "in": {
+          "rect": [
+            100,
+            -70,
+            118,
+            60
+          ]
+        },
+        "avoid": [
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "seed": 24
+      },
+      {
+        "type": "scatter",
+        "kind": "dead",
+        "count": 12,
+        "in": {
+          "rect": [
+            -118,
+            10,
+            118,
+            90
+          ]
+        },
+        "avoid": [
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "seed": 25
+      },
+      {
+        "type": "scatter",
+        "kind": "arrows",
+        "count": 10,
+        "in": {
+          "rect": [
+            -30,
+            -4,
+            30,
+            20
+          ]
+        },
+        "avoid": [
+          "walls",
+          "landmarks"
+        ],
+        "seed": 26
+      },
+      {
+        "type": "scatter",
+        "kind": "boulder",
+        "count": 14,
+        "in": {
+          "rect": [
+            -118,
+            -75,
+            -104,
+            -56
+          ]
+        },
+        "avoid": [
+          "walls",
+          "landmarks"
+        ],
+        "scale": [
+          0.5,
+          0.8
+        ],
+        "seed": 27
+      },
+      {
+        "type": "scatter",
+        "kind": "reeds",
+        "count": 40,
+        "in": {
+          "rect": [
+            -118,
+            -80,
+            118,
+            -76
+          ]
+        },
+        "avoid": [
+          "walls",
+          "landmarks"
+        ],
+        "seed": 28
+      },
+      {
+        "type": "log",
+        "pos": [
+          60,
+          56
+        ],
+        "yaw": 149,
+        "params": {
+          "length": 4
+        }
+      },
+      {
+        "type": "log",
+        "pos": [
+          66,
+          82
+        ],
+        "yaw": 173,
+        "params": {
+          "length": 4
+        }
+      },
+      {
+        "type": "log",
+        "pos": [
+          92,
+          80
+        ],
+        "yaw": 164,
+        "params": {
+          "length": 4
+        }
+      },
+      {
+        "type": "log",
+        "pos": [
+          88,
+          52
+        ],
+        "yaw": 33,
+        "params": {
+          "length": 4
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          75,
+          78
+        ],
+        "scale": 1.8,
+        "team": -1,
+        "note": "white banner"
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -80,
+          72
+        ],
+        "scale": 1.6,
+        "team": 1,
+        "note": "Qiang banner"
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -92,
+          54
+        ],
+        "scale": 1.6,
+        "team": 1,
+        "note": "Qiang banner"
+      }
+    ],
+    "fires": [
+      {
+        "pos": [
+          -8,
+          -56
+        ],
+        "radius": 1.8,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          8,
+          -56
+        ],
+        "radius": 1.8,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          -40,
+          -20
+        ],
+        "radius": 1.8,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          40,
+          -20
+        ],
+        "radius": 1.8,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          -80,
+          62
+        ],
+        "radius": 1.8,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          75,
+          66
+        ],
+        "radius": 1.8,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          -76,
+          56
+        ],
+        "radius": 1.8,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          70,
+          60
+        ],
+        "radius": 1.8,
+        "kind": "camp"
+      }
+    ],
+    "music": "battle_06",
+    "ambience": "amb_snow"
+  },
+  "start": {
+    "pos": [
+      0,
+      -44
+    ],
+    "yaw": 0
+  },
+  "soldiers": {
+    "enemy": 136,
+    "ally": 90,
+    "reserve": 240,
+    "mix": {
+      "spear": 0.45,
+      "sword": 0.3,
+      "archer": 0.18,
+      "captain": 0.07
+    },
+    "garrisons": [
+      {
+        "squad": "camp_han_sui",
+        "team": 1,
+        "pos": [
+          -80,
+          62
+        ],
+        "count": 68,
+        "order": "hold",
+        "spread": 16
+      },
+      {
+        "squad": "camp_ma_chao",
+        "team": 1,
+        "pos": [
+          75,
+          66
+        ],
+        "count": 68,
+        "order": "hold",
+        "spread": 16
+      },
+      {
+        "squad": "eng_w",
+        "team": 0,
+        "base": "ws_w",
+        "count": 6,
+        "order": "hold",
+        "spread": 4
+      },
+      {
+        "squad": "eng_s1",
+        "team": 0,
+        "base": "ws_s1",
+        "count": 6,
+        "order": "hold",
+        "spread": 4
+      },
+      {
+        "squad": "eng_s2",
+        "team": 0,
+        "base": "ws_s2",
+        "count": 6,
+        "order": "hold",
+        "spread": 4
+      },
+      {
+        "squad": "eng_e",
+        "team": 0,
+        "base": "ws_e",
+        "count": 6,
+        "order": "hold",
+        "spread": 4
+      },
+      {
+        "squad": "tiger_guard",
+        "team": 0,
+        "base": "sand_fort",
+        "count": 30,
+        "order": "base",
+        "spread": 9
+      },
+      {
+        "squad": "line_infantry",
+        "team": 0,
+        "base": "sand_fort",
+        "count": 36,
+        "order": "base",
+        "spread": 13
+      }
+    ]
+  },
+  "ally_rule": {
+    "retreat_at": 0.25,
+    "return_after": 20,
+    "heal_to": 0.7
+  },
+  "notes": "Sand fort: four wall segments start down and rise when their build site completes (special); fallback: walls always up and sites are plain captures. Riders (kind rider) are infantry until built. Duel with Ma Chao (special); fallback: he is killed in the open.",
+  "bases": [
+    {
+      "id": "ws_w",
+      "name": "West Wall Site",
+      "pos": [
+        -39,
+        -34
+      ],
+      "radius": 10,
+      "owner": "neutral",
+      "captain": false,
+      "build": {
+        "wall": "w_w",
+        "time": 40,
+        "workers": 6,
+        "min_workers": 3,
+        "player_bonus": 0.5
+      },
+      "name_cn": "西牆築點"
+    },
+    {
+      "id": "ws_s1",
+      "name": "South-West Wall Site",
+      "pos": [
+        -26,
+        -19
+      ],
+      "radius": 10,
+      "owner": "neutral",
+      "captain": false,
+      "build": {
+        "wall": "w_s1",
+        "time": 70,
+        "workers": 6,
+        "min_workers": 3,
+        "player_bonus": 0.5
+      },
+      "name_cn": "西南牆築點"
+    },
+    {
+      "id": "ws_s2",
+      "name": "South-East Wall Site",
+      "pos": [
+        26,
+        -19
+      ],
+      "radius": 10,
+      "owner": "neutral",
+      "captain": false,
+      "build": {
+        "wall": "w_s2",
+        "time": 70,
+        "workers": 6,
+        "min_workers": 3,
+        "player_bonus": 0.5
+      },
+      "name_cn": "東南牆築點"
+    },
+    {
+      "id": "ws_e",
+      "name": "East Wall Site",
+      "pos": [
+        39,
+        -44
+      ],
+      "radius": 10,
+      "owner": "neutral",
+      "captain": false,
+      "build": {
+        "wall": "w_e",
+        "time": 40,
+        "workers": 6,
+        "min_workers": 3,
+        "player_bonus": 0.5
+      },
+      "name_cn": "東牆築點"
+    },
+    {
+      "id": "sand_fort",
+      "name": "The Sand Fort",
+      "pos": [
+        0,
+        -44
+      ],
+      "radius": 25,
+      "owner": "ally",
+      "captain": false,
+      "name_cn": "冰沙城寨"
+    },
+    {
+      "id": "ferry_head",
+      "name": "Ferry Head",
+      "pos": [
+        -108,
+        -66
+      ],
+      "radius": 12,
+      "owner": "ally",
+      "captain": false,
+      "name_cn": "渭水渡頭"
+    }
+  ],
+  "officers": [
+    {
+      "id": "cao_cao_1",
+      "hero": null,
+      "generic": {
+        "name": "Cao Cao",
+        "look": "lord in a black robe and a gold-trimmed breastplate",
+        "weapon": "sword",
+        "hero": "cao_cao"
+      },
+      "team": "ally",
+      "pos": [
+        0,
+        -56
+      ],
+      "level": 1.6,
+      "ai": "guardian",
+      "arrive": "start",
+      "lines": {
+        "taunt": "Keep the carts between us and them. Move!",
+        "low": "I am hit... do not stop for me, Xu Chu!",
+        "defeat": "The river... again..."
+      },
+      "lines_cn": {
+        "taunt": "以輜車護住兩側！全軍速行！",
+        "low": "吾負傷了……許褚莫管我，速戰！",
+        "defeat": "這條河……終究又敗了一回……"
+      }
+    },
+    {
+      "id": "cao_hong_1",
+      "hero": null,
+      "generic": {
+        "name": "Cao Hong",
+        "look": "steady officer in lacquered armour",
+        "weapon": "sabre"
+      },
+      "team": "ally",
+      "pos": [
+        -30,
+        -27
+      ],
+      "level": 1.4,
+      "ai": "guardian",
+      "arrive": "start",
+      "lines": {
+        "taunt": "Not one rider passes this gate while I live!",
+        "low": "Hold the line, boys! I will not yield!",
+        "defeat": "Forgive me, my lord..."
+      },
+      "lines_cn": {
+        "taunt": "只要曹洪還活著，休想有一騎衝過此關！",
+        "low": "兒郎們穩住陣線！決不退讓一步！",
+        "defeat": "丞相恕罪……"
+      }
+    },
+    {
+      "id": "ma_dai_1",
+      "hero": null,
+      "generic": {
+        "name": "Ma Dai",
+        "look": "young Liang cavalry captain in brown lamellar",
+        "weapon": "short lance"
+      },
+      "team": "enemy",
+      "pos": [
+        -95,
+        47
+      ],
+      "level": 1.3,
+      "ai": "charger",
+      "arrive": "event",
+      "lines": {
+        "taunt": "Cut down the diggers! Cao's mud will never stand!",
+        "low": "Cousin, I need more riders!",
+        "defeat": "I was too slow... forgive me, cousin..."
+      },
+      "lines_cn": {
+        "taunt": "砍翻築牆的工兵！曹軍泥沙哪堪一擊！",
+        "low": "兄長，快再派些騎兵支援！",
+        "defeat": "是我動作太慢……兄長恕罪……"
+      }
+    },
+    {
+      "id": "han_sui_1",
+      "hero": null,
+      "generic": {
+        "name": "Han Sui",
+        "look": "grey-bearded Liang warlord in a fur collar",
+        "weapon": "jian and command banner"
+      },
+      "team": "enemy",
+      "pos": [
+        -70,
+        45
+      ],
+      "level": 1.3,
+      "ai": "ranger",
+      "arrive": "event",
+      "lines": {
+        "taunt": "Archers, to the flanks! Shoot over the wall!",
+        "low": "Cao smiles when he writes to me... I do not like it.",
+        "defeat": "I should have stayed home in Liang."
+      },
+      "lines_cn": {
+        "taunt": "弓手列於兩翼！越過高牆放箭！",
+        "low": "曹操寫信予我，字裡行間皆藏笑意……教人難以安心。",
+        "defeat": "早知如此，何必離開涼州故土。"
+      }
+    },
+    {
+      "id": "ma_chao_1",
+      "hero": "ma_chao",
+      "team": "enemy",
+      "pos": [
+        0,
+        40
+      ],
+      "level": 1.9,
+      "ai": "duelist",
+      "boss": true,
+      "arrive": "event",
+      "lines": {
+        "taunt": "Which one is the Tiger? Come out, Tiger Fool! 虎癡!",
+        "low": "You are strong, fat man... but I will not kneel!",
+        "defeat": "Enough! The sand... was kinder than you."
+      },
+      "lines_cn": {
+        "taunt": "哪個是虎侯？滾出來一戰，虎癡！",
+        "low": "胖漢子倒有一身蠻力……然馬超豈肯屈膝！",
+        "defeat": "夠了！這寒沙……竟比你還留情幾分。"
+      }
+    },
+    {
+      "id": "pang_de_1",
+      "hero": null,
+      "generic": {
+        "name": "Pang De",
+        "look": "scarred general in dark iron armour with a white scarf",
+        "weapon": "long sabre"
+      },
+      "team": "enemy",
+      "pos": [
+        0,
+        70
+      ],
+      "level": 1.5,
+      "ai": "charger",
+      "arrive": "event",
+      "lines": {
+        "taunt": "Take the boat landing! Do not let the old fox reach the river!",
+        "low": "My lord, I will hold them here!",
+        "defeat": "Ma Chao... run..."
+      },
+      "lines_cn": {
+        "taunt": "奪下渡口！決不能讓老狐狸逃過大河！",
+        "low": "主公先走，末將死守此處！",
+        "defeat": "馬超……快逃……"
+      }
+    },
+    {
+      "id": "ding_fei_1",
+      "hero": null,
+      "generic": {
+        "name": "Ding Fei",
+        "look": "rear-guard colonel in a plain cloak",
+        "weapon": "cattle goad and sword"
+      },
+      "team": "ally",
+      "pos": [
+        -112,
+        -50
+      ],
+      "level": 1.2,
+      "ai": "guardian",
+      "arrive": "event",
+      "lines": {
+        "taunt": "Open the pens! Let the cattle run!",
+        "low": "Quick, the herd is thin!",
+        "defeat": "The cattle... will not stop for me..."
+      },
+      "lines_cn": {
+        "taunt": "打開欄柵！放出牛群驚擾敵騎！",
+        "low": "快些，牛群所剩無幾了！",
+        "defeat": "這些牲口……竟不聽我使喚了……"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Raise the sand wall: finish all four build sites",
+      "type": "capture",
+      "target": [
+        "ws_w",
+        "ws_s1",
+        "ws_s2",
+        "ws_e"
+      ],
+      "count": 4,
+      "main": true,
+      "after": [],
+      "text_cn": "築成冰沙長牆：完成全部四處築城點"
+    },
+    {
+      "id": "o2",
+      "text": "Hold the Sand Fort against the cavalry",
+      "type": "defend_base",
+      "target": "sand_fort",
+      "time": 150,
+      "main": true,
+      "after": [
+        "o1"
+      ],
+      "text_cn": "抵禦西涼鐵騎，死守沙城"
+    },
+    {
+      "id": "o3",
+      "text": "Beat Ma Chao in the ring",
+      "type": "defeat",
+      "target": "ma_chao_1",
+      "count": 1,
+      "main": true,
+      "after": [
+        "o2"
+      ],
+      "text_cn": "於校場單挑擊敗馬超"
+    },
+    {
+      "id": "o4",
+      "text": "Escort Cao Cao to the ferry",
+      "type": "escort",
+      "ally": "cao_cao_1",
+      "to": [
+        -108,
+        -74,
+        6
+      ],
+      "mode": "follow",
+      "route": [
+        [
+          -45,
+          -64
+        ],
+        [
+          -72,
+          -66
+        ],
+        [
+          -100,
+          -66
+        ]
+      ],
+      "speed": 4.8,
+      "wait_player": 130,
+      "stop_enemy": 0,
+      "fallback_after": 240,
+      "main": true,
+      "after": [
+        "o3"
+      ],
+      "text_cn": "護送曹操撤往渡口"
+    },
+    {
+      "id": "o5",
+      "text": "Hold the ferry head while the boat leaves",
+      "type": "survive",
+      "time": 40,
+      "area": "ferry_head",
+      "main": true,
+      "after": [
+        "o4"
+      ],
+      "text_cn": "守住渡頭，掩護曹操乘舟離岸"
+    },
+    {
+      "id": "o6",
+      "text": "Defeat Pang De",
+      "type": "defeat",
+      "target": "pang_de_1",
+      "count": 1,
+      "main": false,
+      "after": [
+        "o3"
+      ],
+      "text_cn": "擊敗龐德"
+    },
+    {
+      "id": "o7",
+      "text": "Bowl them over: 220 KOs",
+      "type": "kos",
+      "count": 220,
+      "main": false,
+      "after": [
+        "o1"
+      ],
+      "text_cn": "橫掃千軍：達成 220 擊破"
+    }
+  ],
+  "lose": [
+    {
+      "type": "player_dead"
+    },
+    {
+      "type": "ally_dead",
+      "target": "cao_cao_1"
+    },
+    {
+      "type": "base_lost",
+      "target": "sand_fort",
+      "until": "o2"
+    },
+    {
+      "type": "timer",
+      "time": 1200
+    }
+  ],
+  "events": [
+    {
+      "id": "e_start",
+      "when": {
+        "type": "start"
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "weather",
+          "weather": "snow",
+          "intensity": 0.05,
+          "wind": {
+            "dir": [
+              -0.4,
+              0.9
+            ],
+            "speed": 0.6
+          }
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cao Cao",
+            "name_cn": "曹操",
+            "hero": "cao_cao",
+            "team": 0
+          },
+          "text": "The sand will not hold a wall, and Ma Chao's riders know it. Xu Chu, what do you see?",
+          "time": 6.3,
+          "text_cn": "流沙難築高牆，馬超鐵騎對此瞭如指掌。許褚，你怎麼看？"
+        }
+      ]
+    },
+    {
+      "id": "e_l2",
+      "when": {
+        "type": "time",
+        "t": 5
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "say",
+          "speaker": "player",
+          "text": "Open ground and fast horses, my lord. I do not like it.",
+          "time": 5.0,
+          "text_cn": "開闊平地加上快馬奔騰，丞相，俺看著心煩。"
+        }
+      ]
+    },
+    {
+      "id": "e_l3",
+      "when": {
+        "type": "time",
+        "t": 9
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Lou Zibo",
+            "name_cn": "婁子伯",
+            "hero": "",
+            "team": 0
+          },
+          "text": "Wait for the north wind, General. Pour water on the sand; the cold will make stone.",
+          "time": 6.2,
+          "text_cn": "將軍靜待北風驟起，以水潑沙，嚴寒自會凝沙成石。"
+        }
+      ]
+    },
+    {
+      "id": "e_l4",
+      "when": {
+        "type": "time",
+        "t": 14
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cao Cao",
+            "name_cn": "曹操",
+            "hero": "cao_cao",
+            "team": 0
+          },
+          "text": "Four sites: west, east, and two on the south. Engineers, carry water!",
+          "time": 5.6,
+          "text_cn": "共四處築點：東西各一，南面兩處。工兵聽令，速運河水！"
+        }
+      ]
+    },
+    {
+      "id": "e_l5",
+      "when": {
+        "type": "time",
+        "t": 18
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "say",
+          "speaker": "player",
+          "text": "I will guard the pourers. No horse gets near them.",
+          "time": 4.8,
+          "text_cn": "俺來護著潑水的弟兄，一匹馬也別想靠近！"
+        }
+      ]
+    },
+    {
+      "id": "e_pickets",
+      "when": {
+        "type": "time",
+        "t": 4
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "count": 5,
+          "pos": [
+            -26,
+            10
+          ],
+          "spread": 5,
+          "order": "base",
+          "mix": {
+            "spear": 0.5,
+            "sword": 0.35,
+            "archer": 0.1,
+            "captain": 0.05
+          },
+          "base": "ws_s1"
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "count": 5,
+          "pos": [
+            26,
+            10
+          ],
+          "spread": 5,
+          "order": "base",
+          "mix": {
+            "spear": 0.5,
+            "sword": 0.35,
+            "archer": 0.1,
+            "captain": 0.05
+          },
+          "base": "ws_s2"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Scout",
+            "name_cn": "",
+            "hero": "",
+            "team": 0
+          },
+          "text": "Liang pickets on the south road! They want the diggers!",
+          "time": 5.0,
+          "text_cn": "南路出現西涼斥候！他們衝著築牆工兵來了！"
+        }
+      ]
+    },
+    {
+      "id": "e_charge1",
+      "when": {
+        "type": "time",
+        "t": 25
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "kind": "rider",
+          "formation": "line",
+          "count": 16,
+          "pos": [
+            88,
+            86
+          ],
+          "spread": 12,
+          "order": "base",
+          "mix": {
+            "spear": 0.5,
+            "sword": 0.5
+          },
+          "base": "ws_s2"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Scout",
+            "name_cn": "",
+            "hero": "",
+            "team": 0
+          },
+          "text": "Riders from the south-east! They form a line, wide as a river!",
+          "time": 5.3,
+          "text_cn": "東南殺來大股騎兵！排開長陣，寬如大江！"
+        },
+        {
+          "type": "say",
+          "speaker": "player",
+          "text": "Wide lines break on walls. Stay out of the red lane, then hit their flank!",
+          "time": 5.8,
+          "delay": 5,
+          "text_cn": "長陣最怕撞上堅牆。避開紅色衝鋒路線，再反擊其側翼！"
+        }
+      ]
+    },
+    {
+      "id": "e_west_charge",
+      "when": {
+        "type": "time",
+        "t": 80
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "spawn_officer",
+          "officer": "ma_dai_1"
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "kind": "rider",
+          "formation": "line",
+          "count": 20,
+          "pos": [
+            -92,
+            62
+          ],
+          "spread": 14,
+          "order": "base",
+          "mix": {
+            "spear": 0.5,
+            "sword": 0.5
+          },
+          "base": "ws_s1"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Ma Dai",
+            "name_cn": "馬岱",
+            "hero": "",
+            "team": 1
+          },
+          "text": "Cut down the diggers! Cao's mud will never stand against Liang horse!",
+          "time": 5.6,
+          "text_cn": "砍翻築牆的工兵！曹軍泥沙絕擋不住西涼鐵騎！"
+        },
+        {
+          "type": "weather",
+          "weather": "snow",
+          "intensity": 0.25
+        }
+      ]
+    },
+    {
+      "id": "e_site_w",
+      "when": {
+        "type": "base_captured",
+        "id": "ws_w"
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Lou Zibo",
+            "name_cn": "婁子伯",
+            "hero": "",
+            "team": 0
+          },
+          "text": "It sets! Listen to the ice sing in the sand. One more before the next charge.",
+          "time": 6.0,
+          "text_cn": "凍住了！聽聽冰沙在寒風中作響！趁下波衝鋒前再築一段！"
+        },
+        {
+          "type": "weather",
+          "weather": "snow",
+          "intensity": 0.4,
+          "ramp": 20
+        }
+      ]
+    },
+    {
+      "id": "e_site_e",
+      "when": {
+        "type": "base_captured",
+        "id": "ws_e"
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "kind": "rider",
+          "formation": "line",
+          "count": 22,
+          "pos": [
+            104,
+            2
+          ],
+          "spread": 12,
+          "order": "base",
+          "mix": {
+            "spear": 0.5,
+            "sword": 0.5
+          },
+          "base": "ws_s2"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Qiang Captain",
+            "name_cn": "",
+            "hero": "",
+            "team": 1
+          },
+          "text": "From the east, brothers! Take the other wall before they pour it!",
+          "time": 5.4,
+          "text_cn": "弟兄們從東路殺過去！趁他們還沒潑水，奪下另一處城牆！"
+        }
+      ]
+    },
+    {
+      "id": "e_wall_done",
+      "when": {
+        "type": "objective",
+        "id": "o1"
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "weather",
+          "weather": "snow",
+          "intensity": 0.8,
+          "ramp": 15
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cao Cao",
+            "name_cn": "曹操",
+            "hero": "cao_cao",
+            "team": 0
+          },
+          "text": "馬兒不死，吾無葬地也. Let him look at the wall and wonder who sent the frost.",
+          "time": 5.5,
+          "text_cn": "馬兒不死，吾無葬地也。且教他看著這道奇牆，猜是何方神聖降下嚴霜。"
+        },
+        {
+          "type": "spawn_officer",
+          "officer": "han_sui_1"
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "kind": "rider",
+          "formation": "line",
+          "count": 14,
+          "pos": [
+            40,
+            80
+          ],
+          "spread": 8,
+          "order": "hunt",
+          "mix": {
+            "spear": 0.5,
+            "sword": 0.5
+          }
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "kind": "rider",
+          "formation": "line",
+          "count": 14,
+          "pos": [
+            60,
+            84
+          ],
+          "spread": 8,
+          "order": "hunt",
+          "mix": {
+            "spear": 0.5,
+            "sword": 0.5
+          },
+          "delay": 3
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "kind": "rider",
+          "formation": "line",
+          "count": 14,
+          "pos": [
+            80,
+            80
+          ],
+          "spread": 8,
+          "order": "hunt",
+          "mix": {
+            "spear": 0.5,
+            "sword": 0.5
+          },
+          "delay": 6
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Ma Chao",
+            "name_cn": "馬超",
+            "hero": "ma_chao",
+            "team": 1
+          },
+          "text": "Sand that turns to stone by itself? Heaven helps Cao... but not for long!",
+          "time": 5.8,
+          "delay": 4,
+          "text_cn": "流沙竟自行凝成磐石？上天眷顧曹操……但也僅止一時！"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Han Sui",
+            "name_cn": "韓遂",
+            "hero": "",
+            "team": 1
+          },
+          "text": "Archers to the flanks! Shoot over the wall! Break their nerve!",
+          "time": 5.3,
+          "delay": 9,
+          "text_cn": "弓手上兩翼！越牆齊射，挫其銳氣！"
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "count": 12,
+          "pos": [
+            -60,
+            14
+          ],
+          "spread": 8,
+          "order": "hold",
+          "mix": {
+            "archer": 1.0
+          },
+          "delay": 20
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "count": 12,
+          "pos": [
+            60,
+            14
+          ],
+          "spread": 8,
+          "order": "hold",
+          "mix": {
+            "archer": 1.0
+          },
+          "delay": 20
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Ma Chao",
+            "name_cn": "馬超",
+            "hero": "ma_chao",
+            "team": 1
+          },
+          "text": "Hide behind your frozen sand, 曹賊! I will wait at your door.",
+          "time": 5.2,
+          "delay": 14,
+          "text_cn": "躲在冰沙牆後吧，曹賊！馬超就在門外等著你！"
+        }
+      ]
+    },
+    {
+      "id": "e_reinforce",
+      "when": {
+        "type": "objective",
+        "id": "o1"
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "spawn_wave",
+          "team": 0,
+          "count": 16,
+          "pos": [
+            -34,
+            -72
+          ],
+          "spread": 6,
+          "order": "base",
+          "base": "sand_fort",
+          "mix": {
+            "spear": 0.5,
+            "sword": 0.3,
+            "archer": 0.2
+          },
+          "delay": 25
+        },
+        {
+          "type": "spawn_wave",
+          "team": 0,
+          "count": 16,
+          "pos": [
+            34,
+            -72
+          ],
+          "spread": 6,
+          "order": "base",
+          "base": "sand_fort",
+          "mix": {
+            "spear": 0.5,
+            "sword": 0.3,
+            "archer": 0.2
+          },
+          "delay": 40
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cao Hong",
+            "name_cn": "曹洪",
+            "hero": "",
+            "team": 0
+          },
+          "text": "The north camp sends spears! Fall back to the sand fort and hold the gate!",
+          "time": 5.8,
+          "delay": 25,
+          "text_cn": "北營長槍援兵已到！速退回沙城，死守關門！"
+        }
+      ]
+    },
+    {
+      "id": "e_hold_kos",
+      "when": {
+        "type": "kos",
+        "count": 120
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "count": 24,
+          "pos": [
+            0,
+            75
+          ],
+          "spread": 10,
+          "order": "hunt",
+          "mix": {
+            "sword": 0.8,
+            "captain": 0.2
+          }
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Han Sui",
+            "name_cn": "韓遂",
+            "hero": "",
+            "team": 1
+          },
+          "text": "Ma Chao, the wall is holding. Send the axemen to the gate!",
+          "time": 5.1,
+          "text_cn": "馬超，那道牆當真堅固。快派斧手強攻關門！"
+        }
+      ]
+    },
+    {
+      "id": "e_challenge",
+      "when": {
+        "type": "objective",
+        "id": "o2"
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "spawn_officer",
+          "officer": "ma_chao_1"
+        },
+        {
+          "type": "music",
+          "track": "boss"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Ma Chao",
+            "name_cn": "馬超",
+            "hero": "ma_chao",
+            "team": 1
+          },
+          "text": "Where is the Tiger? Come out, Tiger Fool, and fight me alone! 虎癡!",
+          "time": 5.4,
+          "text_cn": "虎侯何在？滾出來與我單打獨鬥，虎癡！"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cao Cao",
+            "name_cn": "曹操",
+            "hero": "cao_cao",
+            "team": 0
+          },
+          "text": "Go, Xu Chu. Show them why they call you the Tiger Fool.",
+          "time": 5.0,
+          "delay": 5,
+          "text_cn": "去吧，許褚。讓他們見識為何天下喚你作虎癡。"
+        },
+        {
+          "type": "say",
+          "speaker": "player",
+          "text": "Armour only slows a man down. Hold my coat, my lord.",
+          "time": 4.8,
+          "delay": 9,
+          "text_cn": "披甲反而礙手礙腳。丞相，替俺拿著戰袍！"
+        },
+        {
+          "type": "say",
+          "speaker": "player",
+          "text": "No horse, no wall. Only you and me.",
+          "time": 4.1,
+          "delay": 13,
+          "text_cn": "不騎戰馬，不靠城牆。今日只有你我二人！"
+        },
+        {
+          "type": "duel",
+          "a": "player",
+          "b": "ma_chao_1",
+          "center": [
+            0,
+            6
+          ],
+          "radius": 14,
+          "end_hp": 0.4,
+          "draw_hp": 0.25,
+          "time": 90,
+          "bare": true,
+          "draw_counts": true,
+          "delay": 4
+        },
+        {
+          "type": "order",
+          "team": 1,
+          "order": "hold",
+          "delay": 4
+        }
+      ]
+    },
+    {
+      "id": "e_lance",
+      "when": {
+        "type": "hp_below",
+        "target": "ma_chao_1",
+        "ratio": 0.65
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "camera",
+          "focus": "ma_chao_1",
+          "time": 1
+        },
+        {
+          "type": "say",
+          "speaker": "player",
+          "text": "Your spear is long. Let me make it shorter.",
+          "time": 4.4,
+          "text_cn": "你的槍太長了，讓俺替你弄短點！"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Ma Chao",
+            "name_cn": "馬超",
+            "hero": "ma_chao",
+            "team": 1
+          },
+          "text": "Then take the pieces! I need only half to kill you!",
+          "time": 4.8,
+          "delay": 4,
+          "text_cn": "那就接著這截斷槍！殺你半截足夠了！"
+        }
+      ]
+    },
+    {
+      "id": "e_duel_end",
+      "when": {
+        "type": "objective",
+        "id": "o3"
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "order",
+          "team": 1,
+          "order": "hunt"
+        },
+        {
+          "type": "music",
+          "track": "battle_06"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Ma Chao",
+            "name_cn": "馬超",
+            "hero": "ma_chao",
+            "team": 1
+          },
+          "text": "Enough! Pang De, ride! Cao Cao must not leave this bank alive!",
+          "time": 5.3,
+          "text_cn": "夠了！龐德，速騎追擊！決不能讓曹操活著離開河岸！"
+        },
+        {
+          "type": "spawn_officer",
+          "officer": "pang_de_1"
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "kind": "rider",
+          "formation": "line",
+          "count": 30,
+          "pos": [
+            0,
+            70
+          ],
+          "spread": 18,
+          "order": "hunt",
+          "mix": {
+            "spear": 0.5,
+            "sword": 0.5
+          }
+        },
+        {
+          "type": "open_gate",
+          "id": "lane_gate"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Pang De",
+            "name_cn": "龐德",
+            "hero": "",
+            "team": 1
+          },
+          "text": "Take the boat landing! Do not let the old fox reach the river!",
+          "time": 5.3,
+          "delay": 4,
+          "text_cn": "奪取渡口！切勿放那老狐狸渡河！"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cao Cao",
+            "name_cn": "曹操",
+            "hero": "cao_cao",
+            "team": 0
+          },
+          "text": "Robe off, beard off... 割鬚棄袍. Xu Chu, stay close to me!",
+          "time": 4.9,
+          "delay": 8,
+          "text_cn": "割鬚棄袍，狼狽至此……許褚，緊隨吾左右！"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cao Hong",
+            "name_cn": "曹洪",
+            "hero": "",
+            "team": 0
+          },
+          "text": "The lane gate is open! Fifty paces to the ferry! Keep the carts between you and them!",
+          "time": 6.3,
+          "delay": 12,
+          "text_cn": "隘口已開！距渡口僅五十步！以輜車護在兩側！"
+        },
+        {
+          "type": "weather",
+          "weather": "snow",
+          "intensity": 1.0
+        }
+      ]
+    },
+    {
+      "id": "e_lane",
+      "when": {
+        "type": "enter",
+        "pos": [
+          -72,
+          -66
+        ],
+        "radius": 14
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "kind": "rider",
+          "formation": "line",
+          "count": 28,
+          "pos": [
+            -109,
+            -20
+          ],
+          "spread": 8,
+          "order": "base",
+          "mix": {
+            "spear": 0.5,
+            "sword": 0.5
+          },
+          "base": "ferry_head"
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "count": 24,
+          "pos": [
+            -100,
+            -30
+          ],
+          "spread": 8,
+          "order": "hold",
+          "mix": {
+            "archer": 1.0
+          }
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Han Sui",
+            "name_cn": "韓遂",
+            "hero": "",
+            "team": 1
+          },
+          "text": "Arrows over the carts! Stop him before he reaches the water!",
+          "time": 5.2,
+          "text_cn": "越過輜車放箭！在他抵水之前射殺他！"
+        },
+        {
+          "type": "say",
+          "speaker": "player",
+          "text": "Stay behind my saddle, my lord. Let them waste their arrows!",
+          "time": 5.2,
+          "delay": 4,
+          "text_cn": "躲在俺馬鞍後頭，丞相！任憑他們白費箭矢！"
+        }
+      ]
+    },
+    {
+      "id": "e_ferry",
+      "when": {
+        "type": "objective",
+        "id": "o4"
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "spawn_officer",
+          "officer": "ding_fei_1"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Ding Fei",
+            "name_cn": "丁斐",
+            "hero": "",
+            "team": 0
+          },
+          "text": "Open the pens! Cattle and horses, let them run!",
+          "time": 4.6,
+          "text_cn": "開柵放牧！牛群馬群，全數驅散出去！"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Qiang Rider",
+            "name_cn": "",
+            "hero": "",
+            "team": 1
+          },
+          "text": "Loose horses! Catch them before the others do!",
+          "time": 4.6,
+          "delay": 18,
+          "text_cn": "無主戰馬！搶在別人之前截住牠們！"
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "kind": "rider",
+          "formation": "line",
+          "count": 24,
+          "pos": [
+            -70,
+            30
+          ],
+          "spread": 10,
+          "order": "hunt",
+          "mix": {
+            "spear": 0.5,
+            "sword": 0.5
+          },
+          "delay": 30
+        }
+      ]
+    },
+    {
+      "id": "e_away",
+      "when": {
+        "type": "objective",
+        "id": "o5"
+      },
+      "once": true,
+      "do": [
+        {
+          "type": "camera",
+          "pos": [
+            -108,
+            -80
+          ],
+          "time": 6
+        },
+        {
+          "type": "say",
+          "speaker": "player",
+          "text": "The boatman is down. Hold on, my lord. I will pole this boat myself.",
+          "time": 5.6,
+          "text_cn": "船夫倒下了。坐穩了，丞相，俺親自撐蒿渡河！"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Ma Chao",
+            "name_cn": "馬超",
+            "hero": "ma_chao",
+            "team": 1
+          },
+          "text": "He runs again. Next time no sand and no frost will save him.",
+          "time": 5.2,
+          "delay": 5,
+          "text_cn": "他又逃了。下次無論流沙抑或寒霜，皆護他不住！"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Cao Cao",
+            "name_cn": "曹操",
+            "hero": "cao_cao",
+            "team": 0
+          },
+          "text": "I lost a bank, not a war. Han Sui and Ma Chao do not trust each other. Remember.",
+          "time": 6.1,
+          "delay": 10,
+          "text_cn": "吾失一岸之地，非敗全軍之戰。韓遂與馬超彼此猜忌，切記此事。"
+        },
+        {
+          "type": "weather",
+          "weather": "snow",
+          "intensity": 1.0
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "gold": 1800,
+    "xp": 1200,
+    "unlock_heroes": [
+      "ma_chao",
+      "sima_yi",
+      "zhen_ji"
+    ],
+    "unlock_campaigns": [
+      "hefei"
+    ]
+  },
+  "par": {
+    "time": 840,
+    "kos": 340
+  },
+  "intro_cn": [
+    "建安十六年秋，馬超、韓遂統率西涼精騎，踞守渭水之原。",
+    "曹操雖已渡河，然南岸盡是流沙，難以築壘為城。",
+    "隱士婁子伯進言：待北風初起、嚴霜降臨，澆水於沙，便能凍沙成石。",
+    "汝今為虎癡許褚。築冰沙之城，守潼關之險，護曹操安渡大河。"
+  ],
+  "outro_win_cn": [
+    "一葉扁舟橫渡蒼茫渭水，船首懸著殘破馬鞍，許褚親自持篙撐渡。",
+    "曹操致韓遂一紙抹改塗鴉之書，頓令西涼諸將生疑。",
+    "入冬之時，聯軍土崩瓦解。馬超、韓遂西奔，關中盡歸魏有。"
+  ],
+  "outro_lose_cn": [
+    "沙城化作漫天塵土，西涼鐵騎蜂擁破關。",
+    "曹操的赤紅戰袍遺落雪地，涼州號角響徹渭水兩岸。",
+    "魏軍只能待來年春日再圖進取了。"
+  ],
+  "place_cn": "潼關渭南"
+}

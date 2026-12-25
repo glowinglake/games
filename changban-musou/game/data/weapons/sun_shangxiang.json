@@ -1,0 +1,101 @@
+{
+  "id": "sun_shangxiang",
+  "hero": "sun_shangxiang",
+  "name": "Girdle Soft Sword",
+  "name_cn": "腰帶軟劍",
+  "type": "sword",
+  "grip": "one",
+  "lore": "A spring-steel blade as thin as a belt. Sun Shangxiang wears it wound around her waist behind a gold sun-disc buckle and draws it with one flick of the wrist. It lashes like a whip, snaps back like a bowstring, and bounces off the floor. The old stories give her maids swords but never a soft one: this blade belongs to her alone.",
+  "length": 1.6,
+  "dual": false,
+  "model": {
+    "type": "jian",
+    "blade": {
+      "style": "slim",
+      "length": 1.4,
+      "width": 0.0135,
+      "taper": 0.1,
+      "tip": "leaf",
+      "tip_len": 0.2,
+      "thick": 0.0019,
+      "wave": {
+        "n": 3.5,
+        "amp": 0.009
+      }
+    },
+    "guard": {
+      "type": "ring",
+      "radius": 0.03
+    },
+    "pommel": {
+      "type": "disc",
+      "size": 0.044
+    },
+    "grip": {
+      "length": 0.2,
+      "wrap": "spiral"
+    },
+    "tassel": {
+      "length": 0.36,
+      "size": 1.3
+    },
+    "colors": {
+      "wrap": "#8e1b17",
+      "tassel": "#c02a1c",
+      "lacquer": "#4a0b08",
+      "cloth": "#b32030",
+      "trim": "#d6a93b"
+    }
+  },
+  "tiers": [
+    {
+      "name": "Girdle Sword",
+      "name_cn": "腰帶劍",
+      "atk": 1.0,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "none",
+      "glow": 0.0,
+      "cost": 0,
+      "tint": "#c9ced6"
+    },
+    {
+      "name": "Silk-Hilt Girdle",
+      "name_cn": "絲柄腰帶",
+      "atk": 1.05,
+      "reach": 1.0,
+      "speed": 1.08,
+      "element": "none",
+      "skill": "attack_speed",
+      "glow": 0.1,
+      "cost": 600,
+      "tint": "#d7a63a"
+    },
+    {
+      "name": "Phoenix-Tail Girdle",
+      "name_cn": "鳳尾腰帶",
+      "atk": 1.12,
+      "reach": 1.12,
+      "speed": 1.08,
+      "element": "none",
+      "skill": "range",
+      "glow": 0.25,
+      "cost": 1500,
+      "tint": "#e4553f"
+    },
+    {
+      "name": "Scarlet Maid's Blade",
+      "name_cn": "紅妝劍",
+      "atk": 1.22,
+      "reach": 1.12,
+      "speed": 1.1,
+      "element": "none",
+      "skill": "critical_ko",
+      "glow": 0.6,
+      "cost": 3200,
+      "tint": "#ff4a4a"
+    }
+  ],
+  "lore_cn": "薄如腰帶的彈簧軟劍，平時纏於金日帶扣之下，抖腕即抽出如長鞭飛射、回彈如弓弦。相傳其侍女皆佩劍，而此軟劍唯孫尚香獨有。"
+}

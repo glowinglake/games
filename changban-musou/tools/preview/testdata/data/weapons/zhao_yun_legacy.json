@@ -1,0 +1,22 @@
+{
+ "id": "zhao_yun_legacy",
+ "hero": "zhao_yun_legacy",
+ "name": "Legacy sword",
+ "type": "sword",
+ "grip": "one",
+ "length": 1.2,
+ "dual": false,
+ "tiers": [
+  {
+   "name": "Legacy",
+   "atk": 1.0,
+   "reach": 1.0,
+   "speed": 1.0,
+   "element": "none",
+   "skill": "none",
+   "glow": 0.0,
+   "cost": 0,
+   "tint": "#c9d2de"
+  }
+ ]
+}

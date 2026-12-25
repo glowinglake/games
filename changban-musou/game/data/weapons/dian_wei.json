@@ -1,0 +1,166 @@
+{
+  "id": "dian_wei",
+  "hero": "dian_wei",
+  "name": "Twin Short Halberds",
+  "name_cn": "雙鐵戟",
+  "type": "ji",
+  "grip": "dual",
+  "lore": "A pair of stout hand halberds (shou ji), 0.9 m each, forty jin apiece, so heavy that the camp joked the pair weighed eighty. Each has a black iron-bound oak haft, a broad leaf blade of 0.25 m, a single upturned side branch of 0.18 m on the outer side, a pommel spike, rust-red leather grip wraps and a torn dark-red rag tassel. At Puyang he threw them one after the other and each brought down an enemy; at Wancheng he fought on with them to the last.",
+  "length": 0.9,
+  "dual": true,
+  "model": {
+    "type": "ji",
+    "dual": true,
+    "shaft": {
+      "length": 0.5,
+      "grip_at": 0.2,
+      "reach": 0.28,
+      "radius": 0.0175,
+      "taper": 0.0,
+      "material": "wood",
+      "wrap": {
+        "type": "spiral",
+        "length": 0.17,
+        "material": "wrap",
+        "pitch": 0.016,
+        "depth": 0.002
+      },
+      "bands": [
+        {
+          "at": 0.075,
+          "width": 0.022,
+          "material": "iron",
+          "bulge": 1.22
+        },
+        {
+          "at": 0.335,
+          "width": 0.026,
+          "material": "iron",
+          "bulge": 1.22
+        },
+        {
+          "at": 0.43,
+          "width": 0.018,
+          "material": "iron",
+          "bulge": 1.2
+        }
+      ]
+    },
+    "butt": {
+      "type": "spike",
+      "size": 0.32,
+      "material": "iron"
+    },
+    "collar": {
+      "type": "flange",
+      "size": 1.0,
+      "material": "iron"
+    },
+    "head": {
+      "style": "leaf",
+      "length": 0.24,
+      "width": 0.033,
+      "thick": 0.0068,
+      "socket_len": 0.07,
+      "socket_r": 0.0235,
+      "socket_material": "iron",
+      "fullers": [
+        {
+          "from": 0.1,
+          "to": 0.7,
+          "width": 0.14,
+          "depth": 0.45,
+          "glow": true
+        }
+      ]
+    },
+    "side": {
+      "type": "hook",
+      "count": 1,
+      "width": 0.042,
+      "thick": 0.0062
+    },
+    "tassel": {
+      "length": 0.24,
+      "size": 1.0,
+      "width": [
+        0.02,
+        0.07
+      ],
+      "material": "tassel"
+    },
+    "colors": {
+      "wood": "#241a13",
+      "wrap": "#8e3b25",
+      "iron": "#4a4d52",
+      "steel": "#4a4d52",
+      "trim": "#6e5a3a",
+      "tassel": "#6a1618",
+      "glow": "#ff4a3a"
+    },
+    "tier_roles": {
+      "blade": "tint",
+      "glow": "glow"
+    },
+    "tier_min": {
+      "glow": 1
+    },
+    "left": {
+      "colors": {
+        "wrap": "#7a321f",
+        "tassel": "#541214"
+      }
+    }
+  },
+  "tiers": [
+    {
+      "name": "Iron Hand Halberds",
+      "name_cn": "鐵手戟",
+      "atk": 1.0,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "none",
+      "glow": 0.0,
+      "cost": 0,
+      "tint": "#6a6d72"
+    },
+    {
+      "name": "Gatekeeper Pair",
+      "name_cn": "守門戟",
+      "atk": 1.12,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "armor",
+      "glow": 0.15,
+      "cost": 700,
+      "tint": "#6e5a3a"
+    },
+    {
+      "name": "Eighty-Jin Pair",
+      "name_cn": "八十斤戟",
+      "atk": 1.25,
+      "reach": 1.05,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "guard_break",
+      "glow": 0.4,
+      "cost": 1800,
+      "tint": "#a14a3a"
+    },
+    {
+      "name": "Wancheng Last-Stand Pair",
+      "name_cn": "宛城雙戟",
+      "atk": 1.4,
+      "reach": 1.08,
+      "speed": 1.04,
+      "element": "none",
+      "skill": "heal_on_ko",
+      "glow": 0.85,
+      "cost": 4200,
+      "tint": "#ff4a3a"
+    }
+  ],
+  "lore_cn": "一對沉重手戟，各長九寸、重四十斤，營中戲稱雙戟重八十斤。包鐵橡木短柄配寬葉刃與外鉤側枝，裹紅革、繫暗紅布穗。濮陽擲戟百步穿敵，宛城護主血戰至死。"
+}

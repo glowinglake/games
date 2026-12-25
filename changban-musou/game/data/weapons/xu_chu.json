@@ -1,0 +1,101 @@
+{
+  "id": "xu_chu",
+  "hero": "xu_chu",
+  "name": "Iron-Bound Gauntlets",
+  "name_cn": "鐵拳套",
+  "type": "claw",
+  "grip": "dual",
+  "lore": "A pair of ox-hide fists, bound with iron. Each is a flat iron knuckle plate with four blunt studs, strapped over a thick hide sleeve that runs to the elbow and is held by four iron hoops; a tiger-paw ridge is engraved on the back and red cord loops hang at the wrist. Xu Chu was said to pull an ox backwards by its tail for a hundred steps, so the gauntlets turn that strength into a weapon: they do not cut, they hold, lift and break.",
+  "length": 0.25,
+  "dual": true,
+  "model": {
+    "type": "claw",
+    "dual": true,
+    "seed": 7,
+    "claw": {
+      "style": "knuckle",
+      "blades": 4,
+      "length": 0.045,
+      "blade_width": 0.034,
+      "blade_thick": 0.016,
+      "curve": 0.0,
+      "fan": 10,
+      "plate_width": 0.15,
+      "plate_material": "iron"
+    },
+    "grip": {
+      "radius": 0.0165,
+      "shape": "swell",
+      "wrap": "bands",
+      "material": "leather",
+      "wrap_material": "iron",
+      "bands": 4,
+      "band_width": 0.014
+    },
+    "tassel": {
+      "at": "grip",
+      "material": "wrap",
+      "length": 0.18
+    },
+    "left": {
+      "seed": 9
+    },
+    "colors": {
+      "leather": "#b78a62",
+      "iron": "#4b4f55",
+      "trim": "#c8a24a",
+      "wrap": "#7a1f1f"
+    }
+  },
+  "tiers": [
+    {
+      "name": "Ox-Hide Wraps",
+      "name_cn": "牛皮拳套",
+      "atk": 1.0,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "none",
+      "glow": 0.0,
+      "cost": 0,
+      "tint": "#b78a62"
+    },
+    {
+      "name": "Iron-Banded Gauntlets",
+      "name_cn": "鐵箍拳套",
+      "atk": 1.12,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "guard_break",
+      "glow": 0.15,
+      "cost": 800,
+      "tint": "#7d838c"
+    },
+    {
+      "name": "Tiger-Paw Gauntlets",
+      "name_cn": "虎爪拳套",
+      "atk": 1.25,
+      "reach": 1.05,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "armor",
+      "glow": 0.4,
+      "cost": 2400,
+      "tint": "#c8a24a"
+    },
+    {
+      "name": "Tiger-Marquis Fists",
+      "name_cn": "虎侯拳",
+      "atk": 1.4,
+      "reach": 1.08,
+      "speed": 1.03,
+      "element": "none",
+      "skill": "critical_ko",
+      "glow": 0.8,
+      "cost": 6000,
+      "tint": "#ffd98a"
+    }
+  ],
+  "lore_cn": "包鐵牛皮鐵拳套，厚皮袖長至手肘並束四道鐵箍，指節嵌鐵板與四顆鈍釘，背雕虎爪脊紋、腕繫紅繩。許褚力能倒曳牛尾百步，此器不斬不刺，專擅攫舉破敵。"
+}

@@ -1,0 +1,143 @@
+{
+  "id": "yuan_shao",
+  "hero": "yuan_shao",
+  "name": "Horse-Cleaving Sword",
+  "name_cn": "斬馬劍",
+  "type": "jian",
+  "grip": "two",
+  "lore": "A Han war sword so long that a rider could take a horse at the knee. The straight pale blade is a hand wide, the gold guard spreads like the wings of a phoenix, and a red tassel hangs from the jewelled pommel. Four generations of the Yuan house have carried it, and the grip is longer than a man's forearm so that the left hand is free to give orders.",
+  "length": 1.6,
+  "dual": false,
+  "model": {
+    "type": "jian",
+    "seed": 11,
+    "blade": {
+      "style": "broad",
+      "length": 1.1,
+      "width": 0.05,
+      "thick": 0.0068,
+      "shape": "parallel",
+      "taper": 0.1,
+      "tip": "point",
+      "tip_len": 0.18,
+      "flat": 0.3,
+      "fullers": [
+        {
+          "from": 0.04,
+          "to": 0.84,
+          "width": 0.1,
+          "depth": 0.5,
+          "at": 0.5,
+          "glow": true
+        },
+        {
+          "from": 0.07,
+          "to": 0.7,
+          "width": 0.04,
+          "depth": 0.4,
+          "at": 0.2,
+          "glow": true
+        },
+        {
+          "from": 0.07,
+          "to": 0.7,
+          "width": 0.04,
+          "depth": 0.4,
+          "at": 0.8,
+          "glow": true
+        }
+      ]
+    },
+    "guard": {
+      "type": "wings",
+      "span": 0.3,
+      "depth": 0.028,
+      "thick": 0.014,
+      "curve": 0.07,
+      "ends": "spike",
+      "boss": "lens",
+      "boss_size": 0.036
+    },
+    "pommel": {
+      "type": "gem",
+      "size": 0.034
+    },
+    "grip": {
+      "length": 0.4,
+      "palm_at": 0.3,
+      "radius": 0.0165,
+      "shape": "swell",
+      "wrap": "spiral",
+      "pitch": 0.012,
+      "reach": -0.2
+    },
+    "tassel": {
+      "at": "pommel",
+      "length": 0.46,
+      "size": 1.3
+    },
+    "colors": {
+      "wrap": "#e0b850",
+      "tassel": "#c0182c",
+      "lacquer": "#c02038",
+      "trim": "#e8c860",
+      "glow": "#ffd84a",
+      "gem": "#c01830"
+    },
+    "collar": {
+      "type": "habaki",
+      "length": 0.06
+    }
+  },
+  "tiers": [
+    {
+      "name": "Hebei Long Sword",
+      "atk": 1.0,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "none",
+      "glow": 0.0,
+      "cost": 0,
+      "tint": "#d4d9e0",
+      "name_cn": "河北長劍"
+    },
+    {
+      "name": "Horse-Cleaving Sword",
+      "atk": 1.12,
+      "reach": 1.03,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "range",
+      "glow": 0.1,
+      "cost": 1000,
+      "tint": "#e3dcc2",
+      "name_cn": "斬馬劍"
+    },
+    {
+      "name": "Gold-Chased Zhanma Sword",
+      "atk": 1.25,
+      "reach": 1.06,
+      "speed": 1.02,
+      "element": "none",
+      "skill": "armor",
+      "glow": 0.5,
+      "cost": 3000,
+      "tint": "#f0e0a0",
+      "name_cn": "鎏金斬馬劍"
+    },
+    {
+      "name": "Four-Generation Sword",
+      "atk": 1.4,
+      "reach": 1.1,
+      "speed": 1.04,
+      "element": "light",
+      "skill": "wave_on_h4",
+      "glow": 1.1,
+      "cost": 7500,
+      "tint": "#fff0a8",
+      "name_cn": "四世三公劍"
+    }
+  ],
+  "lore_cn": "長可斷馬膝之漢代斬馬大劍，劍身筆直寬如一掌，金質鳳翼護手張揚，寶石劍首垂紅穗。袁氏四世傳承，長柄可單手揮斬、左手發號施令。"
+}

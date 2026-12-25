@@ -1,0 +1,82 @@
+{
+ "id": "ex_fan_crane",
+ "hero": "example",
+ "name": "Crane Feather Fan",
+ "name_cn": "鶴羽扇",
+ "type": "feather_fan",
+ "grip": "fan",
+ "lore": "Eleven white crane feathers with black tips on a lacquered handle.",
+ "length": 0.7,
+ "dual": false,
+ "model": {
+  "type": "feather_fan",
+  "fan": {
+   "feathers": 11,
+   "spread": 150,
+   "dark_tip": 0.28,
+   "length": 0.34
+  },
+  "handle": {
+   "length": 0.24
+  },
+  "pommel": {
+   "type": "cap",
+   "size": 0.014
+  },
+  "tassel": {
+   "length": 0.2
+  },
+  "colors": {
+   "wrap": "#e8e4d8",
+   "tassel": "#f0ede4",
+   "lacquer": "#d8d2c0",
+   "trim": "#d8b040"
+  }
+ },
+ "tiers": [
+  {
+   "name": "Crane Fan",
+   "atk": 1.0,
+   "reach": 1.0,
+   "speed": 1.0,
+   "element": "none",
+   "skill": "none",
+   "glow": 0.0,
+   "cost": 0,
+   "tint": "#f0f0f0"
+  },
+  {
+   "name": "Cloud Fan",
+   "atk": 1.25,
+   "reach": 1.04,
+   "speed": 1.03,
+   "element": "wind",
+   "skill": "wind",
+   "glow": 0.2,
+   "cost": 800,
+   "tint": "#d8ecff"
+  },
+  {
+   "name": "Wind Fan",
+   "atk": 1.55,
+   "reach": 1.08,
+   "speed": 1.06,
+   "element": "wind",
+   "skill": "wind",
+   "glow": 0.6,
+   "cost": 2400,
+   "tint": "#b0e0ff"
+  },
+  {
+   "name": "Heaven Fan",
+   "atk": 1.9,
+   "reach": 1.12,
+   "speed": 1.09,
+   "element": "wind",
+   "skill": "wave_on_h4",
+   "glow": 1.0,
+   "cost": 6000,
+   "tint": "#80d0ff"
+  }
+ ]
+}

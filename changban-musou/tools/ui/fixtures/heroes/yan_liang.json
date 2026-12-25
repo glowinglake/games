@@ -1,0 +1,80 @@
+{
+	"id": "yan_liang",
+	"name": "Yan Liang",
+	"name_cn": "顏良",
+	"courtesy": "",
+	"kingdom": "other",
+	"gender": "m",
+	"title": "Vanguard of Hebei",
+	"bio": "Yan Liang was a general under Yuan Shao, known for rash courage. In 200 he led the vanguard that besieged Baima against Cao Cao's forces. Guan Yu rode straight at his banner and cut him down before the whole army, which shook Yuan Shao's camp.",
+	"quote_start": "I ride for Lord Yuan!",
+	"quote_win": "Hebei's lances break everything!",
+	"quote_defeat": "Who was that red-faced rider?",
+	"stats": {
+		"hp": 120,
+		"atk": 1.2,
+		"def": 1.0,
+		"speed": 6.4,
+		"musou": 1.0
+	},
+	"difficulty": 3,
+	"height": 1.08,
+	"weapon": "yan_liang",
+	"stance": "two",
+	"element": "none",
+	"palette": {
+		"main": "#4f5f6a",
+		"accent": "#8a3a3a",
+		"metal": "#98a2aa",
+		"trim": "#b69a54",
+		"fx": "#ff6a6a",
+		"fx2": "#ffd6d6"
+	},
+	"moves": {
+		"L1": {
+			"name": "Boma Charge"
+		},
+		"L2": {
+			"name": "Northern Thrust"
+		},
+		"L3": {
+			"name": "Hebei Spear"
+		},
+		"L4": {
+			"name": "Proud Lance"
+		},
+		"L5": {
+			"name": "Reckless Jab"
+		},
+		"H1": {
+			"name": "Heavy Haft"
+		},
+		"H2": {
+			"name": "Ranks Cutter"
+		},
+		"H3": {
+			"name": "Pennant Pin"
+		},
+		"H4": {
+			"name": "Lance Whip"
+		},
+		"H5": {
+			"name": "Bold Gallop"
+		},
+		"JL": {
+			"name": "Rear Guard Hop"
+		},
+		"JH": {
+			"name": "Vanguard Drop"
+		},
+		"DA": {
+			"name": "Ram Dash"
+		},
+		"MU": {
+			"name": "Wild Pike"
+		},
+		"MF": {
+			"name": "Last Charge"
+		}
+	}
+}

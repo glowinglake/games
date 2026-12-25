@@ -1,0 +1,135 @@
+{
+  "id": "liu_bei",
+  "hero": "liu_bei",
+  "name": "Paired Swords",
+  "name_cn": "雌雄一對劍",
+  "type": "twin straight swords (jian)",
+  "grip": "dual",
+  "lore": "Two straight swords, one for each hand. The right blade is broader and darker, the left one slimmer and brighter, and they are meant to be used together. The hilts are wrapped in straw-coloured cord, a nod to the shoes and mats that Liu Bei once sold.",
+  "length": 0.85,
+  "dual": true,
+  "model": {
+    "type": "jian",
+    "dual": true,
+    "blade": {
+      "style": "jian",
+      "length": 0.638,
+      "width": 0.0255
+    },
+    "guard": {
+      "type": "wings",
+      "span": 0.1,
+      "curve": 0.012
+    },
+    "grip": {
+      "wrap": "rings",
+      "length": 0.17
+    },
+    "pommel": {
+      "type": "ball",
+      "size": 0.02
+    },
+    "tassel": {
+      "at": "pommel",
+      "length": 0.26
+    },
+    "colors": {
+      "wrap": "#d6c28a",
+      "tassel": "#f3ecd0",
+      "trim": "#e9d27a",
+      "lacquer": "#3a2a1c",
+      "glow": "#fff0c0"
+    },
+    "left": {
+      "blade": {
+        "style": "jian",
+        "width": 0.0185,
+        "length": 0.658,
+        "fullers": [
+          {
+            "from": 0.06,
+            "to": 0.72,
+            "width": 0.16,
+            "depth": 0.45,
+            "glow": true
+          }
+        ]
+      },
+      "colors": {
+        "lacquer": "#7a5a34",
+        "wrap": "#e6d6a0"
+      },
+      "materials": {
+        "blade": {
+          "preset": "silver",
+          "tint": "#f4f7fb"
+        }
+      }
+    },
+    "materials": {
+      "blade": {
+        "preset": "silver",
+        "tint": "#98a2b0"
+      },
+      "glow": {
+        "emission": [
+          1.0,
+          0.92,
+          0.7,
+          0.0
+        ]
+      }
+    }
+  },
+  "tiers": [
+    {
+      "name": "Straw-Cord Pair",
+      "name_cn": "草繩雙劍",
+      "atk": 1.0,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "none",
+      "glow": 0.0,
+      "cost": 0,
+      "tint": "#cfd6dc"
+    },
+    {
+      "name": "Peach Garden Pair",
+      "name_cn": "桃園雙劍",
+      "atk": 1.1,
+      "reach": 1.0,
+      "speed": 1.1,
+      "element": "none",
+      "skill": "attack_speed",
+      "glow": 0.15,
+      "cost": 600,
+      "tint": "#e9d27a"
+    },
+    {
+      "name": "Imperial Uncle's Pair",
+      "name_cn": "皇叔雙劍",
+      "atk": 1.25,
+      "reach": 1.1,
+      "speed": 1.1,
+      "element": "none",
+      "skill": "heal_on_ko",
+      "glow": 0.3,
+      "cost": 1800,
+      "tint": "#ffe9a8"
+    },
+    {
+      "name": "Pair of the Han Revival",
+      "name_cn": "興漢雙劍",
+      "atk": 1.45,
+      "reach": 1.2,
+      "speed": 1.15,
+      "element": "none",
+      "skill": "musou_gain",
+      "glow": 0.7,
+      "cost": 4000,
+      "tint": "#fff4c8"
+    }
+  ],
+  "lore_cn": "成對直身雙劍，右手之劍較寬較沉，左手較纖較明，需雙劍合璧方顯威力。劍柄以草黃色編繩纏繞，追憶劉備昔日販履織席之志。"
+}

@@ -1,0 +1,5 @@
+[
+ {"name": "backdrop_ink", "script": "res://scripts/ui/ui_screen.gd", "t": 2.0},
+ {"name": "backdrop_title", "script": "res://scripts/ui/ui_screen.gd", "t": 2.0, "pre_calls": [["set", ["backdrop", "title"]]]},
+ {"name": "backdrop_night", "script": "res://scripts/ui/ui_screen.gd", "t": 2.0, "pre_calls": [["set", ["backdrop", "night"]]]}
+]

@@ -1,0 +1,80 @@
+{
+	"id": "meng_huo",
+	"name": "Meng Huo",
+	"name_cn": "孟獲",
+	"courtesy": "",
+	"kingdom": "shu",
+	"gender": "m",
+	"title": "King of the Nanman",
+	"bio": "Meng Huo was a chieftain of the southwest, respected by settlers and tribes alike. When Yong Kai rebelled in 225, Zhuge Liang marched south and, in the novel, captured him seven times and freed him each time. After the seventh release he submitted for good.",
+	"quote_start": "A king of the south yields to no one!",
+	"quote_win": "Ha! The jungle cares for its own.",
+	"quote_defeat": "Captured again. Fine. Bring the wine.",
+	"stats": {
+		"hp": 135,
+		"atk": 1.3,
+		"def": 1.2,
+		"speed": 5.8,
+		"musou": 0.9
+	},
+	"difficulty": 3,
+	"height": 1.15,
+	"weapon": "meng_huo",
+	"stance": "fist",
+	"element": "poison",
+	"palette": {
+		"main": "#4d5f2e",
+		"accent": "#7a4a28",
+		"metal": "#b0a68a",
+		"trim": "#cfa04a",
+		"fx": "#9be05a",
+		"fx2": "#e3ffc0"
+	},
+	"moves": {
+		"L1": {
+			"name": "Bone Knuckle"
+		},
+		"L2": {
+			"name": "Jungle Hook"
+		},
+		"L3": {
+			"name": "Rough Cross"
+		},
+		"L4": {
+			"name": "Boar Rush"
+		},
+		"L5": {
+			"name": "Mud Crusher"
+		},
+		"H1": {
+			"name": "Tusk Heave"
+		},
+		"H2": {
+			"name": "Elephant Step"
+		},
+		"H3": {
+			"name": "Drum Pound"
+		},
+		"H4": {
+			"name": "Venom Bloom"
+		},
+		"H5": {
+			"name": "Marsh Quake"
+		},
+		"JL": {
+			"name": "Vine Leap"
+		},
+		"JH": {
+			"name": "Canopy Fall"
+		},
+		"DA": {
+			"name": "Beast Charge"
+		},
+		"MU": {
+			"name": "Wild Whirl"
+		},
+		"MF": {
+			"name": "Seventh Release"
+		}
+	}
+}

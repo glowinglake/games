@@ -1,0 +1,25 @@
+{
+ "sun_dir": [
+  0.55722,
+  0.2933,
+  -0.77684
+ ],
+ "sun_color": [
+  0.7986,
+  0.8615,
+  1.0
+ ],
+ "sun_irradiance": 1.9334,
+ "ambient_color": [
+  0.5503,
+  0.7075,
+  1.0
+ ],
+ "has_sun": true,
+ "ambient_luminance": 0.14133,
+ "sun_peak_radiance": 4901.882,
+ "sun_elev_deg": 17.06,
+ "sun_azim_deg": 144.35,
+ "cone_half_angle_deg": 20.0,
+ "source": "kloppenheim_02_puresky"
+}

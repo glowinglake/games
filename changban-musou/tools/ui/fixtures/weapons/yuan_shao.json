@@ -1,0 +1,57 @@
+{
+	"id": "yuan_shao",
+	"hero": "yuan_shao",
+	"name": "Four Dukes Blade",
+	"name_cn": "四世三公劍",
+	"type": "sword",
+	"grip": "one",
+	"lore": "A bright sword with a gold inlaid hilt, passed down through four generations of ministers. It is more a badge of birth than a tool, though it cuts well enough.",
+	"length": 1.2,
+	"dual": false,
+	"tiers": [
+		{
+			"name": "Lord's Sword",
+			"atk": 1.0,
+			"reach": 1.0,
+			"speed": 1.0,
+			"element": "none",
+			"skill": "none",
+			"glow": 0.0,
+			"cost": 0,
+			"tint": "#b0a8b8"
+		},
+		{
+			"name": "Noble Blade",
+			"atk": 1.14,
+			"reach": 1.06,
+			"speed": 1.025,
+			"element": "none",
+			"skill": "armor",
+			"glow": 0.1,
+			"cost": 600,
+			"tint": "#be9fcd"
+		},
+		{
+			"name": "Four Dukes Blade",
+			"atk": 1.31,
+			"reach": 1.15,
+			"speed": 1.075,
+			"element": "none",
+			"skill": "range",
+			"glow": 0.4,
+			"cost": 1500,
+			"tint": "#cf94e6"
+		},
+		{
+			"name": "Sword of Four Provinces",
+			"atk": 1.54,
+			"reach": 1.26,
+			"speed": 1.125,
+			"element": "none",
+			"skill": "musou_gain",
+			"glow": 0.9,
+			"cost": 3200,
+			"tint": "#e08aff"
+		}
+	]
+}

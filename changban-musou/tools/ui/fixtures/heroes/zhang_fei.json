@@ -1,0 +1,80 @@
+{
+	"id": "zhang_fei",
+	"name": "Zhang Fei",
+	"name_cn": "張飛",
+	"courtesy": "Yide",
+	"kingdom": "shu",
+	"gender": "m",
+	"title": "Roar of Changban Bridge",
+	"bio": "Zhang Fei, a man of Zhuo Commandery, swore brotherhood with Liu Bei and Guan Yu and fought beside them for decades. At Changban in 208 he held the bridge with a few riders and stared down Cao Cao's pursuit. Two of his own officers murdered him in camp in 221.",
+	"quote_start": "Who dares cross this bridge? Come and see!",
+	"quote_win": "Ha! Is that all the army they sent?",
+	"quote_defeat": "Tell my brothers I held as long as I could.",
+	"stats": {
+		"hp": 140,
+		"atk": 1.25,
+		"def": 1.15,
+		"speed": 5.9,
+		"musou": 1.0
+	},
+	"difficulty": 2,
+	"height": 1.13,
+	"weapon": "zhang_fei",
+	"stance": "two",
+	"element": "none",
+	"palette": {
+		"main": "#2d2d33",
+		"accent": "#3d6b45",
+		"metal": "#8a8f95",
+		"trim": "#b88a3a",
+		"fx": "#ffd35a",
+		"fx2": "#fff1b8"
+	},
+	"moves": {
+		"L1": {
+			"name": "Snake Jab"
+		},
+		"L2": {
+			"name": "Coil Strike"
+		},
+		"L3": {
+			"name": "Bellow Thrust"
+		},
+		"L4": {
+			"name": "Bridge Hold"
+		},
+		"L5": {
+			"name": "Thunder Step"
+		},
+		"H1": {
+			"name": "Brute Heave"
+		},
+		"H2": {
+			"name": "Bull Toss"
+		},
+		"H3": {
+			"name": "River Slam"
+		},
+		"H4": {
+			"name": "Wall Breaker"
+		},
+		"H5": {
+			"name": "Roaring Spiral"
+		},
+		"JL": {
+			"name": "Leaping Fang"
+		},
+		"JH": {
+			"name": "Boulder Fall"
+		},
+		"DA": {
+			"name": "Charging Ox"
+		},
+		"MU": {
+			"name": "Drum Storm"
+		},
+		"MF": {
+			"name": "Changban Bridge Roar"
+		}
+	}
+}

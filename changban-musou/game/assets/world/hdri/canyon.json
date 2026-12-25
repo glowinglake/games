@@ -1,0 +1,25 @@
+{
+ "sun_dir": [
+  0.55738,
+  0.32672,
+  -0.76327
+ ],
+ "sun_color": [
+  1.0,
+  0.7221,
+  0.4186
+ ],
+ "sun_irradiance": 8.5328,
+ "ambient_color": [
+  1.0,
+  0.8174,
+  0.6605
+ ],
+ "has_sun": true,
+ "ambient_luminance": 0.40327,
+ "sun_peak_radiance": 23586.428,
+ "sun_elev_deg": 19.07,
+ "sun_azim_deg": 143.86,
+ "cone_half_angle_deg": 20.0,
+ "source": "qwantani_late_afternoon_puresky"
+}

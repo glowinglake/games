@@ -1,0 +1,25 @@
+{
+ "sun_dir": [
+  0.46269,
+  0.61496,
+  -0.63855
+ ],
+ "sun_color": [
+  1.0,
+  0.9539,
+  0.8636
+ ],
+ "sun_irradiance": 3.6195,
+ "ambient_color": [
+  0.6479,
+  0.7768,
+  1.0
+ ],
+ "has_sun": true,
+ "ambient_luminance": 0.2557,
+ "sun_peak_radiance": 8443.207,
+ "sun_elev_deg": 37.95,
+ "sun_azim_deg": 144.07,
+ "cone_half_angle_deg": 20.0,
+ "source": "kloofendal_38d_partly_cloudy_puresky"
+}

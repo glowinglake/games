@@ -1,0 +1,1179 @@
+{
+ "map": {
+  "theme": "river_night",
+  "size": [
+   240,
+   220
+  ],
+  "seed": 9302,
+  "time": "night",
+  "sky": "river_night",
+  "weather": "embers",
+  "ground": {
+   "base": "sand",
+   "trample": "mud",
+   "patch": "dry",
+   "wet": 0.4,
+   "snow": 0.0
+  },
+  "terrain": [
+   {
+    "type": "hills",
+    "amp": 0.8
+   },
+   {
+    "type": "ridge",
+    "side": "n",
+    "height": 40,
+    "dist": 60
+   },
+   {
+    "type": "ridge",
+    "side": "s",
+    "height": 30,
+    "dist": 70
+   },
+   {
+    "type": "ridge",
+    "side": "e",
+    "height": 30,
+    "dist": 90
+   },
+   {
+    "type": "ridge",
+    "side": "w",
+    "height": 30,
+    "dist": 90
+   }
+  ],
+  "roads": [
+   {
+    "path": [
+     [
+      -110,
+      96
+     ],
+     [
+      -70,
+      82
+     ],
+     [
+      -30,
+      74
+     ],
+     [
+      30,
+      70
+     ],
+     [
+      76,
+      58
+     ]
+    ],
+    "width": 5,
+    "ruts": true,
+    "paved": false
+   },
+   {
+    "path": [
+     [
+      -30,
+      58
+     ],
+     [
+      -40,
+      42.043482192821045
+     ]
+    ],
+    "width": 4,
+    "ruts": true,
+    "paved": false
+   },
+   {
+    "path": [
+     [
+      -40,
+      -32.11996378442383
+     ],
+     [
+      -34,
+      -60
+     ],
+     [
+      30,
+      -76
+     ]
+    ],
+    "width": 4,
+    "ruts": true,
+    "paved": false
+   },
+   {
+    "path": [
+     [
+      -118,
+      37.150086705130704
+     ],
+     [
+      -118,
+      70
+     ],
+     [
+      -100,
+      90
+     ]
+    ],
+    "width": 3.5,
+    "ruts": true,
+    "paved": false
+   },
+   {
+    "path": [
+     [
+      112,
+      -28.67599105976803
+     ],
+     [
+      112,
+      -60
+     ],
+     [
+      80,
+      -78
+     ]
+    ],
+    "width": 3.5,
+    "ruts": true,
+    "paved": false
+   }
+  ],
+  "water": [
+   {
+    "kind": "river",
+    "path": [
+     [
+      -150,
+      -8
+     ],
+     [
+      -70,
+      12
+     ],
+     [
+      0,
+      -6
+     ],
+     [
+      70,
+      14
+     ],
+     [
+      150,
+      -4
+     ]
+    ],
+    "width": 62,
+    "depth": 3.0,
+    "flow": [
+     1,
+     0.1
+    ],
+    "ways": [
+     [
+      -118,
+      -31.890491035785466,
+      -118,
+      35.150086705130704,
+      4.0
+     ],
+     [
+      112,
+      -26.67599105976803,
+      112,
+      39.77098068357651,
+      4.0
+     ]
+    ]
+   }
+  ],
+  "walls": [
+   {
+    "id": "palisade_n",
+    "path": [
+     [
+      -110,
+      -42.322767009037136
+     ],
+     [
+      -60,
+      -34.62428472985613
+     ],
+     [
+      -20,
+      -48.566237493870176
+     ]
+    ],
+    "style": "palisade",
+    "height": 3.6,
+    "towers": {
+     "every": 34,
+     "kind": "watch"
+    },
+    "gates": [
+     {
+      "id": "gate_n_w",
+      "at": 0.5,
+      "kind": "small",
+      "open": true
+     }
+    ]
+   },
+   {
+    "id": "palisade_n2",
+    "path": [
+     [
+      40,
+      -39.28759440590042
+     ],
+     [
+      90,
+      -31.64131301062094
+     ],
+     [
+      120,
+      -40.047604403667336
+     ]
+    ],
+    "style": "palisade",
+    "height": 3.6,
+    "towers": {
+     "every": 40,
+     "kind": "watch"
+    },
+    "broken": [
+     [
+      0.45,
+      0.55
+     ]
+    ]
+   },
+   {
+    "id": "fence_s",
+    "path": [
+     [
+      -112,
+      49.913680967057736
+     ],
+     [
+      -62,
+      62.61382291363698
+     ]
+    ],
+    "style": "fence",
+    "height": 1.4
+   }
+  ],
+  "landmarks": [
+   {
+    "id": "wei_1",
+    "type": "warship",
+    "pos": [
+     -90,
+     -5.65
+    ],
+    "yaw": 90,
+    "team": 1,
+    "seed": 1,
+    "params": {
+     "sail": "up",
+     "burning": false
+    }
+   },
+   {
+    "id": "wei_2",
+    "type": "warship",
+    "pos": [
+     -8,
+     -20.13
+    ],
+    "yaw": 90,
+    "team": 1,
+    "seed": 2,
+    "params": {
+     "sail": "up",
+     "burning": true
+    }
+   },
+   {
+    "id": "wei_3",
+    "type": "warship",
+    "pos": [
+     36,
+     -10.4
+    ],
+    "yaw": 90,
+    "team": 1,
+    "seed": 3,
+    "params": {
+     "sail": "up",
+     "burning": false
+    }
+   },
+   {
+    "id": "wei_4",
+    "type": "warship",
+    "pos": [
+     80,
+     -1.57
+    ],
+    "yaw": 90,
+    "team": 1,
+    "seed": 4,
+    "params": {
+     "sail": "up",
+     "burning": false
+    }
+   },
+   {
+    "id": "wu_1",
+    "type": "warship",
+    "pos": [
+     -90,
+     25.35
+    ],
+    "yaw": 90,
+    "team": 0,
+    "seed": 10,
+    "params": {
+     "sail": "up",
+     "burning": false
+    }
+   },
+   {
+    "id": "wu_2",
+    "type": "warship",
+    "pos": [
+     6,
+     10.82
+    ],
+    "yaw": 90,
+    "team": 0,
+    "seed": 11,
+    "params": {
+     "sail": "up",
+     "burning": true
+    }
+   },
+   {
+    "id": "wu_3",
+    "type": "warship",
+    "pos": [
+     60,
+     28.56
+    ],
+    "yaw": 90,
+    "team": 0,
+    "seed": 12,
+    "params": {
+     "sail": "furled",
+     "burning": false
+    }
+   },
+   {
+    "id": "sampan_1",
+    "type": "boat",
+    "pos": [
+     -24,
+     -1.65
+    ],
+    "yaw": 20
+   },
+   {
+    "id": "sampan_2",
+    "type": "boat",
+    "pos": [
+     4,
+     -3.53
+    ],
+    "yaw": 160
+   },
+   {
+    "id": "sampan_3",
+    "type": "boat",
+    "pos": [
+     66,
+     15.6
+    ],
+    "yaw": 75
+   },
+   {
+    "id": "sampan_4",
+    "type": "boat",
+    "pos": [
+     -62,
+     14.26
+    ],
+    "yaw": 100
+   },
+   {
+    "id": "sampan_5",
+    "type": "boat",
+    "pos": [
+     -82,
+     9.84
+    ],
+    "yaw": 40
+   },
+   {
+    "id": "brander_1",
+    "type": "warship_small",
+    "pos": [
+     38,
+     5.35
+    ],
+    "yaw": 95,
+    "team": 0,
+    "params": {
+     "burning": true
+    }
+   },
+   {
+    "id": "brander_2",
+    "type": "warship_small",
+    "pos": [
+     76,
+     9.78
+    ],
+    "yaw": 88,
+    "team": 0,
+    "params": {
+     "burning": true
+    }
+   },
+   {
+    "id": "wreck_a",
+    "type": "wreck",
+    "pos": [
+     -75,
+     15.68
+    ],
+    "yaw": 20,
+    "params": {
+     "kind": "ship",
+     "burning": true
+    }
+   },
+   {
+    "id": "bridge_boats",
+    "type": "boat_bridge",
+    "pos": [
+     -40,
+     4.96
+    ],
+    "yaw": 0,
+    "params": {
+     "count": 12,
+     "from": [
+      -40,
+      39.043482192821045
+     ],
+     "to": [
+      -40,
+      -29.11996378442383
+     ]
+    }
+   },
+   {
+    "id": "pier_s",
+    "type": "pier",
+    "pos": [
+     70,
+     46.97
+    ],
+    "yaw": 180,
+    "params": {
+     "length": 11
+    }
+   },
+   {
+    "id": "pier_n",
+    "type": "pier",
+    "pos": [
+     20,
+     -36.22
+    ],
+    "yaw": 0,
+    "params": {
+     "length": 9
+    }
+   },
+   {
+    "id": "camp_south",
+    "type": "camp",
+    "pos": [
+     -30,
+     78
+    ],
+    "yaw": 0,
+    "seed": 5,
+    "params": {
+     "size": 38,
+     "tents": 12,
+     "palisade": true,
+     "color": "blue"
+    }
+   },
+   {
+    "id": "camp_north",
+    "type": "camp",
+    "pos": [
+     56,
+     -82
+    ],
+    "yaw": 180,
+    "seed": 6,
+    "params": {
+     "size": 40,
+     "tents": 14,
+     "palisade": true,
+     "color": "red"
+    }
+   },
+   {
+    "id": "tent_wu",
+    "type": "tent_big",
+    "pos": [
+     76,
+     70
+    ],
+    "yaw": 180,
+    "team": 0
+   },
+   {
+    "id": "tower_s1",
+    "type": "watchtower",
+    "pos": [
+     -80,
+     52.43
+    ],
+    "yaw": 0,
+    "params": {
+     "height": 11
+    }
+   },
+   {
+    "id": "tower_s2",
+    "type": "watchtower",
+    "pos": [
+     26,
+     46.12
+    ],
+    "yaw": 0,
+    "params": {
+     "height": 11
+    }
+   },
+   {
+    "id": "tower_n1",
+    "type": "watchtower",
+    "pos": [
+     -74,
+     -29.27
+    ],
+    "yaw": 0,
+    "params": {
+     "height": 11
+    }
+   },
+   {
+    "id": "tower_n2",
+    "type": "watchtower",
+    "pos": [
+     10,
+     -46.26
+    ],
+    "yaw": 0,
+    "params": {
+     "height": 12
+    }
+   },
+   {
+    "id": "cart_s",
+    "type": "cart",
+    "pos": [
+     -64,
+     56
+    ],
+    "yaw": 20
+   },
+   {
+    "id": "wagon_n",
+    "type": "wagon",
+    "pos": [
+     -8,
+     -62
+    ],
+    "yaw": 70
+   },
+   {
+    "id": "hay_n",
+    "type": "haystack",
+    "pos": [
+     -20,
+     -80
+    ],
+    "yaw": 0
+   },
+   {
+    "id": "hay_s",
+    "type": "haystack",
+    "pos": [
+     96,
+     62
+    ],
+    "yaw": 0
+   }
+  ],
+  "props": [
+   {
+    "type": "brazier",
+    "pos": [
+     -110,
+     40.97
+    ],
+    "yaw": 0
+   },
+   {
+    "type": "brazier",
+    "pos": [
+     -86,
+     46.19
+    ],
+    "yaw": 0
+   },
+   {
+    "type": "brazier",
+    "pos": [
+     -62,
+     47.11
+    ],
+    "yaw": 0
+   },
+   {
+    "type": "brazier",
+    "pos": [
+     -38,
+     41.91
+    ],
+    "yaw": 0
+   },
+   {
+    "type": "brazier",
+    "pos": [
+     -14,
+     32.83
+    ],
+    "yaw": 0
+   },
+   {
+    "type": "brazier",
+    "pos": [
+     10,
+     32.03
+    ],
+    "yaw": 0
+   },
+   {
+    "type": "brazier",
+    "pos": [
+     34,
+     41.85
+    ],
+    "yaw": 0
+   },
+   {
+    "type": "brazier",
+    "pos": [
+     58,
+     48.45
+    ],
+    "yaw": 0
+   },
+   {
+    "type": "brazier",
+    "pos": [
+     82,
+     48.91
+    ],
+    "yaw": 0
+   },
+   {
+    "type": "brazier",
+    "pos": [
+     106,
+     44.77
+    ],
+    "yaw": 0
+   },
+   {
+    "type": "brazier",
+    "pos": [
+     -104,
+     -30.92
+    ],
+    "yaw": 0
+   },
+   {
+    "type": "brazier",
+    "pos": [
+     -79,
+     -24.45
+    ],
+    "yaw": 0
+   },
+   {
+    "type": "brazier",
+    "pos": [
+     -54,
+     -27.15
+    ],
+    "yaw": 0
+   },
+   {
+    "type": "brazier",
+    "pos": [
+     -29,
+     -36.54
+    ],
+    "yaw": 0
+   },
+   {
+    "type": "brazier",
+    "pos": [
+     -4,
+     -41.28
+    ],
+    "yaw": 0
+   },
+   {
+    "type": "brazier",
+    "pos": [
+     21,
+     -38.44
+    ],
+    "yaw": 0
+   },
+   {
+    "type": "brazier",
+    "pos": [
+     46,
+     -29.24
+    ],
+    "yaw": 0
+   },
+   {
+    "type": "brazier",
+    "pos": [
+     71,
+     -21.5
+    ],
+    "yaw": 0
+   },
+   {
+    "type": "brazier",
+    "pos": [
+     96,
+     -25.62
+    ],
+    "yaw": 0
+   },
+   {
+    "type": "scatter",
+    "kind": "reeds",
+    "count": 400,
+    "in": {
+     "poly": [
+      [
+       -120,
+       34.53280542906663
+      ],
+      [
+       120,
+       37.57519030557646
+      ],
+      [
+       120,
+       43.57519030557646
+      ],
+      [
+       -120,
+       40.53280542906663
+      ]
+     ]
+    },
+    "avoid": [
+     "water",
+     "landmarks"
+    ],
+    "scale": [
+     0.9,
+     1.25
+    ],
+    "min_dist": 0.9,
+    "seed": 1
+   },
+   {
+    "type": "scatter",
+    "kind": "reeds",
+    "count": 400,
+    "in": {
+     "poly": [
+      [
+       -120,
+       -38.532354050625216
+      ],
+      [
+       120,
+       -35.047604403667336
+      ],
+      [
+       120,
+       -29.047604403667336
+      ],
+      [
+       -120,
+       -32.532354050625216
+      ]
+     ]
+    },
+    "avoid": [
+     "water",
+     "landmarks"
+    ],
+    "scale": [
+     0.9,
+     1.25
+    ],
+    "min_dist": 0.9,
+    "seed": 2
+   },
+   {
+    "type": "scatter",
+    "kind": "willow",
+    "count": 14,
+    "in": {
+     "rect": [
+      -115,
+      50,
+      115,
+      105
+     ]
+    },
+    "avoid": [
+     "roads",
+     "water",
+     "walls",
+     "landmarks",
+     "center"
+    ],
+    "scale": [
+     0.9,
+     1.3
+    ],
+    "min_dist": 14,
+    "seed": 3
+   },
+   {
+    "type": "scatter",
+    "kind": "willow",
+    "count": 14,
+    "in": {
+     "rect": [
+      -115,
+      -105,
+      115,
+      -48
+     ]
+    },
+    "avoid": [
+     "roads",
+     "water",
+     "walls",
+     "landmarks",
+     "center"
+    ],
+    "scale": [
+     0.9,
+     1.3
+    ],
+    "min_dist": 14,
+    "seed": 4
+   },
+   {
+    "type": "scatter",
+    "kind": "boulder",
+    "count": 14,
+    "in": {
+     "rect": [
+      -115,
+      -105,
+      115,
+      105
+     ]
+    },
+    "avoid": [
+     "roads",
+     "water",
+     "walls",
+     "landmarks",
+     "center"
+    ],
+    "scale": [
+     0.6,
+     1.2
+    ],
+    "min_dist": 14,
+    "seed": 5
+   },
+   {
+    "type": "scatter",
+    "kind": "bush",
+    "count": 60,
+    "in": {
+     "rect": [
+      -115,
+      -105,
+      115,
+      105
+     ]
+    },
+    "avoid": [
+     "roads",
+     "water",
+     "walls",
+     "landmarks",
+     "center"
+    ],
+    "scale": [
+     0.8,
+     1.3
+    ],
+    "min_dist": 4,
+    "seed": 6
+   },
+   {
+    "type": "crate",
+    "pos": [
+     -66,
+     60
+    ],
+    "yaw": 0,
+    "params": {
+     "count": 3
+    }
+   },
+   {
+    "type": "barrel",
+    "pos": [
+     -60,
+     62
+    ],
+    "yaw": 0,
+    "params": {
+     "count": 2
+    }
+   },
+   {
+    "type": "crate",
+    "pos": [
+     48,
+     -60
+    ],
+    "yaw": 0,
+    "params": {
+     "count": 2
+    }
+   },
+   {
+    "type": "barrel",
+    "pos": [
+     44,
+     -62
+    ],
+    "yaw": 0,
+    "params": {
+     "count": 3
+    }
+   },
+   {
+    "type": "banner_pole",
+    "pos": [
+     -42,
+     60
+    ],
+    "yaw": 0,
+    "params": {
+     "team": 0
+    }
+   },
+   {
+    "type": "banner_pole",
+    "pos": [
+     -18,
+     60
+    ],
+    "yaw": 0,
+    "params": {
+     "team": 0
+    }
+   },
+   {
+    "type": "banner_pole",
+    "pos": [
+     40,
+     -66
+    ],
+    "yaw": 0,
+    "params": {
+     "team": 1
+    }
+   },
+   {
+    "type": "banner_pole",
+    "pos": [
+     72,
+     -66
+    ],
+    "yaw": 0,
+    "params": {
+     "team": 1
+    }
+   },
+   {
+    "type": "spears",
+    "pos": [
+     -10,
+     50
+    ],
+    "yaw": 30
+   },
+   {
+    "type": "shields",
+    "pos": [
+     6,
+     -48
+    ],
+    "yaw": 80
+   },
+   {
+    "type": "arrows",
+    "pos": [
+     14,
+     -44
+    ],
+    "yaw": 10
+   }
+  ],
+  "fires": [
+   {
+    "pos": [
+     -30,
+     78
+    ],
+    "radius": 2.5,
+    "kind": "camp"
+   },
+   {
+    "pos": [
+     56,
+     -82
+    ],
+    "radius": 2.5,
+    "kind": "camp"
+   },
+   {
+    "pos": [
+     -70,
+     44
+    ],
+    "radius": 1.5,
+    "kind": "torch"
+   },
+   {
+    "pos": [
+     100,
+     60
+    ],
+    "radius": 1.5,
+    "kind": "torch"
+   },
+   {
+    "pos": [
+     -95,
+     -60
+    ],
+    "radius": 1.5,
+    "kind": "torch"
+   }
+  ],
+  "music": "battle_05",
+  "ambience": "amb_river_night"
+ },
+ "bases": [
+  {
+   "id": "south_camp",
+   "name": "Wu Landing Camp",
+   "pos": [
+    -30,
+    78
+   ],
+   "radius": 12,
+   "owner": "ally",
+   "captain": false,
+   "style": "camp"
+  },
+  {
+   "id": "fire_pier",
+   "name": "Fire Pier",
+   "pos": [
+    70,
+    40.97412982203188
+   ],
+   "radius": 10,
+   "owner": "ally",
+   "captain": false,
+   "style": "flag"
+  },
+  {
+   "id": "bridge_head_n",
+   "name": "North Bridge Head",
+   "pos": [
+    -40,
+    -38.11996378442383
+   ],
+   "radius": 11,
+   "owner": "enemy",
+   "captain": true,
+   "style": "flag"
+  },
+  {
+   "id": "north_camp",
+   "name": "Wei Naval Camp",
+   "pos": [
+    56,
+    -82
+   ],
+   "radius": 12,
+   "owner": "enemy",
+   "captain": true,
+   "style": "camp"
+  }
+ ],
+ "start": {
+  "pos": [
+   -66,
+   92
+  ],
+  "yaw": 180
+ }
+}

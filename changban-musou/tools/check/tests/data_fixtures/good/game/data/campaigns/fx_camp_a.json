@@ -1,0 +1,539 @@
+{
+ "id": "fx_camp_a",
+ "order": 1,
+ "title": "Fixture Gate",
+ "title_cn": "測試門",
+ "year": 200,
+ "place": "Test Plain",
+ "kingdom": "shu",
+ "default_heroes": [
+  "fx_shu"
+ ],
+ "intro": [
+  "A river lies before the army.",
+  "Beyond the river stands a walled camp.",
+  "Open the gate and take the camp."
+ ],
+ "outro_win": [
+  "The camp is taken."
+ ],
+ "outro_lose": [
+  "The army falls back."
+ ],
+ "map": {
+  "theme": "plains",
+  "size": [
+   200,
+   160
+  ],
+  "seed": 7,
+  "time": "dusk",
+  "sky": "plains",
+  "sun": {
+   "elev": 13,
+   "azim": -35,
+   "color": "#ffc794",
+   "energy": 2.7
+  },
+  "fog": {
+   "density": 0.001,
+   "color": "#5c6b94"
+  },
+  "weather": "clear",
+  "ground": {
+   "base": "dry"
+  },
+  "terrain": [
+   {
+    "type": "hills",
+    "amp": 1.0
+   },
+   {
+    "type": "mound",
+    "pos": [
+     60,
+     40
+    ],
+    "radius": 8,
+    "height": 4
+   }
+  ],
+  "walls": [
+   {
+    "path": [
+     [
+      -100,
+      10
+     ],
+     [
+      100,
+      10
+     ]
+    ],
+    "style": "rammed",
+    "height": 7,
+    "thick": 3,
+    "gates": [
+     {
+      "id": "gate_n",
+      "at": 0.5,
+      "kind": "great",
+      "open": false
+     }
+    ]
+   }
+  ],
+  "water": [
+   {
+    "kind": "river",
+    "path": [
+     [
+      -100,
+      -40
+     ],
+     [
+      100,
+      -40
+     ]
+    ],
+    "width": 12,
+    "depth": 1.5,
+    "flow": [
+     1,
+     0
+    ],
+    "ways": []
+   }
+  ],
+  "landmarks": [
+   {
+    "id": "bridge_1",
+    "type": "bridge_stone",
+    "pos": [
+     0,
+     -40
+    ],
+    "yaw": 0,
+    "scale": 1.0,
+    "params": {
+     "length": 20
+    }
+   },
+   {
+    "id": "camp_hall",
+    "type": "hall",
+    "pos": [
+     0,
+     70
+    ],
+    "yaw": 180
+   }
+  ],
+  "props": [
+   {
+    "type": "tent",
+    "pos": [
+     -30,
+     20
+    ],
+    "yaw": 15
+   }
+  ],
+  "fires": [
+   {
+    "pos": [
+     10,
+     5
+    ],
+    "radius": 2.5,
+    "kind": "camp"
+   }
+  ],
+  "music": "battle_01",
+  "ambience": "amb_plains"
+ },
+ "start": {
+  "pos": [
+   0,
+   -60
+  ],
+  "yaw": 0
+ },
+ "soldiers": {
+  "enemy": 120,
+  "ally": 30,
+  "mix": {
+   "spear": 0.6,
+   "sword": 0.25,
+   "archer": 0.1,
+   "captain": 0.05
+  }
+ },
+ "bases": [
+  {
+   "id": "south_camp",
+   "name": "South Camp",
+   "pos": [
+    -40,
+    -55
+   ],
+   "radius": 9,
+   "owner": "player",
+   "captain": false
+  },
+  {
+   "id": "north_camp",
+   "name": "North Camp",
+   "pos": [
+    0,
+    40
+   ],
+   "radius": 9,
+   "owner": "enemy",
+   "captain": true
+  }
+ ],
+ "officers": [
+  {
+   "id": "boss_a",
+   "hero": "fx_wei",
+   "team": "enemy",
+   "pos": [
+    10,
+    50
+   ],
+   "level": 1.2,
+   "ai": "duelist",
+   "boss": true,
+   "arrive": "start",
+   "lines": {
+    "taunt": "You will not pass.",
+    "low": "Hold the line!",
+    "defeat": "I yield."
+   }
+  },
+  {
+   "id": "guard_a",
+   "hero": null,
+   "generic": {
+    "name": "Gate Guard",
+    "look": "spear_red",
+    "weapon": "spear"
+   },
+   "team": "enemy",
+   "pos": [
+    -20,
+    30
+   ],
+   "level": 1.0,
+   "ai": "guardian",
+   "boss": false,
+   "arrive": "start",
+   "lines": {
+    "taunt": "Halt!"
+   }
+  },
+  {
+   "id": "ally_lord",
+   "hero": "fx_shu",
+   "team": "ally",
+   "pos": [
+    -30,
+    -58
+   ],
+   "level": 1.0,
+   "ai": "tactician",
+   "boss": false,
+   "arrive": "start",
+   "lines": {
+    "taunt": "Follow me!"
+   }
+  },
+  {
+   "id": "reinforce_b",
+   "hero": "fx_wu",
+   "team": "enemy",
+   "pos": [
+    40,
+    70
+   ],
+   "level": 1.1,
+   "ai": "charger",
+   "boss": false,
+   "arrive": "event",
+   "lines": {
+    "taunt": "I come late, but I come."
+   }
+  }
+ ],
+ "objectives": [
+  {
+   "id": "o1",
+   "text": "Capture the North Camp",
+   "type": "capture",
+   "target": "north_camp",
+   "main": true,
+   "after": []
+  },
+  {
+   "id": "o2",
+   "text": "Defeat the enemy commander",
+   "type": "defeat",
+   "target": "boss_a",
+   "main": true,
+   "after": [
+    "o1"
+   ]
+  },
+  {
+   "id": "o3",
+   "text": "Keep the ally lord alive",
+   "type": "protect",
+   "target": "ally_lord",
+   "main": true,
+   "after": []
+  },
+  {
+   "id": "o4",
+   "text": "Defeat 60 soldiers",
+   "type": "kos",
+   "count": 60,
+   "main": false,
+   "after": []
+  },
+  {
+   "id": "o5",
+   "text": "Hold out for one minute",
+   "type": "survive",
+   "time": 60,
+   "main": false,
+   "after": [
+    "o1"
+   ]
+  }
+ ],
+ "lose": [
+  {
+   "type": "player_dead"
+  },
+  {
+   "type": "timer",
+   "time": 900
+  },
+  {
+   "type": "ally_dead",
+   "target": "ally_lord"
+  },
+  {
+   "type": "base_lost",
+   "target": "south_camp"
+  }
+ ],
+ "events": [
+  {
+   "id": "e_start",
+   "when": {
+    "type": "start"
+   },
+   "once": true,
+   "do": [
+    {
+     "type": "say",
+     "speaker": "ally_lord",
+     "text": "Cross the bridge and open the gate.",
+     "time": 4
+    },
+    {
+     "type": "message",
+     "text": "Cross the river.",
+     "kind": "info"
+    }
+   ]
+  },
+  {
+   "id": "e_gate",
+   "when": {
+    "type": "time",
+    "t": 30
+   },
+   "once": true,
+   "do": [
+    {
+     "type": "open_gate",
+     "id": "gate_n"
+    },
+    {
+     "type": "message",
+     "text": "The gate is open.",
+     "kind": "good"
+    }
+   ]
+  },
+  {
+   "id": "e_reinf",
+   "when": {
+    "type": "officer_dead",
+    "id": "guard_a"
+   },
+   "once": true,
+   "do": [
+    {
+     "type": "spawn_officer",
+     "officer": "reinforce_b"
+    },
+    {
+     "type": "weather",
+     "weather": "rain"
+    },
+    {
+     "type": "music",
+     "track": "boss"
+    }
+   ]
+  },
+  {
+   "id": "e_kos",
+   "when": {
+    "type": "kos",
+    "count": 40
+   },
+   "once": true,
+   "do": [
+    {
+     "type": "spawn_wave",
+     "team": 1,
+     "count": 12,
+     "pos": [
+      40,
+      70
+     ],
+     "order": "hunt"
+    },
+    {
+     "type": "morale",
+     "team": 1,
+     "delta": -0.1
+    }
+   ]
+  },
+  {
+   "id": "e_enter",
+   "when": {
+    "type": "enter",
+    "area": "north_camp"
+   },
+   "once": true,
+   "do": [
+    {
+     "type": "say",
+     "speaker": "boss_a",
+     "text": "Who dares enter my camp?",
+     "time": 3
+    },
+    {
+     "type": "camera",
+     "pos": [
+      0,
+      40
+     ],
+     "time": 3
+    },
+    {
+     "type": "objective_add",
+     "objective": {
+      "id": "o6",
+      "text": "Defeat the late reinforcements",
+      "type": "defeat",
+      "target": "reinforce_b",
+      "main": false,
+      "after": [
+       "o1"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "e_hp",
+   "when": {
+    "type": "hp_below",
+    "ratio": 0.3,
+    "target": "player"
+   },
+   "once": true,
+   "do": [
+    {
+     "type": "message",
+     "text": "Your health is low.",
+     "kind": "warn"
+    }
+   ]
+  },
+  {
+   "id": "e_base",
+   "when": {
+    "type": "base_captured",
+    "id": "north_camp",
+    "team": 0
+   },
+   "once": true,
+   "do": [
+    {
+     "type": "fire_attack",
+     "pos": [
+      0,
+      45
+     ],
+     "radius": 8,
+     "time": 10
+    },
+    {
+     "type": "retreat",
+     "team": 1,
+     "ids": []
+    },
+    {
+     "type": "order",
+     "team": 1,
+     "order": "hunt"
+    }
+   ]
+  },
+  {
+   "id": "e_obj",
+   "when": {
+    "type": "objective",
+    "id": "o1"
+   },
+   "once": true,
+   "do": [
+    {
+     "type": "ally_order",
+     "id": "ally_lord",
+     "order": "goto",
+     "pos": [
+      0,
+      30
+     ]
+    },
+    {
+     "type": "timer",
+     "time": 600,
+     "text": "Reach the camp"
+    }
+   ]
+  }
+ ],
+ "rewards": {
+  "gold": 500,
+  "xp": 300,
+  "unlock_heroes": [],
+  "unlock_campaigns": [
+   "fx_camp_b"
+  ]
+ },
+ "par": {
+  "time": 480,
+  "kos": 150
+ }
+}

@@ -1,0 +1,4 @@
+[
+ {"name": "demo_1280x720", "script": "demo/demo_screen.gd", "size": [1280, 720], "t": 1.0, "focus": "btn1"},
+ {"name": "demo_1920x1440", "script": "demo/demo_screen.gd", "size": [1920, 1440], "t": 1.0, "focus": "btn0"}
+]

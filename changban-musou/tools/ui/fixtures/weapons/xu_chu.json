@@ -1,0 +1,57 @@
+{
+	"id": "xu_chu",
+	"hero": "xu_chu",
+	"name": "Tiger-Head Great Blade",
+	"name_cn": "虎頭大刀",
+	"type": "blade",
+	"grip": "two",
+	"lore": "A great blade as heavy as an ox yoke, with a hammer head on its back. Only a man who could drag a bull by the tail would call it handy.",
+	"length": 1.8,
+	"dual": false,
+	"tiers": [
+		{
+			"name": "Woodcutter's Blade",
+			"atk": 1.0,
+			"reach": 1.0,
+			"speed": 1.0,
+			"element": "none",
+			"skill": "none",
+			"glow": 0.0,
+			"cost": 0,
+			"tint": "#99a3b3"
+		},
+		{
+			"name": "Heavy Ox Blade",
+			"atk": 1.14,
+			"reach": 1.06,
+			"speed": 1.035,
+			"element": "none",
+			"skill": "guard_break",
+			"glow": 0.1,
+			"cost": 600,
+			"tint": "#92a4c3"
+		},
+		{
+			"name": "Tiger-Head Great Blade",
+			"atk": 1.31,
+			"reach": 1.15,
+			"speed": 1.085,
+			"element": "none",
+			"skill": "armor",
+			"glow": 0.4,
+			"cost": 1500,
+			"tint": "#8aa6d5"
+		},
+		{
+			"name": "Tiger Fool's Mountain Blade",
+			"atk": 1.54,
+			"reach": 1.26,
+			"speed": 1.135,
+			"element": "none",
+			"skill": "critical_ko",
+			"glow": 0.9,
+			"cost": 3200,
+			"tint": "#82a8e8"
+		}
+	]
+}

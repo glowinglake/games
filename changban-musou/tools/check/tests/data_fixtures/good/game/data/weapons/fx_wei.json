@@ -1,0 +1,64 @@
+{
+ "id": "fx_wei",
+ "hero": "fx_wei",
+ "name": "Fixture Halberd",
+ "name_cn": "測試",
+ "type": "guandao",
+ "grip": "two",
+ "lore": "A fixture weapon.",
+ "length": 2.0,
+ "dual": false,
+ "model": {
+  "blade": {
+   "len": 2.0,
+   "width": 0.08
+  },
+  "guard": "disc"
+ },
+ "tiers": [
+  {
+   "name": "Fixture Halberd 1",
+   "atk": 1.0,
+   "reach": 1.0,
+   "speed": 1.0,
+   "element": "none",
+   "skill": "none",
+   "glow": 0.0,
+   "cost": 0,
+   "tint": "#ff6a2a"
+  },
+  {
+   "name": "Fixture Halberd 2",
+   "atk": 1.2,
+   "reach": 1.05,
+   "speed": 1.0,
+   "element": "fire",
+   "skill": "range",
+   "glow": 0.3,
+   "cost": 400,
+   "tint": "#ff6a2a"
+  },
+  {
+   "name": "Fixture Halberd 3",
+   "atk": 1.4,
+   "reach": 1.1,
+   "speed": 1.0,
+   "element": "fire",
+   "skill": "attack_speed",
+   "glow": 0.6,
+   "cost": 800,
+   "tint": "#ff6a2a"
+  },
+  {
+   "name": "Fixture Halberd 4",
+   "atk": 1.6,
+   "reach": 1.15,
+   "speed": 1.0,
+   "element": "fire",
+   "skill": "fire",
+   "glow": 0.9,
+   "cost": 1200,
+   "tint": "#ff6a2a"
+  }
+ ]
+}

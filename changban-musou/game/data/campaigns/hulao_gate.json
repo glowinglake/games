@@ -1,0 +1,3194 @@
+{
+  "id": "hulao_gate",
+  "order": 2,
+  "title": "Hulao Gate, the Tiger Cage",
+  "title_cn": "虎牢關",
+  "year": 190,
+  "place": "Hulao Pass, Sishui",
+  "geo": [
+    113.25,
+    34.9
+  ],
+  "kingdom": "shu",
+  "default_heroes": [
+    "guan_yu"
+  ],
+  "intro": [
+    "Spring, the first year of the alliance. Eighteen lords camp below Hulao Pass.",
+    "Hua Xiong, Dong Zhuo's champion, rides out each dawn and brings back a head.",
+    "Today the heads of Pan Feng and Yu She lie in front of the gate.",
+    "Behind him stand two walls, a river line, and Lu Bu with the Sky-Piercer halberd.",
+    "A mounted archer asks for a cup of wine."
+  ],
+  "outro_win": [
+    "The gate of the Tiger Cage is open, but the pass is only the first door.",
+    "Dong Zhuo will burn Luoyang before he leaves it.",
+    "Lu Bu rides up the slope with a bleeding arm. A silk canopy is dragged out of sight.",
+    "Liu Bei counts his brothers, then the day's dead. Nobody feels like a victor.",
+    "Cao Cao fills three cups. 'To the wine that was still warm,' he says, and drinks."
+  ],
+  "outro_lose": [
+    "The Sky-Piercer halberd turns the mist red. The lords withdraw thirty li.",
+    "Yuan Shu has plenty to say about archers.",
+    "The wine on the table is cold by noon. Nobody drinks it."
+  ],
+  "map": {
+    "theme": "fortress",
+    "size": [
+      240,
+      200
+    ],
+    "seed": 190,
+    "time": "dawn",
+    "sky": "fortress",
+    "sun": {
+      "elev": 5,
+      "azim": 100,
+      "color": "#ffd3a1",
+      "energy": 1.1
+    },
+    "fog": {
+      "density": 0.012,
+      "color": "#c6ccd1"
+    },
+    "weather": "fog",
+    "ground": {
+      "base": "gravel",
+      "trample": "loess",
+      "patch": "grass",
+      "wet": 0.25,
+      "snow": 0.0,
+      "tint": "#e2e3de"
+    },
+    "terrain": [
+      {
+        "type": "hills",
+        "amp": 0.8
+      },
+      {
+        "type": "ridge",
+        "side": "n",
+        "height": 60,
+        "dist": 30
+      },
+      {
+        "type": "ridge",
+        "side": "e",
+        "height": 48,
+        "dist": 30
+      },
+      {
+        "type": "ridge",
+        "side": "w",
+        "height": 34,
+        "dist": 35
+      },
+      {
+        "type": "ridge",
+        "side": "s",
+        "height": 10,
+        "dist": 40
+      }
+    ],
+    "roads": [
+      {
+        "path": [
+          [
+            0,
+            74
+          ],
+          [
+            0,
+            40
+          ],
+          [
+            0,
+            12
+          ]
+        ],
+        "width": 10,
+        "ruts": true,
+        "paved": false
+      },
+      {
+        "path": [
+          [
+            0,
+            8
+          ],
+          [
+            0,
+            -30
+          ],
+          [
+            0,
+            -64
+          ]
+        ],
+        "width": 10,
+        "ruts": false,
+        "paved": true
+      },
+      {
+        "path": [
+          [
+            0,
+            -24
+          ],
+          [
+            24,
+            -34
+          ],
+          [
+            44,
+            -36
+          ]
+        ],
+        "width": 6,
+        "ruts": true,
+        "paved": false
+      },
+      {
+        "path": [
+          [
+            -64,
+            74
+          ],
+          [
+            -64,
+            40
+          ],
+          [
+            -64,
+            20
+          ]
+        ],
+        "width": 5,
+        "ruts": true,
+        "paved": false
+      },
+      {
+        "path": [
+          [
+            64,
+            74
+          ],
+          [
+            64,
+            40
+          ],
+          [
+            64,
+            20
+          ]
+        ],
+        "width": 5,
+        "ruts": true,
+        "paved": false
+      }
+    ],
+    "water": [
+      {
+        "kind": "river",
+        "path": [
+          [
+            -120,
+            34.5
+          ],
+          [
+            -20,
+            34.5
+          ]
+        ],
+        "width": 5,
+        "depth": 1.2,
+        "flow": [
+          1,
+          0
+        ],
+        "ways": [
+          [
+            -64,
+            29.5,
+            -64,
+            39.5,
+            3.6
+          ],
+          [
+            -24,
+            34.5,
+            24,
+            34.5,
+            3.6
+          ]
+        ]
+      },
+      {
+        "kind": "river",
+        "path": [
+          [
+            20,
+            34.5
+          ],
+          [
+            120,
+            34.5
+          ]
+        ],
+        "width": 5,
+        "depth": 1.2,
+        "flow": [
+          1,
+          0
+        ],
+        "ways": [
+          [
+            64,
+            29.5,
+            64,
+            39.5,
+            3.6
+          ]
+        ]
+      },
+      {
+        "kind": "river",
+        "path": [
+          [
+            -20,
+            34.5
+          ],
+          [
+            20,
+            34.5
+          ]
+        ],
+        "width": 5,
+        "depth": 0.3,
+        "flow": [
+          1,
+          0
+        ],
+        "shallow": true
+      }
+    ],
+    "walls": [
+      {
+        "id": "outer_wall",
+        "path": [
+          [
+            -120,
+            10
+          ],
+          [
+            120,
+            10
+          ]
+        ],
+        "style": "stone",
+        "height": 8,
+        "thick": 5,
+        "towers": {
+          "every": 26,
+          "kind": "watch"
+        },
+        "gates": [
+          {
+            "id": "g_lad_1",
+            "at": 0.2333,
+            "kind": "small",
+            "open": false
+          },
+          {
+            "id": "gate_outer",
+            "at": 0.5,
+            "kind": "great",
+            "open": false
+          },
+          {
+            "id": "g_lad_2",
+            "at": 0.7667,
+            "kind": "small",
+            "open": false
+          },
+          {
+            "id": "g_lad_3",
+            "at": 0.925,
+            "kind": "small",
+            "open": false
+          }
+        ]
+      },
+      {
+        "id": "inner_wall",
+        "path": [
+          [
+            -120,
+            -70
+          ],
+          [
+            120,
+            -70
+          ]
+        ],
+        "style": "stone",
+        "height": 9,
+        "thick": 5,
+        "towers": {
+          "every": 30,
+          "kind": "watch"
+        },
+        "gates": [
+          {
+            "id": "gate_inner",
+            "at": 0.5,
+            "kind": "great",
+            "open": false
+          }
+        ]
+      },
+      {
+        "id": "stockade",
+        "path": [
+          [
+            44,
+            -50
+          ],
+          [
+            70,
+            -50
+          ],
+          [
+            70,
+            -22
+          ],
+          [
+            44,
+            -22
+          ]
+        ],
+        "style": "palisade",
+        "height": 3.6,
+        "thick": 1.2
+      }
+    ],
+    "landmarks": [
+      {
+        "id": "lm_tower",
+        "type": "gate_tower",
+        "pos": [
+          0,
+          -78
+        ],
+        "yaw": 0,
+        "scale": 1.0
+      },
+      {
+        "id": "ram_1",
+        "type": "ram",
+        "pos": [
+          0,
+          66
+        ],
+        "yaw": 180,
+        "params": {}
+      },
+      {
+        "type": "bridge_wood",
+        "pos": [
+          -64,
+          34.5
+        ],
+        "yaw": 0,
+        "params": {
+          "length": 10,
+          "width": 8
+        }
+      },
+      {
+        "type": "bridge_wood",
+        "pos": [
+          64,
+          34.5
+        ],
+        "yaw": 0,
+        "params": {
+          "length": 10,
+          "width": 8
+        }
+      },
+      {
+        "id": "lm_camp_w",
+        "type": "camp",
+        "pos": [
+          -34,
+          84
+        ],
+        "yaw": 0,
+        "params": {
+          "size": 28,
+          "tents": 7,
+          "lit": true,
+          "seed": 7
+        }
+      },
+      {
+        "id": "lm_camp_e",
+        "type": "camp",
+        "pos": [
+          20,
+          84
+        ],
+        "yaw": 0,
+        "params": {
+          "size": 28,
+          "tents": 7,
+          "lit": true,
+          "seed": 8
+        }
+      },
+      {
+        "id": "lm_wine",
+        "type": "tent_round",
+        "pos": [
+          -12,
+          84
+        ],
+        "yaw": 0,
+        "params": {
+          "color": "red"
+        }
+      },
+      {
+        "type": "tent_big",
+        "pos": [
+          -70,
+          64
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "tent_big",
+        "pos": [
+          70,
+          64
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          -104,
+          26
+        ],
+        "yaw": 0,
+        "params": {
+          "length": 5,
+          "style": "stakes"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          -96,
+          26
+        ],
+        "yaw": 0,
+        "params": {
+          "length": 5,
+          "style": "stakes"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          -88,
+          26
+        ],
+        "yaw": 0,
+        "params": {
+          "length": 5,
+          "style": "stakes"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          -80,
+          26
+        ],
+        "yaw": 0,
+        "params": {
+          "length": 5,
+          "style": "stakes"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          -72,
+          26
+        ],
+        "yaw": 0,
+        "params": {
+          "length": 5,
+          "style": "stakes"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          -56,
+          26
+        ],
+        "yaw": 0,
+        "params": {
+          "length": 5,
+          "style": "stakes"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          -48,
+          26
+        ],
+        "yaw": 0,
+        "params": {
+          "length": 5,
+          "style": "stakes"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          -40,
+          26
+        ],
+        "yaw": 0,
+        "params": {
+          "length": 5,
+          "style": "stakes"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          -32,
+          26
+        ],
+        "yaw": 0,
+        "params": {
+          "length": 5,
+          "style": "stakes"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          28,
+          26
+        ],
+        "yaw": 0,
+        "params": {
+          "length": 5,
+          "style": "stakes"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          36,
+          26
+        ],
+        "yaw": 0,
+        "params": {
+          "length": 5,
+          "style": "stakes"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          44,
+          26
+        ],
+        "yaw": 0,
+        "params": {
+          "length": 5,
+          "style": "stakes"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          52,
+          26
+        ],
+        "yaw": 0,
+        "params": {
+          "length": 5,
+          "style": "stakes"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          72,
+          26
+        ],
+        "yaw": 0,
+        "params": {
+          "length": 5,
+          "style": "stakes"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          80,
+          26
+        ],
+        "yaw": 0,
+        "params": {
+          "length": 5,
+          "style": "stakes"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          88,
+          26
+        ],
+        "yaw": 0,
+        "params": {
+          "length": 5,
+          "style": "stakes"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          96,
+          26
+        ],
+        "yaw": 0,
+        "params": {
+          "length": 5,
+          "style": "stakes"
+        }
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          -92,
+          -4
+        ],
+        "yaw": 0,
+        "params": {
+          "loaded": true,
+          "broken": false
+        }
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          -84,
+          -18
+        ],
+        "yaw": 53,
+        "params": {
+          "loaded": true,
+          "broken": false
+        }
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          -100,
+          -30
+        ],
+        "yaw": 106,
+        "params": {
+          "loaded": true,
+          "broken": false
+        }
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          -92,
+          -48
+        ],
+        "yaw": 159,
+        "params": {
+          "loaded": true,
+          "broken": true
+        }
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          -80,
+          -58
+        ],
+        "yaw": 32,
+        "params": {
+          "loaded": true,
+          "broken": false
+        }
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          -30,
+          -58
+        ],
+        "yaw": 85,
+        "params": {
+          "loaded": true,
+          "broken": false
+        }
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          30,
+          -60
+        ],
+        "yaw": 138,
+        "params": {
+          "loaded": true,
+          "broken": false
+        }
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          88,
+          -8
+        ],
+        "yaw": 11,
+        "params": {
+          "loaded": true,
+          "broken": true
+        }
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          96,
+          -30
+        ],
+        "yaw": 64,
+        "params": {
+          "loaded": true,
+          "broken": false
+        }
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          100,
+          -52
+        ],
+        "yaw": 117,
+        "params": {
+          "loaded": true,
+          "broken": false
+        }
+      },
+      {
+        "type": "tent",
+        "pos": [
+          52,
+          -44
+        ],
+        "yaw": 270,
+        "params": {
+          "color": "red"
+        }
+      },
+      {
+        "type": "tent",
+        "pos": [
+          60,
+          -44
+        ],
+        "yaw": 270,
+        "params": {
+          "color": "red"
+        }
+      },
+      {
+        "type": "tent",
+        "pos": [
+          52,
+          -28
+        ],
+        "yaw": 270,
+        "params": {
+          "color": "red"
+        }
+      },
+      {
+        "type": "tent",
+        "pos": [
+          62,
+          -28
+        ],
+        "yaw": 270,
+        "params": {
+          "color": "red"
+        }
+      },
+      {
+        "type": "tent",
+        "pos": [
+          66,
+          -36
+        ],
+        "yaw": 270,
+        "params": {
+          "color": "red"
+        }
+      },
+      {
+        "type": "tent",
+        "pos": [
+          48,
+          -36
+        ],
+        "yaw": 270,
+        "params": {
+          "color": "red"
+        }
+      }
+    ],
+    "props": [
+      {
+        "type": "crate",
+        "pos": [
+          -10,
+          80
+        ],
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -76,
+          58
+        ],
+        "params": {
+          "team": 0
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -64,
+          58
+        ],
+        "params": {
+          "team": 0
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -73,
+          54
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -67,
+          54
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          64,
+          58
+        ],
+        "params": {
+          "team": 0
+        }
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          76,
+          58
+        ],
+        "params": {
+          "team": 0
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          67,
+          54
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          73,
+          54
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "spears",
+        "pos": [
+          -6,
+          44
+        ],
+        "params": {
+          "count": 3,
+          "radius": 1.0
+        }
+      },
+      {
+        "type": "spears",
+        "pos": [
+          6,
+          44
+        ],
+        "params": {
+          "count": 3,
+          "radius": 1.0
+        }
+      },
+      {
+        "type": "scatter",
+        "kind": "boulder",
+        "count": 4,
+        "in": {
+          "rect": [
+            -116,
+            13.5,
+            -78,
+            16.5
+          ]
+        },
+        "avoid": [
+          "landmarks"
+        ],
+        "min_dist": 6,
+        "scale": [
+          0.8,
+          1.1
+        ],
+        "seed": 50
+      },
+      {
+        "type": "scatter",
+        "kind": "boulder",
+        "count": 2,
+        "in": {
+          "rect": [
+            -52,
+            13.5,
+            -26,
+            16.5
+          ]
+        },
+        "avoid": [
+          "landmarks"
+        ],
+        "min_dist": 6,
+        "scale": [
+          0.8,
+          1.1
+        ],
+        "seed": 51
+      },
+      {
+        "type": "scatter",
+        "kind": "boulder",
+        "count": 2,
+        "in": {
+          "rect": [
+            26,
+            13.5,
+            52,
+            16.5
+          ]
+        },
+        "avoid": [
+          "landmarks"
+        ],
+        "min_dist": 6,
+        "scale": [
+          0.8,
+          1.1
+        ],
+        "seed": 52
+      },
+      {
+        "type": "scatter",
+        "kind": "boulder",
+        "count": 2,
+        "in": {
+          "rect": [
+            76,
+            13.5,
+            92,
+            16.5
+          ]
+        },
+        "avoid": [
+          "landmarks"
+        ],
+        "min_dist": 6,
+        "scale": [
+          0.8,
+          1.1
+        ],
+        "seed": 53
+      },
+      {
+        "type": "scatter",
+        "kind": "boulder",
+        "count": 2,
+        "in": {
+          "rect": [
+            108,
+            13.5,
+            118,
+            16.5
+          ]
+        },
+        "avoid": [
+          "landmarks"
+        ],
+        "min_dist": 6,
+        "scale": [
+          0.8,
+          1.1
+        ],
+        "seed": 54
+      },
+      {
+        "type": "scatter",
+        "kind": "haystack",
+        "count": 6,
+        "in": {
+          "rect": [
+            -112,
+            -66,
+            -44,
+            4
+          ]
+        },
+        "avoid": [
+          "landmarks",
+          "walls"
+        ],
+        "min_dist": 10,
+        "seed": 61
+      },
+      {
+        "type": "scatter",
+        "kind": "haystack",
+        "count": 6,
+        "in": {
+          "rect": [
+            78,
+            -66,
+            112,
+            4
+          ]
+        },
+        "avoid": [
+          "landmarks",
+          "walls"
+        ],
+        "min_dist": 10,
+        "seed": 62
+      },
+      {
+        "type": "scatter",
+        "kind": "corpses_pile",
+        "count": 6,
+        "in": {
+          "rect": [
+            -30,
+            -60,
+            40,
+            4
+          ]
+        },
+        "avoid": [
+          "landmarks",
+          "walls"
+        ],
+        "min_dist": 12,
+        "seed": 63
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          58,
+          -36
+        ],
+        "params": {
+          "team": 1,
+          "height": 5.0
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -110,
+          15
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -100,
+          -65
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -90,
+          15
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -80,
+          -65
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -70,
+          15
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -60,
+          -65
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -50,
+          15
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -40,
+          -65
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -30,
+          15
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -20,
+          -65
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -10,
+          15
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          0,
+          -65
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          10,
+          15
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          20,
+          -65
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          30,
+          15
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          40,
+          -65
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          50,
+          15
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          60,
+          -65
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          70,
+          15
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          80,
+          -65
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          90,
+          15
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          100,
+          -65
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          110,
+          15
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          120,
+          -65
+        ],
+        "params": {
+          "lit": true
+        }
+      },
+      {
+        "type": "scatter",
+        "kind": "banner_pole",
+        "count": 12,
+        "in": {
+          "rect": [
+            -116,
+            13,
+            116,
+            15
+          ]
+        },
+        "avoid": [
+          "landmarks"
+        ],
+        "min_dist": 10,
+        "seed": 70
+      },
+      {
+        "type": "scatter",
+        "kind": "banner_pole",
+        "count": 8,
+        "in": {
+          "rect": [
+            -116,
+            -67,
+            116,
+            -65
+          ]
+        },
+        "avoid": [
+          "landmarks"
+        ],
+        "min_dist": 10,
+        "seed": 71
+      },
+      {
+        "type": "scatter",
+        "kind": "banner_pole",
+        "count": 18,
+        "in": {
+          "rect": [
+            -64,
+            66,
+            64,
+            98
+          ]
+        },
+        "avoid": [
+          "landmarks"
+        ],
+        "min_dist": 6,
+        "seed": 72
+      },
+      {
+        "type": "scatter",
+        "kind": "pine",
+        "count": 30,
+        "in": {
+          "rect": [
+            -118,
+            60,
+            118,
+            98
+          ]
+        },
+        "avoid": [
+          "landmarks",
+          "roads",
+          "water"
+        ],
+        "min_dist": 7,
+        "seed": 73
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 60,
+        "in": {
+          "rect": [
+            -118,
+            -68,
+            118,
+            98
+          ]
+        },
+        "avoid": [
+          "landmarks",
+          "walls",
+          "roads",
+          "water"
+        ],
+        "min_dist": 3,
+        "seed": 74
+      },
+      {
+        "type": "scatter",
+        "kind": "arrows",
+        "count": 30,
+        "in": {
+          "rect": [
+            -118,
+            14,
+            118,
+            30
+          ]
+        },
+        "avoid": [
+          "landmarks",
+          "walls"
+        ],
+        "seed": 75
+      }
+    ],
+    "areas": [
+      {
+        "id": "wine_tent",
+        "pos": [
+          -12,
+          80
+        ],
+        "radius": 5
+      },
+      {
+        "id": "duel_ring",
+        "pos": [
+          0,
+          50
+        ],
+        "radius": 14
+      },
+      {
+        "id": "ford",
+        "pos": [
+          0,
+          34
+        ],
+        "radius": 20
+      },
+      {
+        "id": "ram_staging",
+        "pos": [
+          0,
+          55
+        ],
+        "radius": 8
+      },
+      {
+        "id": "duel_ground",
+        "pos": [
+          -20,
+          -30
+        ],
+        "radius": 22
+      },
+      {
+        "id": "tower",
+        "pos": [
+          0,
+          -78
+        ],
+        "radius": 8
+      }
+    ],
+    "music": "battle_02",
+    "ambience": "amb_fortress"
+  },
+  "start": {
+    "pos": [
+      -4,
+      84
+    ],
+    "yaw": 180
+  },
+  "soldiers": {
+    "enemy": 100,
+    "ally": 60,
+    "reserve": 160,
+    "mix": {
+      "spear": 0.42,
+      "sword": 0.3,
+      "archer": 0.23,
+      "captain": 0.05
+    },
+    "garrisons": [
+      {
+        "squad": "wall_w",
+        "team": 1,
+        "pos": [
+          -64,
+          0
+        ],
+        "count": 10,
+        "mix": {
+          "archer": 1.0
+        },
+        "order": "hold",
+        "spread": 6
+      },
+      {
+        "squad": "wall_gate",
+        "team": 1,
+        "pos": [
+          0,
+          -1
+        ],
+        "count": 14,
+        "mix": {
+          "archer": 1.0
+        },
+        "order": "hold",
+        "spread": 7
+      },
+      {
+        "squad": "wall_e",
+        "team": 1,
+        "pos": [
+          84,
+          0
+        ],
+        "count": 10,
+        "mix": {
+          "archer": 1.0
+        },
+        "order": "hold",
+        "spread": 12
+      },
+      {
+        "squad": "g_lad_1",
+        "team": 1,
+        "base": "ladder_1",
+        "count": 10,
+        "mix": {
+          "spear": 0.45,
+          "sword": 0.3,
+          "archer": 0.15,
+          "captain": 0.1
+        },
+        "order": "hold",
+        "spread": 6
+      },
+      {
+        "squad": "g_lad_2",
+        "team": 1,
+        "base": "ladder_2",
+        "count": 10,
+        "mix": {
+          "spear": 0.45,
+          "sword": 0.3,
+          "archer": 0.15,
+          "captain": 0.1
+        },
+        "order": "hold",
+        "spread": 6
+      },
+      {
+        "squad": "g_lad_3",
+        "team": 1,
+        "base": "ladder_3",
+        "count": 10,
+        "mix": {
+          "spear": 0.45,
+          "sword": 0.3,
+          "archer": 0.15,
+          "captain": 0.1
+        },
+        "order": "hold",
+        "spread": 6
+      },
+      {
+        "squad": "g_stockade",
+        "team": 1,
+        "base": "stockade",
+        "count": 20,
+        "mix": {
+          "spear": 0.45,
+          "sword": 0.3,
+          "archer": 0.15,
+          "captain": 0.1
+        },
+        "order": "hold",
+        "spread": 9
+      },
+      {
+        "squad": "g_inner",
+        "team": 1,
+        "base": "inner_gate",
+        "count": 16,
+        "mix": {
+          "spear": 0.45,
+          "sword": 0.3,
+          "archer": 0.15,
+          "captain": 0.1
+        },
+        "order": "hold",
+        "spread": 8
+      },
+      {
+        "squad": "a_camp",
+        "team": 0,
+        "base": "camp",
+        "count": 40,
+        "order": "hold",
+        "spread": 12
+      },
+      {
+        "squad": "a_mound_w",
+        "team": 0,
+        "base": "mound_w",
+        "count": 10,
+        "mix": {
+          "archer": 1.0
+        },
+        "order": "hold",
+        "spread": 5
+      },
+      {
+        "squad": "a_mound_e",
+        "team": 0,
+        "base": "mound_e",
+        "count": 10,
+        "mix": {
+          "archer": 1.0
+        },
+        "order": "hold",
+        "spread": 5
+      }
+    ]
+  },
+  "ally_rule": {
+    "retreat_at": 0.25,
+    "return_after": 20,
+    "heal_to": 0.7
+  },
+  "bases": [
+    {
+      "id": "camp",
+      "name": "Alliance Camp",
+      "pos": [
+        0,
+        82
+      ],
+      "radius": 18,
+      "owner": "player",
+      "captain": false,
+      "style": "camp",
+      "name_cn": "聯軍大營"
+    },
+    {
+      "id": "mound_w",
+      "name": "West Lords' Post",
+      "pos": [
+        -70,
+        58
+      ],
+      "radius": 9,
+      "owner": "player",
+      "captain": false,
+      "style": "flag",
+      "name_cn": "西側諸侯營"
+    },
+    {
+      "id": "mound_e",
+      "name": "East Lords' Post",
+      "pos": [
+        70,
+        58
+      ],
+      "radius": 9,
+      "owner": "player",
+      "captain": false,
+      "style": "flag",
+      "name_cn": "東側諸侯營"
+    },
+    {
+      "id": "ladder_1",
+      "name": "West Ladder Point",
+      "pos": [
+        -64,
+        18
+      ],
+      "radius": 8,
+      "owner": "enemy",
+      "captain": true,
+      "style": "flag",
+      "gate": "g_lad_1",
+      "name_cn": "西側雲梯點"
+    },
+    {
+      "id": "ladder_2",
+      "name": "East Ladder Point",
+      "pos": [
+        64,
+        18
+      ],
+      "radius": 8,
+      "owner": "enemy",
+      "captain": true,
+      "style": "flag",
+      "gate": "g_lad_2",
+      "name_cn": "東側雲梯點"
+    },
+    {
+      "id": "ladder_3",
+      "name": "Far East Ladder Point",
+      "pos": [
+        102,
+        18
+      ],
+      "radius": 8,
+      "owner": "enemy",
+      "captain": true,
+      "style": "flag",
+      "gate": "g_lad_3",
+      "name_cn": "極東雲梯點"
+    },
+    {
+      "id": "gate_ram",
+      "name": "Gate Ram",
+      "pos": [
+        0,
+        18
+      ],
+      "radius": 9,
+      "owner": "player",
+      "captain": false,
+      "style": "gate",
+      "gate": "gate_outer",
+      "name_cn": "攻城衝車"
+    },
+    {
+      "id": "stockade",
+      "name": "Lu Bu's Stockade",
+      "pos": [
+        56,
+        -36
+      ],
+      "radius": 14,
+      "owner": "enemy",
+      "captain": true,
+      "style": "camp",
+      "name_cn": "呂布營寨"
+    },
+    {
+      "id": "inner_gate",
+      "name": "Hulao Inner Gate",
+      "pos": [
+        0,
+        -62
+      ],
+      "radius": 10,
+      "owner": "enemy",
+      "captain": true,
+      "style": "gate",
+      "gate": "gate_inner",
+      "name_cn": "虎牢內關"
+    }
+  ],
+  "officers": [
+    {
+      "id": "hua_xiong_1",
+      "hero": "hua_xiong",
+      "team": "enemy",
+      "pos": [
+        0,
+        46
+      ],
+      "level": 1.1,
+      "ai": "duelist",
+      "boss": false,
+      "arrive": "start",
+      "lines": {
+        "taunt": "Another head for my gate!",
+        "low": "Cold... my hands are cold.",
+        "defeat": "A mere archer... Impossible."
+      },
+      "lines_cn": {
+        "taunt": "又來送一顆人頭掛關門嗎！",
+        "low": "好冷……我的手好冷……",
+        "defeat": "區區馬弓手……不可能……"
+      }
+    },
+    {
+      "id": "cao_cao_1",
+      "hero": "cao_cao",
+      "team": "player",
+      "pos": [
+        -20,
+        76
+      ],
+      "level": 1.0,
+      "ai": "guardian",
+      "boss": false,
+      "arrive": "start",
+      "lines": {
+        "taunt": "Drink, then fight.",
+        "low": "Not today.",
+        "defeat": "Remember my wine."
+      },
+      "lines_cn": {
+        "taunt": "飲此一杯，再赴陣前。",
+        "low": "今日還不行。",
+        "defeat": "別忘了某那杯酒。"
+      }
+    },
+    {
+      "id": "gongsun_zan_1",
+      "hero": null,
+      "generic": {
+        "name": "Gongsun Zan",
+        "name_cn": "公孫瓚",
+        "look": "white-lacquered armour, white feather plume, northern general",
+        "weapon": "long spear"
+      },
+      "team": "player",
+      "pos": [
+        -30,
+        -14
+      ],
+      "level": 1.0,
+      "ai": "duelist",
+      "boss": false,
+      "arrive": "event",
+      "lines": {
+        "taunt": "Youzhou's spears, forward!",
+        "low": "He is a tempest! Back!",
+        "defeat": "I fall back... tell Yuan Shao..."
+      },
+      "lines_cn": {
+        "taunt": "幽州鐵騎，隨我衝殺！",
+        "low": "簡直如狂風驟雨！快退！",
+        "defeat": "我先撤了……快報袁本初……"
+      }
+    },
+    {
+      "id": "lu_bu_1",
+      "hero": "lu_bu",
+      "team": "enemy",
+      "pos": [
+        56,
+        -30
+      ],
+      "level": 1.1,
+      "ai": "charger",
+      "boss": true,
+      "arrive": "event",
+      "defeat_style": "withdraw",
+      "lines": {
+        "taunt": "I am Lu Bu. Which of you dares?",
+        "low": "You make me bleed. Good.",
+        "defeat": "Enough. Another day, big-beard."
+      },
+      "lines_cn": {
+        "taunt": "吾乃呂布！誰敢一戰？",
+        "low": "竟能傷我見血？痛快！",
+        "defeat": "夠了。改日再戰，長髯漢！"
+      }
+    },
+    {
+      "id": "zhang_fei_1",
+      "hero": "zhang_fei",
+      "team": "player",
+      "pos": [
+        -50,
+        -8
+      ],
+      "level": 1.1,
+      "ai": "duelist",
+      "boss": false,
+      "arrive": "event",
+      "lines": {
+        "taunt": "三姓家奴，休走！",
+        "low": "Hah! It stings, brother!",
+        "defeat": "Carry on... brothers..."
+      },
+      "lines_cn": {
+        "taunt": "三姓家奴，休走！",
+        "low": "哈！疼得痛快，二哥！",
+        "defeat": "大哥二哥……繼續殺……"
+      }
+    },
+    {
+      "id": "liu_bei_1",
+      "hero": "liu_bei",
+      "team": "player",
+      "pos": [
+        -62,
+        -20
+      ],
+      "level": 1.0,
+      "ai": "duelist",
+      "boss": false,
+      "arrive": "event",
+      "lines": {
+        "taunt": "Fengxian, lay it down!",
+        "low": "Not yet, not yet!",
+        "defeat": "Forgive me, people..."
+      },
+      "lines_cn": {
+        "taunt": "奉先，放下兵器吧！",
+        "low": "還未敗，頂住！",
+        "defeat": "愧對黎民……"
+      }
+    },
+    {
+      "id": "guan_yu_1",
+      "hero": "guan_yu",
+      "team": "player",
+      "pos": [
+        -40,
+        -4
+      ],
+      "level": 1.0,
+      "ai": "duelist",
+      "boss": false,
+      "arrive": "event",
+      "lines": {
+        "taunt": "The wine can wait.",
+        "low": "Fight on.",
+        "defeat": "I am not done."
+      },
+      "lines_cn": {
+        "taunt": "酒且留著。",
+        "low": "再戰。",
+        "defeat": "某尚未戰罷。"
+      }
+    },
+    {
+      "id": "dong_zhuo_1",
+      "hero": "dong_zhuo",
+      "team": "enemy",
+      "pos": [
+        0,
+        -86
+      ],
+      "level": 1.0,
+      "ai": "guardian",
+      "boss": false,
+      "arrive": "event",
+      "elevation": 11,
+      "shield": {
+        "until": "o7"
+      },
+      "lines": {
+        "taunt": "Break them, Fengxian! I want my breakfast!",
+        "low": "Close the gate!"
+      },
+      "lines_cn": {
+        "taunt": "奉先，砸碎他們！咱家還等著吃早飯呢！",
+        "low": "快關城門！"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Answer Hua Xiong: slay him in single combat",
+      "type": "defeat",
+      "target": "hua_xiong_1",
+      "count": 1,
+      "fallback_after": 150,
+      "main": true,
+      "after": [],
+      "text_cn": "迎戰華雄：單騎斬將"
+    },
+    {
+      "id": "o3",
+      "text": "Raise two of the three siege ladders",
+      "type": "capture",
+      "target": [
+        "ladder_1",
+        "ladder_2",
+        "ladder_3"
+      ],
+      "count": 2,
+      "fallback_after": 200,
+      "main": true,
+      "after": [
+        "o1"
+      ],
+      "text_cn": "架設三座攻城雲梯中的兩座"
+    },
+    {
+      "id": "o4",
+      "text": "Defend the ram until the gate breaks (45 s)",
+      "type": "defend_base",
+      "target": "gate_ram",
+      "count": 1,
+      "time": 45,
+      "fallback_after": 150,
+      "main": true,
+      "after": [
+        "o3"
+      ],
+      "text_cn": "護衛衝車直至破開關門（45秒）"
+    },
+    {
+      "id": "o5",
+      "text": "Reach the duel ground and join the fight",
+      "type": "reach",
+      "target": "duel_ground",
+      "fallback_after": 90,
+      "main": true,
+      "after": [
+        "o4"
+      ],
+      "text_cn": "趕赴陣前加入戰局"
+    },
+    {
+      "id": "o6",
+      "text": "Drive Lu Bu from the field",
+      "type": "defeat",
+      "target": "lu_bu_1",
+      "count": 1,
+      "fallback_after": 300,
+      "main": true,
+      "after": [
+        "o5"
+      ],
+      "text_cn": "擊退呂布"
+    },
+    {
+      "id": "o7",
+      "text": "Chase him to the inner gate",
+      "type": "reach",
+      "target": "inner_gate",
+      "fallback_after": 120,
+      "main": true,
+      "after": [
+        "o6"
+      ],
+      "text_cn": "追擊呂布至內關"
+    }
+  ],
+  "lose": [
+    {
+      "type": "player_dead"
+    },
+    {
+      "type": "timer",
+      "time": 1080
+    }
+  ],
+  "events": [
+    {
+      "id": "e_open",
+      "when": {
+        "type": "start"
+      },
+      "do": [
+        {
+          "type": "camera",
+          "mode": "pan",
+          "pos": [
+            0,
+            44
+          ],
+          "time": 4
+        },
+        {
+          "type": "timer",
+          "id": "wine",
+          "time": 90,
+          "text": "The wine is cooling",
+          "show": true,
+          "then": "e_wine_cold",
+          "text_cn": "熱酒將涼"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Yuan Shao",
+            "name_cn": "袁紹",
+            "hero": "yuan_shao",
+            "team": 0
+          },
+          "text": "Hua Xiong has taken the heads of Pan Feng and Yu She. Who answers him?",
+          "time": 5.7,
+          "text_cn": "華雄連斬潘鳳、俞涉二將！帳下何人敢戰？"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Yuan Shu",
+            "name_cn": "袁術",
+            "hero": "",
+            "team": 0
+          },
+          "text": "Send a champion, not an archer. Put that man out of the tent!",
+          "time": 5.2,
+          "text_cn": "派員上將去，豈能遣一弓手！與我亂棒打出！"
+        },
+        {
+          "type": "say",
+          "speaker": "cao_cao_1",
+          "text": "Peace, Yuan Shu. Pour him a cup. Warm wine and a clear head.",
+          "time": 5.2,
+          "text_cn": "公路息怒。且斟熱酒一杯，酒壯英雄膽。"
+        },
+        {
+          "type": "say",
+          "speaker": "player",
+          "text": "Keep the cup warm. I will be back before it cools.",
+          "time": 4.8,
+          "text_cn": "酒且斟著，某去便回。"
+        },
+        {
+          "type": "say",
+          "speaker": "player",
+          "text": "酒且斟著，某去便回。",
+          "time": 3.0,
+          "text_cn": "酒且斟著，某去便回。"
+        },
+        {
+          "type": "say",
+          "speaker": "cao_cao_1",
+          "text": "Go. The tent will wait with the cup.",
+          "time": 4.1,
+          "text_cn": "去吧，帳中留著這杯溫酒等你。"
+        }
+      ]
+    },
+    {
+      "id": "e_duel_start",
+      "when": {
+        "type": "enter",
+        "area": "duel_ring"
+      },
+      "do": [
+        {
+          "type": "camera",
+          "focus": "hua_xiong_1",
+          "time": 3
+        },
+        {
+          "type": "weather",
+          "weather": "fog",
+          "fog": {
+            "density": 0.012
+          }
+        },
+        {
+          "type": "say",
+          "speaker": "hua_xiong_1",
+          "text": "Another champion? My cleaver is thirsty and the morning is young.",
+          "time": 5.4,
+          "text_cn": "又來一個送死的？晨光正好，某的大刀正渴著！"
+        },
+        {
+          "type": "say",
+          "speaker": "player",
+          "text": "Hua Xiong. Your cleaver has eaten enough. Today it eats nothing.",
+          "time": 5.4,
+          "text_cn": "華雄，汝刀飲血已足，今日再難傷人。"
+        }
+      ]
+    },
+    {
+      "id": "e_hua_half",
+      "when": {
+        "type": "hp_below",
+        "target": "hua_xiong_1",
+        "ratio": 0.5
+      },
+      "do": [
+        {
+          "type": "say",
+          "speaker": "hua_xiong_1",
+          "text": "A mere mounted archer? How do you hold the line against me?",
+          "time": 5.2,
+          "text_cn": "區區一名馬弓手？怎能與我分庭抗禮！"
+        }
+      ]
+    },
+    {
+      "id": "e_hua_dead",
+      "when": {
+        "type": "officer_dead",
+        "id": "hua_xiong_1"
+      },
+      "do": [
+        {
+          "type": "timer",
+          "id": "wine",
+          "cancel": true,
+          "text_cn": ""
+        },
+        {
+          "type": "weather",
+          "weather": "fog",
+          "fog": {
+            "density": 0.009
+          },
+          "ramp": 10
+        },
+        {
+          "type": "music",
+          "track": "boss",
+          "intensity": 0.8
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "pos": [
+            -30,
+            15
+          ],
+          "count": 12,
+          "mix": {
+            "sword": 0.5,
+            "spear": 0.5
+          },
+          "order": "hunt",
+          "goal": "player"
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "pos": [
+            30,
+            15
+          ],
+          "count": 12,
+          "mix": {
+            "sword": 0.5,
+            "spear": 0.5
+          },
+          "order": "hunt",
+          "goal": "player"
+        },
+        {
+          "type": "spawn_wave",
+          "team": 0,
+          "pos": "camp",
+          "count": 40,
+          "mix": {
+            "spear": 0.5,
+            "sword": 0.5
+          },
+          "order": "advance",
+          "to": "ford",
+          "goal": "ford"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Li Ru",
+            "name_cn": "李儒",
+            "hero": "",
+            "team": 1
+          },
+          "text": "Hua Xiong is dead? Open the posterns! Cut them down!",
+          "time": 4.8,
+          "text_cn": "華雄竟死了？打開側門！全軍殺出去！"
+        },
+        {
+          "type": "message",
+          "text": "Raise the ladders. Two of three is enough.",
+          "kind": "info",
+          "text_cn": "架起雲梯！三座之中架起兩座即可。"
+        }
+      ]
+    },
+    {
+      "id": "e_hua_warm",
+      "when": {
+        "type": "officer_dead",
+        "id": "hua_xiong_1",
+        "cond": "!w_cold.active"
+      },
+      "do": [
+        {
+          "type": "message",
+          "text": "The wine is still warm!",
+          "kind": "good",
+          "text_cn": "酒尚溫！"
+        },
+        {
+          "type": "say",
+          "speaker": "player",
+          "text": "酒尚溫。",
+          "time": 2.7,
+          "text_cn": "酒尚溫。"
+        },
+        {
+          "type": "say",
+          "speaker": "cao_cao_1",
+          "text": "Warm indeed! Drink, Yunchang, and listen to the army roar.",
+          "time": 5.1,
+          "text_cn": "果然尚溫！雲長快飲，且聽三軍歡呼！"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Yuan Shu",
+            "name_cn": "袁術",
+            "hero": "",
+            "team": 0
+          },
+          "text": "A lucky blow. Nothing more.",
+          "time": 3.7,
+          "text_cn": "僥倖一擊，不足掛齒。"
+        }
+      ]
+    },
+    {
+      "id": "e_hua_cold",
+      "when": {
+        "type": "officer_dead",
+        "id": "hua_xiong_1",
+        "cond": "w_cold.active"
+      },
+      "do": [
+        {
+          "type": "say",
+          "speaker": "player",
+          "text": "Late. The cup is cold, but his head is here.",
+          "time": 4.5,
+          "text_cn": "來遲一步，酒已涼了，但華雄首級在此。"
+        },
+        {
+          "type": "say",
+          "speaker": "cao_cao_1",
+          "text": "Cold wine, warm blood. Pour another, and take the field!",
+          "time": 5.0,
+          "text_cn": "酒涼血熱！再斟一杯，全軍出擊！"
+        }
+      ]
+    },
+    {
+      "id": "e_wine_cold",
+      "when": {
+        "type": "kos",
+        "count": 999999
+      },
+      "do": [
+        {
+          "type": "objective_add",
+          "objective": {
+            "id": "w_cold",
+            "text": "The wine has gone cold: Hua Xiong still stands",
+            "type": "defeat",
+            "target": "hua_xiong_1",
+            "count": 1,
+            "main": false,
+            "after": [],
+            "text_cn": "溫酒已涼：華雄仍在陣前"
+          }
+        },
+        {
+          "type": "message",
+          "text": "The wine has gone cold. Bring me his head anyway.",
+          "kind": "warn",
+          "text_cn": "酒已涼透，仍須提他首級回來！"
+        },
+        {
+          "type": "say",
+          "speaker": "cao_cao_1",
+          "text": "The cup is cold, Yunchang. Finish him!",
+          "time": 4.2,
+          "text_cn": "酒涼了，雲長！速速斬了他！"
+        }
+      ]
+    },
+    {
+      "id": "e_ladder_1",
+      "when": {
+        "type": "base_captured",
+        "id": "ladder_1"
+      },
+      "do": [
+        {
+          "type": "open_gate",
+          "id": "g_lad_1",
+          "open": true,
+          "style": "ladder",
+          "time": 3
+        },
+        {
+          "type": "spawn_wave",
+          "team": 0,
+          "pos": "ladder_1",
+          "count": 20,
+          "mix": {
+            "sword": 1.0
+          },
+          "order": "advance",
+          "to": [
+            -64,
+            2
+          ],
+          "goal": "ladder_1",
+          "tag": "crew_1"
+        },
+        {
+          "type": "morale",
+          "team": 1,
+          "squad": "wall_w",
+          "delta": -1.0
+        },
+        {
+          "type": "morale",
+          "team": 1,
+          "delta": -0.05
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Han captain",
+            "name_cn": "",
+            "hero": "",
+            "team": 0
+          },
+          "text": "Ladder is up! Climb, climb! Take the wall!",
+          "time": 4.4,
+          "text_cn": "雲梯架好了！爬！登城殺敵！"
+        }
+      ]
+    },
+    {
+      "id": "e_ladder_2",
+      "when": {
+        "type": "base_captured",
+        "id": "ladder_2"
+      },
+      "do": [
+        {
+          "type": "open_gate",
+          "id": "g_lad_2",
+          "open": true,
+          "style": "ladder",
+          "time": 3
+        },
+        {
+          "type": "spawn_wave",
+          "team": 0,
+          "pos": "ladder_2",
+          "count": 20,
+          "mix": {
+            "sword": 1.0
+          },
+          "order": "advance",
+          "to": [
+            64,
+            2
+          ],
+          "goal": "ladder_2",
+          "tag": "crew_2"
+        },
+        {
+          "type": "morale",
+          "team": 1,
+          "squad": "wall_e",
+          "delta": -1.0
+        },
+        {
+          "type": "morale",
+          "team": 1,
+          "delta": -0.05
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Han captain",
+            "name_cn": "",
+            "hero": "",
+            "team": 0
+          },
+          "text": "Second ladder up! The wall archers are falling!",
+          "time": 4.6,
+          "text_cn": "第二架雲梯已上！城頭弓手潰散了！"
+        }
+      ]
+    },
+    {
+      "id": "e_ladder_3",
+      "when": {
+        "type": "base_captured",
+        "id": "ladder_3"
+      },
+      "do": [
+        {
+          "type": "open_gate",
+          "id": "g_lad_3",
+          "open": true,
+          "style": "ladder",
+          "time": 3
+        },
+        {
+          "type": "spawn_wave",
+          "team": 0,
+          "pos": "ladder_3",
+          "count": 20,
+          "mix": {
+            "sword": 1.0
+          },
+          "order": "advance",
+          "to": [
+            102,
+            2
+          ],
+          "goal": "ladder_3",
+          "tag": "crew_3"
+        },
+        {
+          "type": "morale",
+          "team": 1,
+          "squad": "wall_e",
+          "delta": -1.0
+        },
+        {
+          "type": "morale",
+          "team": 1,
+          "delta": -0.05
+        }
+      ]
+    },
+    {
+      "id": "e_ram_go",
+      "when": {
+        "type": "objective",
+        "id": "o3"
+      },
+      "do": [
+        {
+          "type": "morale",
+          "team": 1,
+          "squad": "wall_gate",
+          "delta": -1.0
+        },
+        {
+          "type": "spawn_wave",
+          "team": 0,
+          "pos": "ram_staging",
+          "count": 16,
+          "mix": {
+            "spear": 1.0
+          },
+          "order": "advance",
+          "to": "gate_ram",
+          "goal": "gate_ram",
+          "speed": 0.8,
+          "tag": "ram_crew"
+        },
+        {
+          "type": "spawn_wave",
+          "team": 0,
+          "pos": [
+            0,
+            30
+          ],
+          "count": 16,
+          "mix": {
+            "sword": 0.7,
+            "archer": 0.3
+          },
+          "order": "advance",
+          "to": "gate_ram",
+          "goal": "gate_ram",
+          "tag": "ram_guard"
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "pos": [
+            -30,
+            15
+          ],
+          "count": 8,
+          "mix": {
+            "spear": 1.0
+          },
+          "order": "base",
+          "base": "gate_ram",
+          "goal": "gate_ram",
+          "repeat": {
+            "every": 15,
+            "times": 3
+          },
+          "delay": 12
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "pos": [
+            30,
+            15
+          ],
+          "count": 8,
+          "mix": {
+            "spear": 1.0
+          },
+          "order": "base",
+          "base": "gate_ram",
+          "goal": "gate_ram",
+          "repeat": {
+            "every": 15,
+            "times": 3
+          },
+          "delay": 12
+        },
+        {
+          "type": "music",
+          "track": "battle_02",
+          "intensity": 0.7
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Yuan Shao",
+            "name_cn": "袁紹",
+            "hero": "yuan_shao",
+            "team": 0
+          },
+          "text": "Bring up the ram! Every lord's banner behind it!",
+          "time": 4.7,
+          "text_cn": "推上衝車！各路諸侯旗幟緊隨其後！"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Ram master",
+            "name_cn": "",
+            "hero": "",
+            "team": 0
+          },
+          "text": "Push, together! The gate must hear us coming!",
+          "time": 4.5,
+          "text_cn": "齊心協力！要讓關門聽見我們的怒吼！"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Wall captain",
+            "name_cn": "",
+            "hero": "",
+            "team": 1
+          },
+          "text": "Sally! Burn the ram before it touches the gate!",
+          "time": 4.6,
+          "text_cn": "出城殺出去！絕不能讓衝車靠近關門！"
+        }
+      ]
+    },
+    {
+      "id": "e_gate_open",
+      "when": {
+        "type": "objective",
+        "id": "o4"
+      },
+      "do": [
+        {
+          "type": "open_gate",
+          "id": "gate_outer",
+          "open": true,
+          "style": "ram",
+          "time": 2
+        },
+        {
+          "type": "camera",
+          "mode": "cinematic",
+          "pos": [
+            0,
+            -78
+          ],
+          "time": 3
+        },
+        {
+          "type": "weather",
+          "weather": "fog",
+          "fog": {
+            "density": 0.006
+          },
+          "ramp": 8
+        },
+        {
+          "type": "spawn_officer",
+          "officer": "dong_zhuo_1"
+        },
+        {
+          "type": "spawn_officer",
+          "officer": "gongsun_zan_1"
+        },
+        {
+          "type": "spawn_officer",
+          "officer": "lu_bu_1"
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "pos": [
+            56,
+            -30
+          ],
+          "count": 24,
+          "mix": {
+            "sword": 0.7,
+            "spear": 0.3
+          },
+          "order": "advance",
+          "to": "ford",
+          "goal": "ford",
+          "speed": 1.3
+        },
+        {
+          "type": "spawn_wave",
+          "team": 0,
+          "pos": "ford",
+          "count": 40,
+          "mix": {
+            "spear": 0.5,
+            "sword": 0.5
+          },
+          "order": "advance",
+          "to": "duel_ground",
+          "goal": "duel_ground"
+        },
+        {
+          "type": "music",
+          "track": "boss",
+          "intensity": 0.85
+        },
+        {
+          "type": "say",
+          "speaker": "dong_zhuo_1",
+          "text": "Fengxian! Sweep these rats away. I want my breakfast in peace.",
+          "time": 5.3,
+          "text_cn": "奉先！掃平這些老鼠，咱家要安安穩穩吃早飯！"
+        },
+        {
+          "type": "say",
+          "speaker": "lu_bu_1",
+          "text": "Rats? I count a few good ones. Open the way!",
+          "time": 4.5,
+          "text_cn": "老鼠？裡頭倒有幾個像樣的。讓開路！"
+        },
+        {
+          "type": "say",
+          "speaker": "lu_bu_1",
+          "text": "I am Lu Bu. Who dares come into the Tiger Cage?",
+          "time": 4.6,
+          "text_cn": "吾乃呂布！誰敢闖入這虎牢之中？"
+        },
+        {
+          "type": "say",
+          "speaker": "gongsun_zan_1",
+          "text": "Four of the lords' champions are dead. I answer him.",
+          "time": 4.8,
+          "text_cn": "聯軍已折四員大將，由我來會他！"
+        }
+      ]
+    },
+    {
+      "id": "e_gongsun_falls",
+      "when": {
+        "type": "hp_below",
+        "target": "gongsun_zan_1",
+        "ratio": 0.55
+      },
+      "do": [
+        {
+          "type": "retreat",
+          "team": 0,
+          "ids": [
+            "gongsun_zan_1"
+          ],
+          "to": [
+            -70,
+            40
+          ],
+          "protect": true
+        },
+        {
+          "type": "spawn_officer",
+          "officer": "zhang_fei_1",
+          "skip_if_player": true
+        },
+        {
+          "type": "camera",
+          "focus": "lu_bu_1",
+          "time": 2
+        },
+        {
+          "type": "say",
+          "speaker": "gongsun_zan_1",
+          "text": "He is a tempest! Back! Back!",
+          "time": 3.8,
+          "text_cn": "簡直如狂風驟雨！退！快退！"
+        },
+        {
+          "type": "say",
+          "speaker": "zhang_fei_1",
+          "text": "三姓家奴，休走！燕人張翼德在此！",
+          "time": 3.2,
+          "text_cn": "三姓家奴，休走！燕人張翼德在此！"
+        },
+        {
+          "type": "say",
+          "speaker": "lu_bu_1",
+          "text": "Big mouth, big beard. Show me the spear behind the noise.",
+          "time": 5.1,
+          "text_cn": "大嗓門、大鬍子，倒要瞧瞧你這條矛有幾斤幾兩！"
+        }
+      ]
+    },
+    {
+      "id": "e_join",
+      "when": {
+        "type": "objective",
+        "id": "o5"
+      },
+      "do": [
+        {
+          "type": "spawn_officer",
+          "officer": "guan_yu_1",
+          "skip_if_player": true
+        },
+        {
+          "type": "spawn_officer",
+          "officer": "zhang_fei_1",
+          "skip_if_player": true
+        },
+        {
+          "type": "music",
+          "track": "boss",
+          "intensity": 1.0
+        },
+        {
+          "type": "say",
+          "speaker": "guan_yu_1",
+          "text": "Yide, I am here. Break right, I take his left.",
+          "time": 4.6,
+          "text_cn": "翼德，我來了！你攻右側，我取他左翼！"
+        },
+        {
+          "type": "say",
+          "speaker": "zhang_fei_1",
+          "text": "Brother! Be quick, he spins like a top!",
+          "time": 4.3,
+          "text_cn": "二哥！快些，他轉起來像個陀螺！"
+        },
+        {
+          "type": "say",
+          "speaker": "lu_bu_1",
+          "text": "Two? Come, three is better. It has been a dull week.",
+          "time": 4.8,
+          "text_cn": "兩個？再來個湊仨更好！這幾日正悶得慌！"
+        }
+      ]
+    },
+    {
+      "id": "e_tag1",
+      "when": {
+        "type": "hp_below",
+        "target": "lu_bu_1",
+        "ratio": 0.7
+      },
+      "do": [
+        {
+          "type": "retreat",
+          "team": 0,
+          "ids": [
+            "zhang_fei_1"
+          ],
+          "to": [
+            -70,
+            -4
+          ],
+          "protect": true,
+          "return_after": 25,
+          "heal_to": 0.8
+        },
+        {
+          "type": "spawn_officer",
+          "officer": "liu_bei_1",
+          "skip_if_player": true
+        },
+        {
+          "type": "grant",
+          "hp": 0.25,
+          "gauge": 0.4
+        },
+        {
+          "type": "say",
+          "speaker": "zhang_fei_1",
+          "text": "I am bleeding, brother. Brother Xuande, your turn!",
+          "time": 4.8,
+          "text_cn": "二哥，俺掛彩了！大哥，換你上！"
+        },
+        {
+          "type": "say",
+          "speaker": "liu_bei_1",
+          "text": "Rest, Yide. Yunchang, with me. Fengxian, enough of this!",
+          "time": 5.0,
+          "text_cn": "翼德且歇。雲長隨我上！奉先，到此為止！"
+        },
+        {
+          "type": "say",
+          "speaker": "lu_bu_1",
+          "text": "Another brother? How many more?",
+          "time": 3.9,
+          "text_cn": "又來一個兄弟？你們究竟還有幾個！"
+        }
+      ]
+    },
+    {
+      "id": "e_tag2",
+      "when": {
+        "type": "hp_below",
+        "target": "lu_bu_1",
+        "ratio": 0.4
+      },
+      "do": [
+        {
+          "type": "morale",
+          "target": "lu_bu_1",
+          "delta": -0.1,
+          "waver": 3
+        },
+        {
+          "type": "spawn_officer",
+          "officer": "zhang_fei_1",
+          "skip_if_player": true
+        },
+        {
+          "type": "grant",
+          "hp": 0.25,
+          "gauge": 0.4
+        },
+        {
+          "type": "say",
+          "speaker": "liu_bei_1",
+          "text": "You serve a butcher, Fengxian. Put the halberd down!",
+          "time": 4.8,
+          "text_cn": "奉先，你所事非人，不過替屠夫賣命，放下畫戟吧！"
+        },
+        {
+          "type": "say",
+          "speaker": "lu_bu_1",
+          "text": "That face... Your heart is too soft for war.",
+          "time": 4.5,
+          "text_cn": "那張臉……心腸太軟，打不了仗的！"
+        },
+        {
+          "type": "say",
+          "speaker": "zhang_fei_1",
+          "text": "I am back! Three on one, now it is fair!",
+          "time": 4.3,
+          "text_cn": "俺又回來了！三打一，這回才算公平！"
+        }
+      ]
+    },
+    {
+      "id": "e_lubu_low",
+      "when": {
+        "type": "hp_below",
+        "target": "lu_bu_1",
+        "ratio": 0.15
+      },
+      "do": [
+        {
+          "type": "music",
+          "track": "boss",
+          "intensity": 0.7
+        },
+        {
+          "type": "say",
+          "speaker": "zhang_fei_1",
+          "text": "He is reeling! One more push, brothers!",
+          "time": 4.3,
+          "text_cn": "他快支撐不住了！兄弟們，再加一把勁！"
+        },
+        {
+          "type": "message",
+          "text": "Lu Bu is reeling. Drive him off!",
+          "kind": "info",
+          "text_cn": "呂布陣腳已亂，乘勝擊退他！"
+        }
+      ]
+    },
+    {
+      "id": "e_lubu_flee",
+      "when": {
+        "type": "officer_dead",
+        "id": "lu_bu_1"
+      },
+      "do": [
+        {
+          "type": "say",
+          "speaker": "zhang_fei_1",
+          "text": "He runs! After him, brothers! The old tyrant's canopy is right there!",
+          "time": 5.6,
+          "text_cn": "他逃了！大哥二哥快追！老賊的華蓋就在前頭！"
+        },
+        {
+          "type": "say",
+          "speaker": "guan_yu_1",
+          "text": "Hurry, Yide. Do not climb alone.",
+          "time": 3.9,
+          "text_cn": "翼德莫急，切勿孤軍深入。"
+        },
+        {
+          "type": "message",
+          "text": "Lu Bu is running. After him!",
+          "kind": "info",
+          "text_cn": "呂布敗逃，速速追擊！"
+        }
+      ]
+    },
+    {
+      "id": "e_inner_gate",
+      "when": {
+        "type": "objective",
+        "id": "o7"
+      },
+      "do": [
+        {
+          "type": "camera",
+          "pos": [
+            0,
+            -78
+          ],
+          "time": 3
+        },
+        {
+          "type": "open_gate",
+          "id": "gate_inner",
+          "open": false,
+          "style": "door",
+          "time": 1
+        },
+        {
+          "type": "say",
+          "speaker": "dong_zhuo_1",
+          "text": "Close it! Close the gate! Let the bearded ones scratch the stone all day.",
+          "time": 5.8,
+          "text_cn": "關門！快關門！叫那幫大鬍子在外頭撓牆去吧！"
+        },
+        {
+          "type": "say",
+          "speaker": "cao_cao_1",
+          "text": "If eighteen lords ever agree on one plan, Luoyang is ours by summer. If.",
+          "time": 5.7,
+          "text_cn": "十八路諸侯若能齊心同謀，入夏前洛陽便已光復……可惜只是『若能』。"
+        },
+        {
+          "type": "say",
+          "speaker": "guan_yu_1",
+          "text": "The pass is not taken. But the first knot is cut.",
+          "time": 4.7,
+          "text_cn": "此關雖未盡破，然第一道死結已解。"
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "gold": 600,
+    "xp": 400,
+    "unlock_heroes": [
+      "xiahou_dun",
+      "zhang_liao",
+      "huang_gai",
+      "hua_xiong",
+      "dong_zhuo",
+      "lu_bu"
+    ],
+    "unlock_campaigns": [
+      "guandu"
+    ]
+  },
+  "par": {
+    "time": 660,
+    "kos": 160
+  },
+  "intro_cn": [
+    "討董盟軍初起之春，十八路諸侯屯兵虎牢關下。",
+    "董卓麾下猛將華雄，每晨出關叫陣，必斬一將而歸。",
+    "今日，潘鳳與俞涉的首級便落於關前。",
+    "關後是兩重城垣、一道水線，以及手執方天畫戟的呂布。",
+    "此時，一名馬弓手起身，討了一杯溫酒。"
+  ],
+  "outro_win_cn": [
+    "虎牢關門洞開，然此關不過是洛陽前第一道門檻。",
+    "董卓撤離之前，必將焚毀洛陽。",
+    "呂布臂負鮮血策馬登坡，一頂羅傘華蓋被匆匆曳入暗處。",
+    "劉備清點了兩位義弟，又望向滿地陣亡將士——無人覺得自己贏了。",
+    "曹操斟滿三杯酒：「敬這杯尚溫之酒。」說罷一飲而盡。"
+  ],
+  "outro_lose_cn": [
+    "方天畫戟將晨霧染得通紅，諸侯聯軍被迫後撤三十里。",
+    "袁術對那名馬弓手有說不完的風涼話。",
+    "帳中案上的酒到了正午早已涼透，無人問津。"
+  ],
+  "place_cn": "汜水虎牢關"
+}

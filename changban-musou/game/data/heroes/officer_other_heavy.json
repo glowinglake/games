@@ -1,0 +1,129 @@
+{
+ "id": "officer_other_heavy",
+ "name": "Warlord heavy officer",
+ "kingdom": "other",
+ "gender": "m",
+ "height": 1.1,
+ "palette": {
+  "main": "#26221f",
+  "accent": "#7a1a12",
+  "metal": "#505256",
+  "trim": "#c8883a",
+  "fx": "#ff6a3a",
+  "fx2": "#ffb070"
+ },
+ "appearance": {
+  "body": {
+   "avatar": "Male_Adult_06",
+   "bulk": 1.25,
+   "belly": 0.2,
+   "sleeves": "cloth",
+   "trousers": "cloth",
+   "boots": "boot",
+   "sleeve_color": "#1c1a18",
+   "trousers_color": "#141210",
+   "boot_color": "#14110f"
+  },
+  "face": {
+   "expression": "sneer",
+   "shape": "heavy broad",
+   "jaw": "square heavy",
+   "eyes": "small deep_set",
+   "brows": "thick heavy",
+   "nose": "broken",
+   "age": 48,
+   "weathered": 0.8,
+   "skin": "#9a6a48",
+   "scar": {
+    "at": "forehead",
+    "kind": "slash",
+    "length": 0.05,
+    "angle": 60
+   }
+  },
+  "hair": {
+   "style": "none"
+  },
+  "beard": {
+   "style": "tiger",
+   "color": "#1a1614",
+   "length": 0.18,
+   "flare": 0.9
+  },
+  "headgear": {
+   "style": "horned_helm",
+   "horn": "ox",
+   "color": "#34302c",
+   "trim": "#c8883a",
+   "horn_color": "dark",
+   "plume": "#7a1a12",
+   "plume_kind": "spike",
+   "plume_len": 0.1,
+   "flaps": "down"
+  },
+  "torso": {
+   "style": "black_iron",
+   "finish": "iron_orange",
+   "belt": "#2a2622",
+   "under": "#1c1a18",
+   "collar": "#7a1a12"
+  },
+  "skirt": {
+   "style": "fauld",
+   "tiers": 3,
+   "color": "#34302c",
+   "trim": "#c8883a",
+   "robe": "#161412"
+  },
+  "shoulders": {
+   "style": "spiked",
+   "size": 1.4,
+   "spikes": 4,
+   "color": "#34302c",
+   "trim": "#c8883a"
+  },
+  "arms": {
+   "style": "spiked_bracers",
+   "metal": "iron",
+   "color": "#34302c"
+  },
+  "legs": {
+   "style": "armored_legs",
+   "greaves": "iron",
+   "cuisses": true,
+   "boots": "iron"
+  },
+  "cloak": {
+   "style": "tattered_cloak",
+   "color": "#2a2420"
+  },
+  "extras": [
+   {
+    "style": "sash_tails",
+    "color": "#7a1a12"
+   },
+   {
+    "style": "fur_trim",
+    "where": "collar"
+   }
+  ],
+  "materials": {
+   "torso_collar": {
+    "tint": "#7a1a12"
+   },
+   "torso_robe": {
+    "tint": "#1c1a18"
+   },
+   "sleeve": {
+    "tex": "cotton_fine",
+    "tint": "#1c1a18"
+   },
+   "skirt_robe": {
+    "tex": "cotton_fine",
+    "tint": "#161412"
+   }
+  }
+ },
+ "type": "heavy",
+ "body_only": true
+}

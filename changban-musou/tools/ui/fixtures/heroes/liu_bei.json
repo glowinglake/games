@@ -1,0 +1,80 @@
+{
+	"id": "liu_bei",
+	"name": "Liu Bei",
+	"name_cn": "劉備",
+	"courtesy": "Xuande",
+	"kingdom": "shu",
+	"gender": "m",
+	"title": "Founder of Shu-Han",
+	"bio": "Liu Bei, a distant Han heir, sold sandals with his mother before he took up arms against the Yellow Turbans. With Guan Yu and Zhang Fei as his sworn brothers, he wandered between warlords for decades and lost nearly every base he built. Zhuge Liang's plans won him Jing and Yi provinces, and in 221 he took the imperial title. He lost his army at Yiling and died at Baidi in 223.",
+	"quote_start": "I have no power but my people's trust.",
+	"quote_win": "Thank you, all of you. We have come far.",
+	"quote_defeat": "Do not mourn for me. Look after the people.",
+	"stats": {
+		"hp": 110,
+		"atk": 1.0,
+		"def": 1.1,
+		"speed": 6.4,
+		"musou": 1.2
+	},
+	"difficulty": 2,
+	"height": 1.0,
+	"weapon": "liu_bei",
+	"stance": "dual",
+	"element": "light",
+	"palette": {
+		"main": "#3f8a4f",
+		"accent": "#e3c15a",
+		"metal": "#cfd6c8",
+		"trim": "#e8c860",
+		"fx": "#ffe58a",
+		"fx2": "#fffbe6"
+	},
+	"moves": {
+		"L1": {
+			"name": "Gentle Cross"
+		},
+		"L2": {
+			"name": "Peach Petal"
+		},
+		"L3": {
+			"name": "Mending Cut"
+		},
+		"L4": {
+			"name": "Open Hand"
+		},
+		"L5": {
+			"name": "Sworn Pair"
+		},
+		"H1": {
+			"name": "Virtue Blow"
+		},
+		"H2": {
+			"name": "Banner Slash"
+		},
+		"H3": {
+			"name": "Kindly Crash"
+		},
+		"H4": {
+			"name": "Refuge Wheel"
+		},
+		"H5": {
+			"name": "Han Heir Descent"
+		},
+		"JL": {
+			"name": "Lantern Hop"
+		},
+		"JH": {
+			"name": "Twin Beam Drop"
+		},
+		"DA": {
+			"name": "Shelter Dash"
+		},
+		"MU": {
+			"name": "Garden Oath"
+		},
+		"MF": {
+			"name": "People's Dawn"
+		}
+	}
+}

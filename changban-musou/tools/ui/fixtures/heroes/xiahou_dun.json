@@ -1,0 +1,80 @@
+{
+	"id": "xiahou_dun",
+	"name": "Xiahou Dun",
+	"name_cn": "夏侯惇",
+	"courtesy": "Yuanrang",
+	"kingdom": "wei",
+	"gender": "m",
+	"title": "The One-Eyed General",
+	"bio": "Xiahou Dun was a kinsman of Cao Cao and one of his earliest and most trusted generals. He lost his left eye to an arrow in the fight against Lu Bu in 198. Cao Cao rewarded his loyalty with high rank, and he served as a senior general until he died in 220.",
+	"quote_start": "My eye is gone, my sword is not!",
+	"quote_win": "Flesh of my flesh. Let them remember it.",
+	"quote_defeat": "Tell Mengde I held to the end.",
+	"stats": {
+		"hp": 120,
+		"atk": 1.15,
+		"def": 1.1,
+		"speed": 6.3,
+		"musou": 1.0
+	},
+	"difficulty": 2,
+	"height": 1.05,
+	"weapon": "xiahou_dun",
+	"stance": "one",
+	"element": "none",
+	"palette": {
+		"main": "#2a4a7f",
+		"accent": "#333b4f",
+		"metal": "#aab4c4",
+		"trim": "#aab6c8",
+		"fx": "#5c9cff",
+		"fx2": "#cfe2ff"
+	},
+	"moves": {
+		"L1": {
+			"name": "Half-Sight Cut"
+		},
+		"L2": {
+			"name": "Blind-Side Chop"
+		},
+		"L3": {
+			"name": "Hard Edge"
+		},
+		"L4": {
+			"name": "Short Hack"
+		},
+		"L5": {
+			"name": "Stubborn Turn"
+		},
+		"H1": {
+			"name": "Iron Heel"
+		},
+		"H2": {
+			"name": "Lean Cleave"
+		},
+		"H3": {
+			"name": "Furnace Strike"
+		},
+		"H4": {
+			"name": "Torn Banner"
+		},
+		"H5": {
+			"name": "Spent Arrow"
+		},
+		"JL": {
+			"name": "Raven Hop"
+		},
+		"JH": {
+			"name": "Cliff Drop"
+		},
+		"DA": {
+			"name": "Veteran Lunge"
+		},
+		"MU": {
+			"name": "Grim Carousel"
+		},
+		"MF": {
+			"name": "Unflinching Rage"
+		}
+	}
+}

@@ -1,0 +1,80 @@
+{
+	"id": "gan_ning",
+	"name": "Gan Ning",
+	"name_cn": "甘寧",
+	"courtesy": "Xingba",
+	"kingdom": "wu",
+	"gender": "m",
+	"title": "The Bell Pirate",
+	"bio": "Gan Ning led a gang of river riders in Ba Commandery, known for the bells he wore, before he served Liu Biao, Huang Zu, and finally Sun Quan. He rose fast in Wu. In 213 he led one hundred men on a night raid against Cao Cao's camp at Ruxu.",
+	"quote_start": "Listen for the bells, and then pray!",
+	"quote_win": "A hundred men, a dark night, a camp in flames!",
+	"quote_defeat": "Tell my men the bell is silent. They will know.",
+	"stats": {
+		"hp": 102,
+		"atk": 1.15,
+		"def": 0.9,
+		"speed": 7.4,
+		"musou": 1.0
+	},
+	"difficulty": 3,
+	"height": 1.0,
+	"weapon": "gan_ning",
+	"stance": "dual",
+	"element": "water",
+	"palette": {
+		"main": "#a0352b",
+		"accent": "#1e4f6b",
+		"metal": "#b98e63",
+		"trim": "#d1a468",
+		"fx": "#4fc3ff",
+		"fx2": "#d8f4ff"
+	},
+	"moves": {
+		"L1": {
+			"name": "Bell Chime"
+		},
+		"L2": {
+			"name": "Hook Drag"
+		},
+		"L3": {
+			"name": "Anchor Flip"
+		},
+		"L4": {
+			"name": "Tide Slash"
+		},
+		"L5": {
+			"name": "Pirate's Cut"
+		},
+		"H1": {
+			"name": "Brine Hook"
+		},
+		"H2": {
+			"name": "Rope Swing"
+		},
+		"H3": {
+			"name": "Cutlass Spin"
+		},
+		"H4": {
+			"name": "Plank Walk"
+		},
+		"H5": {
+			"name": "Raider's Roar"
+		},
+		"JL": {
+			"name": "Mast Climb"
+		},
+		"JH": {
+			"name": "Splash Drop"
+		},
+		"DA": {
+			"name": "Wake Dash"
+		},
+		"MU": {
+			"name": "Whirlpool"
+		},
+		"MF": {
+			"name": "Hundred Night Raiders"
+		}
+	}
+}

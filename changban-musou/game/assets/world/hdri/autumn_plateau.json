@@ -1,0 +1,25 @@
+{
+ "sun_dir": [
+  0.74118,
+  0.22208,
+  -0.63351
+ ],
+ "sun_color": [
+  1.0,
+  0.8898,
+  0.5706
+ ],
+ "sun_irradiance": 4.1021,
+ "ambient_color": [
+  0.6181,
+  0.7141,
+  1.0
+ ],
+ "has_sun": true,
+ "ambient_luminance": 0.14467,
+ "sun_peak_radiance": 10782.612,
+ "sun_elev_deg": 12.83,
+ "sun_azim_deg": 130.52,
+ "cone_half_angle_deg": 20.0,
+ "source": "table_mountain_1_puresky"
+}

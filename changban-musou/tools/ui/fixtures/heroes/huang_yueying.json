@@ -1,0 +1,80 @@
+{
+	"id": "huang_yueying",
+	"name": "Huang Yueying",
+	"name_cn": "黃月英",
+	"courtesy": "",
+	"kingdom": "shu",
+	"gender": "f",
+	"title": "The Inventor Who Wed the Sleeping Dragon",
+	"bio": "Huang Yueying, daughter of Huang Chengyan of Mianyang, was said to be plain of face but sharp of mind. She married Zhuge Liang, and later tales credit her with wooden oxen and clever machines. Her real name is lost; Yueying comes from tradition.",
+	"quote_start": "A gear and a good idea beat a thousand swords.",
+	"quote_win": "Told you: the gears were right.",
+	"quote_defeat": "My machines will outlast me. Keep them well.",
+	"stats": {
+		"hp": 86,
+		"atk": 0.95,
+		"def": 0.85,
+		"speed": 6.9,
+		"musou": 1.3
+	},
+	"difficulty": 4,
+	"height": 0.93,
+	"weapon": "huang_yueying",
+	"stance": "bow",
+	"element": "lightning",
+	"palette": {
+		"main": "#7ab06c",
+		"accent": "#d7b24a",
+		"metal": "#c0c8b8",
+		"trim": "#e6c35c",
+		"fx": "#fff08a",
+		"fx2": "#ffffe0"
+	},
+	"moves": {
+		"L1": {
+			"name": "Clockwork Tick"
+		},
+		"L2": {
+			"name": "Bolt Pair"
+		},
+		"L3": {
+			"name": "Cog Spin"
+		},
+		"L4": {
+			"name": "Repeater Burst"
+		},
+		"L5": {
+			"name": "Gear Fan"
+		},
+		"H1": {
+			"name": "Wooden Ox Ram"
+		},
+		"H2": {
+			"name": "Latch Snap"
+		},
+		"H3": {
+			"name": "Spring Volley"
+		},
+		"H4": {
+			"name": "Iron Locust"
+		},
+		"H5": {
+			"name": "Gliding Bolt"
+		},
+		"JL": {
+			"name": "Kite Hop"
+		},
+		"JH": {
+			"name": "Plummet Gear"
+		},
+		"DA": {
+			"name": "Tinker Slide"
+		},
+		"MU": {
+			"name": "Engine Rain"
+		},
+		"MF": {
+			"name": "Grand Mechanism"
+		}
+	}
+}

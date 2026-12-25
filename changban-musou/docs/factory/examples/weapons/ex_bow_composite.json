@@ -1,0 +1,78 @@
+{
+ "id": "ex_bow_composite",
+ "hero": "example",
+ "name": "Horn Bow",
+ "name_cn": "角弓",
+ "type": "bow",
+ "grip": "bow",
+ "lore": "A reflexed composite bow with lacquered limbs and bone belly strips.",
+ "length": 1.3,
+ "dual": false,
+ "model": {
+  "type": "bow",
+  "bow": {
+   "style": "composite",
+   "length": 1.35,
+   "depth": 0.3,
+   "recurve": 0.13,
+   "material": "lacquer",
+   "belly_material": "bone"
+  },
+  "tassel": {
+   "at": "grip",
+   "length": 0.25
+  },
+  "colors": {
+   "wrap": "#8e1b17",
+   "tassel": "#c02a1c",
+   "lacquer": "#4a0b08",
+   "trim": "#d0a838"
+  }
+ },
+ "tiers": [
+  {
+   "name": "Horn Bow",
+   "atk": 1.0,
+   "reach": 1.0,
+   "speed": 1.0,
+   "element": "none",
+   "skill": "none",
+   "glow": 0.0,
+   "cost": 0,
+   "tint": "#d8c8b0"
+  },
+  {
+   "name": "Hawk Bow",
+   "atk": 1.25,
+   "reach": 1.04,
+   "speed": 1.03,
+   "element": "none",
+   "skill": "range",
+   "glow": 0.1,
+   "cost": 800,
+   "tint": "#e8d090"
+  },
+  {
+   "name": "Eagle Bow",
+   "atk": 1.55,
+   "reach": 1.08,
+   "speed": 1.06,
+   "element": "none",
+   "skill": "critical_ko",
+   "glow": 0.4,
+   "cost": 2400,
+   "tint": "#ffe070"
+  },
+  {
+   "name": "Sun Bow",
+   "atk": 1.9,
+   "reach": 1.12,
+   "speed": 1.09,
+   "element": "none",
+   "skill": "critical_ko",
+   "glow": 1.0,
+   "cost": 6000,
+   "tint": "#ffa040"
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "id": "officer_shu_strategist",
+ "name": "Shu strategist",
+ "kingdom": "shu",
+ "gender": "m",
+ "height": 1.0,
+ "palette": {
+  "main": "#2f8a3c",
+  "accent": "#e6e0cc",
+  "metal": "#c8d0d4",
+  "trim": "#c8a24a",
+  "fx": "#7fe08a",
+  "fx2": "#ffffff"
+ },
+ "appearance": {
+  "body": {
+   "avatar": "Male_Adult_02",
+   "bulk": 0.9,
+   "sleeves": "cloth",
+   "trousers": "cloth",
+   "boots": "boot",
+   "sleeve_color": "#e6e0cc",
+   "trousers_color": "#d8d2bc",
+   "boot_color": "#1c1814"
+  },
+  "face": {
+   "expression": "calm",
+   "shape": "oval",
+   "jaw": "narrow",
+   "eyes": "half_lidded",
+   "brows": "straight thin",
+   "age": 40,
+   "skin": "#d8b690"
+  },
+  "hair": {
+   "style": "topknot",
+   "color": "#15120f",
+   "grey": 0.1
+  },
+  "beard": {
+   "style": "thin_goatee",
+   "color": "#15120f",
+   "length": 0.22,
+   "moustache": "thin"
+  },
+  "headgear": {
+   "style": "gauze_cap",
+   "color": "#16140f",
+   "height": 0.11,
+   "plaque": "gem",
+   "ribbons": 2
+  },
+  "torso": {
+   "style": "scholar_robe",
+   "color": "#e6e0cc",
+   "trim": "#c8a24a",
+   "under": "#2f8a3c",
+   "collar": "#2f8a3c",
+   "belt": "#2f8a3c",
+   "layers": 1
+  },
+  "skirt": {
+   "style": "long_robe",
+   "length": "calf",
+   "color": "#e6e0cc",
+   "lining": "#2f8a3c",
+   "trim": "#c8a24a"
+  },
+  "shoulders": {
+   "style": "bare"
+  },
+  "arms": {
+   "style": "wide_sleeves",
+   "color": "#e6e0cc",
+   "lining": "#2f8a3c",
+   "trim": "#c8a24a",
+   "sleeve_width": 1.4
+  },
+  "legs": {
+   "style": "boots_soft",
+   "color": "#d8d2bc",
+   "boot": "#1c1814"
+  },
+  "cloak": {
+   "style": "none"
+  },
+  "extras": [
+   {
+    "style": "belt_fan"
+   },
+   {
+    "style": "jade_pendant"
+   },
+   {
+    "style": "scroll"
+   }
+  ],
+  "materials": {
+   "torso_collar": {
+    "tint": "#2f8a3c"
+   },
+   "sleeve": {
+    "tex": "cotton_fine",
+    "tint": "#e6e0cc"
+   },
+   "skirt_robe": {
+    "tex": "cotton_fine",
+    "tint": "#e6e0cc"
+   }
+  }
+ },
+ "type": "strategist",
+ "body_only": true
+}

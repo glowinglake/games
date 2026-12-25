@@ -1,0 +1,80 @@
+{
+	"id": "zhao_yun",
+	"name": "Zhao Yun",
+	"name_cn": "趙雲",
+	"courtesy": "Zilong",
+	"kingdom": "shu",
+	"gender": "m",
+	"title": "The Dragon of Changshan",
+	"bio": "Zhao Yun came from Changshan in Zhending and served Gongsun Zan before he joined Liu Bei. At Changban in 208 he rode through Cao Cao's army to bring the infant Liu Shan and Lady Gan to safety. He served Shu with calm loyalty until his death in 229.",
+	"quote_start": "Changban is not lost while I still stand.",
+	"quote_win": "The young lord is safe. That is enough.",
+	"quote_defeat": "Forgive me, my lord. I did not reach you.",
+	"stats": {
+		"hp": 100,
+		"atk": 1.0,
+		"def": 1.0,
+		"speed": 6.6,
+		"musou": 1.0
+	},
+	"difficulty": 1,
+	"height": 1.0,
+	"weapon": "zhao_yun",
+	"stance": "one",
+	"element": "none",
+	"palette": {
+		"main": "#e8e8e4",
+		"accent": "#1c3f7a",
+		"metal": "#c9d2de",
+		"trim": "#c8923a",
+		"fx": "#9fc4ff",
+		"fx2": "#ffffff"
+	},
+	"moves": {
+		"L1": {
+			"name": "Swallow Dart"
+		},
+		"L2": {
+			"name": "Reed Thrust"
+		},
+		"L3": {
+			"name": "Twin Stitch"
+		},
+		"L4": {
+			"name": "Ford Crossing"
+		},
+		"L5": {
+			"name": "Rising Wake"
+		},
+		"H1": {
+			"name": "Gale Lift"
+		},
+		"H2": {
+			"name": "Breaker Pole"
+		},
+		"H3": {
+			"name": "Crane Sweep"
+		},
+		"H4": {
+			"name": "Falling Star"
+		},
+		"H5": {
+			"name": "Changshan Turn"
+		},
+		"JL": {
+			"name": "Skyward Prick"
+		},
+		"JH": {
+			"name": "Plunging Fang"
+		},
+		"DA": {
+			"name": "Slipstream Lance"
+		},
+		"MU": {
+			"name": "Whirling Mane"
+		},
+		"MF": {
+			"name": "Sundered Ground"
+		}
+	}
+}

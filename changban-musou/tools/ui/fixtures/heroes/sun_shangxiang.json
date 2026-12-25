@@ -1,0 +1,80 @@
+{
+	"id": "sun_shangxiang",
+	"name": "Sun Shangxiang",
+	"name_cn": "孫尚香",
+	"courtesy": "",
+	"kingdom": "wu",
+	"gender": "f",
+	"title": "Armed Princess of Wu, Bride of Liu Bei",
+	"bio": "Sun Shangxiang, sister of Sun Quan, was known for her fierce spirit and a guard of maids who carried swords. In 209 she wed Liu Bei to seal the alliance. Around 211 she sailed home to Wu with Liu Shan, until Zhao Yun and Zhang Fei stopped the boat.",
+	"quote_start": "Do not call me a lady. Call me captain.",
+	"quote_win": "Ha! Brother, did you see that?",
+	"quote_defeat": "Tell my husband I fought well.",
+	"stats": {
+		"hp": 94,
+		"atk": 1.0,
+		"def": 0.9,
+		"speed": 7.2,
+		"musou": 1.2
+	},
+	"difficulty": 3,
+	"height": 0.94,
+	"weapon": "sun_shangxiang",
+	"stance": "one",
+	"element": "none",
+	"palette": {
+		"main": "#c9473a",
+		"accent": "#e5a25a",
+		"metal": "#c79f78",
+		"trim": "#eab86e",
+		"fx": "#ff8f6a",
+		"fx2": "#ffe0d0"
+	},
+	"moves": {
+		"L1": {
+			"name": "Bangle Flick"
+		},
+		"L2": {
+			"name": "Sharp Retort"
+		},
+		"L3": {
+			"name": "Lunge and Cut"
+		},
+		"L4": {
+			"name": "Skirt Spin"
+		},
+		"L5": {
+			"name": "Quick Riposte"
+		},
+		"H1": {
+			"name": "Courtyard Slash"
+		},
+		"H2": {
+			"name": "Maiden Rally"
+		},
+		"H3": {
+			"name": "Banner Whirl"
+		},
+		"H4": {
+			"name": "Horse Vault"
+		},
+		"H5": {
+			"name": "Blade Parade"
+		},
+		"JL": {
+			"name": "Sparrow Vault"
+		},
+		"JH": {
+			"name": "Hawk Stoop"
+		},
+		"DA": {
+			"name": "Chase Down"
+		},
+		"MU": {
+			"name": "Steel Pirouette"
+		},
+		"MF": {
+			"name": "Two Houses' Bride"
+		}
+	}
+}

@@ -1,0 +1,88 @@
+{
+	"id": "yiling",
+	"order": 9,
+	"title": "The Fire at Yiling",
+	"title_cn": "夷陵之戰",
+	"year": 222,
+	"place": "Yiling, on the upper Yangtze",
+	"kingdom": "wu",
+	"default_heroes": [
+		"lu_xun"
+	],
+	"intro": [
+		"After Wu took Jing Province and killed Guan Yu, Liu Bei led a great army east in 222 to take revenge. He pushed through the gorges of the Yangtze and set up a long line of camps near Yiling.",
+		"Lu Xun, young and unproven, was given command of the Wu army. He refused every call to fight, drew back from the gorges, and let the Shu soldiers sit through the hot summer.",
+		"At last the camps stand dry and weary, linked through the forest by wooden palisades. Torch the camps one by one, and drive Liu Bei's army back to Baidi."
+	],
+	"outro_win": [
+		"The fires run through the forest from camp to camp, and Liu Bei's army is destroyed. He escapes to Baidi, sick and ashamed, and dies there the next year.",
+		"Lu Xun halts the pursuit, knowing that Wei may attack from the north."
+	],
+	"outro_lose": [
+		"The torches go out too soon and the Shu army reforms. Liu Bei's anger carries him through the gorges, and the heart of Wu lies open."
+	],
+	"objectives": [
+		{
+			"id": "o1",
+			"text": "Burn the chain of Shu camps",
+			"type": "capture",
+			"main": true,
+			"target": "shu_camps",
+			"count": 5,
+			"time": 0
+		},
+		{
+			"id": "o2",
+			"text": "Defeat the Shu commander Feng Xi",
+			"type": "defeat",
+			"main": true,
+			"target": "feng_xi",
+			"count": 0,
+			"time": 0
+		},
+		{
+			"id": "o3",
+			"text": "Hold the line until the fire spreads",
+			"type": "survive",
+			"main": false,
+			"target": "",
+			"count": 0,
+			"time": 240
+		},
+		{
+			"id": "o4",
+			"text": "Defeat 420 soldiers",
+			"type": "kos",
+			"main": false,
+			"target": "",
+			"count": 420,
+			"time": 0
+		}
+	],
+	"rewards": {
+		"gold": 1400,
+		"xp": 1200,
+		"unlock_heroes": [
+			"da_qiao",
+			"xiao_qiao"
+		],
+		"unlock_campaigns": [
+			"wuzhang"
+		]
+	},
+	"par": {
+		"time": 540,
+		"kos": 420
+	},
+	"map": {
+		"theme": "forest_fire",
+		"size": [
+			240,
+			180
+		],
+		"seed": 222,
+		"time": "dusk",
+		"weather": "ash",
+		"music": "battle_09"
+	}
+}

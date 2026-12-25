@@ -1,0 +1,90 @@
+{
+	"id": "red_cliffs",
+	"order": 5,
+	"title": "The Night Fire at the Red Cliffs",
+	"title_cn": "赤壁之戰",
+	"year": 208,
+	"place": "Red Cliffs, on the Yangtze",
+	"kingdom": "wu",
+	"default_heroes": [
+		"zhou_yu",
+		"zhuge_liang"
+	],
+	"intro": [
+		"In the winter of 208 Cao Cao came down the Yangtze with a fleet taken from Jing Province and an army that claimed eight hundred thousand men. Sun Quan's court split between those who urged surrender and those who urged war.",
+		"Zhou Yu stood for war, and Zhuge Liang came from Liu Bei to join the alliance. Cao Cao's northern soldiers suffered from seasickness, so he chained his ships together to steady them.",
+		"On a night with a strong wind, Huang Gai's fire ships sail toward the chained fleet under a flag of surrender. Light the river, break the fleet, and hold the shore against the retreat."
+	],
+	"outro_win": [
+		"The fleet burns from end to end, and Cao Cao's army flees north through the marshes of Huarong. The south is saved for a generation.",
+		"Zhou Yu and Liu Bei's forces press on to Jiangling, but the alliance already shows its first cracks."
+	],
+	"outro_lose": [
+		"The fire ships are stopped short, and the chained fleet stands unbroken. The south has no army left to hold the river."
+	],
+	"objectives": [
+		{
+			"id": "o1",
+			"text": "Set fire to the chained fleet",
+			"type": "capture",
+			"main": true,
+			"target": "chained_fleet",
+			"count": 0,
+			"time": 0
+		},
+		{
+			"id": "o2",
+			"text": "Defeat the northern fleet commander",
+			"type": "defeat",
+			"main": true,
+			"target": "cao_admiral",
+			"count": 0,
+			"time": 0
+		},
+		{
+			"id": "o3",
+			"text": "Protect Huang Gai's fire ships",
+			"type": "protect",
+			"main": false,
+			"target": "fire_ships",
+			"count": 0,
+			"time": 0
+		},
+		{
+			"id": "o4",
+			"text": "Defeat 450 soldiers",
+			"type": "kos",
+			"main": false,
+			"target": "",
+			"count": 450,
+			"time": 0
+		}
+	],
+	"rewards": {
+		"gold": 1000,
+		"xp": 800,
+		"unlock_heroes": [
+			"sun_quan",
+			"huang_gai",
+			"gan_ning"
+		],
+		"unlock_campaigns": [
+			"tong_gate"
+		]
+	},
+	"par": {
+		"time": 660,
+		"kos": 450
+	},
+	"map": {
+		"theme": "river_night",
+		"size": [
+			260,
+			200
+		],
+		"seed": 2081,
+		"time": "night",
+		"weather": "embers",
+		"music": "battle_05"
+	}
+}

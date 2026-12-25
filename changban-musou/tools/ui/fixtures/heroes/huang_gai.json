@@ -1,0 +1,80 @@
+{
+	"id": "huang_gai",
+	"name": "Huang Gai",
+	"name_cn": "黃蓋",
+	"courtesy": "Gongfu",
+	"kingdom": "wu",
+	"gender": "m",
+	"title": "Veteran of Three Lords",
+	"bio": "Huang Gai followed Sun Jian, Sun Ce, and Sun Quan in turn and was known as a scarred, steady veteran. At Red Cliffs in 208 he sent Cao Cao a false letter of surrender, then brought fire ships against the chained fleet. He later governed districts of Wu.",
+	"quote_start": "Scars are just orders that I obeyed.",
+	"quote_win": "A burnt fleet is the best letter I ever wrote.",
+	"quote_defeat": "I served three lords. I have no more to give.",
+	"stats": {
+		"hp": 128,
+		"atk": 1.15,
+		"def": 1.2,
+		"speed": 5.9,
+		"musou": 1.0
+	},
+	"difficulty": 2,
+	"height": 1.06,
+	"weapon": "huang_gai",
+	"stance": "one",
+	"element": "fire",
+	"palette": {
+		"main": "#6e2a22",
+		"accent": "#9a5a30",
+		"metal": "#a07f5a",
+		"trim": "#c49a5c",
+		"fx": "#ff5a1e",
+		"fx2": "#ffc07a"
+	},
+	"moves": {
+		"L1": {
+			"name": "Iron Lash"
+		},
+		"L2": {
+			"name": "Old Crack"
+		},
+		"L3": {
+			"name": "Bitter Welt"
+		},
+		"L4": {
+			"name": "Veteran's Rod"
+		},
+		"L5": {
+			"name": "Dock Snap"
+		},
+		"H1": {
+			"name": "Mast Splitter"
+		},
+		"H2": {
+			"name": "Hull Breaker"
+		},
+		"H3": {
+			"name": "Anvil Drop"
+		},
+		"H4": {
+			"name": "Scarred Knot"
+		},
+		"H5": {
+			"name": "Three Lords' Debt"
+		},
+		"JL": {
+			"name": "Deck Hop"
+		},
+		"JH": {
+			"name": "Ram Plunge"
+		},
+		"DA": {
+			"name": "Fireship Run"
+		},
+		"MU": {
+			"name": "Burning Coil"
+		},
+		"MF": {
+			"name": "Torch Fleet"
+		}
+	}
+}

@@ -1,0 +1,57 @@
+{
+	"id": "huang_gai",
+	"hero": "huang_gai",
+	"name": "Iron Whip",
+	"name_cn": "鐵鞭",
+	"type": "whip",
+	"grip": "one",
+	"lore": "A four-sided iron whip as thick as a wrist, plain and heavy. It dents armor rather than cutting it, and it leaves no wound that can be hidden.",
+	"length": 1.3,
+	"dual": false,
+	"tiers": [
+		{
+			"name": "Rusted Iron Whip",
+			"atk": 1.0,
+			"reach": 1.0,
+			"speed": 1.0,
+			"element": "none",
+			"skill": "none",
+			"glow": 0.0,
+			"cost": 0,
+			"tint": "#a07f5a"
+		},
+		{
+			"name": "Iron Whip",
+			"atk": 1.13,
+			"reach": 1.06,
+			"speed": 1.035,
+			"element": "none",
+			"skill": "guard_break",
+			"glow": 0.1,
+			"cost": 600,
+			"tint": "#bc7448"
+		},
+		{
+			"name": "Three Lords' Iron Whip",
+			"atk": 1.3,
+			"reach": 1.15,
+			"speed": 1.085,
+			"element": "fire",
+			"skill": "fire",
+			"glow": 0.4,
+			"cost": 1500,
+			"tint": "#de6733"
+		},
+		{
+			"name": "Fireship Iron Whip",
+			"atk": 1.53,
+			"reach": 1.26,
+			"speed": 1.135,
+			"element": "fire",
+			"skill": "armor",
+			"glow": 0.9,
+			"cost": 3200,
+			"tint": "#ff5a1e"
+		}
+	]
+}

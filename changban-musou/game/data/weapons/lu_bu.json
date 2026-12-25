@@ -1,0 +1,124 @@
+{
+  "id": "lu_bu",
+  "hero": "lu_bu",
+  "name": "Sky-Piercer Halberd",
+  "name_cn": "方天畫戟",
+  "type": "ji",
+  "grip": "two",
+  "lore": "A Han ji is a spear with a side blade. The novel gives Lu Bu the Fangtian Huaji, and in this game its head carries two wide crescents like the horns of the moon. A red silk pennon hangs under the head and gold bands run down the black lacquer shaft. He once shot the crescent of a ji set at his camp gate from 150 paces to stop a battle.",
+  "length": 3.4,
+  "dual": false,
+  "model": {
+    "preset": "ji_fangtian",
+    "head": {
+      "style": "leaf",
+      "length": 0.5,
+      "fullers": [
+        {
+          "from": 0.08,
+          "to": 0.78,
+          "width": 0.16,
+          "depth": 0.5,
+          "glow": true
+        }
+      ]
+    },
+    "side": {
+      "type": "crescent",
+      "count": 2,
+      "reach": 0.34,
+      "radius": 0.24,
+      "width": 0.06,
+      "sweep": 64
+    },
+    "collar": {
+      "type": "flange"
+    },
+    "shaft": {
+      "length": 2.62,
+      "material": "lacquer",
+      "hoops": {
+        "every": 0.4,
+        "from": 0.3,
+        "to": 2.5
+      }
+    },
+    "butt": {
+      "type": "spike",
+      "size": 1.0
+    },
+    "pennant": {
+      "length": 0.55,
+      "width": 0.15,
+      "material": "cloth"
+    },
+    "tassel": {
+      "length": 0.35,
+      "size": 1.4
+    },
+    "colors": {
+      "lacquer": "#0e0a12",
+      "trim": "#c8a24a",
+      "cloth": "#b01018",
+      "tassel": "#a01418",
+      "wrap": "#15101a",
+      "glow": "#e0142c",
+      "blade": "#c9ccd6"
+    },
+    "tier_min": {
+      "cloth": 1,
+      "trim": 2
+    }
+  },
+  "tiers": [
+    {
+      "name": "Xiliang Ji",
+      "name_cn": "西涼戟",
+      "atk": 1.0,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "none",
+      "glow": 0.0,
+      "cost": 0,
+      "tint": "#9aa0ac"
+    },
+    {
+      "name": "Flying General's Ji",
+      "name_cn": "飛將戟",
+      "atk": 1.15,
+      "reach": 1.05,
+      "speed": 1.04,
+      "element": "dark",
+      "skill": "attack_speed",
+      "glow": 0.2,
+      "cost": 900,
+      "tint": "#c9ccd6"
+    },
+    {
+      "name": "Sky-Piercer",
+      "name_cn": "方天畫戟",
+      "atk": 1.32,
+      "reach": 1.1,
+      "speed": 1.08,
+      "element": "dark",
+      "skill": "wave_on_h4",
+      "glow": 0.5,
+      "cost": 2600,
+      "tint": "#e8d9b0"
+    },
+    {
+      "name": "Sky-Piercer, Crimson Dawn",
+      "name_cn": "方天畫戟·赤曉",
+      "atk": 1.55,
+      "reach": 1.15,
+      "speed": 1.12,
+      "element": "dark",
+      "skill": "critical_ko",
+      "glow": 1.0,
+      "cost": 6000,
+      "tint": "#ff5a6a"
+    }
+  ],
+  "lore_cn": "雙月牙方天畫戟，兩側弧刃如雙月凌空，戟下垂紅絲彩幡，黑漆長桿箍以金環。呂布曾於轅門百五十步外射中畫戟小支，一言止戰。"
+}

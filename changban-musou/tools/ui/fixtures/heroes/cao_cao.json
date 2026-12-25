@@ -1,0 +1,80 @@
+{
+	"id": "cao_cao",
+	"name": "Cao Cao",
+	"name_cn": "曹操",
+	"courtesy": "Mengde",
+	"kingdom": "wei",
+	"gender": "m",
+	"title": "Hero of a Chaotic Age",
+	"bio": "Cao Cao rose from a eunuch's grandson to master of the Han court, and Xu Shao is said to have called him a minister in peace and a hero in chaos. He fought Dong Zhuo and the Yellow Turbans, took the emperor in hand, and crushed Yuan Shao at Guandu in 200. His fleet failed at Red Cliffs in 208, which halted his push south. A poet and a general, he became King of Wei and died in 220.",
+	"quote_start": "I will bend this age to my will or break it.",
+	"quote_win": "Heaven favors the one who acts first.",
+	"quote_defeat": "Poems outlive empires. Write mine well.",
+	"stats": {
+		"hp": 108,
+		"atk": 1.1,
+		"def": 1.05,
+		"speed": 6.5,
+		"musou": 1.2
+	},
+	"difficulty": 3,
+	"height": 0.95,
+	"weapon": "cao_cao",
+	"stance": "one",
+	"element": "lightning",
+	"palette": {
+		"main": "#1f3d72",
+		"accent": "#1a2646",
+		"metal": "#c8d0dc",
+		"trim": "#b9c4d6",
+		"fx": "#78b4ff",
+		"fx2": "#e4f0ff"
+	},
+	"moves": {
+		"L1": {
+			"name": "Quick Verdict"
+		},
+		"L2": {
+			"name": "Rival's Edge"
+		},
+		"L3": {
+			"name": "Ledger Cut"
+		},
+		"L4": {
+			"name": "Hawk Flick"
+		},
+		"L5": {
+			"name": "Poet's Flourish"
+		},
+		"H1": {
+			"name": "Command Slash"
+		},
+		"H2": {
+			"name": "Tyrant's Wedge"
+		},
+		"H3": {
+			"name": "Banner Crush"
+		},
+		"H4": {
+			"name": "Throne Climb"
+		},
+		"H5": {
+			"name": "Sovereign Arc"
+		},
+		"JL": {
+			"name": "Falcon Drop"
+		},
+		"JH": {
+			"name": "Ruler's Dive"
+		},
+		"DA": {
+			"name": "Gambit Dash"
+		},
+		"MU": {
+			"name": "Gathering Storm"
+		},
+		"MF": {
+			"name": "Ambition Unbound"
+		}
+	}
+}

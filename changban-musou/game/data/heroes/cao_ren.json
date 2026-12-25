@@ -1,0 +1,8292 @@
+{
+  "id": "cao_ren",
+  "name": "Cao Ren",
+  "name_cn": "曹仁",
+  "courtesy": "Zixiao",
+  "kingdom": "wei",
+  "gender": "m",
+  "title": "Wall of Fancheng",
+  "bio": "Cao Ren was Cao Cao's kinsman, a rider and archer from his youth, who raised a militia of over a thousand men and joined Cao Cao around 190. At Jiangling in 208 he rode out of the walls to rescue the soldiers of Niu Jin, then turned back for the rest. In 219 he held Fancheng against Guan Yu while the flood rose around the walls, until Xu Huang broke the siege.",
+  "quote_start": "Stand behind me. The wall does not move.",
+  "quote_win": "The gate held. Count the living.",
+  "quote_defeat": "If I fall, hold the gate anyway.",
+  "stats": {
+    "hp": 125,
+    "atk": 0.95,
+    "def": 1.3,
+    "speed": 5.9,
+    "musou": 1
+  },
+  "difficulty": 1,
+  "height": 1.05,
+  "radius": 0.5,
+  "appearance": {
+    "body": {
+      "avatar": "Male_Adult_06",
+      "bulk": 1.1,
+      "belly": 0.04,
+      "sleeves": "cloth",
+      "trousers": "cloth",
+      "boots": "boot",
+      "sleeve_color": "#5a4128",
+      "trousers_color": "#3a2c1e",
+      "boot_color": "#2a2018"
+    },
+    "face": {
+      "expression": "calm",
+      "shape": "square broad heavy",
+      "jaw": "square heavy",
+      "eyes": "small deep_set",
+      "brows": "thick heavy",
+      "brow_color": "#1e1a16",
+      "nose": "big",
+      "cheeks": "full",
+      "age": 58,
+      "weathered": 0.9,
+      "wrinkles": 0.5,
+      "skin": "#8a5c3c",
+      "skin_k": 1.0,
+      "shape_keys": {
+        "AU_04_BrowLowerer": 0.35,
+        "AU_23_LipTightener": 0.4,
+        "AU_07_LidTightener": 0.2
+      },
+      "scar": {
+        "at": "left_cheek",
+        "kind": "slash",
+        "length": 0.045,
+        "angle": -25,
+        "color": "#c8a48c"
+      },
+      "eye_color": "#2a1d14"
+    },
+    "hair": {
+      "style": "topknot",
+      "color": "#17130f",
+      "grey": 0.5,
+      "wrap": "#2f3b52"
+    },
+    "beard": {
+      "style": "short_bristle",
+      "color": "#3a3836",
+      "grey": 0.55,
+      "length": 0.02
+    },
+    "headgear": {
+      "style": "general_helm",
+      "color": "#b88a44",
+      "trim": "#d8b25a",
+      "plume": "#6e1f1a",
+      "plume_kind": "spike",
+      "plume_len": 0.1,
+      "wings": "none",
+      "flaps": "down",
+      "curtain": true,
+      "crest": "none",
+      "visor": true
+    },
+    "torso": {
+      "style": "scale_cuirass",
+      "color": "#b88a44",
+      "trim": "#d8b25a",
+      "cord": "#2f3b52",
+      "belt": "#3a2a1a",
+      "under": "#7a5c33",
+      "collar": "#2f3b52",
+      "mirrors": true,
+      "buttons": false,
+      "waist_cord": false
+    },
+    "shoulders": {
+      "style": "round_plates",
+      "size": 1.35,
+      "shape": "round",
+      "metal": "bronze",
+      "color": "#b88a44",
+      "trim": "#d8b25a",
+      "studs": true,
+      "lining": "#7a5c33"
+    },
+    "arms": {
+      "style": "mixed",
+      "left": {
+        "style": "forearm_shield",
+        "shape": "tower",
+        "size": 1.15,
+        "lift": -0.1,
+        "gap": 0.12,
+        "metal": "bronze",
+        "color": "#2c3d66",
+        "edge": "#b88a44",
+        "trim": "#d8b25a"
+      },
+      "right": {
+        "style": "heavy_vambraces",
+        "metal": "bronze",
+        "color": "#b88a44",
+        "trim": "#d8b25a"
+      }
+    },
+    "skirt": {
+      "style": "tassets",
+      "length": 0.42,
+      "robe": "#7a5c33",
+      "plate": "#b88a44",
+      "trim": "#d8b25a",
+      "apron": "#25397a"
+    },
+    "legs": {
+      "style": "armored_legs",
+      "greaves": "bronze",
+      "color": "#b88a44",
+      "trim": "#d8b25a",
+      "knee": "round",
+      "boots": "iron",
+      "boot": "#2a2018",
+      "sole": "thick",
+      "toe_cap": "#6a4a2a"
+    },
+    "cloak": {
+      "style": "half_cloak",
+      "side": "right",
+      "color": "#1f2738",
+      "lining": "#2f3b52",
+      "length": "knee",
+      "clasp": "bronze"
+    },
+    "extras": [
+      {
+        "style": "belt_buckle",
+        "motif": "round",
+        "metal": "bronze"
+      }
+    ],
+    "materials": {
+      "torso_mirror": {
+        "tint": "#d09a52",
+        "metal": 0.5,
+        "rough": 0.4
+      },
+      "skirt_robe": {
+        "tex": "leather_dark",
+        "tint": "#8a6a44",
+        "metal": 0.0
+      },
+      "skirt_brocade": {
+        "tex": "linen",
+        "tint": "#2c4378",
+        "metal": 0.0
+      }
+    }
+  },
+  "weapon": "cao_ren",
+  "palette": {
+    "main": "#7a5c33",
+    "accent": "#2f3b52",
+    "metal": "#b88a44",
+    "trim": "#d8b25a",
+    "fx": "#ffd166",
+    "fx2": "#fff0b3"
+  },
+  "stance": "one",
+  "element": "none",
+  "musou_flavor": "blade",
+  "da_run": false,
+  "guard_pose": {
+    "spine": [
+      10,
+      -30,
+      0
+    ],
+    "head": [
+      -6,
+      26,
+      0
+    ],
+    "ua_l": [
+      -32,
+      24,
+      12
+    ],
+    "la_l": [
+      -100,
+      0,
+      0
+    ],
+    "ua_r": [
+      -22,
+      32,
+      -24
+    ],
+    "la_r": [
+      -84,
+      0,
+      0
+    ],
+    "sword": [
+      92,
+      0,
+      0
+    ],
+    "ul_l": [
+      -26,
+      0,
+      10
+    ],
+    "ll_l": [
+      32,
+      0,
+      0
+    ],
+    "ul_r": [
+      22,
+      0,
+      -10
+    ],
+    "ll_r": [
+      16,
+      0,
+      0
+    ]
+  },
+  "run_pose": {
+    "spine": [
+      16,
+      0,
+      0
+    ],
+    "head": [
+      -10,
+      0,
+      0
+    ],
+    "ua_l": [
+      -58,
+      0,
+      12
+    ],
+    "la_l": [
+      -78,
+      0,
+      0
+    ],
+    "ua_r": [
+      -24,
+      0,
+      -22
+    ],
+    "la_r": [
+      -118,
+      0,
+      0
+    ],
+    "sword": [
+      80,
+      0,
+      0
+    ],
+    "ul_l": [
+      -24,
+      0,
+      4
+    ],
+    "ll_l": [
+      40,
+      0,
+      0
+    ],
+    "ul_r": [
+      -4,
+      0,
+      -4
+    ],
+    "ll_r": [
+      44,
+      0,
+      0
+    ]
+  },
+  "idle_pose": {
+    "spine": [
+      2,
+      -6,
+      0
+    ],
+    "head": [
+      0,
+      6,
+      0
+    ],
+    "ua_l": [
+      -14,
+      4,
+      14
+    ],
+    "la_l": [
+      -36,
+      0,
+      0
+    ],
+    "ua_r": [
+      -34,
+      0,
+      -10
+    ],
+    "la_r": [
+      -56,
+      0,
+      0
+    ],
+    "sword": [
+      0,
+      0,
+      0
+    ],
+    "ul_l": [
+      -4,
+      0,
+      6
+    ],
+    "ll_l": [
+      8,
+      0,
+      0
+    ],
+    "ul_r": [
+      4,
+      0,
+      -6
+    ],
+    "ll_r": [
+      8,
+      0,
+      0
+    ]
+  },
+  "moves": {
+    "L1": {
+      "name": "Boss Knock",
+      "dur": 0.42,
+      "cancel": 0.26,
+      "light": "L2",
+      "heavy": "H2",
+      "lunge": 2.86,
+      "armor": false,
+      "turn": false,
+      "hits": [
+        {
+          "t": 0.14,
+          "shape": "arc",
+          "range": 2.5,
+          "arc": 55,
+          "dmg": 11,
+          "knock": 3.5,
+          "launch": 0,
+          "stun": 0.5,
+          "stop": 0.04,
+          "break": 0
+        }
+      ],
+      "keys": [
+        {
+          "t": 0,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              14,
+              -38,
+              0
+            ],
+            "head": [
+              -6,
+              34,
+              0
+            ],
+            "ua_l": [
+              -18,
+              32,
+              12
+            ],
+            "la_l": [
+              -125,
+              0,
+              0
+            ],
+            "ul_l": [
+              -34,
+              0,
+              10
+            ],
+            "ll_l": [
+              60,
+              0,
+              0
+            ],
+            "ul_r": [
+              28,
+              0,
+              -12
+            ],
+            "ll_r": [
+              0,
+              0,
+              0
+            ],
+            "sword": [
+              90,
+              0,
+              0
+            ],
+            "ua_r": [
+              -22,
+              42,
+              -24
+            ]
+          }
+        },
+        {
+          "t": 0.07,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              16,
+              -46,
+              0
+            ],
+            "head": [
+              -6,
+              42,
+              0
+            ],
+            "ua_l": [
+              -10,
+              40,
+              12
+            ],
+            "la_l": [
+              -134,
+              0,
+              0
+            ],
+            "ul_l": [
+              -30,
+              0,
+              10
+            ],
+            "ll_l": [
+              58,
+              0,
+              0
+            ],
+            "ul_r": [
+              32,
+              0,
+              -12
+            ],
+            "ll_r": [
+              0,
+              0,
+              0
+            ],
+            "pelvis_rot": [
+              0,
+              -10,
+              0
+            ],
+            "sword": [
+              91,
+              0,
+              0
+            ],
+            "ua_r": [
+              -22,
+              61,
+              -24
+            ]
+          }
+        },
+        {
+          "t": 0.14,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              18,
+              -6,
+              0
+            ],
+            "head": [
+              -6,
+              2,
+              0
+            ],
+            "ua_l": [
+              -86,
+              0,
+              12
+            ],
+            "la_l": [
+              -46,
+              0,
+              0
+            ],
+            "ul_l": [
+              -54,
+              0,
+              12
+            ],
+            "ll_l": [
+              76,
+              0,
+              0
+            ],
+            "ul_r": [
+              26,
+              0,
+              -12
+            ],
+            "ll_r": [
+              21,
+              0,
+              0
+            ],
+            "pelvis_rot": [
+              0,
+              12,
+              0
+            ],
+            "sword": [
+              84,
+              0,
+              0
+            ],
+            "ua_r": [
+              -22,
+              -6,
+              -24
+            ]
+          }
+        },
+        {
+          "t": 0.24,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              16,
+              -12,
+              0
+            ],
+            "head": [
+              -6,
+              8,
+              0
+            ],
+            "ua_l": [
+              -80,
+              6,
+              12
+            ],
+            "la_l": [
+              -52,
+              0,
+              0
+            ],
+            "ul_l": [
+              -52,
+              0,
+              12
+            ],
+            "ll_l": [
+              74,
+              0,
+              0
+            ],
+            "ul_r": [
+              26,
+              0,
+              -12
+            ],
+            "ll_r": [
+              19,
+              0,
+              0
+            ],
+            "pelvis_rot": [
+              0,
+              6,
+              0
+            ],
+            "sword": [
+              86,
+              0,
+              0
+            ],
+            "ua_r": [
+              -22,
+              7,
+              -24
+            ]
+          }
+        },
+        {
+          "t": 0.42,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              13,
+              -24,
+              0
+            ],
+            "head": [
+              -6,
+              20,
+              0
+            ],
+            "ua_l": [
+              -40,
+              18,
+              12
+            ],
+            "ul_l": [
+              -42,
+              0,
+              10
+            ],
+            "ul_r": [
+              24,
+              0,
+              -12
+            ],
+            "ll_r": [
+              13,
+              0,
+              0
+            ],
+            "sword": [
+              90,
+              0,
+              0
+            ],
+            "ua_r": [
+              -22,
+              27,
+              -24
+            ]
+          }
+        }
+      ],
+      "fx": [
+        {
+          "t": 0.14,
+          "type": "fin_flash",
+          "at": "hand_l",
+          "offset": [
+            0,
+            0.1,
+            0.42
+          ],
+          "radius": 0.9,
+          "time": 0.16,
+          "color": "metal",
+          "color2": "fx2"
+        },
+        {
+          "t": 0.14,
+          "type": "shockwave",
+          "mode": "pulse",
+          "at": "feet",
+          "radius": 0.7,
+          "time": 0.22,
+          "color": "fx",
+          "color2": "fx2",
+          "offset": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "t": 0.14,
+          "type": "dust",
+          "kind": "burst",
+          "radius": 0.9,
+          "at": "feet",
+          "offset": [
+            0,
+            0,
+            0.6
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0.06,
+          "key": "whoosh_air_light",
+          "db": -6
+        },
+        {
+          "t": 0.14,
+          "key": "shield_bash",
+          "db": 0,
+          "pitch": 0
+        },
+        {
+          "t": 0,
+          "key": "vox_m_grunt_light",
+          "db": -8
+        }
+      ]
+    },
+    "L2": {
+      "name": "Rim Knock",
+      "dur": 0.42,
+      "cancel": 0.26,
+      "light": "L3",
+      "heavy": "H3",
+      "lunge": 1.43,
+      "armor": false,
+      "turn": false,
+      "hits": [
+        {
+          "t": 0.14,
+          "shape": "arc",
+          "range": 2.6,
+          "arc": 80,
+          "dmg": 11,
+          "knock": 4,
+          "launch": 0,
+          "stun": 0.5,
+          "stop": 0.04,
+          "break": 0
+        }
+      ],
+      "keys": [
+        {
+          "t": 0,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              14,
+              -22,
+              0
+            ],
+            "head": [
+              -6,
+              18,
+              0
+            ],
+            "ua_l": [
+              -78,
+              11,
+              12
+            ],
+            "la_l": [
+              -52,
+              0,
+              0
+            ],
+            "ul_l": [
+              -50,
+              0,
+              12
+            ],
+            "ll_l": [
+              72,
+              0,
+              0
+            ],
+            "ul_r": [
+              26,
+              0,
+              -12
+            ],
+            "ll_r": [
+              17,
+              0,
+              0
+            ],
+            "sword": [
+              89,
+              0,
+              0
+            ],
+            "ua_r": [
+              -22,
+              25,
+              -24
+            ]
+          }
+        },
+        {
+          "t": 0.07,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              14,
+              -56,
+              0
+            ],
+            "head": [
+              -6,
+              46,
+              0
+            ],
+            "ua_l": [
+              -72,
+              8,
+              12
+            ],
+            "la_l": [
+              -56,
+              0,
+              0
+            ],
+            "ul_l": [
+              -46,
+              0,
+              12
+            ],
+            "ll_l": [
+              70,
+              0,
+              0
+            ],
+            "ul_r": [
+              28,
+              0,
+              -12
+            ],
+            "ll_r": [
+              11,
+              0,
+              0
+            ],
+            "pelvis_rot": [
+              0,
+              -12,
+              0
+            ],
+            "sword": [
+              94,
+              0,
+              0
+            ],
+            "ua_r": [
+              -22,
+              74,
+              -24
+            ]
+          }
+        },
+        {
+          "t": 0.14,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              12,
+              36,
+              0
+            ],
+            "head": [
+              -6,
+              -40,
+              0
+            ],
+            "ua_l": [
+              -76,
+              8,
+              18
+            ],
+            "la_l": [
+              -56,
+              0,
+              0
+            ],
+            "ul_l": [
+              -48,
+              0,
+              14
+            ],
+            "ll_l": [
+              72,
+              0,
+              0
+            ],
+            "ul_r": [
+              24,
+              0,
+              -12
+            ],
+            "ll_r": [
+              20,
+              0,
+              0
+            ],
+            "pelvis_rot": [
+              0,
+              14,
+              0
+            ],
+            "sword": [
+              94,
+              0,
+              0
+            ],
+            "ua_r": [
+              -22,
+              -47,
+              -24
+            ]
+          }
+        },
+        {
+          "t": 0.24,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              12,
+              30,
+              0
+            ],
+            "head": [
+              -6,
+              -34,
+              0
+            ],
+            "ua_l": [
+              -74,
+              8,
+              18
+            ],
+            "la_l": [
+              -58,
+              0,
+              0
+            ],
+            "ul_l": [
+              -48,
+              0,
+              14
+            ],
+            "ll_l": [
+              72,
+              0,
+              0
+            ],
+            "ul_r": [
+              24,
+              0,
+              -12
+            ],
+            "ll_r": [
+              20,
+              0,
+              0
+            ],
+            "pelvis_rot": [
+              0,
+              8,
+              0
+            ],
+            "ua_r": [
+              -22,
+              -36,
+              -24
+            ]
+          }
+        },
+        {
+          "t": 0.42,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              12,
+              -20,
+              0
+            ],
+            "head": [
+              -6,
+              16,
+              0
+            ],
+            "ua_l": [
+              -40,
+              14,
+              12
+            ],
+            "ul_l": [
+              -42,
+              0,
+              10
+            ],
+            "ul_r": [
+              24,
+              0,
+              -12
+            ],
+            "ll_r": [
+              13,
+              0,
+              0
+            ],
+            "sword": [
+              91,
+              0,
+              0
+            ],
+            "ua_r": [
+              -22,
+              23,
+              -24
+            ]
+          }
+        }
+      ],
+      "fx": [
+        {
+          "t": 0.04,
+          "dur": 0.2,
+          "type": "trail",
+          "style": "heavy",
+          "color": "metal"
+        },
+        {
+          "t": 0.14,
+          "type": "slash",
+          "mode": "arc",
+          "radius": 2.3,
+          "arc": 150,
+          "color": "metal",
+          "color2": "fx2",
+          "time": 0.2
+        },
+        {
+          "t": 0.14,
+          "type": "fin_flash",
+          "at": "hand_l",
+          "offset": [
+            0.3,
+            0.1,
+            0.3
+          ],
+          "radius": 0.9,
+          "time": 0.16,
+          "color": "metal",
+          "color2": "fx2"
+        },
+        {
+          "t": 0.14,
+          "type": "shockwave",
+          "mode": "pulse",
+          "at": "feet",
+          "radius": 1.2,
+          "time": 0.26,
+          "color": "fx",
+          "color2": "fx2",
+          "offset": [
+            0,
+            0,
+            1.1
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0.06,
+          "key": "whoosh_air_light",
+          "db": -4
+        },
+        {
+          "t": 0.14,
+          "key": "shield_bash",
+          "db": 0,
+          "pitch": 2
+        },
+        {
+          "t": 0,
+          "key": "vox_m_grunt_light",
+          "db": -8
+        }
+      ]
+    },
+    "L3": {
+      "name": "Third-Beat Thrust",
+      "dur": 0.62,
+      "cancel": 0.42,
+      "light": "L4",
+      "heavy": "H4",
+      "lunge": 6,
+      "armor": false,
+      "turn": false,
+      "hits": [
+        {
+          "t": 0.2,
+          "shape": "line",
+          "range": 3.4,
+          "width": 0.7,
+          "dmg": 14,
+          "knock": 3,
+          "launch": 0,
+          "stun": 0.6,
+          "stop": 0.06,
+          "break": 0
+        }
+      ],
+      "keys": [
+        {
+          "t": 0,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              14,
+              -30,
+              0
+            ],
+            "ua_l": [
+              -62,
+              24,
+              12
+            ],
+            "la_l": [
+              -72,
+              0,
+              0
+            ],
+            "ul_r": [
+              26,
+              0,
+              -12
+            ],
+            "ll_r": [
+              9,
+              0,
+              0
+            ],
+            "ua_r": [
+              26,
+              17,
+              -18
+            ],
+            "la_r": [
+              -96,
+              0,
+              0
+            ],
+            "sword": [
+              49,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.1,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              16,
+              -52,
+              0
+            ],
+            "head": [
+              -6,
+              46,
+              0
+            ],
+            "ua_l": [
+              -64,
+              46,
+              12
+            ],
+            "la_l": [
+              -70,
+              0,
+              0
+            ],
+            "ul_l": [
+              -36,
+              0,
+              10
+            ],
+            "ll_l": [
+              62,
+              0,
+              0
+            ],
+            "ul_r": [
+              36,
+              0,
+              -12
+            ],
+            "ll_r": [
+              0,
+              0,
+              0
+            ],
+            "ua_r": [
+              44,
+              42,
+              -26
+            ],
+            "la_r": [
+              -110,
+              0,
+              0
+            ],
+            "pelvis_rot": [
+              0,
+              -12,
+              0
+            ],
+            "sword": [
+              44,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.21,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              12,
+              22,
+              0
+            ],
+            "head": [
+              -6,
+              -26,
+              0
+            ],
+            "ua_l": [
+              -64,
+              -28,
+              12
+            ],
+            "la_l": [
+              -70,
+              0,
+              0
+            ],
+            "ul_l": [
+              -64,
+              0,
+              12
+            ],
+            "ll_l": [
+              88,
+              0,
+              0
+            ],
+            "ul_r": [
+              24,
+              0,
+              -12
+            ],
+            "ll_r": [
+              35,
+              0,
+              0
+            ],
+            "ua_r": [
+              -106,
+              -32,
+              -8
+            ],
+            "la_r": [
+              -3,
+              0,
+              0
+            ],
+            "pelvis_rot": [
+              0,
+              14,
+              0
+            ],
+            "sword": [
+              101,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.34,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              12,
+              18,
+              0
+            ],
+            "head": [
+              -6,
+              -22,
+              0
+            ],
+            "ua_l": [
+              -64,
+              -24,
+              12
+            ],
+            "la_l": [
+              -70,
+              0,
+              0
+            ],
+            "ul_l": [
+              -64,
+              0,
+              12
+            ],
+            "ll_l": [
+              88,
+              0,
+              0
+            ],
+            "ul_r": [
+              24,
+              0,
+              -12
+            ],
+            "ll_r": [
+              35,
+              0,
+              0
+            ],
+            "ua_r": [
+              -104,
+              -24,
+              -8
+            ],
+            "la_r": [
+              -6,
+              0,
+              0
+            ],
+            "pelvis_rot": [
+              0,
+              10,
+              0
+            ],
+            "sword": [
+              101,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.62,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              12,
+              -26,
+              0
+            ],
+            "head": [
+              -6,
+              22,
+              0
+            ],
+            "ua_l": [
+              -34,
+              20,
+              12
+            ],
+            "la_l": [
+              -104,
+              0,
+              0
+            ],
+            "sword": [
+              91,
+              0,
+              0
+            ],
+            "ua_r": [
+              -22,
+              30,
+              -24
+            ]
+          }
+        }
+      ],
+      "fx": [
+        {
+          "t": 0.2,
+          "type": "thrust_spear",
+          "reach": 3.4,
+          "width": 0.35,
+          "time": 0.2,
+          "color": "fx"
+        },
+        {
+          "t": 0.2,
+          "type": "shockwave",
+          "mode": "pulse",
+          "at": "feet",
+          "radius": 1,
+          "time": 0.3,
+          "color": "fx",
+          "color2": "fx2",
+          "offset": [
+            0,
+            0,
+            3
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0.12,
+          "key": "swing_polearm_thrust",
+          "db": -3
+        },
+        {
+          "t": 0.2,
+          "key": "shield_bash",
+          "db": 0,
+          "pitch": 4
+        },
+        {
+          "t": 0,
+          "key": "vox_m_grunt_light",
+          "db": -6
+        }
+      ]
+    },
+    "L4": {
+      "name": "Reset Step",
+      "dur": 0.46,
+      "cancel": 0.28,
+      "light": "L5",
+      "heavy": "H5",
+      "lunge": -3,
+      "armor": true,
+      "turn": false,
+      "hits": [
+        {
+          "t": 0.16,
+          "shape": "arc",
+          "range": 2.4,
+          "arc": 45,
+          "dmg": 10,
+          "knock": 2.5,
+          "launch": 2.5,
+          "stun": 0.6,
+          "stop": 0.035,
+          "break": 0
+        }
+      ],
+      "keys": [
+        {
+          "t": 0,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              14,
+              -22,
+              0
+            ],
+            "head": [
+              -6,
+              18,
+              0
+            ],
+            "ua_l": [
+              -8,
+              16,
+              12
+            ],
+            "la_l": [
+              -66,
+              0,
+              0
+            ],
+            "ul_l": [
+              -46,
+              0,
+              10
+            ],
+            "ll_l": [
+              72,
+              0,
+              0
+            ],
+            "ll_r": [
+              21,
+              0,
+              0
+            ],
+            "sword": [
+              93,
+              0,
+              0
+            ],
+            "ua_r": [
+              -22,
+              22,
+              -24
+            ]
+          }
+        },
+        {
+          "t": 0.08,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              18,
+              -16,
+              0
+            ],
+            "head": [
+              -6,
+              12,
+              0
+            ],
+            "ua_l": [
+              -6,
+              10,
+              12
+            ],
+            "la_l": [
+              -56,
+              0,
+              0
+            ],
+            "ul_l": [
+              -50,
+              0,
+              10
+            ],
+            "ll_l": [
+              80,
+              0,
+              0
+            ],
+            "ul_r": [
+              20,
+              0,
+              -12
+            ],
+            "ll_r": [
+              31,
+              0,
+              0
+            ],
+            "sword": [
+              89,
+              0,
+              0
+            ],
+            "ua_r": [
+              -22,
+              14,
+              -24
+            ]
+          }
+        },
+        {
+          "t": 0.16,
+          "spin": 0,
+          "lift": 0.03,
+          "pose": {
+            "spine": [
+              4,
+              -14,
+              0
+            ],
+            "head": [
+              -16,
+              10,
+              0
+            ],
+            "ua_l": [
+              -66,
+              8,
+              12
+            ],
+            "la_l": [
+              -138,
+              0,
+              0
+            ],
+            "ul_l": [
+              -26,
+              0,
+              10
+            ],
+            "ll_l": [
+              40,
+              0,
+              0
+            ],
+            "ll_r": [
+              0,
+              0,
+              0
+            ],
+            "sword": [
+              101,
+              0,
+              0
+            ],
+            "ua_r": [
+              -22,
+              17,
+              -24
+            ]
+          }
+        },
+        {
+          "t": 0.3,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              12,
+              -26,
+              0
+            ],
+            "head": [
+              -6,
+              22,
+              0
+            ],
+            "ua_l": [
+              -36,
+              20,
+              12
+            ],
+            "la_l": [
+              -104,
+              0,
+              0
+            ],
+            "ul_l": [
+              -36,
+              0,
+              10
+            ],
+            "ll_l": [
+              56,
+              0,
+              0
+            ],
+            "ll_r": [
+              7,
+              0,
+              0
+            ],
+            "sword": [
+              91,
+              0,
+              0
+            ],
+            "ua_r": [
+              -22,
+              30,
+              -24
+            ]
+          }
+        },
+        {
+          "t": 0.46,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "sword": [
+              94,
+              0,
+              0
+            ],
+            "ua_r": [
+              -22,
+              35,
+              -24
+            ]
+          }
+        }
+      ],
+      "fx": [
+        {
+          "t": 0.16,
+          "type": "fin_flash",
+          "at": "hand_l",
+          "offset": [
+            0,
+            0.5,
+            0.3
+          ],
+          "radius": 0.8,
+          "time": 0.14,
+          "color": "metal",
+          "color2": "fx2"
+        },
+        {
+          "t": 0.16,
+          "type": "shockwave",
+          "mode": "pulse",
+          "at": "feet",
+          "radius": 0.9,
+          "time": 0.22,
+          "color": "fx",
+          "color2": "fx2",
+          "offset": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "t": 0.12,
+          "type": "dust",
+          "kind": "burst",
+          "radius": 0.9,
+          "at": "feet",
+          "offset": [
+            0,
+            0,
+            -0.4
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0.08,
+          "key": "whoosh_air_light",
+          "db": -5
+        },
+        {
+          "t": 0.16,
+          "key": "shield_bash",
+          "db": 0,
+          "pitch": 0
+        },
+        {
+          "t": 0,
+          "key": "vox_m_grunt_light",
+          "db": -8
+        }
+      ]
+    },
+    "L5": {
+      "name": "Shove and Pierce",
+      "dur": 0.82,
+      "cancel": 0.62,
+      "light": "L1",
+      "heavy": "",
+      "lunge": 3.57,
+      "armor": false,
+      "turn": false,
+      "hits": [
+        {
+          "t": 0.14,
+          "shape": "circle",
+          "range": 2,
+          "offset": 1.2,
+          "dmg": 10,
+          "knock": 5,
+          "launch": 0,
+          "stun": 0.6,
+          "stop": 0.04,
+          "break": 0
+        },
+        {
+          "t": 0.42,
+          "shape": "line",
+          "range": 5,
+          "width": 1,
+          "dmg": 16,
+          "knock": 5,
+          "launch": 0,
+          "stun": 1,
+          "stop": 0.07,
+          "break": 1
+        }
+      ],
+      "keys": [
+        {
+          "t": 0,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              14,
+              -34,
+              0
+            ],
+            "head": [
+              -6,
+              30,
+              0
+            ],
+            "ua_l": [
+              -22,
+              28,
+              12
+            ],
+            "la_l": [
+              -122,
+              0,
+              0
+            ],
+            "ul_l": [
+              -38,
+              0,
+              10
+            ],
+            "ll_l": [
+              64,
+              0,
+              0
+            ],
+            "ul_r": [
+              26,
+              0,
+              -12
+            ],
+            "ll_r": [
+              7,
+              0,
+              0
+            ],
+            "sword": [
+              90,
+              0,
+              0
+            ],
+            "ua_r": [
+              -22,
+              38,
+              -24
+            ]
+          }
+        },
+        {
+          "t": 0.07,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              16,
+              -46,
+              0
+            ],
+            "head": [
+              -6,
+              42,
+              0
+            ],
+            "ua_l": [
+              -16,
+              40,
+              12
+            ],
+            "la_l": [
+              -128,
+              0,
+              0
+            ],
+            "ul_l": [
+              -34,
+              0,
+              10
+            ],
+            "ll_l": [
+              62,
+              0,
+              0
+            ],
+            "ul_r": [
+              34,
+              0,
+              -12
+            ],
+            "ll_r": [
+              0,
+              0,
+              0
+            ],
+            "pelvis_rot": [
+              0,
+              -10,
+              0
+            ],
+            "sword": [
+              91,
+              0,
+              0
+            ],
+            "ua_r": [
+              -22,
+              61,
+              -24
+            ]
+          }
+        },
+        {
+          "t": 0.14,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              20,
+              -6,
+              0
+            ],
+            "head": [
+              -6,
+              2,
+              0
+            ],
+            "ua_l": [
+              -88,
+              0,
+              12
+            ],
+            "la_l": [
+              -44,
+              0,
+              0
+            ],
+            "ul_l": [
+              -56,
+              0,
+              12
+            ],
+            "ll_l": [
+              80,
+              0,
+              0
+            ],
+            "ul_r": [
+              30,
+              0,
+              -12
+            ],
+            "ll_r": [
+              18,
+              0,
+              0
+            ],
+            "pelvis_rot": [
+              0,
+              10,
+              0
+            ],
+            "sword": [
+              82,
+              0,
+              0
+            ],
+            "ua_r": [
+              -22,
+              -5,
+              -24
+            ]
+          }
+        },
+        {
+          "t": 0.26,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              18,
+              -34,
+              0
+            ],
+            "head": [
+              -6,
+              30,
+              0
+            ],
+            "ua_l": [
+              -86,
+              28,
+              12
+            ],
+            "la_l": [
+              -46,
+              0,
+              0
+            ],
+            "ul_l": [
+              -52,
+              0,
+              12
+            ],
+            "ll_l": [
+              76,
+              0,
+              0
+            ],
+            "ul_r": [
+              34,
+              0,
+              -12
+            ],
+            "ll_r": [
+              6,
+              0,
+              0
+            ],
+            "ua_r": [
+              36,
+              21,
+              -26
+            ],
+            "la_r": [
+              -106,
+              0,
+              0
+            ],
+            "pelvis_rot": [
+              0,
+              -8,
+              0
+            ],
+            "sword": [
+              47,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.42,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              14,
+              24,
+              0
+            ],
+            "head": [
+              -6,
+              -28,
+              0
+            ],
+            "ua_l": [
+              -66,
+              -30,
+              12
+            ],
+            "la_l": [
+              -66,
+              0,
+              0
+            ],
+            "ul_l": [
+              -68,
+              0,
+              12
+            ],
+            "ll_l": [
+              92,
+              0,
+              0
+            ],
+            "ul_r": [
+              24,
+              0,
+              -12
+            ],
+            "ll_r": [
+              39,
+              0,
+              0
+            ],
+            "ua_r": [
+              -106,
+              -34,
+              -8
+            ],
+            "la_r": [
+              -3,
+              0,
+              0
+            ],
+            "pelvis_rot": [
+              0,
+              14,
+              0
+            ],
+            "sword": [
+              100,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.58,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              14,
+              20,
+              0
+            ],
+            "head": [
+              -6,
+              -24,
+              0
+            ],
+            "ua_l": [
+              -66,
+              -26,
+              12
+            ],
+            "la_l": [
+              -66,
+              0,
+              0
+            ],
+            "ul_l": [
+              -66,
+              0,
+              12
+            ],
+            "ll_l": [
+              90,
+              0,
+              0
+            ],
+            "ul_r": [
+              24,
+              0,
+              -12
+            ],
+            "ll_r": [
+              37,
+              0,
+              0
+            ],
+            "ua_r": [
+              -104,
+              -24,
+              -8
+            ],
+            "la_r": [
+              -6,
+              0,
+              0
+            ],
+            "pelvis_rot": [
+              0,
+              8,
+              0
+            ],
+            "sword": [
+              99,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.82,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              12,
+              -28,
+              0
+            ],
+            "head": [
+              -6,
+              24,
+              0
+            ],
+            "ua_l": [
+              -34,
+              22,
+              12
+            ],
+            "la_l": [
+              -104,
+              0,
+              0
+            ],
+            "sword": [
+              91,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "fx": [
+        {
+          "t": 0.14,
+          "type": "fin_flash",
+          "at": "hand_l",
+          "offset": [
+            0,
+            0.1,
+            0.42
+          ],
+          "radius": 0.9,
+          "time": 0.16,
+          "color": "metal",
+          "color2": "fx2"
+        },
+        {
+          "t": 0.14,
+          "type": "shockwave",
+          "mode": "pulse",
+          "at": "feet",
+          "radius": 1.6,
+          "time": 0.26,
+          "color": "fx",
+          "color2": "fx2",
+          "offset": [
+            0,
+            0,
+            1.4
+          ]
+        },
+        {
+          "t": 0.14,
+          "type": "dust",
+          "kind": "burst",
+          "radius": 1.1,
+          "at": "feet",
+          "offset": [
+            0,
+            0,
+            0.6
+          ]
+        },
+        {
+          "t": 0.42,
+          "type": "thrust_spear",
+          "reach": 5,
+          "width": 0.4,
+          "time": 0.22,
+          "color": "fx"
+        },
+        {
+          "t": 0.42,
+          "type": "shockwave",
+          "mode": "pulse",
+          "at": "feet",
+          "radius": 1.2,
+          "time": 0.3,
+          "color": "fx",
+          "color2": "fx2",
+          "offset": [
+            0,
+            0,
+            4.6
+          ]
+        },
+        {
+          "t": 0.42,
+          "type": "fin_flash",
+          "at": "hand_r",
+          "offset": [
+            0,
+            0.2,
+            1
+          ],
+          "radius": 1,
+          "time": 0.16,
+          "color": "metal",
+          "color2": "fx2"
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0.06,
+          "key": "whoosh_air_light",
+          "db": -5
+        },
+        {
+          "t": 0.14,
+          "key": "shield_bash",
+          "db": 0,
+          "pitch": 2
+        },
+        {
+          "t": 0,
+          "key": "vox_m_grunt_light",
+          "db": -6
+        },
+        {
+          "t": 0.32,
+          "key": "swing_polearm_thrust",
+          "db": -3
+        },
+        {
+          "t": 0.42,
+          "key": "shield_bash",
+          "db": 0,
+          "pitch": 4
+        },
+        {
+          "t": 0.4,
+          "key": "vox_m_kiai",
+          "db": -4
+        }
+      ],
+      "projectiles": [
+        {
+          "kind": "spear",
+          "dmg": 14,
+          "speed": 24.0,
+          "life": 0.55,
+          "radius": 0.5,
+          "count": 1,
+          "pierce": true,
+          "knock": 3.0,
+          "launch": 0.0,
+          "color": "#b8c8ff",
+          "t": 0.287
+        }
+      ]
+    },
+    "JL": {
+      "name": "Dropping Boss",
+      "dur": 0.46,
+      "cancel": 0.3,
+      "light": "",
+      "heavy": "",
+      "lunge": 2,
+      "armor": false,
+      "turn": false,
+      "end_on_land": true,
+      "hits": [
+        {
+          "t": 0.16,
+          "shape": "circle",
+          "range": 1.8,
+          "offset": 1,
+          "dmg": 12,
+          "knock": 3,
+          "launch": 2,
+          "stun": 0.5,
+          "stop": 0.04,
+          "break": 0
+        }
+      ],
+      "keys": [
+        {
+          "t": 0,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              14,
+              -30,
+              0
+            ],
+            "ua_l": [
+              -34,
+              24,
+              12
+            ],
+            "la_l": [
+              -126,
+              0,
+              0
+            ],
+            "ul_l": [
+              -62,
+              0,
+              8
+            ],
+            "ll_l": [
+              76,
+              0,
+              0
+            ],
+            "ul_r": [
+              -34,
+              0,
+              -10
+            ],
+            "ll_r": [
+              84,
+              0,
+              0
+            ],
+            "ua_r": [
+              20,
+              19,
+              -18
+            ],
+            "la_r": [
+              -90,
+              0,
+              0
+            ],
+            "sword": [
+              49,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.08,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              16,
+              -32,
+              0
+            ],
+            "head": [
+              -6,
+              28,
+              0
+            ],
+            "ua_l": [
+              -26,
+              26,
+              12
+            ],
+            "la_l": [
+              -134,
+              0,
+              0
+            ],
+            "ul_l": [
+              -66,
+              0,
+              8
+            ],
+            "ll_l": [
+              80,
+              0,
+              0
+            ],
+            "ul_r": [
+              -38,
+              0,
+              -10
+            ],
+            "ll_r": [
+              88,
+              0,
+              0
+            ],
+            "ua_r": [
+              24,
+              20,
+              -18
+            ],
+            "la_r": [
+              -96,
+              0,
+              0
+            ],
+            "sword": [
+              49,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.16,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              28,
+              -12,
+              0
+            ],
+            "head": [
+              -6,
+              8,
+              0
+            ],
+            "ua_l": [
+              -70,
+              6,
+              12
+            ],
+            "la_l": [
+              -20,
+              0,
+              0
+            ],
+            "ul_l": [
+              -58,
+              0,
+              10
+            ],
+            "ll_l": [
+              78,
+              0,
+              0
+            ],
+            "ul_r": [
+              -30,
+              0,
+              -12
+            ],
+            "ll_r": [
+              84,
+              0,
+              0
+            ],
+            "ua_r": [
+              24,
+              -15,
+              -18
+            ],
+            "la_r": [
+              -96,
+              0,
+              0
+            ],
+            "pelvis_rot": [
+              0,
+              8,
+              0
+            ],
+            "sword": [
+              35,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.3,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              26,
+              -14,
+              0
+            ],
+            "head": [
+              -6,
+              10,
+              0
+            ],
+            "ua_l": [
+              -66,
+              8,
+              12
+            ],
+            "la_l": [
+              -22,
+              0,
+              0
+            ],
+            "ul_l": [
+              -50,
+              0,
+              10
+            ],
+            "ll_l": [
+              70,
+              0,
+              0
+            ],
+            "ul_r": [
+              -24,
+              0,
+              -12
+            ],
+            "ll_r": [
+              76,
+              0,
+              0
+            ],
+            "ua_r": [
+              24,
+              -2,
+              -18
+            ],
+            "la_r": [
+              -96,
+              0,
+              0
+            ],
+            "sword": [
+              38,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.46,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              16,
+              -28,
+              0
+            ],
+            "head": [
+              -6,
+              24,
+              0
+            ],
+            "ua_l": [
+              -40,
+              22,
+              12
+            ],
+            "ul_l": [
+              -46,
+              0,
+              8
+            ],
+            "ll_l": [
+              60,
+              0,
+              0
+            ],
+            "ul_r": [
+              4,
+              0,
+              -10
+            ],
+            "ll_r": [
+              56,
+              0,
+              0
+            ],
+            "sword": [
+              87,
+              0,
+              0
+            ],
+            "ua_r": [
+              -22,
+              31,
+              -24
+            ]
+          }
+        }
+      ],
+      "fx": [
+        {
+          "t": 0.16,
+          "type": "fin_flash",
+          "at": "hand_l",
+          "offset": [
+            0,
+            -0.1,
+            0.4
+          ],
+          "radius": 0.9,
+          "time": 0.14,
+          "color": "metal",
+          "color2": "fx2"
+        },
+        {
+          "t": 0.16,
+          "type": "shockwave",
+          "mode": "pulse",
+          "at": "feet",
+          "radius": 1,
+          "time": 0.22,
+          "color": "fx",
+          "color2": "fx2",
+          "offset": [
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0.08,
+          "key": "whoosh_air_light",
+          "db": -4
+        },
+        {
+          "t": 0.16,
+          "key": "shield_bash",
+          "db": 0,
+          "pitch": 0
+        },
+        {
+          "t": 0,
+          "key": "vox_m_grunt_light",
+          "db": -8
+        }
+      ]
+    },
+    "JH": {
+      "name": "Bastion Drop",
+      "dur": 0.9,
+      "cancel": 0.66,
+      "light": "L1",
+      "heavy": "",
+      "lunge": 2,
+      "armor": true,
+      "turn": false,
+      "hang": 0.25,
+      "dive": 24,
+      "hits": [
+        {
+          "t": 0.42,
+          "shape": "ring",
+          "range": 3.6,
+          "inner": 0.8,
+          "dmg": 24,
+          "knock": 6,
+          "launch": 7,
+          "stun": 1.2,
+          "stop": 0.1,
+          "ground": true,
+          "break": 1,
+          "shake": 0.7
+        }
+      ],
+      "keys": [
+        {
+          "t": 0,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              22,
+              -20,
+              0
+            ],
+            "head": [
+              -6,
+              16,
+              0
+            ],
+            "ua_l": [
+              -30,
+              14,
+              12
+            ],
+            "la_l": [
+              -34,
+              0,
+              0
+            ],
+            "ul_l": [
+              -84,
+              0,
+              8
+            ],
+            "ll_l": [
+              98,
+              0,
+              0
+            ],
+            "ul_r": [
+              -72,
+              0,
+              -10
+            ],
+            "ll_r": [
+              100,
+              0,
+              0
+            ],
+            "ua_r": [
+              -30,
+              25,
+              -16
+            ],
+            "la_r": [
+              -44,
+              0,
+              0
+            ],
+            "sword": [
+              59,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.3,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              28,
+              -20,
+              0
+            ],
+            "head": [
+              -6,
+              16,
+              0
+            ],
+            "ua_l": [
+              -34,
+              14,
+              12
+            ],
+            "la_l": [
+              -30,
+              0,
+              0
+            ],
+            "ul_l": [
+              -94,
+              0,
+              8
+            ],
+            "ll_l": [
+              106,
+              0,
+              0
+            ],
+            "ul_r": [
+              -82,
+              0,
+              -10
+            ],
+            "ll_r": [
+              106,
+              0,
+              0
+            ],
+            "ua_r": [
+              -32,
+              25,
+              -16
+            ],
+            "la_r": [
+              -44,
+              0,
+              0
+            ],
+            "sword": [
+              55,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.42,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              40,
+              -14,
+              0
+            ],
+            "head": [
+              -6,
+              10,
+              0
+            ],
+            "ua_l": [
+              -22,
+              8,
+              12
+            ],
+            "la_l": [
+              -16,
+              0,
+              0
+            ],
+            "ul_l": [
+              -56,
+              0,
+              14
+            ],
+            "ll_l": [
+              96,
+              0,
+              0
+            ],
+            "ul_r": [
+              14,
+              0,
+              -14
+            ],
+            "ll_r": [
+              51,
+              0,
+              0
+            ],
+            "ua_r": [
+              -30,
+              15,
+              -16
+            ],
+            "la_r": [
+              -44,
+              0,
+              0
+            ],
+            "sword": [
+              41,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.7,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              38,
+              -14,
+              0
+            ],
+            "head": [
+              -6,
+              10,
+              0
+            ],
+            "ua_l": [
+              -22,
+              8,
+              12
+            ],
+            "la_l": [
+              -16,
+              0,
+              0
+            ],
+            "ul_l": [
+              -54,
+              0,
+              14
+            ],
+            "ll_l": [
+              94,
+              0,
+              0
+            ],
+            "ul_r": [
+              14,
+              0,
+              -14
+            ],
+            "ll_r": [
+              49,
+              0,
+              0
+            ],
+            "ua_r": [
+              -30,
+              16,
+              -16
+            ],
+            "la_r": [
+              -44,
+              0,
+              0
+            ],
+            "sword": [
+              43,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.9,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              12,
+              -28,
+              0
+            ],
+            "head": [
+              -6,
+              24,
+              0
+            ],
+            "ua_l": [
+              -34,
+              22,
+              12
+            ],
+            "la_l": [
+              -102,
+              0,
+              0
+            ],
+            "sword": [
+              91,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "fx": [
+        {
+          "t": 0.42,
+          "type": "fin_flash",
+          "at": "feet",
+          "offset": [
+            0,
+            0.2,
+            0.5
+          ],
+          "radius": 1.4,
+          "time": 0.2,
+          "color": "metal",
+          "color2": "fx2"
+        },
+        {
+          "t": 0.42,
+          "type": "shockwave",
+          "mode": "pulse",
+          "at": "feet",
+          "radius": 3.6,
+          "time": 0.4,
+          "color": "fx",
+          "color2": "fx2"
+        },
+        {
+          "t": 0.42,
+          "type": "dust",
+          "kind": "wave",
+          "radius": 3.4,
+          "at": "feet"
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0.3,
+          "key": "whoosh_air_heavy",
+          "db": -4
+        },
+        {
+          "t": 0.42,
+          "key": "ground_slam",
+          "db": 0,
+          "pitch": 0
+        },
+        {
+          "t": 0.42,
+          "key": "gong_small",
+          "db": -4,
+          "pitch": 0
+        },
+        {
+          "t": 0,
+          "key": "vox_m_grunt_heavy",
+          "db": -6
+        },
+        {
+          "t": 0.42,
+          "key": "vox_m_kiai",
+          "db": -3
+        }
+      ]
+    },
+    "DA": {
+      "name": "Gate Ram",
+      "dur": 0.68,
+      "cancel": 0.5,
+      "light": "L2",
+      "heavy": "H2",
+      "lunge": 9.78,
+      "armor": true,
+      "turn": false,
+      "hits": [
+        {
+          "t": 0.18,
+          "shape": "line",
+          "range": 5.5,
+          "width": 2,
+          "dmg": 10,
+          "knock": 5,
+          "launch": 0,
+          "stun": 0.9,
+          "stop": 0.04,
+          "break": 0
+        },
+        {
+          "t": 0.46,
+          "shape": "line",
+          "range": 5.5,
+          "width": 2,
+          "dmg": 12,
+          "knock": 7,
+          "launch": 2,
+          "stun": 0.9,
+          "stop": 0.05,
+          "break": 0
+        }
+      ],
+      "keys": [
+        {
+          "t": 0,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              30,
+              -20,
+              0
+            ],
+            "head": [
+              -6,
+              16,
+              0
+            ],
+            "ua_l": [
+              -74,
+              14,
+              12
+            ],
+            "la_l": [
+              -54,
+              0,
+              0
+            ],
+            "ul_l": [
+              -58,
+              0,
+              8
+            ],
+            "ll_l": [
+              64,
+              0,
+              0
+            ],
+            "ul_r": [
+              30,
+              0,
+              -10
+            ],
+            "ll_r": [
+              24,
+              0,
+              0
+            ],
+            "ua_r": [
+              28,
+              -2,
+              -20
+            ],
+            "la_r": [
+              -72,
+              0,
+              0
+            ],
+            "sword": [
+              11,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.17,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              30,
+              -20,
+              0
+            ],
+            "head": [
+              -6,
+              16,
+              0
+            ],
+            "ua_l": [
+              -76,
+              14,
+              12
+            ],
+            "la_l": [
+              -54,
+              0,
+              0
+            ],
+            "ul_l": [
+              26,
+              0,
+              8
+            ],
+            "ll_l": [
+              40,
+              0,
+              0
+            ],
+            "ul_r": [
+              -58,
+              0,
+              -10
+            ],
+            "ll_r": [
+              60,
+              0,
+              0
+            ],
+            "ua_r": [
+              28,
+              -2,
+              -20
+            ],
+            "la_r": [
+              -72,
+              0,
+              0
+            ],
+            "sword": [
+              11,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.34,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              30,
+              -20,
+              0
+            ],
+            "head": [
+              -6,
+              16,
+              0
+            ],
+            "ua_l": [
+              -76,
+              14,
+              12
+            ],
+            "la_l": [
+              -54,
+              0,
+              0
+            ],
+            "ul_l": [
+              -58,
+              0,
+              8
+            ],
+            "ll_l": [
+              64,
+              0,
+              0
+            ],
+            "ul_r": [
+              28,
+              0,
+              -10
+            ],
+            "ll_r": [
+              28,
+              0,
+              0
+            ],
+            "ua_r": [
+              28,
+              -2,
+              -20
+            ],
+            "la_r": [
+              -72,
+              0,
+              0
+            ],
+            "sword": [
+              11,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.51,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              30,
+              -20,
+              0
+            ],
+            "head": [
+              -6,
+              16,
+              0
+            ],
+            "ua_l": [
+              -76,
+              14,
+              12
+            ],
+            "la_l": [
+              -54,
+              0,
+              0
+            ],
+            "ul_l": [
+              26,
+              0,
+              8
+            ],
+            "ll_l": [
+              40,
+              0,
+              0
+            ],
+            "ul_r": [
+              -58,
+              0,
+              -10
+            ],
+            "ll_r": [
+              60,
+              0,
+              0
+            ],
+            "ua_r": [
+              28,
+              -2,
+              -20
+            ],
+            "la_r": [
+              -72,
+              0,
+              0
+            ],
+            "sword": [
+              11,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.68,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              16,
+              -26,
+              0
+            ],
+            "head": [
+              -6,
+              22,
+              0
+            ],
+            "ua_l": [
+              -50,
+              20,
+              12
+            ],
+            "la_l": [
+              -80,
+              0,
+              0
+            ],
+            "ul_l": [
+              -50,
+              0,
+              12
+            ],
+            "ll_l": [
+              74,
+              0,
+              0
+            ],
+            "ll_r": [
+              25,
+              0,
+              0
+            ],
+            "sword": [
+              87,
+              0,
+              0
+            ],
+            "ua_r": [
+              -22,
+              29,
+              -24
+            ]
+          }
+        }
+      ],
+      "fx": [
+        {
+          "t": 0.18,
+          "type": "fin_flash",
+          "at": "hand_l",
+          "offset": [
+            0,
+            0.2,
+            0.8
+          ],
+          "radius": 1.6,
+          "time": 0.18,
+          "color": "metal",
+          "color2": "fx2"
+        },
+        {
+          "t": 0,
+          "type": "dust",
+          "kind": "wave",
+          "radius": 1.4,
+          "at": "feet",
+          "offset": [
+            0,
+            0,
+            -0.4
+          ]
+        },
+        {
+          "t": 0.46,
+          "type": "shockwave",
+          "mode": "pulse",
+          "at": "feet",
+          "radius": 2.4,
+          "time": 0.3,
+          "color": "fx",
+          "color2": "fx2",
+          "offset": [
+            0,
+            0,
+            3
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0,
+          "key": "whoosh_air_heavy",
+          "db": -5
+        },
+        {
+          "t": 0,
+          "key": "vox_m_charge",
+          "db": -6
+        },
+        {
+          "t": 0,
+          "key": "step_armor",
+          "db": -6
+        },
+        {
+          "t": 0.17,
+          "key": "step_armor",
+          "db": -6
+        },
+        {
+          "t": 0.34,
+          "key": "step_armor",
+          "db": -6
+        },
+        {
+          "t": 0.51,
+          "key": "step_armor",
+          "db": -6
+        },
+        {
+          "t": 0.18,
+          "key": "shield_bash",
+          "db": 0,
+          "pitch": 0
+        },
+        {
+          "t": 0.46,
+          "key": "shield_bash",
+          "db": 0,
+          "pitch": 4
+        }
+      ]
+    },
+    "H1": {
+      "name": "Door Hammer",
+      "dur": 0.84,
+      "cancel": 0.6,
+      "light": "L1",
+      "heavy": "",
+      "lunge": 0,
+      "armor": true,
+      "turn": false,
+      "hits": [
+        {
+          "t": 0.34,
+          "shape": "circle",
+          "range": 2.4,
+          "offset": 1.8,
+          "dmg": 24,
+          "knock": 4,
+          "launch": 2.5,
+          "stun": 1,
+          "stop": 0.09,
+          "ground": true,
+          "break": 1,
+          "shake": 0.4,
+          "punch": 3
+        }
+      ],
+      "keys": [
+        {
+          "t": 0,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              10,
+              -20,
+              0
+            ],
+            "head": [
+              -6,
+              16,
+              0
+            ],
+            "ua_l": [
+              -72,
+              14,
+              12
+            ],
+            "la_l": [
+              -76,
+              0,
+              0
+            ],
+            "ul_l": [
+              -42,
+              0,
+              10
+            ],
+            "ll_l": [
+              68,
+              0,
+              0
+            ],
+            "ll_r": [
+              17,
+              0,
+              0
+            ],
+            "ua_r": [
+              -62,
+              31,
+              -14
+            ],
+            "la_r": [
+              -82,
+              0,
+              0
+            ],
+            "sword": [
+              133,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.12,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              2,
+              -10,
+              0
+            ],
+            "head": [
+              -6,
+              6,
+              0
+            ],
+            "ua_l": [
+              -120,
+              4,
+              12
+            ],
+            "la_l": [
+              -48,
+              0,
+              0
+            ],
+            "ul_l": [
+              -28,
+              0,
+              10
+            ],
+            "ll_l": [
+              40,
+              0,
+              0
+            ],
+            "ul_r": [
+              16,
+              0,
+              -12
+            ],
+            "ll_r": [
+              4,
+              0,
+              0
+            ],
+            "ua_r": [
+              -122,
+              18,
+              -10
+            ],
+            "la_r": [
+              -48,
+              0,
+              0
+            ],
+            "sword": [
+              191,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.24,
+          "spin": 0,
+          "lift": 0.12,
+          "pose": {
+            "spine": [
+              -14,
+              0,
+              0
+            ],
+            "head": [
+              -24,
+              -4,
+              0
+            ],
+            "ua_l": [
+              -168,
+              -6,
+              12
+            ],
+            "la_l": [
+              -16,
+              0,
+              0
+            ],
+            "ul_l": [
+              -14,
+              0,
+              10
+            ],
+            "ll_l": [
+              14,
+              0,
+              0
+            ],
+            "ul_r": [
+              10,
+              0,
+              -12
+            ],
+            "ll_r": [
+              0,
+              0,
+              0
+            ],
+            "ua_r": [
+              -170,
+              7,
+              -8
+            ],
+            "la_r": [
+              -14,
+              0,
+              0
+            ],
+            "sword": [
+              222,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.34,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              42,
+              0,
+              0
+            ],
+            "head": [
+              -26,
+              -4,
+              0
+            ],
+            "ua_l": [
+              -52,
+              -6,
+              12
+            ],
+            "la_l": [
+              -30,
+              0,
+              0
+            ],
+            "ul_l": [
+              -58,
+              0,
+              14
+            ],
+            "ll_l": [
+              94,
+              0,
+              0
+            ],
+            "ul_r": [
+              14,
+              0,
+              -14
+            ],
+            "ll_r": [
+              50,
+              0,
+              0
+            ],
+            "ua_r": [
+              -52,
+              7,
+              -10
+            ],
+            "la_r": [
+              -28,
+              0,
+              0
+            ],
+            "sword": [
+              68,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.5,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              40,
+              0,
+              0
+            ],
+            "head": [
+              -24,
+              -4,
+              0
+            ],
+            "ua_l": [
+              -50,
+              -6,
+              12
+            ],
+            "la_l": [
+              -32,
+              0,
+              0
+            ],
+            "ul_l": [
+              -58,
+              0,
+              14
+            ],
+            "ll_l": [
+              94,
+              0,
+              0
+            ],
+            "ul_r": [
+              14,
+              0,
+              -14
+            ],
+            "ll_r": [
+              50,
+              0,
+              0
+            ],
+            "ua_r": [
+              -50,
+              7,
+              -10
+            ],
+            "la_r": [
+              -30,
+              0,
+              0
+            ],
+            "sword": [
+              70,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.84,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              12,
+              -28,
+              0
+            ],
+            "head": [
+              -6,
+              24,
+              0
+            ],
+            "ua_l": [
+              -34,
+              22,
+              12
+            ],
+            "la_l": [
+              -102,
+              0,
+              0
+            ],
+            "sword": [
+              91,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "fx": [
+        {
+          "t": 0.34,
+          "type": "fin_flash",
+          "at": "feet",
+          "offset": [
+            0,
+            0.5,
+            1.8
+          ],
+          "radius": 1.8,
+          "time": 0.2,
+          "color": "metal",
+          "color2": "fx2"
+        },
+        {
+          "t": 0.34,
+          "type": "shockwave",
+          "mode": "pulse",
+          "at": "feet",
+          "radius": 2.8,
+          "time": 0.4,
+          "color": "fx",
+          "color2": "fx2",
+          "offset": [
+            0,
+            0,
+            1.8
+          ]
+        },
+        {
+          "t": 0.34,
+          "type": "dust",
+          "kind": "wave",
+          "radius": 3,
+          "at": "feet",
+          "offset": [
+            0,
+            0,
+            1.8
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0,
+          "key": "armor_absorb",
+          "db": -8
+        },
+        {
+          "t": 0.2,
+          "key": "swing_blunt_heavy",
+          "db": -2
+        },
+        {
+          "t": 0.34,
+          "key": "stomp_big",
+          "db": 0,
+          "pitch": -2
+        },
+        {
+          "t": 0.34,
+          "key": "gong_small",
+          "db": -5,
+          "pitch": 0
+        },
+        {
+          "t": 0,
+          "key": "vox_m_grunt_heavy",
+          "db": -4
+        },
+        {
+          "t": 0.34,
+          "key": "vox_m_kiai",
+          "db": -4
+        }
+      ],
+      "projectiles": [
+        {
+          "kind": "wave",
+          "dmg": 18,
+          "speed": 15.0,
+          "life": 0.7,
+          "radius": 1.0,
+          "count": 1,
+          "pierce": true,
+          "knock": 7.0,
+          "launch": 0.0,
+          "color": "#8ea8ff",
+          "t": 0.294
+        }
+      ]
+    },
+    "H2": {
+      "name": "Shield Scoop",
+      "dur": 0.78,
+      "cancel": 0.56,
+      "light": "L1",
+      "heavy": "",
+      "lunge": 0,
+      "armor": false,
+      "turn": false,
+      "hits": [
+        {
+          "t": 0.28,
+          "shape": "arc",
+          "range": 2.6,
+          "arc": 60,
+          "dmg": 18,
+          "knock": 1.5,
+          "launch": 8,
+          "stun": 1.2,
+          "stop": 0.08,
+          "break": 0
+        }
+      ],
+      "keys": [
+        {
+          "t": 0,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              28,
+              -26,
+              0
+            ],
+            "head": [
+              -6,
+              22,
+              0
+            ],
+            "ua_l": [
+              -26,
+              20,
+              12
+            ],
+            "la_l": [
+              -52,
+              0,
+              0
+            ],
+            "ul_l": [
+              -62,
+              0,
+              12
+            ],
+            "ll_l": [
+              100,
+              0,
+              0
+            ],
+            "ul_r": [
+              -8,
+              0,
+              -14
+            ],
+            "ll_r": [
+              79,
+              0,
+              0
+            ],
+            "sword": [
+              105,
+              0,
+              0
+            ],
+            "ua_r": [
+              -22,
+              33,
+              -24
+            ]
+          }
+        },
+        {
+          "t": 0.14,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              36,
+              -30,
+              0
+            ],
+            "ua_l": [
+              -14,
+              24,
+              12
+            ],
+            "la_l": [
+              -44,
+              0,
+              0
+            ],
+            "ul_l": [
+              -66,
+              0,
+              12
+            ],
+            "ll_l": [
+              108,
+              0,
+              0
+            ],
+            "ul_r": [
+              -12,
+              0,
+              -14
+            ],
+            "ll_r": [
+              89,
+              0,
+              0
+            ],
+            "sword": [
+              100,
+              0,
+              0
+            ],
+            "ua_r": [
+              -22,
+              35,
+              -24
+            ]
+          }
+        },
+        {
+          "t": 0.28,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              12,
+              -20,
+              0
+            ],
+            "head": [
+              -6,
+              16,
+              0
+            ],
+            "ua_l": [
+              -78,
+              14,
+              12
+            ],
+            "la_l": [
+              -76,
+              0,
+              0
+            ],
+            "ul_l": [
+              -34,
+              0,
+              10
+            ],
+            "ll_l": [
+              46,
+              0,
+              0
+            ],
+            "ul_r": [
+              20,
+              0,
+              -12
+            ],
+            "ll_r": [
+              4,
+              0,
+              0
+            ],
+            "pelvis_rot": [
+              0,
+              8,
+              0
+            ],
+            "sword": [
+              104,
+              0,
+              0
+            ],
+            "ua_r": [
+              -22,
+              20,
+              -24
+            ]
+          }
+        },
+        {
+          "t": 0.4,
+          "spin": 0,
+          "lift": 0.1,
+          "pose": {
+            "spine": [
+              -8,
+              -16,
+              0
+            ],
+            "head": [
+              -6,
+              12,
+              0
+            ],
+            "ua_l": [
+              -114,
+              10,
+              12
+            ],
+            "la_l": [
+              -64,
+              0,
+              0
+            ],
+            "ul_l": [
+              -10,
+              0,
+              10
+            ],
+            "ll_l": [
+              12,
+              0,
+              0
+            ],
+            "ul_r": [
+              8,
+              0,
+              -12
+            ],
+            "ll_r": [
+              0,
+              0,
+              0
+            ],
+            "sword": [
+              108,
+              0,
+              0
+            ],
+            "ua_r": [
+              -22,
+              25,
+              -24
+            ]
+          }
+        },
+        {
+          "t": 0.56,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              8,
+              -24,
+              0
+            ],
+            "head": [
+              -6,
+              20,
+              0
+            ],
+            "ua_l": [
+              -50,
+              18,
+              12
+            ],
+            "la_l": [
+              -92,
+              0,
+              0
+            ],
+            "ul_l": [
+              -34,
+              0,
+              10
+            ],
+            "ll_l": [
+              54,
+              0,
+              0
+            ],
+            "ll_r": [
+              5,
+              0,
+              0
+            ],
+            "sword": [
+              95,
+              0,
+              0
+            ],
+            "ua_r": [
+              -22,
+              29,
+              -24
+            ]
+          }
+        },
+        {
+          "t": 0.78,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "sword": [
+              94,
+              0,
+              0
+            ],
+            "ua_r": [
+              -22,
+              35,
+              -24
+            ]
+          }
+        }
+      ],
+      "fx": [
+        {
+          "t": 0.28,
+          "type": "crescent",
+          "mode": "up",
+          "style": "energy",
+          "reach": 3,
+          "time": 0.4,
+          "color": "metal",
+          "color2": "fx2"
+        },
+        {
+          "t": 0.28,
+          "type": "shockwave",
+          "mode": "pulse",
+          "at": "feet",
+          "radius": 1.5,
+          "time": 0.3,
+          "color": "fx",
+          "color2": "fx2",
+          "offset": [
+            0,
+            0,
+            1.6
+          ]
+        },
+        {
+          "t": 0.3,
+          "type": "fin_sparks",
+          "at": "hand_l",
+          "count": 16,
+          "radius": 1.2,
+          "time": 0.6,
+          "color": "fx",
+          "color2": "fx2"
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0,
+          "key": "vox_m_grunt_heavy",
+          "db": -4
+        },
+        {
+          "t": 0.16,
+          "key": "swing_blunt_heavy",
+          "db": -3
+        },
+        {
+          "t": 0.28,
+          "key": "shield_bash",
+          "db": 1,
+          "pitch": 2
+        },
+        {
+          "t": 0.3,
+          "key": "launch",
+          "db": -4
+        }
+      ]
+    },
+    "H3": {
+      "name": "Rim Whirl",
+      "dur": 0.92,
+      "cancel": 0.72,
+      "light": "L1",
+      "heavy": "",
+      "lunge": 0,
+      "armor": false,
+      "turn": false,
+      "hits": [
+        {
+          "t": 0.26,
+          "shape": "ring",
+          "range": 3.4,
+          "inner": 0.6,
+          "dmg": 14,
+          "knock": 5,
+          "launch": 0,
+          "stun": 0.7,
+          "stop": 0.06,
+          "break": 0
+        },
+        {
+          "t": 0.5,
+          "shape": "ring",
+          "range": 3.4,
+          "inner": 0.6,
+          "dmg": 14,
+          "knock": 5,
+          "launch": 0,
+          "stun": 0.9,
+          "stop": 0.07,
+          "break": 0
+        }
+      ],
+      "keys": [
+        {
+          "t": 0,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              14,
+              -30,
+              0
+            ],
+            "ua_l": [
+              -50,
+              -16,
+              12
+            ],
+            "la_l": [
+              -80,
+              0,
+              0
+            ],
+            "ul_l": [
+              -40,
+              0,
+              12
+            ],
+            "ll_l": [
+              70,
+              0,
+              0
+            ],
+            "ul_r": [
+              22,
+              0,
+              -14
+            ],
+            "ll_r": [
+              18,
+              0,
+              0
+            ],
+            "sword": [
+              93,
+              0,
+              0
+            ],
+            "ua_r": [
+              -22,
+              24,
+              -24
+            ]
+          }
+        },
+        {
+          "t": 0.12,
+          "spin": -30,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              16,
+              -62,
+              0
+            ],
+            "head": [
+              -6,
+              46,
+              0
+            ],
+            "ua_l": [
+              -42,
+              -4,
+              12
+            ],
+            "la_l": [
+              -88,
+              0,
+              0
+            ],
+            "ul_l": [
+              -30,
+              0,
+              20
+            ],
+            "ll_l": [
+              74,
+              0,
+              0
+            ],
+            "ul_r": [
+              20,
+              0,
+              -20
+            ],
+            "ll_r": [
+              25,
+              0,
+              0
+            ],
+            "ua_r": [
+              -22,
+              36,
+              -24
+            ]
+          }
+        },
+        {
+          "t": 0.26,
+          "spin": 70,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              14,
+              0,
+              0
+            ],
+            "head": [
+              -6,
+              -4,
+              0
+            ],
+            "ua_l": [
+              -14,
+              10,
+              66
+            ],
+            "la_l": [
+              -26,
+              0,
+              0
+            ],
+            "ul_l": [
+              -30,
+              0,
+              22
+            ],
+            "ll_l": [
+              72,
+              0,
+              0
+            ],
+            "ul_r": [
+              18,
+              0,
+              -22
+            ],
+            "ll_r": [
+              25,
+              0,
+              0
+            ],
+            "ua_r": [
+              -8,
+              0,
+              -72
+            ],
+            "la_r": [
+              -24,
+              0,
+              0
+            ],
+            "sword": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.5,
+          "spin": 230,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              14,
+              0,
+              0
+            ],
+            "head": [
+              -6,
+              -4,
+              0
+            ],
+            "ua_l": [
+              -14,
+              10,
+              70
+            ],
+            "la_l": [
+              -26,
+              0,
+              0
+            ],
+            "ul_l": [
+              -30,
+              0,
+              22
+            ],
+            "ll_l": [
+              72,
+              0,
+              0
+            ],
+            "ul_r": [
+              18,
+              0,
+              -22
+            ],
+            "ll_r": [
+              25,
+              0,
+              0
+            ],
+            "ua_r": [
+              -10,
+              0,
+              -74
+            ],
+            "la_r": [
+              -24,
+              0,
+              0
+            ],
+            "sword": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.74,
+          "spin": 360,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              12,
+              0,
+              0
+            ],
+            "head": [
+              -6,
+              -4,
+              0
+            ],
+            "ua_l": [
+              -14,
+              10,
+              62
+            ],
+            "la_l": [
+              -30,
+              0,
+              0
+            ],
+            "ul_l": [
+              -32,
+              0,
+              14
+            ],
+            "ll_l": [
+              60,
+              0,
+              0
+            ],
+            "ul_r": [
+              20,
+              0,
+              -14
+            ],
+            "ll_r": [
+              14,
+              0,
+              0
+            ],
+            "ua_r": [
+              -12,
+              0,
+              -60
+            ],
+            "la_r": [
+              -30,
+              0,
+              0
+            ],
+            "sword": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.92,
+          "spin": 360,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              12,
+              -28,
+              0
+            ],
+            "head": [
+              -6,
+              24,
+              0
+            ],
+            "ua_l": [
+              -34,
+              22,
+              12
+            ],
+            "la_l": [
+              -102,
+              0,
+              0
+            ],
+            "sword": [
+              91,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "fx": [
+        {
+          "t": 0.08,
+          "dur": 0.7,
+          "type": "trail",
+          "style": "heavy",
+          "color": "metal"
+        },
+        {
+          "t": 0.26,
+          "type": "slash",
+          "mode": "ring",
+          "radius": 3,
+          "color": "metal",
+          "color2": "fx2",
+          "time": 0.25
+        },
+        {
+          "t": 0.26,
+          "type": "shockwave",
+          "mode": "pulse",
+          "at": "feet",
+          "radius": 3.4,
+          "time": 0.34,
+          "color": "fx",
+          "color2": "fx2"
+        },
+        {
+          "t": 0.5,
+          "type": "slash",
+          "mode": "ring",
+          "radius": 3.2,
+          "color": "metal",
+          "color2": "fx2",
+          "time": 0.25
+        },
+        {
+          "t": 0.5,
+          "type": "shockwave",
+          "mode": "pulse",
+          "at": "feet",
+          "radius": 3.4,
+          "time": 0.34,
+          "color": "fx",
+          "color2": "fx2"
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0,
+          "key": "vox_m_grunt_heavy",
+          "db": -4
+        },
+        {
+          "t": 0.1,
+          "key": "swing_blunt_spin",
+          "db": -3
+        },
+        {
+          "t": 0.26,
+          "key": "shield_bash",
+          "db": 0,
+          "pitch": 0
+        },
+        {
+          "t": 0.5,
+          "key": "shield_bash",
+          "db": 0,
+          "pitch": 3
+        },
+        {
+          "t": 0.38,
+          "key": "whoosh_air_heavy",
+          "db": -9
+        }
+      ]
+    },
+    "H4": {
+      "name": "Lever Throw",
+      "dur": 0.98,
+      "cancel": 0.74,
+      "light": "L1",
+      "heavy": "",
+      "lunge": 0,
+      "armor": false,
+      "turn": false,
+      "hits": [
+        {
+          "t": 0.34,
+          "shape": "arc",
+          "range": 3,
+          "arc": 40,
+          "dmg": 22,
+          "knock": 1,
+          "launch": 8.5,
+          "stun": 1.4,
+          "stop": 0.09,
+          "break": 0
+        }
+      ],
+      "keys": [
+        {
+          "t": 0,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              20,
+              -26,
+              0
+            ],
+            "head": [
+              -6,
+              22,
+              0
+            ],
+            "ua_l": [
+              -104,
+              20,
+              12
+            ],
+            "la_l": [
+              -62,
+              0,
+              0
+            ],
+            "ul_l": [
+              -48,
+              0,
+              10
+            ],
+            "ll_l": [
+              78,
+              0,
+              0
+            ],
+            "ul_r": [
+              20,
+              0,
+              -12
+            ],
+            "ll_r": [
+              29,
+              0,
+              0
+            ],
+            "ua_r": [
+              -8,
+              32,
+              -14
+            ],
+            "la_r": [
+              -70,
+              0,
+              0
+            ],
+            "sword": [
+              110,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.18,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              26,
+              -34,
+              0
+            ],
+            "head": [
+              -6,
+              30,
+              0
+            ],
+            "ua_l": [
+              -148,
+              28,
+              12
+            ],
+            "la_l": [
+              -30,
+              0,
+              0
+            ],
+            "ul_l": [
+              -52,
+              0,
+              10
+            ],
+            "ll_l": [
+              88,
+              0,
+              0
+            ],
+            "ul_r": [
+              20,
+              0,
+              -12
+            ],
+            "ll_r": [
+              37,
+              0,
+              0
+            ],
+            "ua_r": [
+              -4,
+              36,
+              -14
+            ],
+            "la_r": [
+              -66,
+              0,
+              0
+            ],
+            "sword": [
+              107,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.34,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              22,
+              -10,
+              0
+            ],
+            "head": [
+              -6,
+              6,
+              0
+            ],
+            "ua_l": [
+              -48,
+              4,
+              12
+            ],
+            "la_l": [
+              -62,
+              0,
+              0
+            ],
+            "ul_l": [
+              -58,
+              0,
+              12
+            ],
+            "ll_l": [
+              82,
+              0,
+              0
+            ],
+            "ul_r": [
+              26,
+              0,
+              -12
+            ],
+            "ll_r": [
+              26,
+              0,
+              0
+            ],
+            "ua_r": [
+              -24,
+              -6,
+              -14
+            ],
+            "la_r": [
+              -60,
+              0,
+              0
+            ],
+            "pelvis_rot": [
+              0,
+              8,
+              0
+            ],
+            "sword": [
+              37,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.48,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              12,
+              0,
+              0
+            ],
+            "head": [
+              -6,
+              -4,
+              0
+            ],
+            "ua_l": [
+              -44,
+              -6,
+              12
+            ],
+            "la_l": [
+              -66,
+              0,
+              0
+            ],
+            "ul_l": [
+              -44,
+              0,
+              10
+            ],
+            "ll_l": [
+              64,
+              0,
+              0
+            ],
+            "ua_r": [
+              -30,
+              -22,
+              -14
+            ],
+            "la_r": [
+              -60,
+              0,
+              0
+            ],
+            "sword": [
+              22,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.74,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              12,
+              -22,
+              0
+            ],
+            "head": [
+              -6,
+              18,
+              0
+            ],
+            "ua_l": [
+              -40,
+              16,
+              12
+            ],
+            "la_l": [
+              -96,
+              0,
+              0
+            ],
+            "sword": [
+              62,
+              0,
+              0
+            ],
+            "ua_r": [
+              -22,
+              13,
+              -24
+            ]
+          }
+        },
+        {
+          "t": 0.98,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "sword": [
+              94,
+              0,
+              0
+            ],
+            "ua_r": [
+              -22,
+              35,
+              -24
+            ]
+          }
+        }
+      ],
+      "fx": [
+        {
+          "t": 0.3,
+          "type": "fin_sparks",
+          "at": "tip",
+          "count": 18,
+          "radius": 1,
+          "time": 0.7,
+          "color": "fx",
+          "color2": "fx2"
+        },
+        {
+          "t": 0.34,
+          "type": "fin_flash",
+          "at": "feet",
+          "offset": [
+            0,
+            0.4,
+            1.4
+          ],
+          "radius": 2,
+          "time": 0.22,
+          "color": "metal",
+          "color2": "fx2"
+        },
+        {
+          "t": 0.34,
+          "type": "shockwave",
+          "mode": "pulse",
+          "at": "feet",
+          "radius": 2,
+          "time": 0.34,
+          "color": "fx",
+          "color2": "fx2",
+          "offset": [
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "t": 0.34,
+          "type": "crescent",
+          "mode": "up",
+          "style": "energy",
+          "reach": 3.2,
+          "time": 0.4,
+          "color": "metal",
+          "color2": "fx2"
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0,
+          "key": "vox_m_grunt_heavy",
+          "db": -4
+        },
+        {
+          "t": 0.24,
+          "key": "swing_polearm_heavy",
+          "db": -3
+        },
+        {
+          "t": 0.34,
+          "key": "shield_bash",
+          "db": 0,
+          "pitch": 4
+        },
+        {
+          "t": 0.34,
+          "key": "clash_mid",
+          "db": -4,
+          "pitch": 0
+        },
+        {
+          "t": 0.36,
+          "key": "launch_heavy",
+          "db": -4
+        }
+      ],
+      "projectiles": [
+        {
+          "kind": "wave",
+          "dmg": 16,
+          "speed": 14.0,
+          "life": 0.75,
+          "radius": 1.1,
+          "count": 2,
+          "pierce": true,
+          "knock": 6.0,
+          "launch": 0.0,
+          "color": "#8ea8ff",
+          "spread": 30.0,
+          "t": 0.343
+        }
+      ]
+    },
+    "H5": {
+      "name": "Wall Burst",
+      "dur": 1.18,
+      "cancel": 0.86,
+      "light": "L1",
+      "heavy": "",
+      "lunge": 0,
+      "armor": true,
+      "turn": false,
+      "hits": [
+        {
+          "t": 0.4,
+          "shape": "circle",
+          "range": 4,
+          "offset": 1.5,
+          "dmg": 26,
+          "knock": 8,
+          "launch": 7,
+          "stun": 1.4,
+          "stop": 0.11,
+          "ground": true,
+          "break": 1,
+          "shake": 0.8,
+          "punch": 5
+        }
+      ],
+      "keys": [
+        {
+          "t": 0,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              18,
+              -26,
+              0
+            ],
+            "head": [
+              -6,
+              22,
+              0
+            ],
+            "ua_l": [
+              -42,
+              20,
+              12
+            ],
+            "la_l": [
+              -90,
+              0,
+              0
+            ],
+            "ul_l": [
+              -56,
+              0,
+              12
+            ],
+            "ll_l": [
+              96,
+              0,
+              0
+            ],
+            "ul_r": [
+              2,
+              0,
+              -14
+            ],
+            "ll_r": [
+              65,
+              0,
+              0
+            ],
+            "sword": [
+              89,
+              0,
+              0
+            ],
+            "ua_r": [
+              -22,
+              23,
+              -24
+            ]
+          }
+        },
+        {
+          "t": 0.2,
+          "spin": 0,
+          "lift": 0.28,
+          "pose": {
+            "spine": [
+              -6,
+              -8,
+              0
+            ],
+            "head": [
+              -22,
+              4,
+              0
+            ],
+            "ua_l": [
+              -160,
+              2,
+              12
+            ],
+            "la_l": [
+              -24,
+              0,
+              0
+            ],
+            "ul_l": [
+              -12,
+              0,
+              10
+            ],
+            "ll_l": [
+              12,
+              0,
+              0
+            ],
+            "ul_r": [
+              10,
+              0,
+              -12
+            ],
+            "ll_r": [
+              0,
+              0,
+              0
+            ],
+            "ua_r": [
+              -164,
+              201,
+              -8
+            ],
+            "la_r": [
+              -16,
+              0,
+              0
+            ],
+            "sword": [
+              -28,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.3,
+          "spin": 0,
+          "lift": 0.4,
+          "pose": {
+            "spine": [
+              -20,
+              -4,
+              0
+            ],
+            "head": [
+              -30,
+              0,
+              0
+            ],
+            "ua_l": [
+              -176,
+              -2,
+              12
+            ],
+            "la_l": [
+              -10,
+              0,
+              0
+            ],
+            "ul_l": [
+              -14,
+              0,
+              10
+            ],
+            "ll_l": [
+              14,
+              0,
+              0
+            ],
+            "ul_r": [
+              10,
+              0,
+              -12
+            ],
+            "ll_r": [
+              0,
+              0,
+              0
+            ],
+            "ua_r": [
+              -172,
+              14,
+              -8
+            ],
+            "la_r": [
+              -10,
+              0,
+              0
+            ],
+            "sword": [
+              224,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.4,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              48,
+              6,
+              0
+            ],
+            "head": [
+              -30,
+              -10,
+              0
+            ],
+            "ua_l": [
+              -48,
+              -12,
+              12
+            ],
+            "la_l": [
+              -20,
+              0,
+              0
+            ],
+            "ul_l": [
+              -60,
+              0,
+              16
+            ],
+            "ll_l": [
+              104,
+              0,
+              0
+            ],
+            "ul_r": [
+              18,
+              0,
+              -16
+            ],
+            "ll_r": [
+              52,
+              0,
+              0
+            ],
+            "ua_r": [
+              -40,
+              2,
+              -10
+            ],
+            "la_r": [
+              -8,
+              0,
+              0
+            ],
+            "sword": [
+              53,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.62,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              46,
+              6,
+              0
+            ],
+            "head": [
+              -26,
+              -10,
+              0
+            ],
+            "ua_l": [
+              -46,
+              -12,
+              12
+            ],
+            "la_l": [
+              -22,
+              0,
+              0
+            ],
+            "ul_l": [
+              -60,
+              0,
+              16
+            ],
+            "ll_l": [
+              104,
+              0,
+              0
+            ],
+            "ul_r": [
+              18,
+              0,
+              -16
+            ],
+            "ll_r": [
+              52,
+              0,
+              0
+            ],
+            "ua_r": [
+              -40,
+              3,
+              -10
+            ],
+            "la_r": [
+              -8,
+              0,
+              0
+            ],
+            "sword": [
+              55,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.86,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              24,
+              -10,
+              0
+            ],
+            "head": [
+              -6,
+              6,
+              0
+            ],
+            "ua_l": [
+              -40,
+              4,
+              12
+            ],
+            "la_l": [
+              -80,
+              0,
+              0
+            ],
+            "ul_l": [
+              -48,
+              0,
+              10
+            ],
+            "ll_l": [
+              78,
+              0,
+              0
+            ],
+            "ll_r": [
+              26,
+              0,
+              0
+            ],
+            "sword": [
+              78,
+              0,
+              0
+            ],
+            "ua_r": [
+              -22,
+              8,
+              -24
+            ]
+          }
+        },
+        {
+          "t": 1.18,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "sword": [
+              94,
+              0,
+              0
+            ],
+            "ua_r": [
+              -22,
+              35,
+              -24
+            ]
+          }
+        }
+      ],
+      "fx": [
+        {
+          "t": 0.4,
+          "type": "fin_flash",
+          "at": "feet",
+          "offset": [
+            0,
+            0.6,
+            0.9
+          ],
+          "radius": 2.6,
+          "time": 0.24,
+          "color": "metal",
+          "color2": "fx2"
+        },
+        {
+          "t": 0.4,
+          "type": "shockwave",
+          "mode": "pulse",
+          "at": "feet",
+          "radius": 4,
+          "time": 0.5,
+          "color": "fx",
+          "color2": "fx2",
+          "offset": [
+            0,
+            0,
+            1.5
+          ]
+        },
+        {
+          "t": 0.4,
+          "type": "shockwave",
+          "mode": "dust",
+          "radius": 4,
+          "at": "feet",
+          "offset": [
+            0,
+            0,
+            1.5
+          ]
+        },
+        {
+          "t": 0.4,
+          "type": "crack_line",
+          "reach": 5,
+          "width": 0.6,
+          "time": 2,
+          "color": "fx"
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0,
+          "key": "vox_m_grunt_heavy",
+          "db": -4
+        },
+        {
+          "t": 0,
+          "key": "armor_absorb",
+          "db": -8
+        },
+        {
+          "t": 0.3,
+          "key": "swing_blunt_heavy",
+          "db": -3
+        },
+        {
+          "t": 0.4,
+          "key": "stomp_big",
+          "db": 1,
+          "pitch": 0
+        },
+        {
+          "t": 0.4,
+          "key": "ground_slam",
+          "db": 0,
+          "pitch": -2
+        },
+        {
+          "t": 0.4,
+          "key": "gong_small",
+          "db": -3,
+          "pitch": 0
+        },
+        {
+          "t": 0.4,
+          "key": "vox_m_kiai",
+          "db": -2
+        }
+      ]
+    },
+    "MU": {
+      "name": "Bronze Wall Pulse",
+      "dur": 2.7,
+      "cancel": 99,
+      "light": "",
+      "heavy": "",
+      "lunge": 6.0,
+      "armor": 2,
+      "turn": false,
+      "loop": [
+        0.7,
+        2.7
+      ],
+      "steer": true,
+      "hits": [
+        {
+          "t": 0.95,
+          "shape": "circle",
+          "range": 4.6,
+          "offset": 0,
+          "dmg": 16,
+          "knock": 3.5,
+          "launch": 0,
+          "stun": 0.4,
+          "stop": 0.05,
+          "ground": true,
+          "break": 0
+        },
+        {
+          "t": 1.45,
+          "shape": "circle",
+          "range": 4.6,
+          "offset": 0,
+          "dmg": 16,
+          "knock": 3.5,
+          "launch": 0,
+          "stun": 0.4,
+          "stop": 0.05,
+          "ground": true,
+          "break": 0
+        },
+        {
+          "t": 1.95,
+          "shape": "circle",
+          "range": 4.6,
+          "offset": 0,
+          "dmg": 16,
+          "knock": 3.5,
+          "launch": 0,
+          "stun": 0.4,
+          "stop": 0.05,
+          "ground": true,
+          "break": 0
+        },
+        {
+          "t": 2.45,
+          "shape": "circle",
+          "range": 4.6,
+          "offset": 0,
+          "dmg": 16,
+          "knock": 3.5,
+          "launch": 0,
+          "stun": 0.4,
+          "stop": 0.05,
+          "ground": true,
+          "break": 0
+        }
+      ],
+      "keys": [
+        {
+          "t": 0,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "ua_l": [
+              -34,
+              24,
+              12
+            ],
+            "ua_r": [
+              -30,
+              29,
+              -14
+            ],
+            "la_r": [
+              -90,
+              0,
+              0
+            ],
+            "sword": [
+              80,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.3,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              16,
+              -34,
+              0
+            ],
+            "head": [
+              -6,
+              30,
+              0
+            ],
+            "ua_l": [
+              -90,
+              28,
+              12
+            ],
+            "la_l": [
+              -60,
+              0,
+              0
+            ],
+            "ul_l": [
+              -46,
+              0,
+              14
+            ],
+            "ll_l": [
+              70,
+              0,
+              0
+            ],
+            "ul_r": [
+              24,
+              0,
+              -14
+            ],
+            "ll_r": [
+              17,
+              0,
+              0
+            ],
+            "ua_r": [
+              -110,
+              44,
+              -10
+            ],
+            "la_r": [
+              -50,
+              0,
+              0
+            ],
+            "sword": [
+              101,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.45,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              12,
+              -38,
+              0
+            ],
+            "head": [
+              -6,
+              34,
+              0
+            ],
+            "ua_l": [
+              -60,
+              32,
+              12
+            ],
+            "la_l": [
+              -34,
+              0,
+              0
+            ],
+            "ul_l": [
+              -78,
+              0,
+              16
+            ],
+            "ll_l": [
+              96,
+              0,
+              0
+            ],
+            "ul_r": [
+              24,
+              0,
+              -18
+            ],
+            "ll_r": [
+              13,
+              0,
+              0
+            ],
+            "ua_r": [
+              -150,
+              50,
+              -8
+            ],
+            "la_r": [
+              -20,
+              0,
+              0
+            ],
+            "sword": [
+              68,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.56,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              16,
+              -38,
+              0
+            ],
+            "head": [
+              -6,
+              34,
+              0
+            ],
+            "ua_l": [
+              -46,
+              32,
+              12
+            ],
+            "la_l": [
+              -24,
+              0,
+              0
+            ],
+            "ul_l": [
+              -36,
+              0,
+              16
+            ],
+            "ll_l": [
+              70,
+              0,
+              0
+            ],
+            "ul_r": [
+              24,
+              0,
+              -18
+            ],
+            "ll_r": [
+              13,
+              0,
+              0
+            ],
+            "ua_r": [
+              -170,
+              -80,
+              -8
+            ],
+            "la_r": [
+              -8,
+              0,
+              0
+            ],
+            "sword": [
+              104,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.7,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              14,
+              -38,
+              0
+            ],
+            "head": [
+              -6,
+              34,
+              0
+            ],
+            "ua_l": [
+              -46,
+              32,
+              12
+            ],
+            "la_l": [
+              -24,
+              0,
+              0
+            ],
+            "ul_l": [
+              -64.12,
+              0,
+              18.96
+            ],
+            "ll_l": [
+              84.8,
+              0,
+              0
+            ],
+            "ul_r": [
+              24,
+              0,
+              -18
+            ],
+            "ll_r": [
+              13,
+              0,
+              0
+            ],
+            "ua_r": [
+              -170,
+              -98,
+              -8
+            ],
+            "la_r": [
+              -8,
+              0,
+              0
+            ],
+            "pelvis_rot": [
+              0,
+              -6,
+              0
+            ],
+            "sword": [
+              110,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.83,
+          "spin": 23.4,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              14,
+              -38,
+              0
+            ],
+            "head": [
+              -6,
+              34,
+              0
+            ],
+            "ua_l": [
+              -46,
+              32,
+              12
+            ],
+            "la_l": [
+              -24,
+              0,
+              0
+            ],
+            "ul_l": [
+              -74,
+              0,
+              20
+            ],
+            "ll_l": [
+              90,
+              0,
+              0
+            ],
+            "ul_r": [
+              24,
+              0,
+              -18
+            ],
+            "ll_r": [
+              13,
+              0,
+              0
+            ],
+            "ua_r": [
+              -170,
+              -98,
+              -8
+            ],
+            "la_r": [
+              -8,
+              0,
+              0
+            ],
+            "pelvis_rot": [
+              0,
+              -6,
+              0
+            ],
+            "sword": [
+              110,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.95,
+          "spin": 45,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              14,
+              -38,
+              0
+            ],
+            "head": [
+              -6,
+              34,
+              0
+            ],
+            "ua_l": [
+              -46,
+              32,
+              12
+            ],
+            "la_l": [
+              -24,
+              0,
+              0
+            ],
+            "ul_l": [
+              -36,
+              0,
+              16
+            ],
+            "ll_l": [
+              70,
+              0,
+              0
+            ],
+            "ul_r": [
+              24,
+              0,
+              -18
+            ],
+            "ll_r": [
+              13,
+              0,
+              0
+            ],
+            "ua_r": [
+              -170,
+              -98,
+              -8
+            ],
+            "la_r": [
+              -8,
+              0,
+              0
+            ],
+            "pelvis_rot": [
+              0,
+              -6,
+              0
+            ],
+            "sword": [
+              110,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 1.33,
+          "spin": 113.4,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              14,
+              -38,
+              0
+            ],
+            "head": [
+              -6,
+              34,
+              0
+            ],
+            "ua_l": [
+              -46,
+              32,
+              12
+            ],
+            "la_l": [
+              -24,
+              0,
+              0
+            ],
+            "ul_l": [
+              -74,
+              0,
+              20
+            ],
+            "ll_l": [
+              90,
+              0,
+              0
+            ],
+            "ul_r": [
+              24,
+              0,
+              -18
+            ],
+            "ll_r": [
+              13,
+              0,
+              0
+            ],
+            "ua_r": [
+              -170,
+              -98,
+              -8
+            ],
+            "la_r": [
+              -8,
+              0,
+              0
+            ],
+            "pelvis_rot": [
+              0,
+              -6,
+              0
+            ],
+            "sword": [
+              110,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 1.45,
+          "spin": 135,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              14,
+              -38,
+              0
+            ],
+            "head": [
+              -6,
+              34,
+              0
+            ],
+            "ua_l": [
+              -46,
+              32,
+              12
+            ],
+            "la_l": [
+              -24,
+              0,
+              0
+            ],
+            "ul_l": [
+              -36,
+              0,
+              16
+            ],
+            "ll_l": [
+              70,
+              0,
+              0
+            ],
+            "ul_r": [
+              24,
+              0,
+              -18
+            ],
+            "ll_r": [
+              13,
+              0,
+              0
+            ],
+            "ua_r": [
+              -170,
+              -98,
+              -8
+            ],
+            "la_r": [
+              -8,
+              0,
+              0
+            ],
+            "pelvis_rot": [
+              0,
+              -6,
+              0
+            ],
+            "sword": [
+              110,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 1.83,
+          "spin": 203.4,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              14,
+              -38,
+              0
+            ],
+            "head": [
+              -6,
+              34,
+              0
+            ],
+            "ua_l": [
+              -46,
+              32,
+              12
+            ],
+            "la_l": [
+              -24,
+              0,
+              0
+            ],
+            "ul_l": [
+              -74,
+              0,
+              20
+            ],
+            "ll_l": [
+              90,
+              0,
+              0
+            ],
+            "ul_r": [
+              24,
+              0,
+              -18
+            ],
+            "ll_r": [
+              13,
+              0,
+              0
+            ],
+            "ua_r": [
+              -170,
+              -98,
+              -8
+            ],
+            "la_r": [
+              -8,
+              0,
+              0
+            ],
+            "pelvis_rot": [
+              0,
+              -6,
+              0
+            ],
+            "sword": [
+              110,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 1.95,
+          "spin": 225,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              14,
+              -38,
+              0
+            ],
+            "head": [
+              -6,
+              34,
+              0
+            ],
+            "ua_l": [
+              -46,
+              32,
+              12
+            ],
+            "la_l": [
+              -24,
+              0,
+              0
+            ],
+            "ul_l": [
+              -36,
+              0,
+              16
+            ],
+            "ll_l": [
+              70,
+              0,
+              0
+            ],
+            "ul_r": [
+              24,
+              0,
+              -18
+            ],
+            "ll_r": [
+              13,
+              0,
+              0
+            ],
+            "ua_r": [
+              -170,
+              -98,
+              -8
+            ],
+            "la_r": [
+              -8,
+              0,
+              0
+            ],
+            "pelvis_rot": [
+              0,
+              -6,
+              0
+            ],
+            "sword": [
+              110,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 2.33,
+          "spin": 293.4,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              14,
+              -38,
+              0
+            ],
+            "head": [
+              -6,
+              34,
+              0
+            ],
+            "ua_l": [
+              -46,
+              32,
+              12
+            ],
+            "la_l": [
+              -24,
+              0,
+              0
+            ],
+            "ul_l": [
+              -74,
+              0,
+              20
+            ],
+            "ll_l": [
+              90,
+              0,
+              0
+            ],
+            "ul_r": [
+              24,
+              0,
+              -18
+            ],
+            "ll_r": [
+              13,
+              0,
+              0
+            ],
+            "ua_r": [
+              -170,
+              -98,
+              -8
+            ],
+            "la_r": [
+              -8,
+              0,
+              0
+            ],
+            "pelvis_rot": [
+              0,
+              -6,
+              0
+            ],
+            "sword": [
+              110,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 2.45,
+          "spin": 315,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              14,
+              -38,
+              0
+            ],
+            "head": [
+              -6,
+              34,
+              0
+            ],
+            "ua_l": [
+              -46,
+              32,
+              12
+            ],
+            "la_l": [
+              -24,
+              0,
+              0
+            ],
+            "ul_l": [
+              -36,
+              0,
+              16
+            ],
+            "ll_l": [
+              70,
+              0,
+              0
+            ],
+            "ul_r": [
+              24,
+              0,
+              -18
+            ],
+            "ll_r": [
+              13,
+              0,
+              0
+            ],
+            "ua_r": [
+              -170,
+              -98,
+              -8
+            ],
+            "la_r": [
+              -8,
+              0,
+              0
+            ],
+            "pelvis_rot": [
+              0,
+              -6,
+              0
+            ],
+            "sword": [
+              110,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 2.7,
+          "spin": 360,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              14,
+              -38,
+              0
+            ],
+            "head": [
+              -6,
+              34,
+              0
+            ],
+            "ua_l": [
+              -46,
+              32,
+              12
+            ],
+            "la_l": [
+              -24,
+              0,
+              0
+            ],
+            "ul_l": [
+              -64.12,
+              0,
+              18.96
+            ],
+            "ll_l": [
+              84.8,
+              0,
+              0
+            ],
+            "ul_r": [
+              24,
+              0,
+              -18
+            ],
+            "ll_r": [
+              13,
+              0,
+              0
+            ],
+            "ua_r": [
+              -170,
+              -98,
+              -8
+            ],
+            "la_r": [
+              -8,
+              0,
+              0
+            ],
+            "pelvis_rot": [
+              0,
+              -6,
+              0
+            ],
+            "sword": [
+              110,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "fx": [
+        {
+          "t": 0.56,
+          "type": "shockwave",
+          "mode": "pulse",
+          "at": "feet",
+          "radius": 2.4,
+          "time": 0.4,
+          "color": "fx",
+          "color2": "fx2"
+        },
+        {
+          "t": 0.56,
+          "type": "dust",
+          "kind": "burst",
+          "radius": 1.8,
+          "at": "feet",
+          "offset": [
+            0,
+            0,
+            0.5
+          ]
+        },
+        {
+          "t": 0,
+          "type": "fin_flash",
+          "at": "chest",
+          "offset": [
+            0,
+            0.2,
+            0
+          ],
+          "radius": 1.6,
+          "time": 0.3,
+          "color": "fx",
+          "color2": "fx2"
+        },
+        {
+          "t": 0.95,
+          "type": "shockwave",
+          "mode": "pulse",
+          "at": "feet",
+          "radius": 4.6,
+          "time": 0.5,
+          "color": "fx",
+          "color2": "fx2"
+        },
+        {
+          "t": 0.95,
+          "type": "shockwave",
+          "mode": "dome",
+          "radius": 3.4,
+          "time": 0.4,
+          "at": "feet",
+          "offset": [
+            0,
+            0,
+            1.2
+          ],
+          "color": "metal",
+          "color2": "fx2",
+          "prio": 0
+        },
+        {
+          "t": 0.95,
+          "type": "fin_flash",
+          "at": "hand_l",
+          "offset": [
+            0,
+            0.1,
+            0.5
+          ],
+          "radius": 1,
+          "time": 0.14,
+          "color": "metal",
+          "color2": "fx2"
+        },
+        {
+          "t": 1.45,
+          "type": "shockwave",
+          "mode": "pulse",
+          "at": "feet",
+          "radius": 4.6,
+          "time": 0.5,
+          "color": "fx",
+          "color2": "fx2"
+        },
+        {
+          "t": 1.45,
+          "type": "shockwave",
+          "mode": "dome",
+          "radius": 3.4,
+          "time": 0.4,
+          "at": "feet",
+          "offset": [
+            0,
+            0,
+            1.2
+          ],
+          "color": "metal",
+          "color2": "fx2",
+          "prio": 0
+        },
+        {
+          "t": 1.45,
+          "type": "fin_flash",
+          "at": "hand_l",
+          "offset": [
+            0,
+            0.1,
+            0.5
+          ],
+          "radius": 1,
+          "time": 0.14,
+          "color": "metal",
+          "color2": "fx2"
+        },
+        {
+          "t": 1.95,
+          "type": "shockwave",
+          "mode": "pulse",
+          "at": "feet",
+          "radius": 4.6,
+          "time": 0.5,
+          "color": "fx",
+          "color2": "fx2"
+        },
+        {
+          "t": 1.95,
+          "type": "shockwave",
+          "mode": "dome",
+          "radius": 3.4,
+          "time": 0.4,
+          "at": "feet",
+          "offset": [
+            0,
+            0,
+            1.2
+          ],
+          "color": "metal",
+          "color2": "fx2",
+          "prio": 0
+        },
+        {
+          "t": 1.95,
+          "type": "fin_flash",
+          "at": "hand_l",
+          "offset": [
+            0,
+            0.1,
+            0.5
+          ],
+          "radius": 1,
+          "time": 0.14,
+          "color": "metal",
+          "color2": "fx2"
+        },
+        {
+          "t": 2.45,
+          "type": "shockwave",
+          "mode": "pulse",
+          "at": "feet",
+          "radius": 4.6,
+          "time": 0.5,
+          "color": "fx",
+          "color2": "fx2"
+        },
+        {
+          "t": 2.45,
+          "type": "shockwave",
+          "mode": "dome",
+          "radius": 3.4,
+          "time": 0.4,
+          "at": "feet",
+          "offset": [
+            0,
+            0,
+            1.2
+          ],
+          "color": "metal",
+          "color2": "fx2",
+          "prio": 0
+        },
+        {
+          "t": 2.45,
+          "type": "fin_flash",
+          "at": "hand_l",
+          "offset": [
+            0,
+            0.1,
+            0.5
+          ],
+          "radius": 1,
+          "time": 0.14,
+          "color": "metal",
+          "color2": "fx2"
+        },
+        {
+          "type": "phantom_spears",
+          "t": 0.5,
+          "color": "#a8c0ff"
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0,
+          "key": "vox_m_musou_cry",
+          "db": -2
+        },
+        {
+          "t": 0.56,
+          "key": "shield_wall",
+          "db": -2
+        },
+        {
+          "t": 0.56,
+          "key": "stomp_big",
+          "db": -2,
+          "pitch": -2
+        },
+        {
+          "t": 0.95,
+          "key": "stomp_big",
+          "db": -3,
+          "pitch": 0
+        },
+        {
+          "t": 0.95,
+          "key": "gong_small",
+          "db": -9,
+          "pitch": 0
+        },
+        {
+          "t": 0.93,
+          "key": "armor_absorb",
+          "db": -8
+        },
+        {
+          "t": 1.45,
+          "key": "stomp_big",
+          "db": -3,
+          "pitch": 0
+        },
+        {
+          "t": 1.45,
+          "key": "gong_small",
+          "db": -9,
+          "pitch": 0
+        },
+        {
+          "t": 1.43,
+          "key": "armor_absorb",
+          "db": -8
+        },
+        {
+          "t": 1.95,
+          "key": "stomp_big",
+          "db": -3,
+          "pitch": 0
+        },
+        {
+          "t": 1.95,
+          "key": "gong_small",
+          "db": -9,
+          "pitch": 0
+        },
+        {
+          "t": 1.93,
+          "key": "armor_absorb",
+          "db": -8
+        },
+        {
+          "t": 2.45,
+          "key": "stomp_big",
+          "db": -3,
+          "pitch": 0
+        },
+        {
+          "t": 2.45,
+          "key": "gong_small",
+          "db": -9,
+          "pitch": 0
+        },
+        {
+          "t": 2.43,
+          "key": "armor_absorb",
+          "db": -8
+        }
+      ]
+    },
+    "MF": {
+      "name": "The City Stands",
+      "dur": 3.4,
+      "cancel": 3.3,
+      "light": "",
+      "heavy": "",
+      "lunge": 0,
+      "armor": 2,
+      "turn": false,
+      "hits": [
+        {
+          "t": 0.65,
+          "shape": "circle",
+          "range": 4.5,
+          "offset": 0,
+          "dmg": 16,
+          "knock": 5,
+          "launch": 0,
+          "stun": 0.8,
+          "stop": 0.06,
+          "ground": true,
+          "break": 0,
+          "shake": 0.5
+        },
+        {
+          "t": 1.1,
+          "shape": "circle",
+          "range": 6.5,
+          "offset": 0,
+          "dmg": 20,
+          "knock": 8,
+          "launch": 0,
+          "stun": 0.9,
+          "stop": 0.1,
+          "ground": true,
+          "break": 0,
+          "shake": 0.6
+        },
+        {
+          "t": 1.8,
+          "shape": "line",
+          "range": 9,
+          "width": 2.4,
+          "dmg": 24,
+          "knock": 10,
+          "launch": 0,
+          "stun": 1,
+          "stop": 0.25,
+          "break": 0,
+          "shake": 0.8,
+          "punch": 6
+        },
+        {
+          "t": 2.4,
+          "shape": "circle",
+          "range": 8.5,
+          "offset": 0,
+          "dmg": 22,
+          "knock": 7,
+          "launch": 5,
+          "stun": 1.5,
+          "stop": 0.15,
+          "ground": true,
+          "break": 1,
+          "shake": 1,
+          "punch": 5
+        }
+      ],
+      "keys": [
+        {
+          "t": 0,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "ua_l": [
+              -60,
+              24,
+              12
+            ],
+            "ua_r": [
+              -30,
+              32,
+              -14
+            ],
+            "la_r": [
+              -90,
+              0,
+              0
+            ],
+            "sword": [
+              90,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.22,
+          "spin": 0,
+          "lift": 0.14,
+          "pose": {
+            "spine": [
+              -8,
+              -20,
+              0
+            ],
+            "head": [
+              -20,
+              16,
+              0
+            ],
+            "ua_l": [
+              -150,
+              14,
+              12
+            ],
+            "la_l": [
+              -30,
+              0,
+              0
+            ],
+            "ul_l": [
+              -14,
+              0,
+              10
+            ],
+            "ll_l": [
+              14,
+              0,
+              0
+            ],
+            "ul_r": [
+              10,
+              0,
+              -12
+            ],
+            "ll_r": [
+              0,
+              0,
+              0
+            ],
+            "ua_r": [
+              -120,
+              218,
+              -12
+            ],
+            "la_r": [
+              -60,
+              0,
+              0
+            ],
+            "sword": [
+              -29,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.4,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              32,
+              -14,
+              0
+            ],
+            "head": [
+              -22,
+              10,
+              0
+            ],
+            "ua_l": [
+              -40,
+              8,
+              12
+            ],
+            "la_l": [
+              -24,
+              0,
+              0
+            ],
+            "ul_l": [
+              -58,
+              0,
+              16
+            ],
+            "ll_l": [
+              96,
+              0,
+              0
+            ],
+            "ul_r": [
+              20,
+              0,
+              -18
+            ],
+            "ll_r": [
+              41,
+              0,
+              0
+            ],
+            "ua_r": [
+              -34,
+              20,
+              -10
+            ],
+            "la_r": [
+              -30,
+              0,
+              0
+            ],
+            "sword": [
+              93,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.65,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              36,
+              -10,
+              0
+            ],
+            "head": [
+              -22,
+              6,
+              0
+            ],
+            "ua_l": [
+              -68,
+              4,
+              12
+            ],
+            "la_l": [
+              -52,
+              0,
+              0
+            ],
+            "ul_l": [
+              -58,
+              0,
+              16
+            ],
+            "ll_l": [
+              96,
+              0,
+              0
+            ],
+            "ul_r": [
+              20,
+              0,
+              -18
+            ],
+            "ll_r": [
+              41,
+              0,
+              0
+            ],
+            "ua_r": [
+              -34,
+              12,
+              -10
+            ],
+            "la_r": [
+              -30,
+              0,
+              0
+            ],
+            "pelvis_rot": [
+              0,
+              8,
+              0
+            ],
+            "sword": [
+              89,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.85,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              32,
+              -14,
+              0
+            ],
+            "head": [
+              -22,
+              10,
+              0
+            ],
+            "ua_l": [
+              -60,
+              8,
+              12
+            ],
+            "la_l": [
+              -50,
+              0,
+              0
+            ],
+            "ul_l": [
+              -58,
+              0,
+              16
+            ],
+            "ll_l": [
+              96,
+              0,
+              0
+            ],
+            "ul_r": [
+              20,
+              0,
+              -18
+            ],
+            "ll_r": [
+              41,
+              0,
+              0
+            ],
+            "ua_r": [
+              -34,
+              20,
+              -10
+            ],
+            "la_r": [
+              -30,
+              0,
+              0
+            ],
+            "sword": [
+              93,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 0.98,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              30,
+              -16,
+              0
+            ],
+            "head": [
+              -22,
+              12,
+              0
+            ],
+            "ua_l": [
+              -56,
+              10,
+              12
+            ],
+            "la_l": [
+              -54,
+              0,
+              0
+            ],
+            "ul_l": [
+              -80,
+              0,
+              18
+            ],
+            "ll_l": [
+              98,
+              0,
+              0
+            ],
+            "ul_r": [
+              20,
+              0,
+              -18
+            ],
+            "ll_r": [
+              41,
+              0,
+              0
+            ],
+            "ua_r": [
+              -34,
+              22,
+              -10
+            ],
+            "la_r": [
+              -30,
+              0,
+              0
+            ],
+            "sword": [
+              85,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 1.1,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              40,
+              -6,
+              0
+            ],
+            "head": [
+              -22,
+              2,
+              0
+            ],
+            "ua_l": [
+              -92,
+              0,
+              12
+            ],
+            "la_l": [
+              -40,
+              0,
+              0
+            ],
+            "ul_l": [
+              -62,
+              0,
+              18
+            ],
+            "ll_l": [
+              108,
+              0,
+              0
+            ],
+            "ul_r": [
+              18,
+              0,
+              -20
+            ],
+            "ll_r": [
+              53,
+              0,
+              0
+            ],
+            "ua_r": [
+              -34,
+              3,
+              -10
+            ],
+            "la_r": [
+              -30,
+              0,
+              0
+            ],
+            "pelvis_rot": [
+              0,
+              10,
+              0
+            ],
+            "sword": [
+              65,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 1.3,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              34,
+              -12,
+              0
+            ],
+            "head": [
+              -6,
+              8,
+              0
+            ],
+            "ua_l": [
+              -82,
+              6,
+              12
+            ],
+            "la_l": [
+              -48,
+              0,
+              0
+            ],
+            "ul_l": [
+              -58,
+              0,
+              16
+            ],
+            "ll_l": [
+              96,
+              0,
+              0
+            ],
+            "ul_r": [
+              20,
+              0,
+              -18
+            ],
+            "ll_r": [
+              41,
+              0,
+              0
+            ],
+            "ua_r": [
+              -34,
+              16,
+              -10
+            ],
+            "la_r": [
+              -30,
+              0,
+              0
+            ],
+            "sword": [
+              61,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 1.42,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              32,
+              -50,
+              0
+            ],
+            "head": [
+              -6,
+              46,
+              0
+            ],
+            "ua_l": [
+              -84,
+              44,
+              12
+            ],
+            "la_l": [
+              -46,
+              0,
+              0
+            ],
+            "ul_l": [
+              -52,
+              0,
+              18
+            ],
+            "ll_l": [
+              84,
+              0,
+              0
+            ],
+            "ul_r": [
+              32,
+              0,
+              -20
+            ],
+            "ll_r": [
+              12,
+              0,
+              0
+            ],
+            "ua_r": [
+              44,
+              42,
+              -28
+            ],
+            "la_r": [
+              -112,
+              0,
+              0
+            ],
+            "pelvis_rot": [
+              0,
+              -14,
+              0
+            ],
+            "sword": [
+              39,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 1.64,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              32,
+              -50,
+              0
+            ],
+            "head": [
+              -6,
+              46,
+              0
+            ],
+            "ua_l": [
+              -84,
+              44,
+              12
+            ],
+            "la_l": [
+              -46,
+              0,
+              0
+            ],
+            "ul_l": [
+              -52,
+              0,
+              18
+            ],
+            "ll_l": [
+              84,
+              0,
+              0
+            ],
+            "ul_r": [
+              32,
+              0,
+              -20
+            ],
+            "ll_r": [
+              12,
+              0,
+              0
+            ],
+            "ua_r": [
+              46,
+              42,
+              -28
+            ],
+            "la_r": [
+              -114,
+              0,
+              0
+            ],
+            "pelvis_rot": [
+              0,
+              -14,
+              0
+            ],
+            "sword": [
+              40,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 1.8,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              14,
+              24,
+              0
+            ],
+            "head": [
+              -6,
+              -28,
+              0
+            ],
+            "ua_l": [
+              -76,
+              -30,
+              12
+            ],
+            "la_l": [
+              -56,
+              0,
+              0
+            ],
+            "ul_l": [
+              -72,
+              0,
+              14
+            ],
+            "ll_l": [
+              98,
+              0,
+              0
+            ],
+            "ul_r": [
+              24,
+              0,
+              -14
+            ],
+            "ll_r": [
+              44,
+              0,
+              0
+            ],
+            "ua_r": [
+              -106,
+              -36,
+              -8
+            ],
+            "la_r": [
+              -3,
+              0,
+              0
+            ],
+            "pelvis_rot": [
+              0,
+              16,
+              0
+            ],
+            "sword": [
+              101,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 2.05,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              14,
+              20,
+              0
+            ],
+            "head": [
+              -6,
+              -24,
+              0
+            ],
+            "ua_l": [
+              -76,
+              -26,
+              12
+            ],
+            "la_l": [
+              -56,
+              0,
+              0
+            ],
+            "ul_l": [
+              -70,
+              0,
+              14
+            ],
+            "ll_l": [
+              96,
+              0,
+              0
+            ],
+            "ul_r": [
+              24,
+              0,
+              -14
+            ],
+            "ll_r": [
+              42,
+              0,
+              0
+            ],
+            "ua_r": [
+              -104,
+              -16,
+              -8
+            ],
+            "la_r": [
+              -5,
+              0,
+              0
+            ],
+            "sword": [
+              96,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 2.2,
+          "spin": 0,
+          "lift": 0.22,
+          "pose": {
+            "spine": [
+              -10,
+              4,
+              0
+            ],
+            "head": [
+              -28,
+              -8,
+              0
+            ],
+            "ua_l": [
+              -172,
+              -10,
+              12
+            ],
+            "la_l": [
+              -12,
+              0,
+              0
+            ],
+            "ul_l": [
+              -14,
+              0,
+              10
+            ],
+            "ll_l": [
+              14,
+              0,
+              0
+            ],
+            "ul_r": [
+              10,
+              0,
+              -12
+            ],
+            "ll_r": [
+              0,
+              0,
+              0
+            ],
+            "ua_r": [
+              -170,
+              2,
+              -8
+            ],
+            "la_r": [
+              -12,
+              0,
+              0
+            ],
+            "sword": [
+              218,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 2.4,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              50,
+              0,
+              0
+            ],
+            "head": [
+              -30,
+              -4,
+              0
+            ],
+            "ua_l": [
+              -46,
+              -6,
+              12
+            ],
+            "la_l": [
+              -20,
+              0,
+              0
+            ],
+            "ul_l": [
+              -62,
+              0,
+              16
+            ],
+            "ll_l": [
+              106,
+              0,
+              0
+            ],
+            "ul_r": [
+              18,
+              0,
+              -16
+            ],
+            "ll_r": [
+              53,
+              0,
+              0
+            ],
+            "ua_r": [
+              -40,
+              7,
+              -10
+            ],
+            "la_r": [
+              -8,
+              0,
+              0
+            ],
+            "sword": [
+              50,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 2.9,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "spine": [
+              48,
+              0,
+              0
+            ],
+            "head": [
+              -28,
+              -4,
+              0
+            ],
+            "ua_l": [
+              -46,
+              -6,
+              12
+            ],
+            "la_l": [
+              -22,
+              0,
+              0
+            ],
+            "ul_l": [
+              -62,
+              0,
+              16
+            ],
+            "ll_l": [
+              106,
+              0,
+              0
+            ],
+            "ul_r": [
+              18,
+              0,
+              -16
+            ],
+            "ll_r": [
+              53,
+              0,
+              0
+            ],
+            "ua_r": [
+              -40,
+              7,
+              -10
+            ],
+            "la_r": [
+              -8,
+              0,
+              0
+            ],
+            "sword": [
+              52,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 3.4,
+          "spin": 0,
+          "lift": 0,
+          "pose": {
+            "sword": [
+              94,
+              0,
+              0
+            ],
+            "ua_r": [
+              -22,
+              35,
+              -24
+            ]
+          }
+        }
+      ],
+      "fx": [
+        {
+          "t": 0,
+          "type": "charge",
+          "time": 0.5,
+          "radius": 3,
+          "at": "chest",
+          "color": "fx",
+          "color2": "fx2"
+        },
+        {
+          "t": 0.45,
+          "type": "wall",
+          "mode": "light",
+          "length": 9,
+          "height": 2.6,
+          "time": 2.9,
+          "color": "metal",
+          "color2": "fx2"
+        },
+        {
+          "t": 0.5,
+          "type": "wall",
+          "mode": "light",
+          "length": 9,
+          "height": 2.6,
+          "time": 2.9,
+          "dir": "left",
+          "offset": [
+            3,
+            0,
+            -3
+          ],
+          "color": "metal",
+          "color2": "fx2"
+        },
+        {
+          "t": 0.5,
+          "type": "wall",
+          "mode": "light",
+          "length": 9,
+          "height": 2.6,
+          "time": 2.9,
+          "dir": "right",
+          "offset": [
+            -3,
+            0,
+            -3
+          ],
+          "color": "metal",
+          "color2": "fx2"
+        },
+        {
+          "t": 0.65,
+          "type": "fin_ring",
+          "radius": 4.5,
+          "from": 0.5,
+          "time": 0.55,
+          "at": "feet",
+          "color": "fx",
+          "color2": "fx2"
+        },
+        {
+          "t": 0.65,
+          "type": "shockwave",
+          "mode": "pulse",
+          "at": "feet",
+          "radius": 4.5,
+          "time": 0.5,
+          "color": "fx",
+          "color2": "fx2"
+        },
+        {
+          "t": 0.65,
+          "type": "fin_flash",
+          "at": "hand_l",
+          "offset": [
+            0,
+            0.2,
+            0.6
+          ],
+          "radius": 1.6,
+          "time": 0.2,
+          "color": "metal",
+          "color2": "fx2",
+          "intensity": 0.6
+        },
+        {
+          "t": 1.1,
+          "type": "fin_ring",
+          "radius": 6.5,
+          "from": 0.5,
+          "time": 0.6,
+          "at": "feet",
+          "color": "fx",
+          "color2": "fx2"
+        },
+        {
+          "t": 1.1,
+          "type": "shockwave",
+          "mode": "pulse",
+          "at": "feet",
+          "radius": 6.5,
+          "time": 0.5,
+          "color": "fx",
+          "color2": "fx2"
+        },
+        {
+          "t": 1.1,
+          "type": "fin_flash",
+          "at": "hand_l",
+          "offset": [
+            0,
+            0.2,
+            0.6
+          ],
+          "radius": 2,
+          "time": 0.2,
+          "color": "metal",
+          "color2": "fx2",
+          "intensity": 0.6
+        },
+        {
+          "t": 1.5,
+          "type": "screen",
+          "mode": "flash",
+          "time": 0.5,
+          "intensity": 0.45,
+          "color": "metal",
+          "prio": 2
+        },
+        {
+          "t": 1.5,
+          "type": "fin_nova",
+          "radius": 5,
+          "from": 0.4,
+          "time": 0.7,
+          "at": "chest",
+          "color": "metal",
+          "color2": "fx2",
+          "prio": 2,
+          "intensity": 0.65
+        },
+        {
+          "t": 1.8,
+          "type": "thrust",
+          "style": "spear",
+          "reach": 9,
+          "width": 1.4,
+          "time": 0.5,
+          "color": "fx",
+          "color2": "fx2",
+          "prio": 2
+        },
+        {
+          "t": 1.8,
+          "type": "fin_sparks",
+          "at": "hand_r",
+          "count": 40,
+          "radius": 2,
+          "time": 0.9,
+          "color": "fx",
+          "color2": "fx2"
+        },
+        {
+          "t": 2.4,
+          "type": "fin_ring",
+          "radius": 8.5,
+          "from": 0.5,
+          "time": 0.7,
+          "at": "feet",
+          "color": "fx",
+          "color2": "fx2"
+        },
+        {
+          "t": 2.4,
+          "type": "shockwave",
+          "mode": "pulse",
+          "at": "feet",
+          "radius": 8.5,
+          "time": 0.6,
+          "color": "fx",
+          "color2": "fx2"
+        },
+        {
+          "t": 2.4,
+          "type": "finisher",
+          "style": "slam",
+          "start": "strike",
+          "radius": 8.5,
+          "color": "metal",
+          "color2": "fx2"
+        },
+        {
+          "type": "spirit_tiger",
+          "t": 0.6,
+          "size": 1.3,
+          "color": "#8aa4ff",
+          "color2": "#eef4ff"
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0,
+          "key": "vox_m_charge",
+          "db": -4
+        },
+        {
+          "t": 0.4,
+          "key": "stomp_big",
+          "db": 0,
+          "pitch": -2
+        },
+        {
+          "t": 0.65,
+          "key": "shield_bash",
+          "db": 0,
+          "pitch": 0
+        },
+        {
+          "t": 0.65,
+          "key": "stomp_big",
+          "db": -2,
+          "pitch": 0
+        },
+        {
+          "t": 1.1,
+          "key": "shield_bash",
+          "db": 0,
+          "pitch": 2
+        },
+        {
+          "t": 1.1,
+          "key": "stomp_big",
+          "db": -1,
+          "pitch": 2
+        },
+        {
+          "t": 1.1,
+          "key": "gong_small",
+          "db": -5,
+          "pitch": 0
+        },
+        {
+          "t": 1.5,
+          "key": "musou_start",
+          "db": -4
+        },
+        {
+          "t": 1.72,
+          "key": "swing_polearm_thrust",
+          "db": -2
+        },
+        {
+          "t": 1.8,
+          "key": "shield_bash",
+          "db": 0,
+          "pitch": 4
+        },
+        {
+          "t": 1.78,
+          "key": "vox_m_kiai",
+          "db": -2
+        },
+        {
+          "t": 2.2,
+          "key": "whoosh_air_heavy",
+          "db": -4
+        },
+        {
+          "t": 2.4,
+          "key": "ground_slam",
+          "db": 0,
+          "pitch": 0
+        },
+        {
+          "t": 2.4,
+          "key": "gong_big",
+          "db": -2,
+          "pitch": 0
+        },
+        {
+          "t": 2.4,
+          "key": "musou_finisher_blade",
+          "db": 0
+        },
+        {
+          "t": 2.38,
+          "key": "vox_m_kiai",
+          "db": -1
+        },
+        {
+          "t": 2.4,
+          "key": "shield_wall",
+          "db": -4
+        }
+      ]
+    }
+  },
+  "card_pose": "advance",
+  "title_cn": "樊城鐵壁",
+  "bio_cn": "曹仁乃曹操宗親，自幼精於騎射，於一九〇年前後聚眾千餘投奔曹操。二〇八年江陵之戰，他親率騎兵突圍營救牛金，旋即復返再救餘眾。二一九年，漢水暴漲圍困樊城，曹仁力抗關羽不退，直待徐晃解圍。",
+  "quote_start_cn": "退到我身後。此壁不動如山。",
+  "quote_win_cn": "城門守住了。清點生還的弟兄。",
+  "quote_defeat_cn": "即便我倒下，也要守住這道門。",
+  "courtesy_cn": "子孝"
+}

@@ -1,0 +1,8863 @@
+{
+  "id": "yiling",
+  "order": 9,
+  "title": "Fire on the Linked Camps",
+  "title_cn": "火燒連營",
+  "year": 222,
+  "place": "Yiling and Xiaoting, Yidu County, Hubei",
+  "geo": [
+    111.3,
+    30.7
+  ],
+  "kingdom": "wu",
+  "enemy_kingdom": "shu",
+  "default_heroes": [
+    "lu_xun"
+  ],
+  "difficulty": 9,
+  "tips": [
+    "Walk with the torch team. It waits when you run ahead and stops to fight near foes.",
+    "Fire hurts everyone inside a burning camp, you too. It jumps along the wind: watch WIND.",
+    "Torches light the East, Plain and West camps. Pond, Feng and Imperial Camp catch fire alone.",
+    "The optional maze heals you and fills the musou bar. Its south gates open a road to Liu Bei."
+  ],
+  "intro": [
+    "Liu Bei marched east to avenge his brother. His camps ran through the forest.",
+    "Lu Xun has said no for eight months. The pines are dry and the wind is in the east.",
+    "Light the camps from the windward end. Let the fire do the work of ten thousand men."
+  ],
+  "outro_win": [
+    "The fire ran west through the pines. Forty camps burned, and the king fled to Baidi.",
+    "Lu Xun did not chase him. Wei watched from the north, and Wu needed her strength.",
+    "That autumn Wu and Shu made peace, for both knew who had gained from the war."
+  ],
+  "outro_lose": [
+    "The wind died with the sun. Half the camps still stood, and the torch teams lay in ash.",
+    "Liu Bei closed ranks behind his stockades, and the Wu army fell back to the river.",
+    "Lu Xun would have to wait again, and this time his officers did not forgive him."
+  ],
+  "map": {
+    "theme": "forest_fire",
+    "size": [
+      240,
+      180
+    ],
+    "seed": 222,
+    "time": "noon",
+    "sky": "forest_fire",
+    "sun": {
+      "elev": 64,
+      "azim": 0,
+      "color": "#ffe0a8",
+      "energy": 2.0
+    },
+    "fog": {
+      "density": 0.0065,
+      "color": "#c9a97a"
+    },
+    "weather": "leaves",
+    "ground": {
+      "base": "dry",
+      "trample": "loess",
+      "patch": "leaf",
+      "wet": 0.0,
+      "tint": "#d4c694"
+    },
+    "terrain": [
+      {
+        "type": "hills",
+        "amp": 1.4
+      },
+      {
+        "type": "ridge",
+        "side": "n",
+        "height": 110,
+        "dist": 50
+      },
+      {
+        "type": "ridge",
+        "side": "w",
+        "height": 150,
+        "dist": 60
+      },
+      {
+        "type": "ridge",
+        "side": "e",
+        "height": 90,
+        "dist": 70
+      }
+    ],
+    "roads": [
+      {
+        "path": [
+          [
+            100.0,
+            0.0
+          ],
+          [
+            60.0,
+            -4.0
+          ],
+          [
+            22.0,
+            4.0
+          ],
+          [
+            -4.0,
+            4.0
+          ],
+          [
+            -40.0,
+            6.0
+          ],
+          [
+            -81.0,
+            4.0
+          ],
+          [
+            -98.0,
+            4.0
+          ]
+        ],
+        "width": 12,
+        "ruts": true
+      },
+      {
+        "path": [
+          [
+            96.0,
+            -20.0
+          ],
+          [
+            70.0,
+            -44.0
+          ],
+          [
+            47.0,
+            -48.0
+          ],
+          [
+            34.0,
+            -48.0
+          ],
+          [
+            21.0,
+            -48.0
+          ],
+          [
+            6.0,
+            -50.0
+          ],
+          [
+            -40.0,
+            -40.0
+          ],
+          [
+            -49.0,
+            -36.0
+          ],
+          [
+            -62.0,
+            -36.0
+          ]
+        ],
+        "width": 8,
+        "ruts": true
+      },
+      {
+        "path": [
+          [
+            100.0,
+            16.0
+          ],
+          [
+            86.0,
+            28.0
+          ],
+          [
+            73.0,
+            38.0
+          ],
+          [
+            60.0,
+            38.0
+          ],
+          [
+            47.0,
+            38.0
+          ],
+          [
+            10.0,
+            50.0
+          ],
+          [
+            -30.0,
+            52.0
+          ],
+          [
+            -39.0,
+            52.0
+          ],
+          [
+            -52.0,
+            52.0
+          ],
+          [
+            -65.0,
+            52.0
+          ],
+          [
+            -90.0,
+            66.0
+          ],
+          [
+            -112.0,
+            72.0
+          ]
+        ],
+        "width": 8,
+        "ruts": true
+      }
+    ],
+    "water": [
+      {
+        "kind": "river",
+        "path": [
+          [
+            -150.0,
+            124.0
+          ],
+          [
+            0.0,
+            118.0
+          ],
+          [
+            150.0,
+            126.0
+          ]
+        ],
+        "width": 48,
+        "depth": 3.0,
+        "flow": [
+          1,
+          0
+        ]
+      },
+      {
+        "kind": "lake",
+        "poly": [
+          [
+            54.0,
+            -70.0
+          ],
+          [
+            70.0,
+            -70.0
+          ],
+          [
+            72.0,
+            -64.0
+          ],
+          [
+            68.0,
+            -60.0
+          ],
+          [
+            56.0,
+            -61.0
+          ]
+        ],
+        "depth": 1.2
+      }
+    ],
+    "walls": [
+      {
+        "id": "wall_wu_camp",
+        "path": [
+          [
+            97.0,
+            -9.0
+          ],
+          [
+            115.0,
+            -9.0
+          ],
+          [
+            115.0,
+            9.0
+          ],
+          [
+            97.0,
+            9.0
+          ],
+          [
+            97.0,
+            -9.0
+          ]
+        ],
+        "style": "palisade",
+        "height": 3.6,
+        "gates": [
+          {
+            "id": "wu_w",
+            "at": 0.875,
+            "kind": "town",
+            "open": true
+          }
+        ]
+      },
+      {
+        "id": "wall_camp_east",
+        "path": [
+          [
+            47.0,
+            25.0
+          ],
+          [
+            73.0,
+            25.0
+          ],
+          [
+            73.0,
+            51.0
+          ],
+          [
+            47.0,
+            51.0
+          ],
+          [
+            47.0,
+            25.0
+          ]
+        ],
+        "style": "palisade",
+        "height": 3.6,
+        "gates": [
+          {
+            "id": "ce_e",
+            "at": 0.375,
+            "kind": "town",
+            "open": true
+          },
+          {
+            "id": "ce_w",
+            "at": 0.875,
+            "kind": "town",
+            "open": true
+          }
+        ],
+        "towers": {
+          "every": 52,
+          "kind": "watch"
+        }
+      },
+      {
+        "id": "wall_camp_pond",
+        "path": [
+          [
+            21.0,
+            -61.0
+          ],
+          [
+            47.0,
+            -61.0
+          ],
+          [
+            47.0,
+            -35.0
+          ],
+          [
+            21.0,
+            -35.0
+          ],
+          [
+            21.0,
+            -61.0
+          ]
+        ],
+        "style": "palisade",
+        "height": 3.6,
+        "gates": [
+          {
+            "id": "cp_e",
+            "at": 0.375,
+            "kind": "town",
+            "open": true
+          },
+          {
+            "id": "cp_w",
+            "at": 0.875,
+            "kind": "town",
+            "open": true
+          }
+        ],
+        "towers": {
+          "every": 52,
+          "kind": "watch"
+        }
+      },
+      {
+        "id": "wall_camp_feng",
+        "path": [
+          [
+            -65.0,
+            39.0
+          ],
+          [
+            -39.0,
+            39.0
+          ],
+          [
+            -39.0,
+            65.0
+          ],
+          [
+            -65.0,
+            65.0
+          ],
+          [
+            -65.0,
+            39.0
+          ]
+        ],
+        "style": "palisade",
+        "height": 3.6,
+        "gates": [
+          {
+            "id": "cf_e",
+            "at": 0.375,
+            "kind": "town",
+            "open": true
+          },
+          {
+            "id": "cf_w",
+            "at": 0.875,
+            "kind": "town",
+            "open": false
+          }
+        ],
+        "towers": {
+          "every": 52,
+          "kind": "watch"
+        }
+      },
+      {
+        "id": "wall_camp_zhang",
+        "path": [
+          [
+            -75.0,
+            -49.0
+          ],
+          [
+            -49.0,
+            -49.0
+          ],
+          [
+            -49.0,
+            -23.0
+          ],
+          [
+            -75.0,
+            -23.0
+          ],
+          [
+            -75.0,
+            -49.0
+          ]
+        ],
+        "style": "palisade",
+        "height": 3.6,
+        "gates": [
+          {
+            "id": "cz_e",
+            "at": 0.375,
+            "kind": "town",
+            "open": true
+          },
+          {
+            "id": "cz_w",
+            "at": 0.875,
+            "kind": "town",
+            "open": true
+          }
+        ],
+        "towers": {
+          "every": 52,
+          "kind": "watch"
+        }
+      },
+      {
+        "id": "wall_camp_imperial",
+        "path": [
+          [
+            -115.0,
+            -13.0
+          ],
+          [
+            -81.0,
+            -13.0
+          ],
+          [
+            -81.0,
+            21.0
+          ],
+          [
+            -115.0,
+            21.0
+          ],
+          [
+            -115.0,
+            -13.0
+          ]
+        ],
+        "style": "palisade",
+        "height": 3.6,
+        "gates": [
+          {
+            "id": "ci_e",
+            "at": 0.375,
+            "kind": "great",
+            "open": false
+          },
+          {
+            "id": "ci_s",
+            "at": 0.625,
+            "kind": "town",
+            "open": false
+          },
+          {
+            "id": "hq_north",
+            "at": 0.125,
+            "kind": "small",
+            "open": false
+          }
+        ],
+        "towers": {
+          "every": 52,
+          "kind": "watch"
+        }
+      },
+      {
+        "id": "fence_plain_1",
+        "path": [
+          [
+            9.7,
+            10.0
+          ],
+          [
+            8.7,
+            12.0
+          ],
+          [
+            7.4,
+            13.8
+          ],
+          [
+            5.8,
+            15.4
+          ],
+          [
+            4.0,
+            16.7
+          ],
+          [
+            2.0,
+            17.7
+          ]
+        ],
+        "style": "fence",
+        "height": 1.4
+      },
+      {
+        "id": "fence_plain_2",
+        "path": [
+          [
+            -10.0,
+            17.7
+          ],
+          [
+            -12.0,
+            16.7
+          ],
+          [
+            -13.8,
+            15.4
+          ],
+          [
+            -15.4,
+            13.8
+          ],
+          [
+            -16.7,
+            12.0
+          ],
+          [
+            -17.7,
+            10.0
+          ]
+        ],
+        "style": "fence",
+        "height": 1.4
+      },
+      {
+        "id": "fence_plain_3",
+        "path": [
+          [
+            -17.7,
+            -2.0
+          ],
+          [
+            -16.7,
+            -3.9
+          ],
+          [
+            -15.5,
+            -5.7
+          ],
+          [
+            -13.9,
+            -7.2
+          ],
+          [
+            -12.2,
+            -8.5
+          ],
+          [
+            -10.3,
+            -9.6
+          ],
+          [
+            -8.3,
+            -10.4
+          ],
+          [
+            -6.2,
+            -10.8
+          ],
+          [
+            -4.0,
+            -11.0
+          ],
+          [
+            -1.8,
+            -10.8
+          ],
+          [
+            0.3,
+            -10.4
+          ],
+          [
+            2.3,
+            -9.6
+          ],
+          [
+            4.2,
+            -8.5
+          ],
+          [
+            5.9,
+            -7.2
+          ],
+          [
+            7.5,
+            -5.7
+          ],
+          [
+            8.7,
+            -3.9
+          ],
+          [
+            9.7,
+            -2.0
+          ]
+        ],
+        "style": "fence",
+        "height": 1.4
+      },
+      {
+        "id": "link_fence_1",
+        "path": [
+          [
+            56,
+            25
+          ],
+          [
+            52,
+            12
+          ]
+        ],
+        "style": "fence",
+        "height": 1.4
+      },
+      {
+        "id": "link_fence_2",
+        "path": [
+          [
+            49,
+            0
+          ],
+          [
+            44,
+            -14
+          ]
+        ],
+        "style": "fence",
+        "height": 1.4
+      },
+      {
+        "id": "link_fence_3",
+        "path": [
+          [
+            40,
+            -24
+          ],
+          [
+            37,
+            -33
+          ]
+        ],
+        "style": "fence",
+        "height": 1.4
+      },
+      {
+        "id": "link_fence_4",
+        "path": [
+          [
+            -14,
+            18
+          ],
+          [
+            -24,
+            30
+          ]
+        ],
+        "style": "fence",
+        "height": 1.4
+      },
+      {
+        "id": "link_fence_5",
+        "path": [
+          [
+            -30,
+            38
+          ],
+          [
+            -38,
+            46
+          ]
+        ],
+        "style": "fence",
+        "height": 1.4
+      },
+      {
+        "id": "link_fence_6",
+        "path": [
+          [
+            -75,
+            -25
+          ],
+          [
+            -81,
+            -15
+          ]
+        ],
+        "style": "fence",
+        "height": 1.4
+      },
+      {
+        "id": "maze_outer",
+        "path": [
+          [
+            -71.9,
+            -64.0
+          ],
+          [
+            -75.0,
+            -56.6
+          ],
+          [
+            -80.6,
+            -51.0
+          ],
+          [
+            -88.0,
+            -47.9
+          ],
+          [
+            -96.0,
+            -47.9
+          ],
+          [
+            -103.4,
+            -51.0
+          ],
+          [
+            -109.0,
+            -56.6
+          ],
+          [
+            -112.1,
+            -64.0
+          ],
+          [
+            -112.1,
+            -72.0
+          ],
+          [
+            -109.0,
+            -79.4
+          ],
+          [
+            -103.4,
+            -85.0
+          ],
+          [
+            -96.0,
+            -88.1
+          ],
+          [
+            -88.0,
+            -88.1
+          ],
+          [
+            -80.6,
+            -85.0
+          ],
+          [
+            -75.0,
+            -79.4
+          ],
+          [
+            -71.9,
+            -72.0
+          ]
+        ],
+        "style": "ruin",
+        "height": 3.2,
+        "thick": 2,
+        "gates": [
+          {
+            "id": "maze_s3",
+            "at": 0.2333,
+            "kind": "postern",
+            "open": false
+          }
+        ]
+      },
+      {
+        "id": "maze_middle",
+        "path": [
+          [
+            -105.0,
+            -71.5
+          ],
+          [
+            -101.5,
+            -77.5
+          ],
+          [
+            -95.5,
+            -81.0
+          ],
+          [
+            -88.5,
+            -81.0
+          ],
+          [
+            -82.5,
+            -77.5
+          ],
+          [
+            -79.0,
+            -71.5
+          ],
+          [
+            -79.0,
+            -64.5
+          ],
+          [
+            -82.5,
+            -58.5
+          ],
+          [
+            -88.5,
+            -55.0
+          ],
+          [
+            -95.5,
+            -55.0
+          ],
+          [
+            -101.5,
+            -58.5
+          ],
+          [
+            -105.0,
+            -64.5
+          ]
+        ],
+        "style": "ruin",
+        "height": 3.2,
+        "thick": 2,
+        "gates": [
+          {
+            "id": "maze_s2",
+            "at": 0.7727,
+            "kind": "postern",
+            "open": false
+          }
+        ]
+      },
+      {
+        "id": "maze_inner",
+        "path": [
+          [
+            -85.5,
+            -65.3
+          ],
+          [
+            -89.3,
+            -61.5
+          ],
+          [
+            -94.7,
+            -61.5
+          ],
+          [
+            -98.5,
+            -65.3
+          ],
+          [
+            -98.5,
+            -70.7
+          ],
+          [
+            -94.7,
+            -74.5
+          ],
+          [
+            -89.3,
+            -74.5
+          ],
+          [
+            -85.5,
+            -70.7
+          ]
+        ],
+        "style": "ruin",
+        "height": 3.2,
+        "thick": 2,
+        "gates": [
+          {
+            "id": "maze_s1",
+            "at": 0.2143,
+            "kind": "postern",
+            "open": false
+          }
+        ]
+      }
+    ],
+    "landmarks": [
+      {
+        "id": "maze_stele",
+        "type": "stele",
+        "pos": [
+          -92.0,
+          -71.2
+        ],
+        "yaw": 0
+      },
+      {
+        "id": "wu_banner_hill",
+        "type": "watchtower",
+        "pos": [
+          113.0,
+          -17.0
+        ],
+        "yaw": 0,
+        "params": {
+          "height": 10
+        }
+      },
+      {
+        "id": "feng_tower",
+        "type": "watchtower",
+        "pos": [
+          -34.0,
+          70.0
+        ],
+        "yaw": 0,
+        "params": {
+          "height": 10
+        }
+      }
+    ],
+    "areas": [
+      {
+        "id": "plain",
+        "pos": [
+          -4.0,
+          4.0
+        ],
+        "radius": 45
+      },
+      {
+        "id": "plain_east",
+        "pos": [
+          22.0,
+          4.0
+        ],
+        "radius": 20
+      },
+      {
+        "id": "east_yard",
+        "pos": [
+          88.0,
+          4.0
+        ],
+        "radius": 25
+      },
+      {
+        "id": "valley_n",
+        "pos": [
+          6.0,
+          -62.0
+        ],
+        "radius": 8
+      },
+      {
+        "id": "valley_s",
+        "pos": [
+          -14.0,
+          66.0
+        ],
+        "radius": 8
+      },
+      {
+        "id": "maze",
+        "pos": [
+          -92.0,
+          -68.0
+        ],
+        "radius": 24
+      },
+      {
+        "id": "maze_gate",
+        "pos": [
+          -67.0,
+          -67.0
+        ],
+        "radius": 6
+      },
+      {
+        "id": "maze_heart",
+        "pos": [
+          -92.0,
+          -68.0
+        ],
+        "radius": 4
+      },
+      {
+        "id": "baidi_road",
+        "pos": [
+          -112.0,
+          72.0
+        ],
+        "radius": 8
+      }
+    ],
+    "props": [
+      {
+        "type": "tent",
+        "pos": [
+          49.5,
+          28.0
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "tent",
+        "pos": [
+          70.5,
+          28.0
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "tent_big",
+        "pos": [
+          60.0,
+          28.0
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "tent",
+        "pos": [
+          50.0,
+          48.0
+        ],
+        "yaw": 180
+      },
+      {
+        "type": "tent",
+        "pos": [
+          55.0,
+          48.0
+        ],
+        "yaw": 180
+      },
+      {
+        "type": "tent",
+        "pos": [
+          60.0,
+          48.0
+        ],
+        "yaw": 180
+      },
+      {
+        "type": "tent",
+        "pos": [
+          65.0,
+          48.0
+        ],
+        "yaw": 180
+      },
+      {
+        "type": "tent",
+        "pos": [
+          70.0,
+          48.0
+        ],
+        "yaw": 180
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          49.0,
+          32.5
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          71.0,
+          32.5
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          71.0,
+          43.5
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          64.5,
+          33.2
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          55.5,
+          42.8
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          52.5,
+          32.2
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          67.5,
+          32.2
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          52.5,
+          43.8
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          67.5,
+          43.8
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "crate",
+        "pos": [
+          66.3,
+          26.5
+        ],
+        "yaw": 0,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          53.7,
+          26.5
+        ],
+        "yaw": 0,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          53.7,
+          29.2
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          66.3,
+          29.2
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          78.0,
+          55.0
+        ],
+        "yaw": 30,
+        "team": 1
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          42.0,
+          21.0
+        ],
+        "yaw": 200,
+        "team": 1
+      },
+      {
+        "type": "tent",
+        "pos": [
+          23.5,
+          -58.0
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "tent",
+        "pos": [
+          44.5,
+          -58.0
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "tent_big",
+        "pos": [
+          34.0,
+          -58.0
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "tent",
+        "pos": [
+          24.0,
+          -38.0
+        ],
+        "yaw": 180
+      },
+      {
+        "type": "tent",
+        "pos": [
+          29.0,
+          -38.0
+        ],
+        "yaw": 180
+      },
+      {
+        "type": "tent",
+        "pos": [
+          34.0,
+          -38.0
+        ],
+        "yaw": 180
+      },
+      {
+        "type": "tent",
+        "pos": [
+          39.0,
+          -38.0
+        ],
+        "yaw": 180
+      },
+      {
+        "type": "tent",
+        "pos": [
+          44.0,
+          -38.0
+        ],
+        "yaw": 180
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          23.0,
+          -53.5
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          45.0,
+          -53.5
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          45.0,
+          -42.5
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          38.5,
+          -52.8
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          29.5,
+          -43.2
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          26.5,
+          -53.8
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          41.5,
+          -53.8
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          26.5,
+          -42.2
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          41.5,
+          -42.2
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "crate",
+        "pos": [
+          40.3,
+          -59.5
+        ],
+        "yaw": 0,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          27.7,
+          -59.5
+        ],
+        "yaw": 0,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          27.7,
+          -56.8
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          40.3,
+          -56.8
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          52.0,
+          -31.0
+        ],
+        "yaw": 30,
+        "team": 1
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          16.0,
+          -65.0
+        ],
+        "yaw": 200,
+        "team": 1
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -62.5,
+          42.0
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -41.5,
+          42.0
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "tent_big",
+        "pos": [
+          -52.0,
+          42.0
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -62.0,
+          62.0
+        ],
+        "yaw": 180
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -57.0,
+          62.0
+        ],
+        "yaw": 180
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -52.0,
+          62.0
+        ],
+        "yaw": 180
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -47.0,
+          62.0
+        ],
+        "yaw": 180
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -42.0,
+          62.0
+        ],
+        "yaw": 180
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          -63.0,
+          46.5
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          -41.0,
+          46.5
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          -41.0,
+          57.5
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -47.5,
+          47.2
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -56.5,
+          56.8
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -59.5,
+          46.2
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -44.5,
+          46.2
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -59.5,
+          57.8
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -44.5,
+          57.8
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "crate",
+        "pos": [
+          -45.7,
+          40.5
+        ],
+        "yaw": 0,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -58.3,
+          40.5
+        ],
+        "yaw": 0,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          -58.3,
+          43.2
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -45.7,
+          43.2
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          -34.0,
+          69.0
+        ],
+        "yaw": 30,
+        "team": 1
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          -70.0,
+          35.0
+        ],
+        "yaw": 200,
+        "team": 1
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -72.5,
+          -46.0
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -51.5,
+          -46.0
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "tent_big",
+        "pos": [
+          -62.0,
+          -46.0
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -72.0,
+          -26.0
+        ],
+        "yaw": 180
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -67.0,
+          -26.0
+        ],
+        "yaw": 180
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -62.0,
+          -26.0
+        ],
+        "yaw": 180
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -57.0,
+          -26.0
+        ],
+        "yaw": 180
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -52.0,
+          -26.0
+        ],
+        "yaw": 180
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          -73.0,
+          -41.5
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          -51.0,
+          -41.5
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          -51.0,
+          -30.5
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -57.5,
+          -40.8
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -66.5,
+          -31.2
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -69.5,
+          -41.8
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -54.5,
+          -41.8
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -69.5,
+          -30.2
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -54.5,
+          -30.2
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "crate",
+        "pos": [
+          -55.7,
+          -47.5
+        ],
+        "yaw": 0,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -68.3,
+          -47.5
+        ],
+        "yaw": 0,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          -68.3,
+          -44.8
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -55.7,
+          -44.8
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          -44.0,
+          -19.0
+        ],
+        "yaw": 30,
+        "team": 1
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          -80.0,
+          -53.0
+        ],
+        "yaw": 200,
+        "team": 1
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -112.0,
+          -7.0
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -107.0,
+          -10.0
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -89.0,
+          -10.0
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -84.0,
+          -7.0
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -112.0,
+          15.0
+        ],
+        "yaw": 180
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -107.0,
+          18.0
+        ],
+        "yaw": 180
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -89.0,
+          18.0
+        ],
+        "yaw": 180
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -84.0,
+          15.0
+        ],
+        "yaw": 180
+      },
+      {
+        "type": "tent_big",
+        "pos": [
+          -108.0,
+          4.0
+        ],
+        "yaw": 90
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          -85.0,
+          -3.5
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          -111.0,
+          -3.5
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          -85.0,
+          11.5
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -92.0,
+          -2.5
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "brazier",
+        "pos": [
+          -104.0,
+          10.5
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -104.0,
+          -4.0
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -92.0,
+          -4.0
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -104.0,
+          12.0
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -92.0,
+          12.0
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "crate",
+        "pos": [
+          -104.0,
+          -8.0
+        ],
+        "yaw": 0,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -92.0,
+          -8.0
+        ],
+        "yaw": 0,
+        "params": {
+          "count": 2
+        }
+      },
+      {
+        "type": "crate",
+        "pos": [
+          -104.0,
+          16.0
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "barrel",
+        "pos": [
+          -92.0,
+          16.0
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          -75.0,
+          25.0
+        ],
+        "yaw": 30,
+        "team": 1
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          -102.0,
+          29.0
+        ],
+        "yaw": 100,
+        "team": 1
+      },
+      {
+        "type": "tent",
+        "pos": [
+          102.0,
+          -6.0
+        ],
+        "yaw": 0,
+        "team": 0
+      },
+      {
+        "type": "tent",
+        "pos": [
+          102.0,
+          6.0
+        ],
+        "yaw": 180,
+        "team": 0
+      },
+      {
+        "type": "tent",
+        "pos": [
+          107.0,
+          -6.0
+        ],
+        "yaw": 0,
+        "team": 0
+      },
+      {
+        "type": "tent",
+        "pos": [
+          107.0,
+          6.0
+        ],
+        "yaw": 180,
+        "team": 0
+      },
+      {
+        "type": "tent",
+        "pos": [
+          112.0,
+          -6.0
+        ],
+        "yaw": 0,
+        "team": 0
+      },
+      {
+        "type": "tent",
+        "pos": [
+          112.0,
+          6.0
+        ],
+        "yaw": 180,
+        "team": 0
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          113.0,
+          -2.5
+        ],
+        "yaw": 0,
+        "team": 0
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          113.0,
+          2.5
+        ],
+        "yaw": 0,
+        "team": 0
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          99.5,
+          4.5
+        ],
+        "yaw": 0,
+        "team": 0
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          92.0,
+          -14.0
+        ],
+        "yaw": 55,
+        "team": 0
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          94.0,
+          13.0
+        ],
+        "yaw": 120,
+        "team": 0
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          101.0,
+          -16.0
+        ],
+        "yaw": 145,
+        "team": 0
+      },
+      {
+        "type": "shields",
+        "pos": [
+          91.0,
+          0.0
+        ],
+        "yaw": 156,
+        "params": {
+          "count": 4,
+          "radius": 1.5
+        }
+      },
+      {
+        "type": "shields",
+        "pos": [
+          95.0,
+          6.0
+        ],
+        "yaw": 16,
+        "params": {
+          "count": 4,
+          "radius": 1.5
+        }
+      },
+      {
+        "type": "shields",
+        "pos": [
+          95.0,
+          -6.0
+        ],
+        "yaw": 14,
+        "params": {
+          "count": 4,
+          "radius": 1.5
+        }
+      },
+      {
+        "type": "shields",
+        "pos": [
+          88.0,
+          -8.0
+        ],
+        "yaw": 246,
+        "params": {
+          "count": 4,
+          "radius": 1.5
+        }
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -13.5,
+          -4.0
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -7.2,
+          -7.0
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -0.8,
+          -7.0
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "tent",
+        "pos": [
+          5.5,
+          -4.0
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "tent",
+        "pos": [
+          -11.0,
+          12.0
+        ],
+        "yaw": 180,
+        "team": 1
+      },
+      {
+        "type": "tent",
+        "pos": [
+          3.0,
+          12.0
+        ],
+        "yaw": 180,
+        "team": 1
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          -15.0,
+          -1.3
+        ],
+        "yaw": 90,
+        "team": 1
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          7.0,
+          -1.3
+        ],
+        "yaw": 90,
+        "team": 1
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          -15.0,
+          9.4
+        ],
+        "yaw": 90,
+        "team": 1
+      },
+      {
+        "type": "wagon",
+        "pos": [
+          7.0,
+          9.4
+        ],
+        "yaw": 90,
+        "team": 1
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          -11.0,
+          -0.6
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          3.0,
+          -0.6
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          -11.5,
+          8.8
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "haystack",
+        "pos": [
+          3.5,
+          8.8
+        ],
+        "yaw": 0
+      },
+      {
+        "type": "spears",
+        "pos": [
+          -6.5,
+          -1.5
+        ],
+        "yaw": 114
+      },
+      {
+        "type": "spears",
+        "pos": [
+          -1.5,
+          9.5
+        ],
+        "yaw": 227
+      },
+      {
+        "type": "spears",
+        "pos": [
+          -4.0,
+          -3.6
+        ],
+        "yaw": 225
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -9.5,
+          10.5
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          1.5,
+          -2.8
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "banner_pole",
+        "pos": [
+          -4.0,
+          15.0
+        ],
+        "yaw": 0,
+        "team": 1
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          73.1,
+          -11.5
+        ],
+        "yaw": 174,
+        "params": {
+          "length": 8,
+          "style": "cheval"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          40.7,
+          9.0
+        ],
+        "yaw": -168,
+        "params": {
+          "length": 8,
+          "style": "cheval"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          1.5,
+          -4.8
+        ],
+        "yaw": -180,
+        "params": {
+          "length": 8,
+          "style": "cheval"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          -33.8,
+          14.5
+        ],
+        "yaw": -177,
+        "params": {
+          "length": 8,
+          "style": "cheval"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          -69.7,
+          -4.3
+        ],
+        "yaw": 177,
+        "params": {
+          "length": 8,
+          "style": "cheval"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          73.9,
+          -31.1
+        ],
+        "yaw": 137,
+        "params": {
+          "length": 8,
+          "style": "cheval"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          54.2,
+          -53.7
+        ],
+        "yaw": 170,
+        "params": {
+          "length": 8,
+          "style": "cheval"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          19.9,
+          -41.3
+        ],
+        "yaw": 172,
+        "params": {
+          "length": 8,
+          "style": "cheval"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          -10.7,
+          -53.3
+        ],
+        "yaw": -168,
+        "params": {
+          "length": 8,
+          "style": "cheval"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          -37.7,
+          -33.6
+        ],
+        "yaw": -168,
+        "params": {
+          "length": 8,
+          "style": "cheval"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          71.4,
+          30.7
+        ],
+        "yaw": -142,
+        "params": {
+          "length": 8,
+          "style": "cheval"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          40.3,
+          47.3
+        ],
+        "yaw": -162,
+        "params": {
+          "length": 8,
+          "style": "cheval"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          -3.7,
+          43.9
+        ],
+        "yaw": -177,
+        "params": {
+          "length": 8,
+          "style": "cheval"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          -44.1,
+          58.8
+        ],
+        "yaw": -180,
+        "params": {
+          "length": 8,
+          "style": "cheval"
+        }
+      },
+      {
+        "type": "barricade",
+        "pos": [
+          -85.6,
+          55.7
+        ],
+        "yaw": -151,
+        "params": {
+          "length": 8,
+          "style": "cheval"
+        }
+      },
+      {
+        "type": "arrows",
+        "pos": [
+          61.4,
+          -3.0
+        ],
+        "yaw": 231,
+        "params": {
+          "count": 8,
+          "radius": 3
+        }
+      },
+      {
+        "type": "arrows",
+        "pos": [
+          -21.4,
+          6.0
+        ],
+        "yaw": 38,
+        "params": {
+          "count": 8,
+          "radius": 3
+        }
+      },
+      {
+        "type": "arrows",
+        "pos": [
+          72.0,
+          -42.0
+        ],
+        "yaw": 8,
+        "params": {
+          "count": 8,
+          "radius": 3
+        }
+      },
+      {
+        "type": "arrows",
+        "pos": [
+          1.7,
+          -47.9
+        ],
+        "yaw": 52,
+        "params": {
+          "count": 8,
+          "radius": 3
+        }
+      },
+      {
+        "type": "arrows",
+        "pos": [
+          63.6,
+          39.0
+        ],
+        "yaw": 214,
+        "params": {
+          "count": 8,
+          "radius": 3
+        }
+      },
+      {
+        "type": "arrows",
+        "pos": [
+          -29.5,
+          53.0
+        ],
+        "yaw": 36,
+        "params": {
+          "count": 8,
+          "radius": 3
+        }
+      },
+      {
+        "type": "rock_spire",
+        "pos": [
+          -68.6,
+          -61.3
+        ],
+        "yaw": 251
+      },
+      {
+        "type": "rock_spire",
+        "pos": [
+          -68.6,
+          -74.7
+        ],
+        "yaw": 342
+      },
+      {
+        "type": "rock_spire",
+        "pos": [
+          -92.0,
+          -43.7
+        ],
+        "yaw": 263
+      },
+      {
+        "type": "rock_spire",
+        "pos": [
+          -92.0,
+          -92.3
+        ],
+        "yaw": 104
+      },
+      {
+        "type": "scatter",
+        "kind": "boulder",
+        "count": 26,
+        "in": {
+          "ring": [
+            -92.0,
+            -68.0,
+            25.5,
+            31
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls"
+        ],
+        "scale": [
+          0.8,
+          1.4
+        ],
+        "min_dist": 4.0,
+        "seed": 31
+      },
+      {
+        "type": "scatter",
+        "kind": "dead",
+        "count": 30,
+        "in": {
+          "ring": [
+            -92.0,
+            -68.0,
+            24,
+            38
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls"
+        ],
+        "min_dist": 3.0,
+        "seed": 32
+      },
+      {
+        "type": "scatter",
+        "kind": "stump",
+        "count": 6,
+        "in": {
+          "ring": [
+            -92.0,
+            -68.0,
+            24,
+            30
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls"
+        ],
+        "min_dist": 3.0,
+        "seed": 33
+      },
+      {
+        "type": "scatter",
+        "kind": "pine",
+        "count": 11,
+        "in": {
+          "rect": [
+            -116,
+            -44,
+            -106,
+            62
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 101
+      },
+      {
+        "type": "scatter",
+        "kind": "pine",
+        "count": 1,
+        "in": {
+          "rect": [
+            -116,
+            82,
+            -106,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 102
+      },
+      {
+        "type": "scatter",
+        "kind": "pine",
+        "count": 3,
+        "in": {
+          "rect": [
+            -106,
+            -44,
+            -102,
+            30
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 103
+      },
+      {
+        "type": "scatter",
+        "kind": "pine",
+        "count": 1,
+        "in": {
+          "rect": [
+            -106,
+            46,
+            -102,
+            62
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 104
+      },
+      {
+        "type": "scatter",
+        "kind": "pine",
+        "count": 1,
+        "in": {
+          "rect": [
+            -106,
+            82,
+            -102,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 105
+      },
+      {
+        "type": "scatter",
+        "kind": "pine",
+        "count": 9,
+        "in": {
+          "rect": [
+            -102,
+            -44,
+            -90,
+            30
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 106
+      },
+      {
+        "type": "scatter",
+        "kind": "pine",
+        "count": 5,
+        "in": {
+          "rect": [
+            -102,
+            46,
+            -90,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 107
+      },
+      {
+        "type": "scatter",
+        "kind": "pine",
+        "count": 32,
+        "in": {
+          "rect": [
+            -90,
+            -44,
+            -66,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 108
+      },
+      {
+        "type": "scatter",
+        "kind": "pine",
+        "count": 30,
+        "in": {
+          "rect": [
+            -66,
+            -88,
+            -49,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 109
+      },
+      {
+        "type": "scatter",
+        "kind": "pine",
+        "count": 3,
+        "in": {
+          "rect": [
+            -49,
+            -88,
+            -42,
+            -41
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 110
+      },
+      {
+        "type": "scatter",
+        "kind": "pine",
+        "count": 3,
+        "in": {
+          "rect": [
+            -49,
+            49,
+            -42,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 111
+      },
+      {
+        "type": "scatter",
+        "kind": "pine",
+        "count": 6,
+        "in": {
+          "rect": [
+            -42,
+            -88,
+            -26,
+            -52
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 112
+      },
+      {
+        "type": "scatter",
+        "kind": "pine",
+        "count": 6,
+        "in": {
+          "rect": [
+            -42,
+            49,
+            -26,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 113
+      },
+      {
+        "type": "scatter",
+        "kind": "pine",
+        "count": 2,
+        "in": {
+          "rect": [
+            -26,
+            -88,
+            -22,
+            -41
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 114
+      },
+      {
+        "type": "scatter",
+        "kind": "pine",
+        "count": 2,
+        "in": {
+          "rect": [
+            -26,
+            49,
+            -22,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 115
+      },
+      {
+        "type": "scatter",
+        "kind": "pine",
+        "count": 7,
+        "in": {
+          "rect": [
+            -22,
+            -88,
+            -6,
+            -41
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 116
+      },
+      {
+        "type": "scatter",
+        "kind": "pine",
+        "count": 1,
+        "in": {
+          "rect": [
+            -22,
+            49,
+            -6,
+            58
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 117
+      },
+      {
+        "type": "scatter",
+        "kind": "pine",
+        "count": 2,
+        "in": {
+          "rect": [
+            -22,
+            74,
+            -6,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 118
+      },
+      {
+        "type": "scatter",
+        "kind": "pine",
+        "count": 2,
+        "in": {
+          "rect": [
+            -6,
+            -88,
+            -2,
+            -41
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 119
+      },
+      {
+        "type": "scatter",
+        "kind": "pine",
+        "count": 2,
+        "in": {
+          "rect": [
+            -6,
+            49,
+            -2,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 120
+      },
+      {
+        "type": "scatter",
+        "kind": "pine",
+        "count": 3,
+        "in": {
+          "rect": [
+            -2,
+            -88,
+            14,
+            -70
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 121
+      },
+      {
+        "type": "scatter",
+        "kind": "pine",
+        "count": 2,
+        "in": {
+          "rect": [
+            -2,
+            -54,
+            14,
+            -41
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 122
+      },
+      {
+        "type": "scatter",
+        "kind": "pine",
+        "count": 6,
+        "in": {
+          "rect": [
+            -2,
+            49,
+            14,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 123
+      },
+      {
+        "type": "scatter",
+        "kind": "pine",
+        "count": 10,
+        "in": {
+          "rect": [
+            14,
+            -88,
+            36,
+            -41
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 124
+      },
+      {
+        "type": "scatter",
+        "kind": "pine",
+        "count": 9,
+        "in": {
+          "rect": [
+            14,
+            49,
+            36,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 125
+      },
+      {
+        "type": "scatter",
+        "kind": "pine",
+        "count": 2,
+        "in": {
+          "rect": [
+            36,
+            -88,
+            41,
+            -41
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 126
+      },
+      {
+        "type": "scatter",
+        "kind": "pine",
+        "count": 2,
+        "in": {
+          "rect": [
+            36,
+            49,
+            41,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 127
+      },
+      {
+        "type": "scatter",
+        "kind": "pine",
+        "count": 9,
+        "in": {
+          "rect": [
+            41,
+            -88,
+            52,
+            -10
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 128
+      },
+      {
+        "type": "scatter",
+        "kind": "pine",
+        "count": 8,
+        "in": {
+          "rect": [
+            41,
+            18,
+            52,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 129
+      },
+      {
+        "type": "scatter",
+        "kind": "pine",
+        "count": 18,
+        "in": {
+          "rect": [
+            52,
+            -88,
+            62,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 130
+      },
+      {
+        "type": "scatter",
+        "kind": "pine",
+        "count": 9,
+        "in": {
+          "rect": [
+            62,
+            -88,
+            76,
+            -24
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 131
+      },
+      {
+        "type": "scatter",
+        "kind": "pine",
+        "count": 8,
+        "in": {
+          "rect": [
+            62,
+            30,
+            76,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 132
+      },
+      {
+        "type": "scatter",
+        "kind": "pine",
+        "count": 2,
+        "in": {
+          "rect": [
+            76,
+            -88,
+            92,
+            -74
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 133
+      },
+      {
+        "type": "scatter",
+        "kind": "pine",
+        "count": 5,
+        "in": {
+          "rect": [
+            76,
+            -58,
+            92,
+            -24
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 134
+      },
+      {
+        "type": "scatter",
+        "kind": "pine",
+        "count": 9,
+        "in": {
+          "rect": [
+            76,
+            30,
+            92,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 135
+      },
+      {
+        "type": "scatter",
+        "kind": "pine",
+        "count": 17,
+        "in": {
+          "rect": [
+            92,
+            -88,
+            118,
+            -24
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 136
+      },
+      {
+        "type": "scatter",
+        "kind": "pine",
+        "count": 15,
+        "in": {
+          "rect": [
+            92,
+            30,
+            118,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 137
+      },
+      {
+        "type": "scatter",
+        "kind": "broadleaf",
+        "count": 6,
+        "in": {
+          "rect": [
+            -116,
+            -44,
+            -106,
+            62
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 138
+      },
+      {
+        "type": "scatter",
+        "kind": "broadleaf",
+        "count": 1,
+        "in": {
+          "rect": [
+            -116,
+            82,
+            -106,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 139
+      },
+      {
+        "type": "scatter",
+        "kind": "broadleaf",
+        "count": 2,
+        "in": {
+          "rect": [
+            -106,
+            -44,
+            -102,
+            30
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 140
+      },
+      {
+        "type": "scatter",
+        "kind": "broadleaf",
+        "count": 1,
+        "in": {
+          "rect": [
+            -106,
+            46,
+            -102,
+            62
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 141
+      },
+      {
+        "type": "scatter",
+        "kind": "broadleaf",
+        "count": 1,
+        "in": {
+          "rect": [
+            -106,
+            82,
+            -102,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 142
+      },
+      {
+        "type": "scatter",
+        "kind": "broadleaf",
+        "count": 5,
+        "in": {
+          "rect": [
+            -102,
+            -44,
+            -90,
+            30
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 143
+      },
+      {
+        "type": "scatter",
+        "kind": "broadleaf",
+        "count": 3,
+        "in": {
+          "rect": [
+            -102,
+            46,
+            -90,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 144
+      },
+      {
+        "type": "scatter",
+        "kind": "broadleaf",
+        "count": 18,
+        "in": {
+          "rect": [
+            -90,
+            -44,
+            -66,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 145
+      },
+      {
+        "type": "scatter",
+        "kind": "broadleaf",
+        "count": 17,
+        "in": {
+          "rect": [
+            -66,
+            -88,
+            -49,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 146
+      },
+      {
+        "type": "scatter",
+        "kind": "broadleaf",
+        "count": 2,
+        "in": {
+          "rect": [
+            -49,
+            -88,
+            -42,
+            -41
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 147
+      },
+      {
+        "type": "scatter",
+        "kind": "broadleaf",
+        "count": 2,
+        "in": {
+          "rect": [
+            -49,
+            49,
+            -42,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 148
+      },
+      {
+        "type": "scatter",
+        "kind": "broadleaf",
+        "count": 3,
+        "in": {
+          "rect": [
+            -42,
+            -88,
+            -26,
+            -52
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 149
+      },
+      {
+        "type": "scatter",
+        "kind": "broadleaf",
+        "count": 4,
+        "in": {
+          "rect": [
+            -42,
+            49,
+            -26,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 150
+      },
+      {
+        "type": "scatter",
+        "kind": "broadleaf",
+        "count": 1,
+        "in": {
+          "rect": [
+            -26,
+            -88,
+            -22,
+            -41
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 151
+      },
+      {
+        "type": "scatter",
+        "kind": "broadleaf",
+        "count": 1,
+        "in": {
+          "rect": [
+            -26,
+            49,
+            -22,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 152
+      },
+      {
+        "type": "scatter",
+        "kind": "broadleaf",
+        "count": 4,
+        "in": {
+          "rect": [
+            -22,
+            -88,
+            -6,
+            -41
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 153
+      },
+      {
+        "type": "scatter",
+        "kind": "broadleaf",
+        "count": 1,
+        "in": {
+          "rect": [
+            -22,
+            49,
+            -6,
+            58
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 154
+      },
+      {
+        "type": "scatter",
+        "kind": "broadleaf",
+        "count": 1,
+        "in": {
+          "rect": [
+            -22,
+            74,
+            -6,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 155
+      },
+      {
+        "type": "scatter",
+        "kind": "broadleaf",
+        "count": 1,
+        "in": {
+          "rect": [
+            -6,
+            -88,
+            -2,
+            -41
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 156
+      },
+      {
+        "type": "scatter",
+        "kind": "broadleaf",
+        "count": 1,
+        "in": {
+          "rect": [
+            -6,
+            49,
+            -2,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 157
+      },
+      {
+        "type": "scatter",
+        "kind": "broadleaf",
+        "count": 2,
+        "in": {
+          "rect": [
+            -2,
+            -88,
+            14,
+            -70
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 158
+      },
+      {
+        "type": "scatter",
+        "kind": "broadleaf",
+        "count": 1,
+        "in": {
+          "rect": [
+            -2,
+            -54,
+            14,
+            -41
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 159
+      },
+      {
+        "type": "scatter",
+        "kind": "broadleaf",
+        "count": 4,
+        "in": {
+          "rect": [
+            -2,
+            49,
+            14,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 160
+      },
+      {
+        "type": "scatter",
+        "kind": "broadleaf",
+        "count": 6,
+        "in": {
+          "rect": [
+            14,
+            -88,
+            36,
+            -41
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 161
+      },
+      {
+        "type": "scatter",
+        "kind": "broadleaf",
+        "count": 5,
+        "in": {
+          "rect": [
+            14,
+            49,
+            36,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 162
+      },
+      {
+        "type": "scatter",
+        "kind": "broadleaf",
+        "count": 1,
+        "in": {
+          "rect": [
+            36,
+            -88,
+            41,
+            -41
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 163
+      },
+      {
+        "type": "scatter",
+        "kind": "broadleaf",
+        "count": 1,
+        "in": {
+          "rect": [
+            36,
+            49,
+            41,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 164
+      },
+      {
+        "type": "scatter",
+        "kind": "broadleaf",
+        "count": 5,
+        "in": {
+          "rect": [
+            41,
+            -88,
+            52,
+            -10
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 165
+      },
+      {
+        "type": "scatter",
+        "kind": "broadleaf",
+        "count": 4,
+        "in": {
+          "rect": [
+            41,
+            18,
+            52,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 166
+      },
+      {
+        "type": "scatter",
+        "kind": "broadleaf",
+        "count": 10,
+        "in": {
+          "rect": [
+            52,
+            -88,
+            62,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 167
+      },
+      {
+        "type": "scatter",
+        "kind": "broadleaf",
+        "count": 5,
+        "in": {
+          "rect": [
+            62,
+            -88,
+            76,
+            -24
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 168
+      },
+      {
+        "type": "scatter",
+        "kind": "broadleaf",
+        "count": 5,
+        "in": {
+          "rect": [
+            62,
+            30,
+            76,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 169
+      },
+      {
+        "type": "scatter",
+        "kind": "broadleaf",
+        "count": 1,
+        "in": {
+          "rect": [
+            76,
+            -88,
+            92,
+            -74
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 170
+      },
+      {
+        "type": "scatter",
+        "kind": "broadleaf",
+        "count": 3,
+        "in": {
+          "rect": [
+            76,
+            -58,
+            92,
+            -24
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 171
+      },
+      {
+        "type": "scatter",
+        "kind": "broadleaf",
+        "count": 5,
+        "in": {
+          "rect": [
+            76,
+            30,
+            92,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 172
+      },
+      {
+        "type": "scatter",
+        "kind": "broadleaf",
+        "count": 10,
+        "in": {
+          "rect": [
+            92,
+            -88,
+            118,
+            -24
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 173
+      },
+      {
+        "type": "scatter",
+        "kind": "broadleaf",
+        "count": 9,
+        "in": {
+          "rect": [
+            92,
+            30,
+            118,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 174
+      },
+      {
+        "type": "scatter",
+        "kind": "cypress",
+        "count": 2,
+        "in": {
+          "rect": [
+            -116,
+            -44,
+            -106,
+            62
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 175
+      },
+      {
+        "type": "scatter",
+        "kind": "cypress",
+        "count": 1,
+        "in": {
+          "rect": [
+            -116,
+            82,
+            -106,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 176
+      },
+      {
+        "type": "scatter",
+        "kind": "cypress",
+        "count": 1,
+        "in": {
+          "rect": [
+            -106,
+            -44,
+            -102,
+            30
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 177
+      },
+      {
+        "type": "scatter",
+        "kind": "cypress",
+        "count": 1,
+        "in": {
+          "rect": [
+            -106,
+            46,
+            -102,
+            62
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 178
+      },
+      {
+        "type": "scatter",
+        "kind": "cypress",
+        "count": 1,
+        "in": {
+          "rect": [
+            -106,
+            82,
+            -102,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 179
+      },
+      {
+        "type": "scatter",
+        "kind": "cypress",
+        "count": 1,
+        "in": {
+          "rect": [
+            -102,
+            -44,
+            -90,
+            30
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 180
+      },
+      {
+        "type": "scatter",
+        "kind": "cypress",
+        "count": 1,
+        "in": {
+          "rect": [
+            -102,
+            46,
+            -90,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 181
+      },
+      {
+        "type": "scatter",
+        "kind": "cypress",
+        "count": 5,
+        "in": {
+          "rect": [
+            -90,
+            -44,
+            -66,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 182
+      },
+      {
+        "type": "scatter",
+        "kind": "cypress",
+        "count": 5,
+        "in": {
+          "rect": [
+            -66,
+            -88,
+            -49,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 183
+      },
+      {
+        "type": "scatter",
+        "kind": "cypress",
+        "count": 1,
+        "in": {
+          "rect": [
+            -49,
+            -88,
+            -42,
+            -41
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 184
+      },
+      {
+        "type": "scatter",
+        "kind": "cypress",
+        "count": 1,
+        "in": {
+          "rect": [
+            -49,
+            49,
+            -42,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 185
+      },
+      {
+        "type": "scatter",
+        "kind": "cypress",
+        "count": 1,
+        "in": {
+          "rect": [
+            -42,
+            -88,
+            -26,
+            -52
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 186
+      },
+      {
+        "type": "scatter",
+        "kind": "cypress",
+        "count": 1,
+        "in": {
+          "rect": [
+            -42,
+            49,
+            -26,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 187
+      },
+      {
+        "type": "scatter",
+        "kind": "cypress",
+        "count": 1,
+        "in": {
+          "rect": [
+            -26,
+            -88,
+            -22,
+            -41
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 188
+      },
+      {
+        "type": "scatter",
+        "kind": "cypress",
+        "count": 1,
+        "in": {
+          "rect": [
+            -26,
+            49,
+            -22,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 189
+      },
+      {
+        "type": "scatter",
+        "kind": "cypress",
+        "count": 1,
+        "in": {
+          "rect": [
+            -22,
+            -88,
+            -6,
+            -41
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 190
+      },
+      {
+        "type": "scatter",
+        "kind": "cypress",
+        "count": 1,
+        "in": {
+          "rect": [
+            -22,
+            49,
+            -6,
+            58
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 191
+      },
+      {
+        "type": "scatter",
+        "kind": "cypress",
+        "count": 1,
+        "in": {
+          "rect": [
+            -22,
+            74,
+            -6,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 192
+      },
+      {
+        "type": "scatter",
+        "kind": "cypress",
+        "count": 1,
+        "in": {
+          "rect": [
+            -6,
+            -88,
+            -2,
+            -41
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 193
+      },
+      {
+        "type": "scatter",
+        "kind": "cypress",
+        "count": 1,
+        "in": {
+          "rect": [
+            -6,
+            49,
+            -2,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 194
+      },
+      {
+        "type": "scatter",
+        "kind": "cypress",
+        "count": 1,
+        "in": {
+          "rect": [
+            -2,
+            -88,
+            14,
+            -70
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 195
+      },
+      {
+        "type": "scatter",
+        "kind": "cypress",
+        "count": 1,
+        "in": {
+          "rect": [
+            -2,
+            -54,
+            14,
+            -41
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 196
+      },
+      {
+        "type": "scatter",
+        "kind": "cypress",
+        "count": 1,
+        "in": {
+          "rect": [
+            -2,
+            49,
+            14,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 197
+      },
+      {
+        "type": "scatter",
+        "kind": "cypress",
+        "count": 2,
+        "in": {
+          "rect": [
+            14,
+            -88,
+            36,
+            -41
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 198
+      },
+      {
+        "type": "scatter",
+        "kind": "cypress",
+        "count": 1,
+        "in": {
+          "rect": [
+            14,
+            49,
+            36,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 199
+      },
+      {
+        "type": "scatter",
+        "kind": "cypress",
+        "count": 1,
+        "in": {
+          "rect": [
+            36,
+            -88,
+            41,
+            -41
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 200
+      },
+      {
+        "type": "scatter",
+        "kind": "cypress",
+        "count": 1,
+        "in": {
+          "rect": [
+            36,
+            49,
+            41,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 201
+      },
+      {
+        "type": "scatter",
+        "kind": "cypress",
+        "count": 1,
+        "in": {
+          "rect": [
+            41,
+            -88,
+            52,
+            -10
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 202
+      },
+      {
+        "type": "scatter",
+        "kind": "cypress",
+        "count": 1,
+        "in": {
+          "rect": [
+            41,
+            18,
+            52,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 203
+      },
+      {
+        "type": "scatter",
+        "kind": "cypress",
+        "count": 3,
+        "in": {
+          "rect": [
+            52,
+            -88,
+            62,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 204
+      },
+      {
+        "type": "scatter",
+        "kind": "cypress",
+        "count": 1,
+        "in": {
+          "rect": [
+            62,
+            -88,
+            76,
+            -24
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 205
+      },
+      {
+        "type": "scatter",
+        "kind": "cypress",
+        "count": 1,
+        "in": {
+          "rect": [
+            62,
+            30,
+            76,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 206
+      },
+      {
+        "type": "scatter",
+        "kind": "cypress",
+        "count": 1,
+        "in": {
+          "rect": [
+            76,
+            -88,
+            92,
+            -74
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 207
+      },
+      {
+        "type": "scatter",
+        "kind": "cypress",
+        "count": 1,
+        "in": {
+          "rect": [
+            76,
+            -58,
+            92,
+            -24
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 208
+      },
+      {
+        "type": "scatter",
+        "kind": "cypress",
+        "count": 1,
+        "in": {
+          "rect": [
+            76,
+            30,
+            92,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 209
+      },
+      {
+        "type": "scatter",
+        "kind": "cypress",
+        "count": 3,
+        "in": {
+          "rect": [
+            92,
+            -88,
+            118,
+            -24
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 210
+      },
+      {
+        "type": "scatter",
+        "kind": "cypress",
+        "count": 2,
+        "in": {
+          "rect": [
+            92,
+            30,
+            118,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 5.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 211
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 4,
+        "in": {
+          "rect": [
+            -116,
+            -44,
+            -106,
+            62
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 3.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 212
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 1,
+        "in": {
+          "rect": [
+            -116,
+            82,
+            -106,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 3.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 213
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 1,
+        "in": {
+          "rect": [
+            -106,
+            -44,
+            -102,
+            30
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 3.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 214
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 1,
+        "in": {
+          "rect": [
+            -106,
+            46,
+            -102,
+            62
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 3.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 215
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 1,
+        "in": {
+          "rect": [
+            -106,
+            82,
+            -102,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 3.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 216
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 3,
+        "in": {
+          "rect": [
+            -102,
+            -44,
+            -90,
+            30
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 3.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 217
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 2,
+        "in": {
+          "rect": [
+            -102,
+            46,
+            -90,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 3.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 218
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 11,
+        "in": {
+          "rect": [
+            -90,
+            -44,
+            -66,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 3.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 219
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 10,
+        "in": {
+          "rect": [
+            -66,
+            -88,
+            -49,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 3.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 220
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 1,
+        "in": {
+          "rect": [
+            -49,
+            -88,
+            -42,
+            -41
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 3.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 221
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 1,
+        "in": {
+          "rect": [
+            -49,
+            49,
+            -42,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 3.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 222
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 2,
+        "in": {
+          "rect": [
+            -42,
+            -88,
+            -26,
+            -52
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 3.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 223
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 2,
+        "in": {
+          "rect": [
+            -42,
+            49,
+            -26,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 3.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 224
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 1,
+        "in": {
+          "rect": [
+            -26,
+            -88,
+            -22,
+            -41
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 3.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 225
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 1,
+        "in": {
+          "rect": [
+            -26,
+            49,
+            -22,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 3.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 226
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 3,
+        "in": {
+          "rect": [
+            -22,
+            -88,
+            -6,
+            -41
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 3.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 227
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 1,
+        "in": {
+          "rect": [
+            -22,
+            49,
+            -6,
+            58
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 3.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 228
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 1,
+        "in": {
+          "rect": [
+            -22,
+            74,
+            -6,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 3.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 229
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 1,
+        "in": {
+          "rect": [
+            -6,
+            -88,
+            -2,
+            -41
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 3.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 230
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 1,
+        "in": {
+          "rect": [
+            -6,
+            49,
+            -2,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 3.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 231
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 1,
+        "in": {
+          "rect": [
+            -2,
+            -88,
+            14,
+            -70
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 3.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 232
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 1,
+        "in": {
+          "rect": [
+            -2,
+            -54,
+            14,
+            -41
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 3.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 233
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 2,
+        "in": {
+          "rect": [
+            -2,
+            49,
+            14,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 3.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 234
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 4,
+        "in": {
+          "rect": [
+            14,
+            -88,
+            36,
+            -41
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 3.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 235
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 3,
+        "in": {
+          "rect": [
+            14,
+            49,
+            36,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 3.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 236
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 1,
+        "in": {
+          "rect": [
+            36,
+            -88,
+            41,
+            -41
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 3.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 237
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 1,
+        "in": {
+          "rect": [
+            36,
+            49,
+            41,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 3.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 238
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 3,
+        "in": {
+          "rect": [
+            41,
+            -88,
+            52,
+            -10
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 3.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 239
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 3,
+        "in": {
+          "rect": [
+            41,
+            18,
+            52,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 3.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 240
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 6,
+        "in": {
+          "rect": [
+            52,
+            -88,
+            62,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 3.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 241
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 3,
+        "in": {
+          "rect": [
+            62,
+            -88,
+            76,
+            -24
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 3.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 242
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 3,
+        "in": {
+          "rect": [
+            62,
+            30,
+            76,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 3.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 243
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 1,
+        "in": {
+          "rect": [
+            76,
+            -88,
+            92,
+            -74
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 3.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 244
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 2,
+        "in": {
+          "rect": [
+            76,
+            -58,
+            92,
+            -24
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 3.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 245
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 3,
+        "in": {
+          "rect": [
+            76,
+            30,
+            92,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 3.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 246
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 6,
+        "in": {
+          "rect": [
+            92,
+            -88,
+            118,
+            -24
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 3.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 247
+      },
+      {
+        "type": "scatter",
+        "kind": "bush",
+        "count": 5,
+        "in": {
+          "rect": [
+            92,
+            30,
+            118,
+            88
+          ]
+        },
+        "avoid": [
+          "roads",
+          "water",
+          "walls",
+          "landmarks",
+          "center"
+        ],
+        "min_dist": 3.0,
+        "scale": [
+          0.85,
+          1.25
+        ],
+        "seed": 248
+      }
+    ],
+    "fires": [
+      {
+        "pos": [
+          97.0,
+          5.5
+        ],
+        "radius": 1.5,
+        "kind": "torch"
+      },
+      {
+        "pos": [
+          73.0,
+          43.5
+        ],
+        "radius": 1.5,
+        "kind": "torch"
+      },
+      {
+        "pos": [
+          47.0,
+          43.5
+        ],
+        "radius": 1.5,
+        "kind": "torch"
+      },
+      {
+        "pos": [
+          47.0,
+          -42.5
+        ],
+        "radius": 1.5,
+        "kind": "torch"
+      },
+      {
+        "pos": [
+          21.0,
+          -42.5
+        ],
+        "radius": 1.5,
+        "kind": "torch"
+      },
+      {
+        "pos": [
+          -39.0,
+          57.5
+        ],
+        "radius": 1.5,
+        "kind": "torch"
+      },
+      {
+        "pos": [
+          -65.0,
+          57.5
+        ],
+        "radius": 1.5,
+        "kind": "torch"
+      },
+      {
+        "pos": [
+          -49.0,
+          -30.5
+        ],
+        "radius": 1.5,
+        "kind": "torch"
+      },
+      {
+        "pos": [
+          -75.0,
+          -30.5
+        ],
+        "radius": 1.5,
+        "kind": "torch"
+      },
+      {
+        "pos": [
+          -81.0,
+          9.5
+        ],
+        "radius": 1.5,
+        "kind": "torch"
+      },
+      {
+        "pos": [
+          -92.5,
+          21.0
+        ],
+        "radius": 1.5,
+        "kind": "torch"
+      },
+      {
+        "pos": [
+          -92.5,
+          -13.0
+        ],
+        "radius": 1.5,
+        "kind": "torch"
+      },
+      {
+        "pos": [
+          52.5,
+          31.0
+        ],
+        "radius": 2.5,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          67.5,
+          45.0
+        ],
+        "radius": 2.5,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          26.5,
+          -55.0
+        ],
+        "radius": 2.5,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          41.5,
+          -41.0
+        ],
+        "radius": 2.5,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          -59.5,
+          45.0
+        ],
+        "radius": 2.5,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          -44.5,
+          59.0
+        ],
+        "radius": 2.5,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          -69.5,
+          -43.0
+        ],
+        "radius": 2.5,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          -54.5,
+          -29.0
+        ],
+        "radius": 2.5,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          -104.0,
+          7.0
+        ],
+        "radius": 2.5,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          -92.0,
+          1.0
+        ],
+        "radius": 2.5,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          106.0,
+          -4.0
+        ],
+        "radius": 2.5,
+        "kind": "camp"
+      },
+      {
+        "pos": [
+          106.0,
+          4.0
+        ],
+        "radius": 2.5,
+        "kind": "camp"
+      }
+    ],
+    "music": "battle_09",
+    "ambience": "amb_forest_fire"
+  },
+  "start": {
+    "pos": [
+      92.0,
+      4.0
+    ],
+    "yaw": 270
+  },
+  "soldiers": {
+    "enemy": 240,
+    "ally": 60,
+    "reserve": 71,
+    "reserve_field": 119,
+    "mix": {
+      "spear": 0.48,
+      "sword": 0.27,
+      "archer": 0.2,
+      "captain": 0.05
+    },
+    "garrisons": [
+      {
+        "squad": "g_east",
+        "team": 1,
+        "base": "camp_east",
+        "count": 46,
+        "order": "hold",
+        "spread": 9,
+        "mix": {
+          "spear": 0.35,
+          "sword": 0.2,
+          "archer": 0.4,
+          "captain": 0.05
+        }
+      },
+      {
+        "squad": "g_pond",
+        "team": 1,
+        "base": "camp_pond",
+        "count": 34,
+        "order": "hold",
+        "spread": 9
+      },
+      {
+        "squad": "g_plain",
+        "team": 1,
+        "base": "camp_plain",
+        "count": 20,
+        "order": "hold",
+        "spread": 10,
+        "mix": {
+          "spear": 0.5,
+          "sword": 0.35,
+          "archer": 0.1,
+          "captain": 0.05
+        }
+      },
+      {
+        "squad": "g_feng",
+        "team": 1,
+        "base": "camp_feng",
+        "count": 46,
+        "order": "hold",
+        "spread": 9,
+        "mix": {
+          "spear": 0.4,
+          "sword": 0.35,
+          "archer": 0.2,
+          "captain": 0.05
+        }
+      },
+      {
+        "squad": "g_zhang",
+        "team": 1,
+        "base": "camp_zhang",
+        "count": 42,
+        "order": "hold",
+        "spread": 9
+      },
+      {
+        "squad": "g_imperial",
+        "team": 1,
+        "base": "camp_imperial",
+        "count": 52,
+        "order": "hold",
+        "spread": 11,
+        "mix": {
+          "spear": 0.35,
+          "sword": 0.3,
+          "archer": 0.2,
+          "captain": 0.15
+        }
+      },
+      {
+        "squad": "g_wu_camp",
+        "team": 0,
+        "base": "wu_camp",
+        "count": 30,
+        "order": "hold",
+        "spread": 5,
+        "mix": {
+          "spear": 0.45,
+          "sword": 0.33,
+          "archer": 0.16,
+          "captain": 0.06
+        }
+      },
+      {
+        "squad": "g_east_yard",
+        "team": 0,
+        "pos": [
+          86.0,
+          4.0
+        ],
+        "count": 30,
+        "order": "hold",
+        "spread": 9,
+        "mix": {
+          "spear": 0.45,
+          "sword": 0.33,
+          "archer": 0.16,
+          "captain": 0.06
+        }
+      }
+    ]
+  },
+  "fire": {
+    "cell": 10,
+    "burn": 70,
+    "dps": 6,
+    "speed": {
+      "down": 2.4,
+      "side": 0.8,
+      "up": 0.25
+    },
+    "nodes": [
+      {
+        "id": "camp_east",
+        "group": "camps",
+        "pos": [
+          60.0,
+          38.0
+        ],
+        "radius": 15,
+        "burn": 70,
+        "base": "camp_east",
+        "burn_capture": true
+      },
+      {
+        "id": "camp_pond",
+        "group": "camps",
+        "pos": [
+          34.0,
+          -48.0
+        ],
+        "radius": 15,
+        "burn": 70,
+        "base": "camp_pond",
+        "burn_capture": true
+      },
+      {
+        "id": "camp_plain",
+        "group": "camps",
+        "pos": [
+          -4.0,
+          4.0
+        ],
+        "radius": 17,
+        "burn": 70,
+        "base": "camp_plain",
+        "burn_capture": true
+      },
+      {
+        "id": "camp_feng",
+        "group": "camps",
+        "pos": [
+          -52.0,
+          52.0
+        ],
+        "radius": 15,
+        "burn": 70,
+        "base": "camp_feng",
+        "burn_capture": true
+      },
+      {
+        "id": "camp_zhang",
+        "group": "camps",
+        "pos": [
+          -62.0,
+          -36.0
+        ],
+        "radius": 15,
+        "burn": 70,
+        "base": "camp_zhang",
+        "burn_capture": true
+      },
+      {
+        "id": "camp_imperial",
+        "group": "camps",
+        "pos": [
+          -98.0,
+          4.0
+        ],
+        "radius": 19,
+        "burn": 70,
+        "base": "camp_imperial",
+        "burn_capture": true
+      }
+    ],
+    "links": [
+      {
+        "id": "L_east_pond",
+        "a": "camp_east",
+        "b": "camp_pond",
+        "down": 90,
+        "side": 90,
+        "up": null,
+        "calm": 90
+      },
+      {
+        "id": "L_plain_feng",
+        "a": "camp_plain",
+        "b": "camp_feng",
+        "side": 35,
+        "down": 20,
+        "up": null,
+        "calm": 35
+      },
+      {
+        "id": "L_zhang_imperial",
+        "a": "camp_zhang",
+        "b": "camp_imperial",
+        "side": 40,
+        "down": 20,
+        "up": null,
+        "calm": 40
+      }
+    ]
+  },
+  "bases": [
+    {
+      "id": "wu_camp",
+      "name": "Wu Camp",
+      "pos": [
+        106.0,
+        0.0
+      ],
+      "radius": 10,
+      "owner": "player",
+      "captain": false,
+      "style": "camp",
+      "lose_time": 20,
+      "name_cn": "吳軍大營"
+    },
+    {
+      "id": "camp_east",
+      "name": "East Stockade 東營",
+      "pos": [
+        60.0,
+        38.0
+      ],
+      "radius": 13,
+      "owner": "enemy",
+      "captain": true,
+      "style": "camp",
+      "name_cn": "東營"
+    },
+    {
+      "id": "camp_pond",
+      "name": "Pond Camp",
+      "pos": [
+        34.0,
+        -48.0
+      ],
+      "radius": 13,
+      "owner": "enemy",
+      "captain": true,
+      "style": "camp",
+      "name_cn": "池邊營"
+    },
+    {
+      "id": "camp_plain",
+      "name": "Wu Ban's Plain Camp",
+      "pos": [
+        -4.0,
+        4.0
+      ],
+      "radius": 15,
+      "owner": "enemy",
+      "captain": true,
+      "style": "camp",
+      "name_cn": "吳班平地營"
+    },
+    {
+      "id": "camp_feng",
+      "name": "Feng Xi's Camp",
+      "pos": [
+        -52.0,
+        52.0
+      ],
+      "radius": 13,
+      "owner": "enemy",
+      "captain": true,
+      "style": "camp",
+      "name_cn": "馮習營"
+    },
+    {
+      "id": "camp_zhang",
+      "name": "West Stockade",
+      "pos": [
+        -62.0,
+        -36.0
+      ],
+      "radius": 13,
+      "owner": "enemy",
+      "captain": true,
+      "style": "camp",
+      "name_cn": "西營"
+    },
+    {
+      "id": "camp_imperial",
+      "name": "Imperial Camp 御營",
+      "pos": [
+        -98.0,
+        4.0
+      ],
+      "radius": 17,
+      "owner": "enemy",
+      "captain": true,
+      "style": "camp",
+      "name_cn": "御營"
+    }
+  ],
+  "officers": [
+    {
+      "id": "feng_xi",
+      "hero": null,
+      "generic": {
+        "name": "Feng Xi 馮習",
+        "look": "Grand Controller, red-brown lamellar armour, black-plumed helm, round iron shield",
+        "weapon": "Han war-spear (mao) and shield"
+      },
+      "team": "enemy",
+      "pos": [
+        -52.0,
+        52.0
+      ],
+      "level": 1.7,
+      "ai": "guardian",
+      "boss": false,
+      "arrive": "start",
+      "lines": {
+        "taunt": "This camp has stood for months. It will stand tonight.",
+        "low": "Hold the gates... hold...",
+        "defeat": "Tell the king... the line is open."
+      },
+      "lines_cn": {
+        "taunt": "此營屹立數月，今夜亦將如故。",
+        "low": "守住營門……頂住……",
+        "defeat": "稟報陛下……防線破了。"
+      }
+    },
+    {
+      "id": "wu_ban",
+      "hero": null,
+      "generic": {
+        "name": "Wu Ban 吳班",
+        "look": "lean, blue-grey scale armour, hawk-feather helm, confident",
+        "weapon": "straight Han sabre (dao)"
+      },
+      "team": "enemy",
+      "pos": [
+        -12.0,
+        10.0
+      ],
+      "level": 1.8,
+      "ai": "tactician",
+      "boss": false,
+      "arrive": "start",
+      "lines": {
+        "taunt": "Come down to flat ground! I do not fear a scholar.",
+        "low": "Back to the trees, all of you!",
+        "defeat": "You waited... and you were right."
+      },
+      "lines_cn": {
+        "taunt": "下到平地一戰！吾豈懼一介書生！",
+        "low": "退回林中，快退！",
+        "defeat": "你忍住了……也贏了。"
+      }
+    },
+    {
+      "id": "zhang_bao",
+      "hero": null,
+      "generic": {
+        "name": "Zhang Bao 張苞",
+        "look": "young, broad, black armour, tiger-fringe collar, short beard",
+        "weapon": "long black spear with a tiger pennon"
+      },
+      "team": "enemy",
+      "pos": [
+        -34.0,
+        -44.0
+      ],
+      "level": 1.9,
+      "ai": "charger",
+      "boss": false,
+      "arrive": "event",
+      "lines": {
+        "taunt": "Zhang Fei's son does not run!",
+        "low": "Father, watch me... one more charge.",
+        "defeat": "I could not hold the road."
+      },
+      "lines_cn": {
+        "taunt": "張飛之子絕不退縮！",
+        "low": "爹，看著孩兒……再衝一次。",
+        "defeat": "孩兒……守不住此路。"
+      }
+    },
+    {
+      "id": "shamoke",
+      "hero": null,
+      "generic": {
+        "name": "Shamoke 沙摩柯",
+        "look": "Wuxi tribal king, bronze mask, tiger-skin cloak, feather crown",
+        "weapon": "twin bone hatchets and a hunting bow"
+      },
+      "team": "enemy",
+      "pos": [
+        -14.0,
+        66.0
+      ],
+      "level": 1.8,
+      "ai": "ranger",
+      "boss": false,
+      "arrive": "event",
+      "lines": {
+        "taunt": "The forest answers to me!",
+        "low": "Bows, bows! Loose them!",
+        "defeat": "The mountain falls."
+      },
+      "lines_cn": {
+        "taunt": "這片密林皆聽我號令！",
+        "low": "弓手！放箭！",
+        "defeat": "山寨……陷落了。"
+      }
+    },
+    {
+      "id": "liu_bei",
+      "hero": "liu_bei",
+      "team": "enemy",
+      "pos": [
+        -98.0,
+        0.0
+      ],
+      "level": 2.1,
+      "ai": "guardian",
+      "boss": true,
+      "arrive": "event",
+      "lines": {
+        "taunt": "I did not come this far to be turned back by fire.",
+        "low": "Not yet. Not while one man still follows me.",
+        "defeat": "Baidi... take me to Baidi."
+      },
+      "lines_cn": {
+        "taunt": "朕興兵至此，豈會被一把火逼退！",
+        "low": "還沒完。只要還有一人願隨朕，便決不退。",
+        "defeat": "白帝……送朕回白帝城。"
+      }
+    },
+    {
+      "id": "xu_sheng",
+      "hero": null,
+      "generic": {
+        "name": "Xu Sheng 徐盛",
+        "look": "Wu torch captain, green-blue armour, red sash",
+        "weapon": "short sword and torch"
+      },
+      "team": "ally",
+      "pos": [
+        96.0,
+        -14.0
+      ],
+      "level": 1.6,
+      "ai": "charger",
+      "boss": false,
+      "arrive": "start",
+      "lines": {
+        "taunt": "Torches up!",
+        "low": "Cover the flame!",
+        "defeat": "Tell Lu Xun... light them anyway."
+      },
+      "hp_floor": 0.12,
+      "lines_cn": {
+        "taunt": "舉起火把！",
+        "low": "護住火種！",
+        "defeat": "告訴陸遜……無論如何都要點燃它。"
+      }
+    },
+    {
+      "id": "ding_feng",
+      "hero": null,
+      "generic": {
+        "name": "Ding Feng 丁奉",
+        "look": "young, quick, leather brigandine",
+        "weapon": "short spear and torch"
+      },
+      "team": "ally",
+      "pos": [
+        78.0,
+        8.0
+      ],
+      "level": 1.6,
+      "ai": "charger",
+      "boss": false,
+      "arrive": "event",
+      "lines": {
+        "taunt": "Lead the way, Commander!",
+        "low": "Keep the torch dry!",
+        "defeat": "Burn... it anyway."
+      },
+      "hp_floor": 0.12,
+      "lines_cn": {
+        "taunt": "都督引路！",
+        "low": "莫讓火把受潮！",
+        "defeat": "照樣……燒光它。"
+      }
+    },
+    {
+      "id": "han_dang",
+      "hero": null,
+      "generic": {
+        "name": "Han Dang 韓當",
+        "look": "veteran, grey-streaked beard, heavy plate coat",
+        "weapon": "broadsword and torch"
+      },
+      "team": "ally",
+      "pos": [
+        -30.0,
+        -6.0
+      ],
+      "level": 1.7,
+      "ai": "charger",
+      "boss": false,
+      "arrive": "event",
+      "lines": {
+        "taunt": "Eight months I waited for this!",
+        "low": "Shield the torch bearers!",
+        "defeat": "Do not let the fire die."
+      },
+      "hp_floor": 0.12,
+      "lines_cn": {
+        "taunt": "老夫已等了足足八個月！",
+        "low": "掩護火攻手！",
+        "defeat": "絕不可讓烈火熄滅。"
+      }
+    },
+    {
+      "id": "zhou_tai",
+      "hero": null,
+      "generic": {
+        "name": "Zhou Tai 周泰",
+        "look": "scar-covered veteran, bare arms, dark mail vest",
+        "weapon": "two-handed sabre"
+      },
+      "team": "ally",
+      "pos": [
+        100.0,
+        -14.0
+      ],
+      "level": 1.7,
+      "ai": "guardian",
+      "boss": false,
+      "arrive": "event",
+      "lines": {
+        "taunt": "Come on, then.",
+        "low": "I have taken worse.",
+        "defeat": "Hold... the camp."
+      },
+      "goal": "wu_camp",
+      "lines_cn": {
+        "taunt": "儘管來吧。",
+        "low": "比這更重的傷，我也受過。",
+        "defeat": "守住……大營。"
+      }
+    },
+    {
+      "id": "torch_res_1",
+      "hero": null,
+      "generic": {
+        "name": "Wu Torch Captain",
+        "look": "Wu torch captain, green-blue armour, red sash",
+        "weapon": "short sword and torch"
+      },
+      "team": "ally",
+      "pos": [
+        96.0,
+        -14.0
+      ],
+      "level": 1.5,
+      "ai": "charger",
+      "boss": false,
+      "arrive": "event",
+      "lines": {
+        "taunt": "Torches up!",
+        "low": "Cover the flame!",
+        "defeat": "Light them anyway."
+      },
+      "hp_floor": 0.12,
+      "lines_cn": {
+        "taunt": "舉起火把！",
+        "low": "護住火種！",
+        "defeat": "無論如何都要點燃它。"
+      }
+    },
+    {
+      "id": "torch_res_2",
+      "hero": null,
+      "generic": {
+        "name": "Wu Torch Captain",
+        "look": "Wu torch captain, green-blue armour, red sash",
+        "weapon": "short sword and torch"
+      },
+      "team": "ally",
+      "pos": [
+        78.0,
+        8.0
+      ],
+      "level": 1.5,
+      "ai": "charger",
+      "boss": false,
+      "arrive": "event",
+      "lines": {
+        "taunt": "Torches up!",
+        "low": "Cover the flame!",
+        "defeat": "Light them anyway."
+      },
+      "hp_floor": 0.12,
+      "lines_cn": {
+        "taunt": "舉起火把！",
+        "low": "護住火種！",
+        "defeat": "無論如何都要點燃它。"
+      }
+    },
+    {
+      "id": "torch_res_3",
+      "hero": null,
+      "generic": {
+        "name": "Wu Torch Captain",
+        "look": "Wu torch captain, green-blue armour, red sash",
+        "weapon": "short sword and torch"
+      },
+      "team": "ally",
+      "pos": [
+        -30.0,
+        -6.0
+      ],
+      "level": 1.5,
+      "ai": "charger",
+      "boss": false,
+      "arrive": "event",
+      "lines": {
+        "taunt": "Torches up!",
+        "low": "Cover the flame!",
+        "defeat": "Light them anyway."
+      },
+      "hp_floor": 0.12,
+      "lines_cn": {
+        "taunt": "舉起火把！",
+        "low": "護住火種！",
+        "defeat": "無論如何都要點燃它。"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "o_east",
+      "text": "Escort Xu Sheng's torch team to the East Stockade",
+      "type": "escort",
+      "ally": "xu_sheng",
+      "to": "camp_east",
+      "radius": 8,
+      "main": true,
+      "after": [],
+      "route": [
+        [
+          96.0,
+          -14.0
+        ],
+        [
+          88.0,
+          10.0
+        ],
+        [
+          78.0,
+          32.0
+        ],
+        [
+          73.0,
+          38.0
+        ],
+        [
+          60.0,
+          38.0
+        ]
+      ],
+      "speed": 4.5,
+      "wait_player": 35,
+      "stop_enemy": 5,
+      "plant": 3,
+      "fallback_after": 200,
+      "retry": {
+        "officer": "torch_res_1",
+        "after": 20,
+        "times": 2,
+        "morale": 0
+      },
+      "text_cn": "護送徐盛火攻隊抵達東營"
+    },
+    {
+      "id": "o_plain",
+      "text": "Escort Ding Feng's torch team to Wu Ban's plain camp",
+      "type": "escort",
+      "ally": "ding_feng",
+      "to": "camp_plain",
+      "radius": 9,
+      "main": true,
+      "after": [
+        "o_east"
+      ],
+      "route": [
+        [
+          78.0,
+          8.0
+        ],
+        [
+          60.0,
+          0.0
+        ],
+        [
+          36.0,
+          4.0
+        ],
+        [
+          14.0,
+          4.0
+        ],
+        [
+          -4.0,
+          4.0
+        ]
+      ],
+      "speed": 4.5,
+      "wait_player": 35,
+      "stop_enemy": 5,
+      "plant": 3,
+      "fallback_after": 200,
+      "retry": {
+        "officer": "torch_res_2",
+        "after": 20,
+        "times": 2,
+        "morale": 0
+      },
+      "text_cn": "護送丁奉火攻隊抵達吳班平地營"
+    },
+    {
+      "id": "o_ambush",
+      "text": "Survive the Shu ambush in the burning plain",
+      "type": "survive",
+      "time": 60,
+      "area": "plain",
+      "main": true,
+      "after": [
+        "o_plain"
+      ],
+      "fallback_after": 100,
+      "text_cn": "在燃燒的平地突破蜀軍伏兵"
+    },
+    {
+      "id": "o_west",
+      "text": "Escort Han Dang's torch team to the West Stockade",
+      "type": "escort",
+      "ally": "han_dang",
+      "to": "camp_zhang",
+      "radius": 8,
+      "main": true,
+      "after": [
+        "o_ambush"
+      ],
+      "route": [
+        [
+          -30.0,
+          -6.0
+        ],
+        [
+          -40.0,
+          -22.0
+        ],
+        [
+          -44.0,
+          -36.0
+        ],
+        [
+          -49.0,
+          -36.0
+        ],
+        [
+          -62.0,
+          -36.0
+        ]
+      ],
+      "speed": 4.5,
+      "wait_player": 35,
+      "stop_enemy": 5,
+      "plant": 3,
+      "fallback_after": 200,
+      "retry": {
+        "officer": "torch_res_3",
+        "after": 20,
+        "times": 2,
+        "morale": 0
+      },
+      "text_cn": "護送韓當火攻隊抵達西營"
+    },
+    {
+      "id": "o_burn",
+      "text": "Burn all six linked camps (torches light three, the fire jumps the rest)",
+      "type": "burn",
+      "target": "camps",
+      "count": 6,
+      "main": true,
+      "after": [],
+      "text_cn": "焚毀全部六處連營（火把點燃三營，火勢自會蔓延其餘）"
+    },
+    {
+      "id": "o_liubei",
+      "text": "Break Liu Bei's guard and drive him off to Baidi",
+      "type": "defeat",
+      "target": "liu_bei",
+      "main": true,
+      "after": [
+        "o_burn"
+      ],
+      "text_cn": "擊破劉備親衛，迫其退走白帝城"
+    },
+    {
+      "id": "o_maze",
+      "text": "Optional: cross Zhuge Liang's Stone Sentinel Maze",
+      "type": "reach",
+      "target": "maze_heart",
+      "main": false,
+      "after": [],
+      "text_cn": "可選：穿過諸葛亮之八陣圖"
+    }
+  ],
+  "lose": [
+    {
+      "type": "player_dead"
+    },
+    {
+      "type": "timer",
+      "time": 1200
+    },
+    {
+      "type": "base_lost",
+      "target": "wu_camp",
+      "warn": true,
+      "hold": 25,
+      "grace": 45
+    }
+  ],
+  "events": [
+    {
+      "id": "y_start",
+      "when": {
+        "type": "start"
+      },
+      "do": [
+        {
+          "type": "weather",
+          "weather": "leaves",
+          "intensity": 0.5,
+          "wind": {
+            "dir": [
+              -0.95,
+              -0.31
+            ],
+            "speed": 0.8
+          },
+          "ramp": 1
+        },
+        {
+          "type": "music",
+          "track": "battle_09",
+          "intensity": 0.25
+        },
+        {
+          "type": "timer",
+          "id": "sunset",
+          "time": 1200,
+          "text": "Sunset: the wind dies",
+          "replace": true,
+          "text_cn": "日落風息"
+        },
+        {
+          "type": "camera",
+          "focus": "camp_east",
+          "mode": "pan",
+          "time": 4
+        },
+        {
+          "type": "spawn_wave",
+          "team": 0,
+          "pos": [
+            96.0,
+            -14.0
+          ],
+          "count": 12,
+          "spread": 3,
+          "order": "follow",
+          "follow": "xu_sheng",
+          "mix": {
+            "spear": 0.55,
+            "sword": 0.45,
+            "archer": 0.0,
+            "captain": 0.0
+          },
+          "torch": true,
+          "squad": "torch_1"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Lu Xun",
+            "name_cn": "陸遜",
+            "hero": "lu_xun",
+            "team": 0
+          },
+          "text": "Eight months we waited. Now Liu Bei's camps stretch seven hundred li in the heat.",
+          "time": 6.0,
+          "text_cn": "苦候八月，今劉備連營七百里，正值盛夏酷熱。"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Lu Xun",
+            "name_cn": "陸遜",
+            "hero": "lu_xun",
+            "team": 0
+          },
+          "text": "Their timber is dry, their men are tired, and the wind blows from the east.",
+          "time": 5.8,
+          "delay": 6.5,
+          "text_cn": "營木乾燥，蜀軍疲憊，而東風正盛。"
+        },
+        {
+          "type": "say",
+          "speaker": "xu_sheng",
+          "text": "You made us wait all spring, scholar. Give us the torches.",
+          "time": 5.0,
+          "delay": 12.8,
+          "text_cn": "書生，你讓老夫等了整整一春，快把火把交出來！"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Lu Xun",
+            "name_cn": "陸遜",
+            "hero": "lu_xun",
+            "team": 0
+          },
+          "text": "East Stockade first, the windward end. 火借風勢: fire borrows the wind.",
+          "time": 5.4,
+          "delay": 18.3,
+          "text_cn": "先攻東營，此乃上風處。火借風勢，一舉可成。"
+        }
+      ]
+    },
+    {
+      "id": "y_test",
+      "when": {
+        "type": "time",
+        "t": 25
+      },
+      "do": [
+        {
+          "type": "spawn_wave",
+          "team": 0,
+          "pos": [
+            90.0,
+            6.0
+          ],
+          "count": 30,
+          "spread": 6,
+          "order": "base",
+          "base": "camp_east",
+          "mix": {
+            "spear": 0.45,
+            "sword": 0.33,
+            "archer": 0.16,
+            "captain": 0.06
+          }
+        },
+        {
+          "type": "message",
+          "text": "Wu's first assault fails [history]",
+          "kind": "info",
+          "text_cn": "吳軍首攻受挫［史實］"
+        },
+        {
+          "type": "say",
+          "speaker": "ding_feng",
+          "text": "Our charge died on their arrows, Commander. Was that your plan?",
+          "time": 5.2,
+          "text_cn": "都督，我軍衝陣折於箭雨之下，這也是你的盤算嗎？"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Lu Xun",
+            "name_cn": "陸遜",
+            "hero": "lu_xun",
+            "team": 0
+          },
+          "text": "A test. Now I know where their archers stand. Send the torch team.",
+          "time": 5.4,
+          "delay": 5.7,
+          "text_cn": "試探而已。如今我已摸清弓手位置。派火攻隊上吧。"
+        }
+      ]
+    },
+    {
+      "id": "y_fire1",
+      "when": {
+        "type": "objective",
+        "id": "o_east"
+      },
+      "do": [
+        {
+          "type": "fire_attack",
+          "base": "camp_east",
+          "pos": [
+            60.0,
+            38.0
+          ],
+          "radius": 13,
+          "time": 70,
+          "credit": "player"
+        },
+        {
+          "type": "spawn_officer",
+          "officer": "ding_feng"
+        },
+        {
+          "type": "spawn_wave",
+          "team": 0,
+          "pos": [
+            78.0,
+            8.0
+          ],
+          "count": 12,
+          "spread": 3,
+          "order": "follow",
+          "follow": "ding_feng",
+          "mix": {
+            "spear": 0.55,
+            "sword": 0.45,
+            "archer": 0.0,
+            "captain": 0.0
+          },
+          "torch": true,
+          "squad": "torch_2"
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "pos": [
+            34.0,
+            -48.0
+          ],
+          "count": 30,
+          "spread": 8,
+          "repeat": {
+            "every": 20,
+            "times": 2
+          },
+          "order": "base",
+          "base": "camp_east",
+          "mix": {
+            "spear": 0.48,
+            "sword": 0.27,
+            "archer": 0.2,
+            "captain": 0.05
+          }
+        },
+        {
+          "type": "weather",
+          "weather": "embers",
+          "intensity": 0.45,
+          "sun": {
+            "elev": 50,
+            "azim": 10,
+            "color": "#ffcc88",
+            "energy": 1.9
+          },
+          "ramp": 20
+        },
+        {
+          "type": "music",
+          "track": "battle_09",
+          "intensity": 0.5
+        },
+        {
+          "type": "say",
+          "speaker": "xu_sheng",
+          "text": "The East Stockade burns! The wind carries it west!",
+          "time": 4.7,
+          "text_cn": "東營起火了！烈焰正乘風向西蔓延！"
+        },
+        {
+          "type": "say",
+          "speaker": "feng_xi",
+          "text": "Fire on the east line! Cut the ropes, save the stores, hold the camps!",
+          "time": 5.5,
+          "delay": 5.2,
+          "text_cn": "東線起火！斬斷繩索，搶救糧械，穩住各營！"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Lu Xun",
+            "name_cn": "陸遜",
+            "hero": "lu_xun",
+            "team": 0
+          },
+          "text": "Every camp that burns takes a piece of their courage. Keep moving.",
+          "time": 5.4,
+          "delay": 11.2,
+          "text_cn": "每燒一營，便削他一分膽氣。繼續推進！"
+        },
+        {
+          "type": "say",
+          "speaker": "ding_feng",
+          "text": "My team is ready for the plain, Commander. Lead the way.",
+          "time": 4.9,
+          "delay": 17.1,
+          "text_cn": "平地火攻隊已備妥，都督請引路。"
+        }
+      ]
+    },
+    {
+      "id": "y_bait",
+      "when": {
+        "type": "enter",
+        "area": "plain_east"
+      },
+      "do": [
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "pos": [
+            -4.0,
+            4.0
+          ],
+          "count": 30,
+          "spread": 9,
+          "repeat": {
+            "every": 8,
+            "times": 2
+          },
+          "order": "hold",
+          "mix": {
+            "spear": 0.48,
+            "sword": 0.27,
+            "archer": 0.2,
+            "captain": 0.05
+          }
+        },
+        {
+          "type": "camera",
+          "pos": [
+            6.0,
+            -62.0
+          ],
+          "mode": "peek",
+          "time": 2
+        },
+        {
+          "type": "say",
+          "speaker": "wu_ban",
+          "text": "Come down to the flat ground, scholar! My camp stands alone. Why do you hide?",
+          "time": 5.9,
+          "text_cn": "下到平地來吧，書生！吾營孤懸於此，你躲什麼？"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Lu Xun",
+            "name_cn": "陸遜",
+            "hero": "lu_xun",
+            "team": 0
+          },
+          "text": "A camp on open ground is a hook. Do not chase it. Light it.",
+          "time": 5.1,
+          "delay": 6.4,
+          "text_cn": "孤營置於平地，乃是誘餌。莫追敵，徑直燒營。"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Lu Xun",
+            "name_cn": "陸遜",
+            "hero": "lu_xun",
+            "team": 0
+          },
+          "text": "Look north. Too many birds in the air over those trees.",
+          "time": 4.9,
+          "delay": 12.0,
+          "text_cn": "看北面樹林上方，驚起之飛鳥未免太多了。"
+        }
+      ]
+    },
+    {
+      "id": "y_raid",
+      "when": {
+        "type": "time",
+        "t": 420
+      },
+      "do": [
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "pos": [
+            84.0,
+            -66.0
+          ],
+          "count": 30,
+          "spread": 8,
+          "repeat": {
+            "every": 15,
+            "times": 2
+          },
+          "order": "base",
+          "base": "wu_camp",
+          "mix": {
+            "spear": 0.48,
+            "sword": 0.27,
+            "archer": 0.2,
+            "captain": 0.05
+          }
+        },
+        {
+          "type": "spawn_officer",
+          "officer": "zhou_tai"
+        },
+        {
+          "type": "spawn_wave",
+          "team": 0,
+          "pos": [
+            100.0,
+            -14.0
+          ],
+          "count": 30,
+          "spread": 6,
+          "order": "hold",
+          "mix": {
+            "spear": 0.45,
+            "sword": 0.33,
+            "archer": 0.16,
+            "captain": 0.06
+          }
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Camp Captain",
+            "team": 0
+          },
+          "text": "Shu raiders on the north road! The Wu camp needs help!",
+          "time": 4.8,
+          "text_cn": "北路出現蜀軍奇兵！吳軍大營告急！"
+        },
+        {
+          "type": "say",
+          "speaker": "zhou_tai",
+          "text": "Let them come. I have bled for Wu since before you could hold a brush.",
+          "time": 5.5,
+          "delay": 5.3,
+          "text_cn": "讓他們來。老夫為東吳浴血時，你小子還握不住毛筆呢。"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Lu Xun",
+            "name_cn": "陸遜",
+            "hero": "lu_xun",
+            "team": 0
+          },
+          "text": "Hold the camp, Zhou Tai. I need the west end burning before dusk.",
+          "time": 5.3,
+          "delay": 11.3,
+          "text_cn": "大營交與周泰死守。我須在黃昏前燒毀西營。"
+        }
+      ]
+    },
+    {
+      "id": "y_ambush",
+      "when": {
+        "type": "objective",
+        "id": "o_plain"
+      },
+      "do": [
+        {
+          "type": "fire_attack",
+          "base": "camp_plain",
+          "pos": [
+            -4.0,
+            4.0
+          ],
+          "radius": 15,
+          "time": 70,
+          "credit": "player"
+        },
+        {
+          "type": "spawn_officer",
+          "officer": "shamoke"
+        },
+        {
+          "type": "spawn_officer",
+          "officer": "zhang_bao"
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "pos": [
+            6.0,
+            -62.0
+          ],
+          "count": 22,
+          "spread": 8,
+          "repeat": {
+            "every": 10,
+            "times": 3
+          },
+          "order": "hunt",
+          "mix": {
+            "spear": 0.48,
+            "sword": 0.27,
+            "archer": 0.2,
+            "captain": 0.05
+          }
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "pos": [
+            -14.0,
+            66.0
+          ],
+          "count": 22,
+          "spread": 8,
+          "repeat": {
+            "every": 10,
+            "times": 3
+          },
+          "order": "hunt",
+          "mix": {
+            "spear": 0.48,
+            "sword": 0.27,
+            "archer": 0.2,
+            "captain": 0.05
+          }
+        },
+        {
+          "type": "spawn_wave",
+          "team": 0,
+          "pos": [
+            44.0,
+            4.0
+          ],
+          "count": 40,
+          "spread": 8,
+          "order": "hold",
+          "mix": {
+            "spear": 0.25,
+            "sword": 0.25,
+            "archer": 0.5,
+            "captain": 0.0
+          }
+        },
+        {
+          "type": "light",
+          "sun": {
+            "elev": 28,
+            "azim": -30,
+            "color": "#ffb870",
+            "energy": 1.9
+          },
+          "ramp": 30
+        },
+        {
+          "type": "music",
+          "track": "battle_09",
+          "intensity": 0.8
+        },
+        {
+          "type": "say",
+          "speaker": "shamoke",
+          "text": "Out of the trees, sons of the mountain! Crush the scholar's torches!",
+          "time": 5.5,
+          "text_cn": "山中兒郎們，殺出樹林！踏碎那書生的火把！"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Lu Xun",
+            "name_cn": "陸遜",
+            "hero": "lu_xun",
+            "team": 0
+          },
+          "text": "Eight thousand in the valleys. I counted their cooking fires last week.",
+          "time": 5.6,
+          "delay": 6.0,
+          "text_cn": "谷中伏兵八千。上週我便數過他們的炊煙了。"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Wu Captain",
+            "team": 0
+          },
+          "text": "Archers on the east ridge! Loose on the valley men!",
+          "time": 4.7,
+          "delay": 12.1,
+          "text_cn": "東嶺弓手就位！朝谷中伏兵放箭！"
+        },
+        {
+          "type": "say",
+          "speaker": "zhang_bao",
+          "text": "Zhang Fei's son does not run from a boy with a brush!",
+          "time": 4.8,
+          "delay": 17.3,
+          "text_cn": "張飛之子，豈會向一個執筆小兒退縮！"
+        }
+      ]
+    },
+    {
+      "id": "y_dusk",
+      "when": {
+        "type": "objective",
+        "id": "o_ambush"
+      },
+      "do": [
+        {
+          "type": "weather",
+          "weather": "ash",
+          "intensity": 0.6,
+          "time": "dusk",
+          "sun": {
+            "elev": 7,
+            "azim": -82,
+            "color": "#ff5a2a",
+            "energy": 1.9
+          },
+          "fog": {
+            "density": 0.009,
+            "color": "#7a3b22"
+          },
+          "wind": {
+            "dir": [
+              -0.6,
+              0.8
+            ],
+            "speed": 0.9
+          },
+          "ramp": 20
+        },
+        {
+          "type": "message",
+          "text": "WIND SHIFT: the fire now runs south-west",
+          "kind": "warn",
+          "text_cn": "風向驟轉：烈火改向西南蔓延"
+        },
+        {
+          "type": "spawn_officer",
+          "officer": "han_dang"
+        },
+        {
+          "type": "spawn_wave",
+          "team": 0,
+          "pos": [
+            -30.0,
+            -6.0
+          ],
+          "count": 12,
+          "spread": 3,
+          "order": "follow",
+          "follow": "han_dang",
+          "mix": {
+            "spear": 0.55,
+            "sword": 0.45,
+            "archer": 0.0,
+            "captain": 0.0
+          },
+          "torch": true,
+          "squad": "torch_3"
+        },
+        {
+          "type": "spawn_wave",
+          "team": 0,
+          "pos": [
+            -24.0,
+            4.0
+          ],
+          "count": 30,
+          "spread": 6,
+          "order": "hunt",
+          "mix": {
+            "spear": 0.45,
+            "sword": 0.33,
+            "archer": 0.16,
+            "captain": 0.06
+          }
+        },
+        {
+          "type": "music",
+          "track": "battle_09",
+          "intensity": 0.7
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Lu Xun",
+            "name_cn": "陸遜",
+            "hero": "lu_xun",
+            "team": 0
+          },
+          "text": "The wind is turning. The fire will run south-west, toward the Baidi road.",
+          "time": 5.7,
+          "text_cn": "風向變了。大火將轉往西南，直逼白帝城之路。"
+        },
+        {
+          "type": "say",
+          "speaker": "han_dang",
+          "text": "Torches for the west end, Commander. I swore to see Liu Bei's camps burn.",
+          "time": 5.7,
+          "delay": 6.2,
+          "text_cn": "西營火把已備，都督。老夫發過誓，定要親眼看著劉備連營化灰。"
+        }
+      ]
+    },
+    {
+      "id": "y_feng",
+      "when": {
+        "type": "officer_dead",
+        "id": "feng_xi"
+      },
+      "do": [
+        {
+          "type": "open_gate",
+          "id": "cf_w"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Lu Xun",
+            "name_cn": "陸遜",
+            "hero": "lu_xun",
+            "team": 0
+          },
+          "text": "Feng Xi is down. The south gate stands open. Move!",
+          "time": 4.7,
+          "text_cn": "馮習已敗，南門洞開！衝進去！"
+        }
+      ]
+    },
+    {
+      "id": "y_maze",
+      "when": {
+        "type": "enter",
+        "area": "maze_gate"
+      },
+      "do": [
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "pos": [
+            -107.5,
+            -73.7
+          ],
+          "count": 20,
+          "spread": 5,
+          "order": "hunt",
+          "mix": {
+            "spear": 0.48,
+            "sword": 0.27,
+            "archer": 0.2,
+            "captain": 0.05
+          }
+        },
+        {
+          "type": "music",
+          "track": "battle_09",
+          "intensity": 0.35
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Old Man",
+            "name_cn": "老人",
+            "team": 0
+          },
+          "text": "Young scholar, those stones are older than your fear. Walk where the wind is quiet.",
+          "time": 6.1,
+          "text_cn": "少年書生，此陣之石比你心中畏懼更久遠。循風靜處而行吧。"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Lu Xun",
+            "name_cn": "陸遜",
+            "hero": "lu_xun",
+            "team": 0
+          },
+          "text": "Eight gates and one way out. Whoever built this had patience, like me.",
+          "time": 5.5,
+          "delay": 6.6,
+          "text_cn": "八門陣法，唯有生門可出。布此陣者，亦如我一般有耐性。"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Old Man",
+            "name_cn": "老人",
+            "team": 0
+          },
+          "text": "石不傷人，人自迷耳。 Stones do not hurt. People lose themselves.",
+          "time": 4.8,
+          "delay": 12.6,
+          "text_cn": "石不傷人，人自迷耳。"
+        }
+      ]
+    },
+    {
+      "id": "y_maze_dust_pre",
+      "when": {
+        "type": "enter",
+        "area": "maze_gate",
+        "cond": "!o_ambush.done"
+      },
+      "do": [
+        {
+          "type": "light",
+          "fog": {
+            "density": 0.02,
+            "color": "#b79c6a"
+          },
+          "ramp": 3
+        },
+        {
+          "type": "light",
+          "fog": {
+            "density": 0.0065,
+            "color": "#c9a97a"
+          },
+          "ramp": 8,
+          "delay": 80
+        }
+      ]
+    },
+    {
+      "id": "y_maze_dust_post",
+      "when": {
+        "type": "enter",
+        "area": "maze_gate",
+        "cond": "o_ambush.done"
+      },
+      "do": [
+        {
+          "type": "light",
+          "fog": {
+            "density": 0.02,
+            "color": "#6a3820"
+          },
+          "ramp": 3
+        },
+        {
+          "type": "light",
+          "fog": {
+            "density": 0.009,
+            "color": "#7a3b22"
+          },
+          "ramp": 8,
+          "delay": 80
+        }
+      ]
+    },
+    {
+      "id": "y_maze_end",
+      "when": {
+        "type": "objective",
+        "id": "o_maze"
+      },
+      "do": [
+        {
+          "type": "grant",
+          "hp": 0.5,
+          "gauge": 0.6
+        },
+        {
+          "type": "open_gate",
+          "id": "maze_s1"
+        },
+        {
+          "type": "open_gate",
+          "id": "maze_s2"
+        },
+        {
+          "type": "open_gate",
+          "id": "maze_s3"
+        },
+        {
+          "type": "open_gate",
+          "id": "hq_north"
+        },
+        {
+          "type": "music",
+          "track": "battle_09",
+          "intensity": 0.7
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Old Man",
+            "name_cn": "老人",
+            "team": 0
+          },
+          "text": "Take the living gate to the south. Your fire is waiting, and the sun is low.",
+          "time": 5.8,
+          "text_cn": "自南方生門而出吧。烈火正待你舉，夕陽已低垂了。"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Lu Xun",
+            "name_cn": "陸遜",
+            "hero": "lu_xun",
+            "team": 0
+          },
+          "text": "Thank you, elder. I will remember a teacher I never met.",
+          "time": 4.9,
+          "delay": 6.3,
+          "text_cn": "多謝老丈。未曾謀面之師，晚輩銘記於心。"
+        }
+      ]
+    },
+    {
+      "id": "y_west",
+      "when": {
+        "type": "objective",
+        "id": "o_west"
+      },
+      "do": [
+        {
+          "type": "fire_attack",
+          "base": "camp_zhang",
+          "pos": [
+            -62.0,
+            -36.0
+          ],
+          "radius": 13,
+          "time": 70,
+          "credit": "player"
+        },
+        {
+          "type": "open_gate",
+          "id": "ci_e"
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "pos": [
+            -98.0,
+            4.0
+          ],
+          "count": 30,
+          "spread": 9,
+          "repeat": {
+            "every": 15,
+            "times": 2
+          },
+          "order": "base",
+          "base": "camp_zhang",
+          "mix": {
+            "spear": 0.48,
+            "sword": 0.27,
+            "archer": 0.2,
+            "captain": 0.05
+          }
+        },
+        {
+          "type": "music",
+          "track": "battle_09",
+          "intensity": 0.85
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Shu Captain",
+            "team": 1
+          },
+          "text": "West Stockade is lost! Back to the Imperial Camp! Guard the king!",
+          "time": 5.3,
+          "text_cn": "西營失守！快退回御營！護駕！"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Lu Xun",
+            "name_cn": "陸遜",
+            "hero": "lu_xun",
+            "team": 0
+          },
+          "text": "Their line is broken. Now the Imperial Camp. Han Dang, stay behind me.",
+          "time": 5.5,
+          "delay": 5.8,
+          "text_cn": "蜀軍連營已斷。直取御營！韓當，跟在我身後。"
+        },
+        {
+          "type": "say",
+          "speaker": "han_dang",
+          "text": "For eight months I cursed your patience. Tonight I admire it.",
+          "time": 5.1,
+          "delay": 11.8,
+          "text_cn": "整整八個月，老夫天天咒你隱忍怯戰。今夜，吾心服口服。"
+        }
+      ]
+    },
+    {
+      "id": "y_burnt",
+      "when": {
+        "type": "objective",
+        "id": "o_burn"
+      },
+      "do": [
+        {
+          "type": "spawn_officer",
+          "officer": "liu_bei"
+        },
+        {
+          "type": "spawn_wave",
+          "team": 1,
+          "pos": [
+            -98.0,
+            4.0
+          ],
+          "count": 40,
+          "spread": 10,
+          "order": "hold",
+          "mix": {
+            "spear": 0.3,
+            "sword": 0.3,
+            "archer": 0.1,
+            "captain": 0.3
+          }
+        },
+        {
+          "type": "camera",
+          "focus": "liu_bei",
+          "mode": "peek",
+          "time": 3
+        },
+        {
+          "type": "music",
+          "track": "boss",
+          "intensity": 1.0
+        },
+        {
+          "type": "say",
+          "speaker": "liu_bei",
+          "text": "Forty camps of loyal men. Burned by a boy with a book.",
+          "time": 4.8,
+          "text_cn": "四十餘營忠烈將士，竟毀於一執書小兒之手……"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Lu Xun",
+            "name_cn": "陸遜",
+            "hero": "lu_xun",
+            "team": 0
+          },
+          "text": "You built a road of wood in a dry summer, my lord. I only lit it.",
+          "time": 5.3,
+          "delay": 5.3,
+          "text_cn": "陛下於盛夏乾燥時節以木結營綿延數百里，陸遜不過代為點火而已。"
+        },
+        {
+          "type": "say",
+          "speaker": "liu_bei",
+          "text": "莫非天意？Then let Heaven watch me stand. Guards, with me!",
+          "time": 4.8,
+          "delay": 11.1,
+          "text_cn": "莫非天意？那便讓蒼天看朕如何死戰！侍衛，隨朕上！"
+        }
+      ]
+    },
+    {
+      "id": "y_flee",
+      "when": {
+        "type": "hp_below",
+        "target": "liu_bei",
+        "ratio": 0.35
+      },
+      "do": [
+        {
+          "type": "open_gate",
+          "id": "ci_s"
+        },
+        {
+          "type": "retreat",
+          "team": 1,
+          "id": "liu_bei",
+          "to": [
+            -112.0,
+            72.0
+          ],
+          "speed": 1.25,
+          "leave": true
+        },
+        {
+          "type": "fire_attack",
+          "pos": [
+            -100.0,
+            38.0
+          ],
+          "radius": 8,
+          "time": 20,
+          "dps": 6
+        },
+        {
+          "type": "morale",
+          "team": 1,
+          "delta": -0.15
+        },
+        {
+          "type": "say",
+          "speaker": "liu_bei",
+          "text": "Enough. To Baidi! Burn the armour behind us. Do not stop!",
+          "time": 5.0,
+          "text_cn": "罷了……退往白帝城！焚毀身後甲仗，切勿停步！"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Lu Xun",
+            "name_cn": "陸遜",
+            "hero": "lu_xun",
+            "team": 0
+          },
+          "text": "Let him run. If Wei marches on us, Wu will need Shu alive.",
+          "time": 5.0,
+          "delay": 5.5,
+          "text_cn": "由他去吧。若曹魏南犯，東吳正需留著蜀漢相制。"
+        }
+      ]
+    },
+    {
+      "id": "y_end",
+      "when": {
+        "type": "objective",
+        "id": "o_liubei"
+      },
+      "do": [
+        {
+          "type": "camera",
+          "mode": "cinematic",
+          "pos": [
+            -40.0,
+            0.0
+          ],
+          "time": 8
+        },
+        {
+          "type": "weather",
+          "weather": "embers",
+          "intensity": 0.35,
+          "ramp": 10
+        },
+        {
+          "type": "music",
+          "track": "battle_09",
+          "intensity": 0.2
+        },
+        {
+          "type": "fire_attack",
+          "stop": true,
+          "pos": [
+            0.0,
+            0.0
+          ],
+          "delay": 8
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Lu Xun",
+            "name_cn": "陸遜",
+            "hero": "lu_xun",
+            "team": 0
+          },
+          "text": "The wind is quiet now. Count our dead first. Then count theirs.",
+          "time": 5.2,
+          "text_cn": "風已平息。先數我軍陣亡將士，再數敵軍。"
+        },
+        {
+          "type": "say",
+          "speaker": {
+            "name": "Lu Xun",
+            "name_cn": "陸遜",
+            "hero": "lu_xun",
+            "team": 0
+          },
+          "text": "以靜制動，待其疲也。 Meet motion with stillness; wait until they tire.",
+          "time": 5.1,
+          "delay": 5.7,
+          "text_cn": "以靜制動，待其疲也。"
+        }
+      ]
+    },
+    {
+      "id": "y_sunset",
+      "when": {
+        "type": "time",
+        "t": 1080
+      },
+      "do": [
+        {
+          "type": "message",
+          "text": "The sun is low. When the wind dies the fire dies with it.",
+          "kind": "warn",
+          "text_cn": "夕陽將落，風止則火息。"
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "gold": 1800,
+    "xp": 1400,
+    "unlock_heroes": [
+      "lu_xun",
+      "zhurong",
+      "meng_huo"
+    ],
+    "unlock_campaigns": [
+      "wuzhang"
+    ]
+  },
+  "par": {
+    "time": 780,
+    "kos": 460
+  },
+  "notes": "Fire: torches light East Stockade, Plain Camp, West Stockade (events y_fire1, y_ambush, y_west); the fire jumps to Pond Camp, Feng's Camp and Imperial Camp by the links of the fire block (wind class at the moment the source ignites; the wind shifts in y_dusk). o_burn is a burn objective. Fallbacks: no fire model = fire_attack is a circle and the camps fall to normal capture; no escort route = plain escort; no torch flag = ordinary soldiers; maze events work with pure geometry.",
+  "intro_cn": [
+    "劉備興兵東征，欲為義弟報仇，大營依林綿延。",
+    "陸遜固守八月不戰。如今松木焦乾，東風驟起。",
+    "自上風處點燃連營，讓這把烈火替東吳萬軍破敵。"
+  ],
+  "outro_win_cn": [
+    "烈焰乘風西捲林海，四十餘營盡化灰燼，劉備遁走白帝城。",
+    "陸遜並未窮追。曹魏虎視於北，東吳須留餘力。",
+    "是年秋，吳蜀復歸於好——雙方皆知漁翁得利者為誰。"
+  ],
+  "outro_lose_cn": [
+    "日落風息，半數蜀營猶存，火攻死士盡數葬身灰燼。",
+    "劉備收攏兵馬固守鹿角，吳軍被迫退回江畔。",
+    "陸遜只得再行等待，然此次麾下將校再難相恕。"
+  ],
+  "place_cn": "湖北宜都夷陵・猇亭",
+  "tips_cn": [
+    "與火把隊同行；若跑得太遠他們會等待，遇敵則會停步交戰。",
+    "營火會灼傷範圍內所有人，包括你。火勢隨風蔓延，請留意風向標示。",
+    "火把隊負責點燃東寨、平營與西寨；池營、猇亭與御營將自行起火。",
+    "選修的八卦陣可恢復體力與無雙槽；南門打開後將直通劉備本陣。"
+  ]
+}

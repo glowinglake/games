@@ -1,0 +1,88 @@
+{
+	"id": "yellow_turban",
+	"order": 1,
+	"title": "The Yellow Turban Rebellion",
+	"title_cn": "黃巾之亂",
+	"year": 184,
+	"place": "Yingchuan and Guangzong",
+	"kingdom": "wei",
+	"default_heroes": [
+		"cao_cao"
+	],
+	"intro": [
+		"In the year Jiazi, 184, the preacher Zhang Jiao raised the Yellow Turbans across the empire. Hundreds of thousands of hungry farmers tied yellow cloth about their heads and rose against the Han.",
+		"The court sent Huangfu Song, Zhu Jun, and Lu Zhi against them. Among the officers who rode out was a young cavalry captain named Cao Cao, who first won fame fighting the rebels in Yingchuan.",
+		"Now the rebel host is driven back into the marsh country near Guangzong. Break its lines, take the camp where Zhang Jiao's brothers hold command, and end the rising before the winter floods."
+	],
+	"outro_win": [
+		"The rebel host breaks and scatters. Zhang Jiao dies of illness at Guangzong, and Huangfu Song opens his coffin to show the head. The war is won, but the hunger that fed it remains in the land.",
+		"Cao Cao is rewarded for his service. He has seen how weak the Han army has grown, and he does not forget it."
+	],
+	"outro_lose": [
+		"Your line breaks in the marsh and the rebels pour across the plain. The court sends fresh troops, but the rising spreads for another year."
+	],
+	"objectives": [
+		{
+			"id": "o1",
+			"text": "Take the rebel command camp",
+			"type": "capture",
+			"main": true,
+			"target": "rebel_command_camp",
+			"count": 0,
+			"time": 0
+		},
+		{
+			"id": "o2",
+			"text": "Defeat the rebel leader Zhang Bao",
+			"type": "defeat",
+			"main": true,
+			"target": "zhang_bao",
+			"count": 0,
+			"time": 0
+		},
+		{
+			"id": "o3",
+			"text": "Defeat 300 rebels",
+			"type": "kos",
+			"main": false,
+			"target": "",
+			"count": 300,
+			"time": 0
+		},
+		{
+			"id": "o4",
+			"text": "Hold the Han supply camp",
+			"type": "defend_base",
+			"main": false,
+			"target": "han_supply_camp",
+			"count": 0,
+			"time": 0
+		}
+	],
+	"rewards": {
+		"gold": 500,
+		"xp": 300,
+		"unlock_heroes": [
+			"liu_bei",
+			"zhang_fei"
+		],
+		"unlock_campaigns": [
+			"hulao_gate"
+		]
+	},
+	"par": {
+		"time": 480,
+		"kos": 300
+	},
+	"map": {
+		"theme": "marsh",
+		"size": [
+			200,
+			160
+		],
+		"seed": 184,
+		"time": "dusk",
+		"weather": "rain",
+		"music": "battle_01"
+	}
+}

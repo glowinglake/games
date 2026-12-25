@@ -1,0 +1,103 @@
+{
+  "id": "taishi_ci",
+  "hero": "taishi_ci",
+  "name": "Twin Hook Swords",
+  "name_cn": "雙鉤",
+  "type": "dao",
+  "grip": "dual",
+  "lore": "Two single-edged blades of 0.62 m, each ending in a hooked crescent that curls back from the tip, with a crescent guard whose horns can catch a wrist or a collar. The handle is wrapped in blue cord and a steel-blue tassel hangs from the pommel ring. In his hands the hook is the side branch of the short ji that Sun Ce snatched at Shenting, turned into a weapon for each fist. The hooks are our own invention: the sources give him a bow and a short ji.",
+  "length": 0.9,
+  "dual": true,
+  "model": {
+    "type": "dao",
+    "dual": true,
+    "blade": {
+      "style": "hook",
+      "length": 0.62,
+      "width": 0.0215,
+      "hook": 0.16,
+      "tip": "needle",
+      "tip_len": 0.13
+    },
+    "guard": {
+      "type": "crescent",
+      "radius": 0.09,
+      "sweep": 78
+    },
+    "pommel": {
+      "type": "ring",
+      "size": 0.016
+    },
+    "grip": {
+      "wrap": "rings",
+      "length": 0.2
+    },
+    "tassel": {
+      "at": "pommel",
+      "length": 0.32,
+      "size": 1.0
+    },
+    "colors": {
+      "wrap": "#1d3b5a",
+      "tassel": "#7fa3bd",
+      "lacquer": "#1d3b5a",
+      "trim": "#d7dde2"
+    },
+    "left": {
+      "colors": {
+        "wrap": "#27507a"
+      }
+    }
+  },
+  "tiers": [
+    {
+      "name": "Donglai Hooks",
+      "name_cn": "東萊鉤",
+      "atk": 1.0,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "none",
+      "glow": 0.0,
+      "cost": 0,
+      "tint": "#aeb7bf"
+    },
+    {
+      "name": "Silver-Crescent Hooks",
+      "name_cn": "銀月鉤",
+      "atk": 1.07,
+      "reach": 1.05,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "range",
+      "glow": 0.15,
+      "cost": 700,
+      "tint": "#cfd8de"
+    },
+    {
+      "name": "Pingyuan Hooks",
+      "name_cn": "平原鉤",
+      "atk": 1.15,
+      "reach": 1.08,
+      "speed": 1.08,
+      "element": "none",
+      "skill": "attack_speed",
+      "glow": 0.3,
+      "cost": 1800,
+      "tint": "#b8d4e6"
+    },
+    {
+      "name": "Hooks of the Sixty-Day Pledge",
+      "name_cn": "六十日誓鉤",
+      "atk": 1.28,
+      "reach": 1.12,
+      "speed": 1.12,
+      "element": "none",
+      "skill": "heal_on_ko",
+      "glow": 0.7,
+      "cost": 4200,
+      "tint": "#e6f2fa"
+    }
+  ],
+  "lore_cn": "一對六寸單刃雙鉤，刃尖回捲成鉤月，月牙護手可鎖敵腕領，藍繩纏柄並垂鋼藍絲穗。兩鉤化自神亭嶺短戟側枝，左右並進、鉤拉如電。"
+}

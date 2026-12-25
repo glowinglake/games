@@ -1,0 +1,243 @@
+{
+ "id": "officer_yellow_rebel",
+ "name": "Yellow Turban officer",
+ "kingdom": "yellow",
+ "gender": "m",
+ "height": 1.03,
+ "palette": {
+  "main": "#d9ae1c",
+  "accent": "#8a6a3a",
+  "metal": "#8a8a88",
+  "trim": "#a08050",
+  "fx": "#ffd84a",
+  "fx2": "#fff0a0"
+ },
+ "appearance": {
+  "body": {
+   "avatar": "Male_Adult_05",
+   "bulk": 1.1,
+   "sleeves": "bare",
+   "trousers": "cloth",
+   "boots": "boot",
+   "trousers_color": "#8a7448",
+   "boot_color": "#3a2a1c"
+  },
+  "face": {
+   "expression": "grin",
+   "shape": "round",
+   "jaw": "jowls",
+   "eyes": "wide",
+   "brows": "thick",
+   "age": 40,
+   "weathered": 0.8,
+   "skin": "#a8794f",
+   "scar": {
+    "at": "left_cheek",
+    "kind": "slash",
+    "length": 0.04,
+    "angle": -30
+   }
+  },
+  "hair": {
+   "style": "messy_knot",
+   "color": "#1a1410",
+   "band": "#d9ae1c"
+  },
+  "beard": {
+   "style": "patchy_old",
+   "color": "#1a1410",
+   "grey": 0.3,
+   "moustache": "drooping"
+  },
+  "headgear": {
+   "style": "yellow_turban",
+   "color": "#d9ae1c",
+   "glyph": "#2a1a0a",
+   "tails": 2,
+   "tail_len": 0.5
+  },
+  "torso": {
+   "style": "leather_jerkin",
+   "color": "#9a7a3a",
+   "open": 0.5,
+   "strap": "#4a3624",
+   "belt": "#e0b820"
+  },
+  "skirt": {
+   "style": "short_skirt",
+   "length": 0.62,
+   "color": "#8a7040",
+   "hem": "zigzag"
+  },
+  "shoulders": {
+   "style": "bare",
+   "strap": "#4a3624"
+  },
+  "arms": {
+   "style": "wraps",
+   "bandage": "#d8c898",
+   "turns": 7
+  },
+  "legs": {
+   "style": "wraps",
+   "wraps": "rope",
+   "wrap_color": "#8a7a58",
+   "boots": "soft"
+  },
+  "cloak": {
+   "style": "tattered_cloak",
+   "color": "#d8aa20"
+  },
+  "extras": [
+   {
+    "style": "sash",
+    "color": "#d9ae1c"
+   },
+   {
+    "style": "talisman_strips"
+   }
+  ],
+  "materials": {
+   "skirt_robe": {
+    "tex": "cotton_fine",
+    "tint": "#8a7040"
+   }
+  }
+ },
+ "type": "rebel",
+ "stance": "two",
+ "weapon": "zhang_fei",
+ "guard_pose": {
+  "spine": [
+   12.0,
+   -18.0,
+   0.0
+  ],
+  "head": [
+   6.0,
+   14.0,
+   0.0
+  ],
+  "ul_l": [
+   -38.802,
+   0.0,
+   0.0
+  ],
+  "ll_l": [
+   77.603,
+   0.0,
+   0.0
+  ],
+  "ul_r": [
+   -38.802,
+   0.0,
+   0.0
+  ],
+  "ll_r": [
+   77.603,
+   0.0,
+   0.0
+  ],
+  "foot_l": [
+   0.46,
+   0.102,
+   0.3
+  ],
+  "foot_r": [
+   -0.46,
+   0.102,
+   -0.22
+  ],
+  "grip_r": [
+   -0.207,
+   0.797,
+   -0.185
+  ],
+  "aim": [
+   0.215,
+   0.349,
+   0.912
+  ],
+  "reach": 0.774
+ },
+ "idle_pose": {
+  "spine": [
+   4,
+   -8,
+   0
+  ],
+  "head": [
+   2,
+   8,
+   0
+  ],
+  "ul_l": [
+   -14,
+   0,
+   0
+  ],
+  "ll_l": [
+   28,
+   0,
+   0
+  ],
+  "ul_r": [
+   -14,
+   0,
+   0
+  ],
+  "ll_r": [
+   28,
+   0,
+   0
+  ],
+  "foot_l": [
+   0.2,
+   0.102,
+   0.1
+  ],
+  "foot_r": [
+   -0.2,
+   0.102,
+   -0.06
+  ],
+  "grip_r": [
+   -0.36,
+   0.86,
+   0.2
+  ],
+  "aim": [
+   0.0199,
+   0.9966,
+   0.0797
+  ],
+  "grip_l": [
+   0.3,
+   0.96,
+   0.14
+  ]
+ },
+ "run_pose": {
+  "spine": [
+   18,
+   0,
+   0
+  ],
+  "head": [
+   -12,
+   0,
+   0
+  ],
+  "grip_r": [
+   -0.26,
+   1.02,
+   -0.08
+  ],
+  "aim": [
+   0.1578,
+   0.0493,
+   0.9862
+  ],
+  "reach": 0.56
+ }
+}

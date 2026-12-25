@@ -1,0 +1,137 @@
+{
+  "id": "cai_wenji",
+  "hero": "cai_wenji",
+  "name": "Jiaowei Zither",
+  "name_cn": "焦尾琴",
+  "type": "qin",
+  "grip": "staff",
+  "lore": "The burnt-tail zither: a guqin of paulownia wood whose tail end was pulled from a fire by Cai Yong, her father, and still keeps the scorch. Seven silk strings, thirteen pale studs, a snake-belly crackle in the black-brown lacquer. She wears it on a woven strap across her back, and when she plays it the sound stands in the cold air as rings of ice.",
+  "length": 1.2,
+  "dual": false,
+  "model": {
+    "type": "qin",
+    "board": {
+      "palm_at": 0.24,
+      "head_width": 0.18,
+      "tail_width": 0.115,
+      "thick": 0.052,
+      "crown": 0.016,
+      "inset": 0.05,
+      "notch": 0.012,
+      "strings_side": "down",
+      "char_length": 0.15
+    },
+    "tail": {
+      "curl": 0.035
+    },
+    "strings": {
+      "count": 7,
+      "radius": 0.0013,
+      "nut": -0.09,
+      "bridge": 0.86
+    },
+    "studs": {
+      "count": 13,
+      "radius": 0.0086
+    },
+    "bridge": {
+      "material": "jade"
+    },
+    "strap": {
+      "width": 0.036,
+      "studs": 5
+    },
+    "tassel": {
+      "length": 0.22
+    },
+    "frost": {
+      "count": 12
+    },
+    "cracks": {
+      "count": 6
+    },
+    "colors": {
+      "jade": "#aecfbd",
+      "bone": "#e9e2d0",
+      "string": "#d9f3ff",
+      "tassel": "#e8dec6",
+      "gem": "#7fdcff"
+    },
+    "materials": {
+      "lacquer": {
+        "preset": "leather_cracked",
+        "tint": "#2a1e16",
+        "rough": 0.5
+      },
+      "horn": {
+        "preset": "horn_dark",
+        "tint": "#0f0b09"
+      },
+      "wrap": {
+        "preset": "cotton_fine",
+        "tint": "#e8dec6"
+      }
+    },
+    "tier_roles": {
+      "string": "glow",
+      "bone": "tint",
+      "glow": "glow",
+      "gem": "glow"
+    },
+    "tier_min": {
+      "glow": 2,
+      "gem": 3
+    }
+  },
+  "tiers": [
+    {
+      "name": "Roadside Qin",
+      "name_cn": "路琴",
+      "atk": 1.0,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "ice",
+      "skill": "none",
+      "glow": 0.0,
+      "cost": 0,
+      "tint": "#8a7a66"
+    },
+    {
+      "name": "Wutong Qin",
+      "name_cn": "梧桐琴",
+      "atk": 1.05,
+      "reach": 1.1,
+      "speed": 1.0,
+      "element": "ice",
+      "skill": "range",
+      "glow": 0.2,
+      "cost": 800,
+      "tint": "#b9a27c"
+    },
+    {
+      "name": "Frost-String Qin",
+      "name_cn": "霜弦琴",
+      "atk": 1.15,
+      "reach": 1.15,
+      "speed": 1.0,
+      "element": "ice",
+      "skill": "ice",
+      "glow": 0.5,
+      "cost": 2200,
+      "tint": "#9fd8f0"
+    },
+    {
+      "name": "Jiaowei, the Burnt Tail",
+      "name_cn": "焦尾琴",
+      "atk": 1.3,
+      "reach": 1.2,
+      "speed": 1.0,
+      "element": "ice",
+      "skill": "musou_gain",
+      "glow": 0.9,
+      "cost": 5200,
+      "tint": "#7fdcff"
+    }
+  ],
+  "lore_cn": "焦尾古琴，桐木所製，其父蔡邕自火中搶出，琴尾尚留焦痕。七條絲弦、十三枚徽位，黑褐漆面綻出蛇腹斷紋。背負織帶行於寒風，琴音落處化作陣陣玄冰。"
+}

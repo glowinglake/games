@@ -1,0 +1,80 @@
+{
+	"id": "zhurong",
+	"name": "Zhurong",
+	"name_cn": "祝融",
+	"courtesy": "",
+	"kingdom": "shu",
+	"gender": "f",
+	"title": "Fire Queen of the Southern Tribes",
+	"bio": "Zhurong is a figure of the Nanman lands, wife of King Meng Huo in the novel and said to descend from the fire god. She throws flying knives and fights Zhuge Liang's army in the southern campaign of 225. Captured and freed, she backs her husband to the end.",
+	"quote_start": "The fire god's child walks into your camp!",
+	"quote_win": "My knives are still warm. Who is next?",
+	"quote_defeat": "Burn on, fire. I will rest in your coals.",
+	"stats": {
+		"hp": 96,
+		"atk": 1.1,
+		"def": 0.9,
+		"speed": 7.0,
+		"musou": 1.2
+	},
+	"difficulty": 3,
+	"height": 0.97,
+	"weapon": "zhurong",
+	"stance": "dual",
+	"element": "fire",
+	"palette": {
+		"main": "#b4472a",
+		"accent": "#2f6a3a",
+		"metal": "#c18b52",
+		"trim": "#e3b04b",
+		"fx": "#ff7a30",
+		"fx2": "#ffd27a"
+	},
+	"moves": {
+		"L1": {
+			"name": "Ember Toss"
+		},
+		"L2": {
+			"name": "Cinder Fan"
+		},
+		"L3": {
+			"name": "Spark Loop"
+		},
+		"L4": {
+			"name": "Hearth Flick"
+		},
+		"L5": {
+			"name": "Wild Cartwheel"
+		},
+		"H1": {
+			"name": "Torch Spin"
+		},
+		"H2": {
+			"name": "Blaze Ring"
+		},
+		"H3": {
+			"name": "Scorch Line"
+		},
+		"H4": {
+			"name": "Kiln Burst"
+		},
+		"H5": {
+			"name": "Ash Rose"
+		},
+		"JL": {
+			"name": "Flame Vault"
+		},
+		"JH": {
+			"name": "Coal Drop"
+		},
+		"DA": {
+			"name": "Fire Skip"
+		},
+		"MU": {
+			"name": "Whirling Pyre"
+		},
+		"MF": {
+			"name": "Ancestor's Blaze"
+		}
+	}
+}

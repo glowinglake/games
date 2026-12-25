@@ -1,0 +1,105 @@
+{
+ "id": "ex_jian_phoenix",
+ "hero": "example",
+ "name": "Phoenix Sword",
+ "name_cn": "鳳鳴劍",
+ "type": "jian",
+ "grip": "one",
+ "lore": "A leaf blade with a cloud guard; the lotus pommel carries a red tassel.",
+ "length": 1.1,
+ "dual": false,
+ "model": {
+  "type": "jian",
+  "seed": 3,
+  "blade": {
+   "style": "leaf",
+   "length": 0.82,
+   "width": 0.026,
+   "thick": 0.0048,
+   "tip": "leaf",
+   "fullers": [
+    {
+     "from": 0.06,
+     "to": 0.66,
+     "width": 0.14,
+     "depth": 0.45,
+     "glow": true
+    }
+   ]
+  },
+  "guard": {
+   "type": "cloud",
+   "span": 0.15,
+   "turns": 1.2,
+   "boss": "lens"
+  },
+  "pommel": {
+   "type": "lotus",
+   "size": 0.024
+  },
+  "grip": {
+   "length": 0.2,
+   "radius": 0.0145,
+   "wrap": "spiral",
+   "pitch": 0.014,
+   "shape": "swell"
+  },
+  "tassel": {
+   "at": "pommel",
+   "length": 0.34,
+   "size": 1.2
+  },
+  "colors": {
+   "wrap": "#8e1b17",
+   "tassel": "#c02a1c",
+   "lacquer": "#4a0b08",
+   "trim": "#e0b040"
+  }
+ },
+ "tiers": [
+  {
+   "name": "Phoenix Sword",
+   "atk": 1.0,
+   "reach": 1.0,
+   "speed": 1.0,
+   "element": "none",
+   "skill": "none",
+   "glow": 0.0,
+   "cost": 0,
+   "tint": "#d8dde8"
+  },
+  {
+   "name": "Red Phoenix",
+   "atk": 1.25,
+   "reach": 1.04,
+   "speed": 1.03,
+   "element": "fire",
+   "skill": "fire",
+   "glow": 0.2,
+   "cost": 800,
+   "tint": "#e8c8c0"
+  },
+  {
+   "name": "Vermilion Plume",
+   "atk": 1.55,
+   "reach": 1.08,
+   "speed": 1.06,
+   "element": "fire",
+   "skill": "fire",
+   "glow": 0.6,
+   "cost": 2400,
+   "tint": "#ffb090"
+  },
+  {
+   "name": "Heaven Phoenix",
+   "atk": 1.9,
+   "reach": 1.12,
+   "speed": 1.09,
+   "element": "fire",
+   "skill": "fire",
+   "glow": 1.0,
+   "cost": 6000,
+   "tint": "#ff7a50"
+  }
+ ]
+}

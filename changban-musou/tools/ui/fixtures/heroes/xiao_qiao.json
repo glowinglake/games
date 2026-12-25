@@ -1,0 +1,80 @@
+{
+	"id": "xiao_qiao",
+	"name": "Xiao Qiao",
+	"name_cn": "小喬",
+	"courtesy": "",
+	"kingdom": "wu",
+	"gender": "f",
+	"title": "The Younger Qiao Sister",
+	"bio": "Xiao Qiao was the younger of the Qiao sisters and the wife of Zhou Yu, who wed her as Sun Ce wed Da Qiao. The novel claims Cao Cao hoped to keep the sisters in his Bronze Sparrow Tower, which fires Zhou Yu to fight. She bore him two sons and a daughter.",
+	"quote_start": "A fan can hide a smile, and a blade.",
+	"quote_win": "Gongjin, look! The flames made a rainbow.",
+	"quote_defeat": "Sing for me when the fire is out.",
+	"stats": {
+		"hp": 84,
+		"atk": 0.85,
+		"def": 0.85,
+		"speed": 7.1,
+		"musou": 1.3
+	},
+	"difficulty": 4,
+	"height": 0.91,
+	"weapon": "xiao_qiao",
+	"stance": "fan",
+	"element": "light",
+	"palette": {
+		"main": "#d86a6a",
+		"accent": "#a84a4a",
+		"metal": "#d8b090",
+		"trim": "#efca94",
+		"fx": "#ffb0c8",
+		"fx2": "#fff0f6"
+	},
+	"moves": {
+		"L1": {
+			"name": "Silk Flutter"
+		},
+		"L2": {
+			"name": "Red Flick"
+		},
+		"L3": {
+			"name": "Twin Sweep"
+		},
+		"L4": {
+			"name": "Blossom Rush"
+		},
+		"L5": {
+			"name": "Ribbon Toss"
+		},
+		"H1": {
+			"name": "Cherry Gust"
+		},
+		"H2": {
+			"name": "Warm Breeze"
+		},
+		"H3": {
+			"name": "Fan Barrage"
+		},
+		"H4": {
+			"name": "Lantern Whirl"
+		},
+		"H5": {
+			"name": "Crimson Waltz"
+		},
+		"JL": {
+			"name": "Spring Hop"
+		},
+		"JH": {
+			"name": "Petal Descent"
+		},
+		"DA": {
+			"name": "Sprite Dash"
+		},
+		"MU": {
+			"name": "Fluttering Court"
+		},
+		"MF": {
+			"name": "Phoenix Fan Dance"
+		}
+	}
+}

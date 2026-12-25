@@ -1,0 +1,80 @@
+{
+	"id": "ma_chao",
+	"name": "Ma Chao",
+	"name_cn": "馬超",
+	"courtesy": "Mengqi",
+	"kingdom": "shu",
+	"gender": "m",
+	"title": "Brocade Rider of Xiliang",
+	"bio": "Ma Chao was the son of the Xiliang warlord Ma Teng and fought with the cavalry of the western frontier. In 211 he rose against Cao Cao and lost at the Wei River. He later joined Liu Bei, who made him a senior general of Shu until Ma Chao died in 222.",
+	"quote_start": "The western riders do not wait for orders!",
+	"quote_win": "Say it in Chang'an: Ma Chao still rides.",
+	"quote_defeat": "My father's land... I could not hold it.",
+	"stats": {
+		"hp": 105,
+		"atk": 1.15,
+		"def": 0.95,
+		"speed": 7.3,
+		"musou": 1.0
+	},
+	"difficulty": 3,
+	"height": 1.04,
+	"weapon": "ma_chao",
+	"stance": "one",
+	"element": "ice",
+	"palette": {
+		"main": "#cfd8d2",
+		"accent": "#2f6a4a",
+		"metal": "#e1e6ea",
+		"trim": "#d8b04c",
+		"fx": "#b6f2ff",
+		"fx2": "#ffffff"
+	},
+	"moves": {
+		"L1": {
+			"name": "Western Jab"
+		},
+		"L2": {
+			"name": "Flint Spark"
+		},
+		"L3": {
+			"name": "Brocade Lash"
+		},
+		"L4": {
+			"name": "Lance Flurry"
+		},
+		"L5": {
+			"name": "Steppe Return"
+		},
+		"H1": {
+			"name": "Bolt Heave"
+		},
+		"H2": {
+			"name": "Saddle Sweep"
+		},
+		"H3": {
+			"name": "Dust Splitter"
+		},
+		"H4": {
+			"name": "Silver Rain"
+		},
+		"H5": {
+			"name": "Charge of Xiliang"
+		},
+		"JL": {
+			"name": "Hawk Pounce"
+		},
+		"JH": {
+			"name": "Thunderhead Drop"
+		},
+		"DA": {
+			"name": "Hoofbeat Dash"
+		},
+		"MU": {
+			"name": "Storm Rider"
+		},
+		"MF": {
+			"name": "Wei River Fury"
+		}
+	}
+}

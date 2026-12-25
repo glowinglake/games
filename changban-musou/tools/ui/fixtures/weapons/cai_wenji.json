@@ -1,0 +1,57 @@
+{
+	"id": "cai_wenji",
+	"hero": "cai_wenji",
+	"name": "Burnt-Tail Zither",
+	"name_cn": "焦尾琴",
+	"type": "zither",
+	"grip": "staff",
+	"lore": "A zither whose wood was pulled half-burned from a fire and still sings with a deep, clear tone. Its owner said music was the one home that raiders could not take.",
+	"length": 1.0,
+	"dual": false,
+	"tiers": [
+		{
+			"name": "Wooden Zither",
+			"atk": 1.0,
+			"reach": 1.0,
+			"speed": 1.0,
+			"element": "none",
+			"skill": "none",
+			"glow": 0.0,
+			"cost": 0,
+			"tint": "#cdd7e6"
+		},
+		{
+			"name": "Silk-String Zither",
+			"atk": 1.16,
+			"reach": 1.06,
+			"speed": 1.035,
+			"element": "none",
+			"skill": "heal_on_ko",
+			"glow": 0.1,
+			"cost": 600,
+			"tint": "#cad7ee"
+		},
+		{
+			"name": "Burnt-Tail Zither",
+			"atk": 1.33,
+			"reach": 1.15,
+			"speed": 1.085,
+			"element": "light",
+			"skill": "musou_gain",
+			"glow": 0.4,
+			"cost": 1500,
+			"tint": "#c6d8f6"
+		},
+		{
+			"name": "Eighteen Songs Zither",
+			"atk": 1.56,
+			"reach": 1.26,
+			"speed": 1.135,
+			"element": "light",
+			"skill": "wave_on_h4",
+			"glow": 0.9,
+			"cost": 3200,
+			"tint": "#c2d8ff"
+		}
+	]
+}

@@ -1,0 +1,80 @@
+{
+	"id": "sima_yi",
+	"name": "Sima Yi",
+	"name_cn": "司馬懿",
+	"courtesy": "Zhongda",
+	"kingdom": "wei",
+	"gender": "m",
+	"title": "The Patient Hawk",
+	"bio": "Sima Yi entered Cao Cao's service in 208 and rose under Cao Pi and Cao Rui through caution and patience. He crushed Meng Da and Gongsun Yuan and held Zhuge Liang's armies at Wuzhang in 234. His family later took the throne of Wei and founded the Jin.",
+	"quote_start": "Patience wins what swords cannot.",
+	"quote_win": "I waited. They came. It is done.",
+	"quote_defeat": "I was not patient enough... for once.",
+	"stats": {
+		"hp": 90,
+		"atk": 0.9,
+		"def": 0.9,
+		"speed": 6.2,
+		"musou": 1.4
+	},
+	"difficulty": 5,
+	"height": 0.98,
+	"weapon": "sima_yi",
+	"stance": "caster",
+	"element": "dark",
+	"palette": {
+		"main": "#2b2f55",
+		"accent": "#5a4a8a",
+		"metal": "#a8aec4",
+		"trim": "#c0c4d8",
+		"fx": "#9a7aff",
+		"fx2": "#e2d8ff"
+	},
+	"moves": {
+		"L1": {
+			"name": "Patient Ink"
+		},
+		"L2": {
+			"name": "Shadow Note"
+		},
+		"L3": {
+			"name": "Hollow Crow"
+		},
+		"L4": {
+			"name": "Cold Sum"
+		},
+		"L5": {
+			"name": "Veiled Palm"
+		},
+		"H1": {
+			"name": "Dusk Seal"
+		},
+		"H2": {
+			"name": "Long Wait"
+		},
+		"H3": {
+			"name": "Night Tide"
+		},
+		"H4": {
+			"name": "Hidden Hand"
+		},
+		"H5": {
+			"name": "Closing Net"
+		},
+		"JL": {
+			"name": "Owl Glide"
+		},
+		"JH": {
+			"name": "Falling Shade"
+		},
+		"DA": {
+			"name": "Mist Walk"
+		},
+		"MU": {
+			"name": "Spreading Dusk"
+		},
+		"MF": {
+			"name": "Hawk's Patience"
+		}
+	}
+}

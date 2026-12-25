@@ -1,0 +1,137 @@
+{
+  "id": "zhao_yun",
+  "hero": "zhao_yun",
+  "name": "Qinggang Sword",
+  "name_cn": "青釭劍",
+  "type": "jian",
+  "grip": "one",
+  "lore": "A straight jian with a clean white-steel blade, a little under a metre long. In the novel Zhao Yun took it from Xiahou En at Changban, and it cut iron like mud. The grip is wrapped in dark blue cord and the blade holds a pale blue glow in the dusk.",
+  "length": 0.95,
+  "dual": false,
+  "model": {
+    "type": "jian",
+    "blade": {
+      "style": "ridge",
+      "length": 0.84,
+      "width": 0.0185,
+      "taper": 0.1,
+      "tip": "point",
+      "tip_len": 0.11,
+      "thick": 0.0034,
+      "fullers": [
+        {
+          "from": 0.07,
+          "to": 0.74,
+          "width": 0.09,
+          "depth": 0.28,
+          "at": 0.29,
+          "glow": true
+        },
+        {
+          "from": 0.07,
+          "to": 0.74,
+          "width": 0.09,
+          "depth": 0.28,
+          "at": 0.71,
+          "glow": true
+        }
+      ]
+    },
+    "guard": {
+      "type": "cloud",
+      "span": 0.105,
+      "turns": 1.1
+    },
+    "pommel": {
+      "type": "gem",
+      "size": 0.024
+    },
+    "grip": {
+      "length": 0.19,
+      "wrap": "spiral"
+    },
+    "tassel": {
+      "at": "pommel",
+      "length": 0.3,
+      "size": 1.0
+    },
+    "colors": {
+      "wrap": "#1c3f7a",
+      "tassel": "#b3201a",
+      "lacquer": "#16203a",
+      "trim": "#c8923a",
+      "gem": "#9fc4ff"
+    },
+    "materials": {
+      "blade": {
+        "tint": [
+          2.3,
+          2.4,
+          2.7
+        ],
+        "gray": 1.0,
+        "metal": 0.55,
+        "rough": 0.32,
+        "nrm_depth": 0.05,
+        "uv": [
+          2.0,
+          2.0
+        ]
+      }
+    },
+    "tier_min": {
+      "gem": 3
+    }
+  },
+  "tiers": [
+    {
+      "name": "Changshan Iron Jian",
+      "name_cn": "常山鐵劍",
+      "atk": 1.0,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "none",
+      "glow": 0.0,
+      "cost": 0,
+      "tint": "#aab4c2"
+    },
+    {
+      "name": "Baima Steel Jian",
+      "name_cn": "白馬鋼劍",
+      "atk": 1.12,
+      "reach": 1.0,
+      "speed": 1.08,
+      "element": "none",
+      "skill": "attack_speed",
+      "glow": 0.15,
+      "cost": 800,
+      "tint": "#c9d2de"
+    },
+    {
+      "name": "Cloud-Edge Jian",
+      "name_cn": "雲鋒劍",
+      "atk": 1.28,
+      "reach": 1.08,
+      "speed": 1.08,
+      "element": "light",
+      "skill": "wave_on_h4",
+      "glow": 0.4,
+      "cost": 2200,
+      "tint": "#bcd7ff"
+    },
+    {
+      "name": "Qinggang Sword",
+      "name_cn": "青釭劍",
+      "atk": 1.5,
+      "reach": 1.15,
+      "speed": 1.15,
+      "element": "light",
+      "skill": "guard_break",
+      "glow": 0.85,
+      "cost": 5200,
+      "tint": "#9fc4ff"
+    }
+  ],
+  "lore_cn": "近一公尺長之青釭直劍，刃色清冽白亮。演義載趙雲於長坂坡奪自夏侯恩，削鐵如泥；深藍繩纏握柄，暮色下泛著淡藍寒光。"
+}

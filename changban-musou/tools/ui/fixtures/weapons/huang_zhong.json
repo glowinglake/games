@@ -1,0 +1,57 @@
+{
+	"id": "huang_zhong",
+	"hero": "huang_zhong",
+	"name": "Ironwood Great Bow",
+	"name_cn": "鐵胎大弓",
+	"type": "bow",
+	"grip": "bow",
+	"lore": "A heavy bow of iron-cored wood that few younger men could draw to the ear. Its owner never missed at a hundred paces, even with gray in his beard.",
+	"length": 1.6,
+	"dual": false,
+	"tiers": [
+		{
+			"name": "Hunter's Bow",
+			"atk": 1.0,
+			"reach": 1.0,
+			"speed": 1.0,
+			"element": "none",
+			"skill": "none",
+			"glow": 0.0,
+			"cost": 0,
+			"tint": "#a39a86"
+		},
+		{
+			"name": "Ironwood Bow",
+			"atk": 1.13,
+			"reach": 1.06,
+			"speed": 1.03,
+			"element": "none",
+			"skill": "range",
+			"glow": 0.1,
+			"cost": 600,
+			"tint": "#bfa273"
+		},
+		{
+			"name": "Dingjun Longbow",
+			"atk": 1.3,
+			"reach": 1.15,
+			"speed": 1.08,
+			"element": "fire",
+			"skill": "critical_ko",
+			"glow": 0.4,
+			"cost": 1500,
+			"tint": "#dfaa5d"
+		},
+		{
+			"name": "Bow of Unfaded Years",
+			"atk": 1.53,
+			"reach": 1.26,
+			"speed": 1.13,
+			"element": "fire",
+			"skill": "fire",
+			"glow": 0.9,
+			"cost": 3200,
+			"tint": "#ffb347"
+		}
+	]
+}

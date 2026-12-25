@@ -1,0 +1,122 @@
+{
+ "id": "officer_wei_archer",
+ "name": "Wei archer officer",
+ "kingdom": "wei",
+ "gender": "m",
+ "height": 1.01,
+ "palette": {
+  "main": "#2a4fc0",
+  "accent": "#cfd6e8",
+  "metal": "#b8c4d8",
+  "trim": "#c0c8d8",
+  "fx": "#8ab4ff",
+  "fx2": "#ffffff"
+ },
+ "appearance": {
+  "body": {
+   "avatar": "Male_Adult_06",
+   "bulk": 1.0,
+   "sleeves": "cloth",
+   "trousers": "cloth",
+   "boots": "boot",
+   "sleeve_color": "#243a8c",
+   "trousers_color": "#202a4e",
+   "boot_color": "#2a2018"
+  },
+  "face": {
+   "expression": "determined",
+   "shape": "oval",
+   "jaw": "sharp",
+   "eyes": "narrow phoenix",
+   "brows": "arched thin",
+   "age": 36,
+   "skin": "#c8a47c"
+  },
+  "hair": {
+   "style": "ponytail",
+   "color": "#14110e",
+   "pos": "mid",
+   "length": 0.5
+  },
+  "beard": {
+   "style": "goatee",
+   "color": "#14110e",
+   "length": 0.05,
+   "moustache": "thin"
+  },
+  "headgear": {
+   "style": "headband",
+   "color": "#2a4fc0",
+   "plaque": "disc",
+   "tails": 2,
+   "tail_len": 0.45
+  },
+  "torso": {
+   "style": "lamellar_cuirass",
+   "color": "#a8b4cc",
+   "trim": "#c0c8d8",
+   "cord": "#2a4fc0",
+   "belt": "#3a2a1a",
+   "under": "#243a8c",
+   "collar": "#2a4fc0"
+  },
+  "skirt": {
+   "style": "soldier_tassets",
+   "length": 0.46,
+   "robe": "#1f3aa0",
+   "plate": "#98a4c0"
+  },
+  "shoulders": {
+   "style": "soldier_lames",
+   "lames": 3,
+   "color": "#a8b4cc",
+   "side": "left"
+  },
+  "arms": {
+   "style": "ringed_bracers",
+   "color": "#4a3a2a",
+   "thumb_ring": true
+  },
+  "legs": {
+   "style": "boots_riding",
+   "color": "#2a2018"
+  },
+  "cloak": {
+   "style": "half_cloak",
+   "side": "left",
+   "color": "#2a4fc0",
+   "lining": "#8e9cc8"
+  },
+  "extras": [
+   {
+    "style": "quiver_back",
+    "color": "#4a3a2a"
+   },
+   {
+    "style": "sash_tails",
+    "color": "#2a4fc0"
+   }
+  ],
+  "materials": {
+   "torso_collar": {
+    "tint": "#2a4fc0"
+   },
+   "torso_cord": {
+    "tint": "#2a4fc0"
+   },
+   "torso_robe": {
+    "tint": "#243a8c"
+   },
+   "sleeve": {
+    "tex": "cotton_fine",
+    "tint": "#243a8c"
+   },
+   "skirt_robe": {
+    "tex": "cotton_fine",
+    "tint": "#1f3aa0"
+   }
+  }
+ },
+ "type": "archer",
+ "body_only": true
+}

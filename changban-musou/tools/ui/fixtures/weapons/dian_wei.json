@@ -1,0 +1,57 @@
+{
+	"id": "dian_wei",
+	"hero": "dian_wei",
+	"name": "Twin Gate Halberds",
+	"name_cn": "雙鐵戟",
+	"type": "twin_halberds",
+	"grip": "dual",
+	"lore": "Two short halberds, each forged from a single bar, that an ordinary man would need both hands to swing. Together they once held a gate for a whole night.",
+	"length": 1.0,
+	"dual": true,
+	"tiers": [
+		{
+			"name": "Gate-Post Halberds",
+			"atk": 1.0,
+			"reach": 1.0,
+			"speed": 1.0,
+			"element": "none",
+			"skill": "none",
+			"glow": 0.0,
+			"cost": 0,
+			"tint": "#8b96aa"
+		},
+		{
+			"name": "Iron Hinge Halberds",
+			"atk": 1.16,
+			"reach": 1.06,
+			"speed": 1.03,
+			"element": "none",
+			"skill": "armor",
+			"glow": 0.1,
+			"cost": 600,
+			"tint": "#8192c4"
+		},
+		{
+			"name": "Twin Wancheng Halberds",
+			"atk": 1.33,
+			"reach": 1.15,
+			"speed": 1.08,
+			"element": "none",
+			"skill": "guard_break",
+			"glow": 0.4,
+			"cost": 1500,
+			"tint": "#768de1"
+		},
+		{
+			"name": "Last Gate Twin Halberds",
+			"atk": 1.56,
+			"reach": 1.26,
+			"speed": 1.13,
+			"element": "none",
+			"skill": "heal_on_ko",
+			"glow": 0.9,
+			"cost": 3200,
+			"tint": "#6b88ff"
+		}
+	]
+}

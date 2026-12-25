@@ -1,0 +1,25 @@
+{
+ "sun_dir": [
+  0.56742,
+  0.22849,
+  -0.79109
+ ],
+ "sun_color": [
+  1.0,
+  0.3859,
+  0.1105
+ ],
+ "sun_irradiance": 1.6008,
+ "ambient_color": [
+  1.0,
+  0.3922,
+  0.1385
+ ],
+ "has_sun": true,
+ "ambient_luminance": 1.31575,
+ "sun_peak_radiance": 512.1,
+ "sun_elev_deg": 13.21,
+ "sun_azim_deg": 144.35,
+ "cone_half_angle_deg": 20.0,
+ "source": "scythian_tombs_puresky"
+}

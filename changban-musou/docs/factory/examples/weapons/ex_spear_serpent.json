@@ -1,0 +1,88 @@
+{
+ "id": "ex_spear_serpent",
+ "hero": "example",
+ "name": "Serpent Spear",
+ "name_cn": "丈八蛇矛",
+ "type": "spear",
+ "grip": "two",
+ "lore": "A wavy blade on a black lacquered shaft with gold hoops.",
+ "length": 2.6,
+ "dual": false,
+ "model": {
+  "type": "spear",
+  "head": {
+   "style": "serpent",
+   "length": 0.52
+  },
+  "collar": {
+   "type": "plain"
+  },
+  "shaft": {
+   "length": 1.9,
+   "material": "lacquer",
+   "hoops": {
+    "every": 0.3,
+    "from": 0.2,
+    "to": 1.6
+   }
+  },
+  "butt": {
+   "type": "ferrule"
+  },
+  "tassel": {
+   "length": 0.3
+  },
+  "colors": {
+   "wrap": "#202024",
+   "tassel": "#601010",
+   "lacquer": "#101014",
+   "trim": "#d8b040"
+  }
+ },
+ "tiers": [
+  {
+   "name": "Serpent Spear",
+   "atk": 1.0,
+   "reach": 1.0,
+   "speed": 1.0,
+   "element": "none",
+   "skill": "none",
+   "glow": 0.0,
+   "cost": 0,
+   "tint": "#cfd2d8"
+  },
+  {
+   "name": "Viper Spear",
+   "atk": 1.25,
+   "reach": 1.04,
+   "speed": 1.03,
+   "element": "poison",
+   "skill": "poison",
+   "glow": 0.2,
+   "cost": 800,
+   "tint": "#b0e0a0"
+  },
+  {
+   "name": "Cobra Spear",
+   "atk": 1.55,
+   "reach": 1.08,
+   "speed": 1.06,
+   "element": "poison",
+   "skill": "poison",
+   "glow": 0.6,
+   "cost": 2400,
+   "tint": "#80e870"
+  },
+  {
+   "name": "Basilisk Spear",
+   "atk": 1.9,
+   "reach": 1.12,
+   "speed": 1.09,
+   "element": "poison",
+   "skill": "lifesteal",
+   "glow": 1.0,
+   "cost": 6000,
+   "tint": "#60ff50"
+  }
+ ]
+}

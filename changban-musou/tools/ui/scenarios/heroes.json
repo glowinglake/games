@@ -1,0 +1,1978 @@
+[
+ {
+  "name": "hero_select_shu",
+  "script": "res://scripts/ui/screens/hero_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.5,
+  "ctx": {
+   "mode": "select",
+   "cfg": {
+    "campaign": "changban"
+   }
+  },
+  "profile": {
+   "unlocked_heroes": [
+    "zhao_yun",
+    "guan_yu",
+    "zhang_fei",
+    "zhuge_liang",
+    "ma_chao",
+    "cao_cao",
+    "xiahou_dun",
+    "zhang_liao",
+    "xu_chu",
+    "sima_yi",
+    "sun_ce",
+    "zhou_yu",
+    "sun_shangxiang",
+    "lu_xun",
+    "huang_gai"
+   ],
+   "gold": 2450,
+   "heroes": {
+    "zhao_yun": {
+     "level": 12,
+     "xp": 340,
+     "owned": 2,
+     "equipped": 2
+    },
+    "guan_yu": {
+     "level": 7,
+     "xp": 90,
+     "owned": 1,
+     "equipped": 1
+    },
+    "cao_cao": {
+     "level": 30,
+     "xp": 0,
+     "owned": 3,
+     "equipped": 3
+    },
+    "zhang_fei": {
+     "level": 4,
+     "xp": 20,
+     "owned": 0,
+     "equipped": 0
+    },
+    "sun_shangxiang": {
+     "level": 9,
+     "xp": 120,
+     "owned": 1,
+     "equipped": 0
+    }
+   }
+  },
+  "focus": "hero_zhao_yun"
+ },
+ {
+  "name": "hero_select_wei_longbio",
+  "script": "res://scripts/ui/screens/hero_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.5,
+  "ctx": {
+   "mode": "select",
+   "cfg": {
+    "campaign": "changban"
+   }
+  },
+  "profile": {
+   "unlocked_heroes": [
+    "zhao_yun",
+    "guan_yu",
+    "zhang_fei",
+    "zhuge_liang",
+    "ma_chao",
+    "cao_cao",
+    "xiahou_dun",
+    "zhang_liao",
+    "xu_chu",
+    "sima_yi",
+    "sun_ce",
+    "zhou_yu",
+    "sun_shangxiang",
+    "lu_xun",
+    "huang_gai"
+   ],
+   "gold": 2450,
+   "heroes": {
+    "zhao_yun": {
+     "level": 12,
+     "xp": 340,
+     "owned": 2,
+     "equipped": 2
+    },
+    "guan_yu": {
+     "level": 7,
+     "xp": 90,
+     "owned": 1,
+     "equipped": 1
+    },
+    "cao_cao": {
+     "level": 30,
+     "xp": 0,
+     "owned": 3,
+     "equipped": 3
+    },
+    "zhang_fei": {
+     "level": 4,
+     "xp": 20,
+     "owned": 0,
+     "equipped": 0
+    },
+    "sun_shangxiang": {
+     "level": 9,
+     "xp": 120,
+     "owned": 1,
+     "equipped": 0
+    }
+   }
+  },
+  "focus": "hero_cao_cao"
+ },
+ {
+  "name": "hero_moves_page",
+  "script": "res://scripts/ui/screens/hero_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.5,
+  "ctx": {
+   "mode": "select",
+   "cfg": {
+    "campaign": "changban"
+   }
+  },
+  "profile": {
+   "unlocked_heroes": [
+    "zhao_yun",
+    "guan_yu",
+    "zhang_fei",
+    "zhuge_liang",
+    "ma_chao",
+    "cao_cao",
+    "xiahou_dun",
+    "zhang_liao",
+    "xu_chu",
+    "sima_yi",
+    "sun_ce",
+    "zhou_yu",
+    "sun_shangxiang",
+    "lu_xun",
+    "huang_gai"
+   ],
+   "gold": 2450,
+   "heroes": {
+    "zhao_yun": {
+     "level": 12,
+     "xp": 340,
+     "owned": 2,
+     "equipped": 2
+    },
+    "guan_yu": {
+     "level": 7,
+     "xp": 90,
+     "owned": 1,
+     "equipped": 1
+    },
+    "cao_cao": {
+     "level": 30,
+     "xp": 0,
+     "owned": 3,
+     "equipped": 3
+    },
+    "zhang_fei": {
+     "level": 4,
+     "xp": 20,
+     "owned": 0,
+     "equipped": 0
+    },
+    "sun_shangxiang": {
+     "level": 9,
+     "xp": 120,
+     "owned": 1,
+     "equipped": 0
+    }
+   }
+  },
+  "focus": "hero_zhao_yun",
+  "calls": [
+   [
+    "on_alt",
+    [
+     "alt"
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "hero_select_locked",
+  "script": "res://scripts/ui/screens/hero_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.5,
+  "ctx": {
+   "mode": "select",
+   "cfg": {
+    "campaign": "changban"
+   }
+  },
+  "profile": {
+   "unlocked_heroes": [
+    "zhao_yun",
+    "guan_yu",
+    "zhang_fei",
+    "zhuge_liang",
+    "ma_chao",
+    "cao_cao",
+    "xiahou_dun",
+    "zhang_liao",
+    "xu_chu",
+    "sima_yi",
+    "sun_ce",
+    "zhou_yu",
+    "sun_shangxiang",
+    "lu_xun",
+    "huang_gai"
+   ],
+   "gold": 2450,
+   "heroes": {
+    "zhao_yun": {
+     "level": 12,
+     "xp": 340,
+     "owned": 2,
+     "equipped": 2
+    },
+    "guan_yu": {
+     "level": 7,
+     "xp": 90,
+     "owned": 1,
+     "equipped": 1
+    },
+    "cao_cao": {
+     "level": 30,
+     "xp": 0,
+     "owned": 3,
+     "equipped": 3
+    },
+    "zhang_fei": {
+     "level": 4,
+     "xp": 20,
+     "owned": 0,
+     "equipped": 0
+    },
+    "sun_shangxiang": {
+     "level": 9,
+     "xp": 120,
+     "owned": 1,
+     "equipped": 0
+    }
+   }
+  },
+  "focus": "hero_dian_wei"
+ },
+ {
+  "name": "hero_gallery_locked",
+  "script": "res://scripts/ui/screens/hero_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.5,
+  "ctx": {
+   "mode": "gallery",
+   "cfg": {}
+  },
+  "profile": {
+   "unlocked_heroes": [
+    "zhao_yun",
+    "guan_yu",
+    "zhang_fei",
+    "zhuge_liang",
+    "ma_chao",
+    "cao_cao",
+    "xiahou_dun",
+    "zhang_liao",
+    "xu_chu",
+    "sima_yi",
+    "sun_ce",
+    "zhou_yu",
+    "sun_shangxiang",
+    "lu_xun",
+    "huang_gai"
+   ],
+   "gold": 2450,
+   "heroes": {
+    "zhao_yun": {
+     "level": 12,
+     "xp": 340,
+     "owned": 2,
+     "equipped": 2
+    },
+    "guan_yu": {
+     "level": 7,
+     "xp": 90,
+     "owned": 1,
+     "equipped": 1
+    },
+    "cao_cao": {
+     "level": 30,
+     "xp": 0,
+     "owned": 3,
+     "equipped": 3
+    },
+    "zhang_fei": {
+     "level": 4,
+     "xp": 20,
+     "owned": 0,
+     "equipped": 0
+    },
+    "sun_shangxiang": {
+     "level": 9,
+     "xp": 120,
+     "owned": 1,
+     "equipped": 0
+    }
+   }
+  },
+  "focus": "hero_dian_wei"
+ },
+ {
+  "name": "hero_gallery_longtitle",
+  "script": "res://scripts/ui/screens/hero_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.5,
+  "ctx": {
+   "mode": "gallery",
+   "cfg": {}
+  },
+  "profile": {
+   "unlocked_heroes": [
+    "zhao_yun",
+    "guan_yu",
+    "zhang_fei",
+    "zhuge_liang",
+    "ma_chao",
+    "cao_cao",
+    "xiahou_dun",
+    "zhang_liao",
+    "xu_chu",
+    "sima_yi",
+    "sun_ce",
+    "zhou_yu",
+    "sun_shangxiang",
+    "lu_xun",
+    "huang_gai"
+   ],
+   "gold": 2450,
+   "heroes": {
+    "zhao_yun": {
+     "level": 12,
+     "xp": 340,
+     "owned": 2,
+     "equipped": 2
+    },
+    "guan_yu": {
+     "level": 7,
+     "xp": 90,
+     "owned": 1,
+     "equipped": 1
+    },
+    "cao_cao": {
+     "level": 30,
+     "xp": 0,
+     "owned": 3,
+     "equipped": 3
+    },
+    "zhang_fei": {
+     "level": 4,
+     "xp": 20,
+     "owned": 0,
+     "equipped": 0
+    },
+    "sun_shangxiang": {
+     "level": 9,
+     "xp": 120,
+     "owned": 1,
+     "equipped": 0
+    }
+   }
+  },
+  "focus": "hero_sun_shangxiang"
+ },
+ {
+  "name": "hero_default_locked",
+  "script": "res://scripts/ui/screens/hero_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.5,
+  "ctx": {
+   "mode": "select",
+   "cfg": {
+    "campaign": "hefei"
+   }
+  },
+  "profile": {
+   "unlocked_heroes": [
+    "zhao_yun",
+    "guan_yu",
+    "zhang_fei",
+    "zhuge_liang",
+    "ma_chao",
+    "cao_cao",
+    "xiahou_dun",
+    "xu_chu",
+    "sima_yi",
+    "sun_ce",
+    "zhou_yu",
+    "sun_shangxiang",
+    "lu_xun",
+    "huang_gai"
+   ],
+   "gold": 2450,
+   "heroes": {
+    "zhao_yun": {
+     "level": 12,
+     "xp": 340,
+     "owned": 2,
+     "equipped": 2
+    },
+    "guan_yu": {
+     "level": 7,
+     "xp": 90,
+     "owned": 1,
+     "equipped": 1
+    },
+    "cao_cao": {
+     "level": 30,
+     "xp": 0,
+     "owned": 3,
+     "equipped": 3
+    },
+    "zhang_fei": {
+     "level": 4,
+     "xp": 20,
+     "owned": 0,
+     "equipped": 0
+    },
+    "sun_shangxiang": {
+     "level": 9,
+     "xp": 120,
+     "owned": 1,
+     "equipped": 0
+    }
+   }
+  },
+  "focus": "hero_zhang_liao"
+ },
+ {
+  "name": "hero_locked_denied",
+  "script": "res://scripts/ui/screens/hero_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.2,
+  "ctx": {
+   "mode": "select",
+   "cfg": {
+    "campaign": "changban"
+   }
+  },
+  "profile": {
+   "unlocked_heroes": [
+    "zhao_yun",
+    "guan_yu",
+    "zhang_fei",
+    "zhuge_liang",
+    "ma_chao",
+    "cao_cao",
+    "xiahou_dun",
+    "zhang_liao",
+    "xu_chu",
+    "sima_yi",
+    "sun_ce",
+    "zhou_yu",
+    "sun_shangxiang",
+    "lu_xun",
+    "huang_gai"
+   ],
+   "gold": 2450,
+   "heroes": {
+    "zhao_yun": {
+     "level": 12,
+     "xp": 340,
+     "owned": 2,
+     "equipped": 2
+    },
+    "guan_yu": {
+     "level": 7,
+     "xp": 90,
+     "owned": 1,
+     "equipped": 1
+    },
+    "cao_cao": {
+     "level": 30,
+     "xp": 0,
+     "owned": 3,
+     "equipped": 3
+    },
+    "zhang_fei": {
+     "level": 4,
+     "xp": 20,
+     "owned": 0,
+     "equipped": 0
+    },
+    "sun_shangxiang": {
+     "level": 9,
+     "xp": 120,
+     "owned": 1,
+     "equipped": 0
+    }
+   }
+  },
+  "focus": "hero_dian_wei",
+  "calls": [
+   [
+    "on_disabled",
+    [
+     "hero_dian_wei",
+     null
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "hero_3d_fallback",
+  "script": "res://scripts/ui/screens/hero_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.5,
+  "ctx": {
+   "mode": "select",
+   "cfg": {
+    "campaign": "changban"
+   }
+  },
+  "profile": {
+   "unlocked_heroes": [
+    "zhao_yun",
+    "guan_yu",
+    "zhang_fei",
+    "zhuge_liang",
+    "ma_chao",
+    "cao_cao",
+    "xiahou_dun",
+    "zhang_liao",
+    "xu_chu",
+    "sima_yi",
+    "sun_ce",
+    "zhou_yu",
+    "sun_shangxiang",
+    "lu_xun",
+    "huang_gai"
+   ],
+   "gold": 2450,
+   "heroes": {
+    "zhao_yun": {
+     "level": 12,
+     "xp": 340,
+     "owned": 2,
+     "equipped": 2
+    },
+    "guan_yu": {
+     "level": 7,
+     "xp": 90,
+     "owned": 1,
+     "equipped": 1
+    },
+    "cao_cao": {
+     "level": 30,
+     "xp": 0,
+     "owned": 3,
+     "equipped": 3
+    },
+    "zhang_fei": {
+     "level": 4,
+     "xp": 20,
+     "owned": 0,
+     "equipped": 0
+    },
+    "sun_shangxiang": {
+     "level": 9,
+     "xp": 120,
+     "owned": 1,
+     "equipped": 0
+    }
+   }
+  },
+  "focus": "hero_zhou_yu",
+  "calls": [
+   [
+    "set",
+    [
+     "view3d_path",
+     "res://scripts/ui/no_such_view.gd"
+    ]
+   ],
+   [
+    "on_alt",
+    [
+     "alt2"
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "hero_pad_cn_names",
+  "script": "res://scripts/ui/screens/hero_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.5,
+  "ctx": {
+   "mode": "select",
+   "cfg": {
+    "campaign": "changban"
+   }
+  },
+  "profile": {
+   "unlocked_heroes": [
+    "zhao_yun",
+    "guan_yu",
+    "zhang_fei",
+    "zhuge_liang",
+    "ma_chao",
+    "cao_cao",
+    "xiahou_dun",
+    "zhang_liao",
+    "xu_chu",
+    "sima_yi",
+    "sun_ce",
+    "zhou_yu",
+    "sun_shangxiang",
+    "lu_xun",
+    "huang_gai"
+   ],
+   "gold": 2450,
+   "heroes": {
+    "zhao_yun": {
+     "level": 12,
+     "xp": 340,
+     "owned": 2,
+     "equipped": 2
+    },
+    "guan_yu": {
+     "level": 7,
+     "xp": 90,
+     "owned": 1,
+     "equipped": 1
+    },
+    "cao_cao": {
+     "level": 30,
+     "xp": 0,
+     "owned": 3,
+     "equipped": 3
+    },
+    "zhang_fei": {
+     "level": 4,
+     "xp": 20,
+     "owned": 0,
+     "equipped": 0
+    },
+    "sun_shangxiang": {
+     "level": 9,
+     "xp": 120,
+     "owned": 1,
+     "equipped": 0
+    }
+   },
+   "settings": {
+    "name_lang": "cn"
+   }
+  },
+  "focus": "hero_zhuge_liang",
+  "pad_mode": true
+ },
+ {
+  "name": "hero_en_names",
+  "script": "res://scripts/ui/screens/hero_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.5,
+  "ctx": {
+   "mode": "select",
+   "cfg": {
+    "campaign": "changban"
+   }
+  },
+  "profile": {
+   "unlocked_heroes": [
+    "zhao_yun",
+    "guan_yu",
+    "zhang_fei",
+    "zhuge_liang",
+    "ma_chao",
+    "cao_cao",
+    "xiahou_dun",
+    "zhang_liao",
+    "xu_chu",
+    "sima_yi",
+    "sun_ce",
+    "zhou_yu",
+    "sun_shangxiang",
+    "lu_xun",
+    "huang_gai"
+   ],
+   "gold": 2450,
+   "heroes": {
+    "zhao_yun": {
+     "level": 12,
+     "xp": 340,
+     "owned": 2,
+     "equipped": 2
+    },
+    "guan_yu": {
+     "level": 7,
+     "xp": 90,
+     "owned": 1,
+     "equipped": 1
+    },
+    "cao_cao": {
+     "level": 30,
+     "xp": 0,
+     "owned": 3,
+     "equipped": 3
+    },
+    "zhang_fei": {
+     "level": 4,
+     "xp": 20,
+     "owned": 0,
+     "equipped": 0
+    },
+    "sun_shangxiang": {
+     "level": 9,
+     "xp": 120,
+     "owned": 1,
+     "equipped": 0
+    }
+   },
+   "settings": {
+    "name_lang": "en"
+   }
+  },
+  "focus": "hero_zhang_fei"
+ },
+ {
+  "name": "hero_select_2580x1080",
+  "script": "res://scripts/ui/screens/hero_screen.gd",
+  "size": [
+   2580,
+   1080
+  ],
+  "t": 1.5,
+  "ctx": {
+   "mode": "select",
+   "cfg": {
+    "campaign": "changban"
+   }
+  },
+  "profile": {
+   "unlocked_heroes": [
+    "zhao_yun",
+    "guan_yu",
+    "zhang_fei",
+    "zhuge_liang",
+    "ma_chao",
+    "cao_cao",
+    "xiahou_dun",
+    "zhang_liao",
+    "xu_chu",
+    "sima_yi",
+    "sun_ce",
+    "zhou_yu",
+    "sun_shangxiang",
+    "lu_xun",
+    "huang_gai"
+   ],
+   "gold": 2450,
+   "heroes": {
+    "zhao_yun": {
+     "level": 12,
+     "xp": 340,
+     "owned": 2,
+     "equipped": 2
+    },
+    "guan_yu": {
+     "level": 7,
+     "xp": 90,
+     "owned": 1,
+     "equipped": 1
+    },
+    "cao_cao": {
+     "level": 30,
+     "xp": 0,
+     "owned": 3,
+     "equipped": 3
+    },
+    "zhang_fei": {
+     "level": 4,
+     "xp": 20,
+     "owned": 0,
+     "equipped": 0
+    },
+    "sun_shangxiang": {
+     "level": 9,
+     "xp": 120,
+     "owned": 1,
+     "equipped": 0
+    }
+   }
+  },
+  "focus": "hero_lu_xun"
+ },
+ {
+  "name": "hero_select_1920x1440",
+  "script": "res://scripts/ui/screens/hero_screen.gd",
+  "size": [
+   1920,
+   1440
+  ],
+  "t": 1.5,
+  "ctx": {
+   "mode": "select",
+   "cfg": {
+    "campaign": "changban"
+   }
+  },
+  "profile": {
+   "unlocked_heroes": [
+    "zhao_yun",
+    "guan_yu",
+    "zhang_fei",
+    "zhuge_liang",
+    "ma_chao",
+    "cao_cao",
+    "xiahou_dun",
+    "zhang_liao",
+    "xu_chu",
+    "sima_yi",
+    "sun_ce",
+    "zhou_yu",
+    "sun_shangxiang",
+    "lu_xun",
+    "huang_gai"
+   ],
+   "gold": 2450,
+   "heroes": {
+    "zhao_yun": {
+     "level": 12,
+     "xp": 340,
+     "owned": 2,
+     "equipped": 2
+    },
+    "guan_yu": {
+     "level": 7,
+     "xp": 90,
+     "owned": 1,
+     "equipped": 1
+    },
+    "cao_cao": {
+     "level": 30,
+     "xp": 0,
+     "owned": 3,
+     "equipped": 3
+    },
+    "zhang_fei": {
+     "level": 4,
+     "xp": 20,
+     "owned": 0,
+     "equipped": 0
+    },
+    "sun_shangxiang": {
+     "level": 9,
+     "xp": 120,
+     "owned": 1,
+     "equipped": 0
+    }
+   }
+  },
+  "focus": "hero_guan_yu"
+ },
+ {
+  "name": "hero_select_1280x720",
+  "script": "res://scripts/ui/screens/hero_screen.gd",
+  "size": [
+   1280,
+   720
+  ],
+  "t": 1.5,
+  "ctx": {
+   "mode": "select",
+   "cfg": {
+    "campaign": "changban"
+   }
+  },
+  "profile": {
+   "unlocked_heroes": [
+    "zhao_yun",
+    "guan_yu",
+    "zhang_fei",
+    "zhuge_liang",
+    "ma_chao",
+    "cao_cao",
+    "xiahou_dun",
+    "zhang_liao",
+    "xu_chu",
+    "sima_yi",
+    "sun_ce",
+    "zhou_yu",
+    "sun_shangxiang",
+    "lu_xun",
+    "huang_gai"
+   ],
+   "gold": 2450,
+   "heroes": {
+    "zhao_yun": {
+     "level": 12,
+     "xp": 340,
+     "owned": 2,
+     "equipped": 2
+    },
+    "guan_yu": {
+     "level": 7,
+     "xp": 90,
+     "owned": 1,
+     "equipped": 1
+    },
+    "cao_cao": {
+     "level": 30,
+     "xp": 0,
+     "owned": 3,
+     "equipped": 3
+    },
+    "zhang_fei": {
+     "level": 4,
+     "xp": 20,
+     "owned": 0,
+     "equipped": 0
+    },
+    "sun_shangxiang": {
+     "level": 9,
+     "xp": 120,
+     "owned": 1,
+     "equipped": 0
+    }
+   }
+  },
+  "focus": "hero_xiahou_dun"
+ },
+ {
+  "name": "weapon_select_tier0_owned",
+  "script": "res://scripts/ui/screens/weapon_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.5,
+  "ctx": {
+   "mode": "select",
+   "cfg": {
+    "hero": "zhao_yun",
+    "campaign": "changban"
+   }
+  },
+  "profile": {
+   "gold": 2450,
+   "unlocked_heroes": [
+    "zhao_yun",
+    "guan_yu",
+    "zhang_fei",
+    "zhuge_liang",
+    "ma_chao",
+    "cao_cao",
+    "xiahou_dun",
+    "zhang_liao",
+    "xu_chu",
+    "sima_yi",
+    "sun_ce",
+    "zhou_yu",
+    "sun_shangxiang",
+    "lu_xun",
+    "huang_gai",
+    "cao_ren"
+   ],
+   "heroes": {
+    "zhao_yun": {
+     "level": 12,
+     "xp": 340,
+     "owned": 0,
+     "equipped": 0
+    },
+    "cao_cao": {
+     "level": 22,
+     "xp": 100,
+     "owned": 2,
+     "equipped": 1
+    },
+    "cao_ren": {
+     "level": 5,
+     "owned": 2,
+     "equipped": 1
+    },
+    "guan_yu": {
+     "level": 9,
+     "xp": 10,
+     "owned": 1,
+     "equipped": 1
+    },
+    "huang_gai": {
+     "level": 15,
+     "owned": 1,
+     "equipped": 1
+    }
+   }
+  }
+ },
+ {
+  "name": "weapon_select_rich_tier3_poor",
+  "script": "res://scripts/ui/screens/weapon_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.5,
+  "ctx": {
+   "mode": "select",
+   "cfg": {
+    "hero": "cao_cao",
+    "campaign": "guandu"
+   }
+  },
+  "profile": {
+   "gold": 1200,
+   "unlocked_heroes": [
+    "zhao_yun",
+    "guan_yu",
+    "zhang_fei",
+    "zhuge_liang",
+    "ma_chao",
+    "cao_cao",
+    "xiahou_dun",
+    "zhang_liao",
+    "xu_chu",
+    "sima_yi",
+    "sun_ce",
+    "zhou_yu",
+    "sun_shangxiang",
+    "lu_xun",
+    "huang_gai",
+    "cao_ren"
+   ],
+   "heroes": {
+    "zhao_yun": {
+     "level": 12,
+     "xp": 340,
+     "owned": 0,
+     "equipped": 0
+    },
+    "cao_cao": {
+     "level": 22,
+     "xp": 100,
+     "owned": 2,
+     "equipped": 1
+    },
+    "cao_ren": {
+     "level": 5,
+     "owned": 2,
+     "equipped": 1
+    },
+    "guan_yu": {
+     "level": 9,
+     "xp": 10,
+     "owned": 1,
+     "equipped": 1
+    },
+    "huang_gai": {
+     "level": 15,
+     "owned": 1,
+     "equipped": 1
+    }
+   }
+  },
+  "focus": "tier_3"
+ },
+ {
+  "name": "weapon_select_rich_equipped",
+  "script": "res://scripts/ui/screens/weapon_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.5,
+  "ctx": {
+   "mode": "select",
+   "cfg": {
+    "hero": "cao_cao",
+    "campaign": "guandu"
+   }
+  },
+  "profile": {
+   "gold": 1200,
+   "unlocked_heroes": [
+    "zhao_yun",
+    "guan_yu",
+    "zhang_fei",
+    "zhuge_liang",
+    "ma_chao",
+    "cao_cao",
+    "xiahou_dun",
+    "zhang_liao",
+    "xu_chu",
+    "sima_yi",
+    "sun_ce",
+    "zhou_yu",
+    "sun_shangxiang",
+    "lu_xun",
+    "huang_gai",
+    "cao_ren"
+   ],
+   "heroes": {
+    "zhao_yun": {
+     "level": 12,
+     "xp": 340,
+     "owned": 0,
+     "equipped": 0
+    },
+    "cao_cao": {
+     "level": 22,
+     "xp": 100,
+     "owned": 2,
+     "equipped": 1
+    },
+    "cao_ren": {
+     "level": 5,
+     "owned": 2,
+     "equipped": 1
+    },
+    "guan_yu": {
+     "level": 9,
+     "xp": 10,
+     "owned": 1,
+     "equipped": 1
+    },
+    "huang_gai": {
+     "level": 15,
+     "owned": 1,
+     "equipped": 1
+    }
+   }
+  }
+ },
+ {
+  "name": "weapon_select_locked_tier",
+  "script": "res://scripts/ui/screens/weapon_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.2,
+  "ctx": {
+   "mode": "select",
+   "cfg": {
+    "hero": "cao_cao",
+    "campaign": "guandu"
+   }
+  },
+  "profile": {
+   "gold": 1200,
+   "unlocked_heroes": [
+    "zhao_yun",
+    "guan_yu",
+    "zhang_fei",
+    "zhuge_liang",
+    "ma_chao",
+    "cao_cao",
+    "xiahou_dun",
+    "zhang_liao",
+    "xu_chu",
+    "sima_yi",
+    "sun_ce",
+    "zhou_yu",
+    "sun_shangxiang",
+    "lu_xun",
+    "huang_gai",
+    "cao_ren"
+   ],
+   "heroes": {
+    "zhao_yun": {
+     "level": 12,
+     "xp": 340,
+     "owned": 0,
+     "equipped": 0
+    },
+    "cao_cao": {
+     "level": 22,
+     "xp": 100,
+     "owned": 2,
+     "equipped": 1
+    },
+    "cao_ren": {
+     "level": 5,
+     "owned": 2,
+     "equipped": 1
+    },
+    "guan_yu": {
+     "level": 9,
+     "xp": 10,
+     "owned": 1,
+     "equipped": 1
+    },
+    "huang_gai": {
+     "level": 15,
+     "owned": 1,
+     "equipped": 1
+    }
+   }
+  },
+  "focus": "tier_3",
+  "calls": [
+   [
+    "on_disabled",
+    [
+     "tier_3",
+     null
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "weapon_armory_strip",
+  "script": "res://scripts/ui/screens/weapon_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.5,
+  "ctx": {
+   "mode": "armory",
+   "cfg": {
+    "hero": "huang_gai"
+   }
+  },
+  "profile": {
+   "gold": 2450,
+   "unlocked_heroes": [
+    "zhao_yun",
+    "guan_yu",
+    "zhang_fei",
+    "zhuge_liang",
+    "ma_chao",
+    "huang_zhong",
+    "liu_bei",
+    "huang_yueying",
+    "zhurong",
+    "meng_huo",
+    "cao_cao",
+    "xiahou_dun",
+    "zhang_liao",
+    "xu_chu",
+    "dian_wei",
+    "xu_huang",
+    "cao_ren",
+    "sima_yi",
+    "zhen_ji",
+    "cai_wenji",
+    "sun_ce",
+    "zhou_yu",
+    "sun_quan",
+    "taishi_ci",
+    "gan_ning",
+    "huang_gai",
+    "lu_xun",
+    "sun_shangxiang",
+    "da_qiao",
+    "xiao_qiao"
+   ],
+   "heroes": {
+    "zhao_yun": {
+     "level": 12,
+     "xp": 340,
+     "owned": 0,
+     "equipped": 0
+    },
+    "cao_cao": {
+     "level": 22,
+     "xp": 100,
+     "owned": 2,
+     "equipped": 1
+    },
+    "cao_ren": {
+     "level": 5,
+     "owned": 2,
+     "equipped": 1
+    },
+    "guan_yu": {
+     "level": 9,
+     "xp": 10,
+     "owned": 1,
+     "equipped": 1
+    },
+    "huang_gai": {
+     "level": 15,
+     "owned": 1,
+     "equipped": 1
+    }
+   }
+  }
+ },
+ {
+  "name": "weapon_armory_few",
+  "script": "res://scripts/ui/screens/weapon_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.5,
+  "ctx": {
+   "mode": "armory",
+   "cfg": {
+    "hero": "cao_ren"
+   }
+  },
+  "profile": {
+   "gold": 2450,
+   "unlocked_heroes": [
+    "zhao_yun",
+    "guan_yu",
+    "zhang_fei",
+    "zhuge_liang",
+    "ma_chao",
+    "cao_cao",
+    "xiahou_dun",
+    "zhang_liao",
+    "xu_chu",
+    "sima_yi",
+    "sun_ce",
+    "zhou_yu",
+    "sun_shangxiang",
+    "lu_xun",
+    "huang_gai",
+    "cao_ren"
+   ],
+   "heroes": {
+    "zhao_yun": {
+     "level": 12,
+     "xp": 340,
+     "owned": 0,
+     "equipped": 0
+    },
+    "cao_cao": {
+     "level": 22,
+     "xp": 100,
+     "owned": 2,
+     "equipped": 1
+    },
+    "cao_ren": {
+     "level": 5,
+     "owned": 2,
+     "equipped": 1
+    },
+    "guan_yu": {
+     "level": 9,
+     "xp": 10,
+     "owned": 1,
+     "equipped": 1
+    },
+    "huang_gai": {
+     "level": 15,
+     "owned": 1,
+     "equipped": 1
+    }
+   }
+  }
+ },
+ {
+  "name": "weapon_buy_modal",
+  "script": "res://scripts/ui/screens/weapon_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.0,
+  "ctx": {
+   "mode": "select",
+   "cfg": {
+    "hero": "zhao_yun"
+   }
+  },
+  "profile": {
+   "gold": 2450,
+   "unlocked_heroes": [
+    "zhao_yun",
+    "guan_yu",
+    "zhang_fei",
+    "zhuge_liang",
+    "ma_chao",
+    "cao_cao",
+    "xiahou_dun",
+    "zhang_liao",
+    "xu_chu",
+    "sima_yi",
+    "sun_ce",
+    "zhou_yu",
+    "sun_shangxiang",
+    "lu_xun",
+    "huang_gai",
+    "cao_ren"
+   ],
+   "heroes": {
+    "zhao_yun": {
+     "level": 12,
+     "xp": 340,
+     "owned": 0,
+     "equipped": 0
+    },
+    "cao_cao": {
+     "level": 22,
+     "xp": 100,
+     "owned": 2,
+     "equipped": 1
+    },
+    "cao_ren": {
+     "level": 5,
+     "owned": 2,
+     "equipped": 1
+    },
+    "guan_yu": {
+     "level": 9,
+     "xp": 10,
+     "owned": 1,
+     "equipped": 1
+    },
+    "huang_gai": {
+     "level": 15,
+     "owned": 1,
+     "equipped": 1
+    }
+   }
+  },
+  "focus": "tier_1",
+  "calls": [
+   [
+    "on_item",
+    [
+     "tier_1",
+     null
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "weapon_longname_guan_yu",
+  "script": "res://scripts/ui/screens/weapon_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.5,
+  "ctx": {
+   "mode": "select",
+   "cfg": {
+    "hero": "guan_yu",
+    "campaign": "hulao_gate"
+   }
+  },
+  "profile": {
+   "gold": 2450,
+   "unlocked_heroes": [
+    "zhao_yun",
+    "guan_yu",
+    "zhang_fei",
+    "zhuge_liang",
+    "ma_chao",
+    "cao_cao",
+    "xiahou_dun",
+    "zhang_liao",
+    "xu_chu",
+    "sima_yi",
+    "sun_ce",
+    "zhou_yu",
+    "sun_shangxiang",
+    "lu_xun",
+    "huang_gai",
+    "cao_ren"
+   ],
+   "heroes": {
+    "zhao_yun": {
+     "level": 12,
+     "xp": 340,
+     "owned": 0,
+     "equipped": 0
+    },
+    "cao_cao": {
+     "level": 22,
+     "xp": 100,
+     "owned": 2,
+     "equipped": 1
+    },
+    "cao_ren": {
+     "level": 5,
+     "owned": 2,
+     "equipped": 1
+    },
+    "guan_yu": {
+     "level": 9,
+     "xp": 10,
+     "owned": 1,
+     "equipped": 1
+    },
+    "huang_gai": {
+     "level": 15,
+     "owned": 1,
+     "equipped": 1
+    }
+   }
+  },
+  "focus": "tier_3"
+ },
+ {
+  "name": "weapon_longlore_cao_ren",
+  "script": "res://scripts/ui/screens/weapon_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.5,
+  "ctx": {
+   "mode": "select",
+   "cfg": {
+    "hero": "cao_ren"
+   }
+  },
+  "profile": {
+   "gold": 2450,
+   "unlocked_heroes": [
+    "zhao_yun",
+    "guan_yu",
+    "zhang_fei",
+    "zhuge_liang",
+    "ma_chao",
+    "cao_cao",
+    "xiahou_dun",
+    "zhang_liao",
+    "xu_chu",
+    "sima_yi",
+    "sun_ce",
+    "zhou_yu",
+    "sun_shangxiang",
+    "lu_xun",
+    "huang_gai",
+    "cao_ren"
+   ],
+   "heroes": {
+    "zhao_yun": {
+     "level": 12,
+     "xp": 340,
+     "owned": 0,
+     "equipped": 0
+    },
+    "cao_cao": {
+     "level": 22,
+     "xp": 100,
+     "owned": 2,
+     "equipped": 1
+    },
+    "cao_ren": {
+     "level": 5,
+     "owned": 2,
+     "equipped": 1
+    },
+    "guan_yu": {
+     "level": 9,
+     "xp": 10,
+     "owned": 1,
+     "equipped": 1
+    },
+    "huang_gai": {
+     "level": 15,
+     "owned": 1,
+     "equipped": 1
+    }
+   }
+  },
+  "focus": "tier_2"
+ },
+ {
+  "name": "weapon_cn_names",
+  "script": "res://scripts/ui/screens/weapon_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.5,
+  "ctx": {
+   "mode": "select",
+   "cfg": {
+    "hero": "cao_cao",
+    "campaign": "guandu"
+   }
+  },
+  "profile": {
+   "gold": 1200,
+   "unlocked_heroes": [
+    "zhao_yun",
+    "guan_yu",
+    "zhang_fei",
+    "zhuge_liang",
+    "ma_chao",
+    "cao_cao",
+    "xiahou_dun",
+    "zhang_liao",
+    "xu_chu",
+    "sima_yi",
+    "sun_ce",
+    "zhou_yu",
+    "sun_shangxiang",
+    "lu_xun",
+    "huang_gai",
+    "cao_ren"
+   ],
+   "heroes": {
+    "zhao_yun": {
+     "level": 12,
+     "xp": 340,
+     "owned": 0,
+     "equipped": 0
+    },
+    "cao_cao": {
+     "level": 22,
+     "xp": 100,
+     "owned": 2,
+     "equipped": 1
+    },
+    "cao_ren": {
+     "level": 5,
+     "owned": 2,
+     "equipped": 1
+    },
+    "guan_yu": {
+     "level": 9,
+     "xp": 10,
+     "owned": 1,
+     "equipped": 1
+    },
+    "huang_gai": {
+     "level": 15,
+     "owned": 1,
+     "equipped": 1
+    }
+   },
+   "settings": {
+    "name_lang": "cn"
+   }
+  },
+  "pad_mode": true,
+  "focus": "tier_1"
+ },
+ {
+  "name": "weapon_no_data",
+  "script": "res://scripts/ui/screens/weapon_screen.gd",
+  "size": [
+   1920,
+   1080
+  ],
+  "t": 1.5,
+  "ctx": {
+   "mode": "select",
+   "cfg": {
+    "hero": "zz_nobody"
+   }
+  },
+  "profile": {
+   "gold": 2450,
+   "unlocked_heroes": [
+    "zhao_yun",
+    "guan_yu",
+    "zhang_fei",
+    "zhuge_liang",
+    "ma_chao",
+    "cao_cao",
+    "xiahou_dun",
+    "zhang_liao",
+    "xu_chu",
+    "sima_yi",
+    "sun_ce",
+    "zhou_yu",
+    "sun_shangxiang",
+    "lu_xun",
+    "huang_gai",
+    "cao_ren"
+   ],
+   "heroes": {
+    "zhao_yun": {
+     "level": 12,
+     "xp": 340,
+     "owned": 0,
+     "equipped": 0
+    },
+    "cao_cao": {
+     "level": 22,
+     "xp": 100,
+     "owned": 2,
+     "equipped": 1
+    },
+    "cao_ren": {
+     "level": 5,
+     "owned": 2,
+     "equipped": 1
+    },
+    "guan_yu": {
+     "level": 9,
+     "xp": 10,
+     "owned": 1,
+     "equipped": 1
+    },
+    "huang_gai": {
+     "level": 15,
+     "owned": 1,
+     "equipped": 1
+    }
+   }
+  }
+ },
+ {
+  "name": "weapon_select_2580x1080",
+  "script": "res://scripts/ui/screens/weapon_screen.gd",
+  "size": [
+   2580,
+   1080
+  ],
+  "t": 1.5,
+  "ctx": {
+   "mode": "select",
+   "cfg": {
+    "hero": "cao_cao",
+    "campaign": "guandu"
+   }
+  },
+  "profile": {
+   "gold": 1200,
+   "unlocked_heroes": [
+    "zhao_yun",
+    "guan_yu",
+    "zhang_fei",
+    "zhuge_liang",
+    "ma_chao",
+    "cao_cao",
+    "xiahou_dun",
+    "zhang_liao",
+    "xu_chu",
+    "sima_yi",
+    "sun_ce",
+    "zhou_yu",
+    "sun_shangxiang",
+    "lu_xun",
+    "huang_gai",
+    "cao_ren"
+   ],
+   "heroes": {
+    "zhao_yun": {
+     "level": 12,
+     "xp": 340,
+     "owned": 0,
+     "equipped": 0
+    },
+    "cao_cao": {
+     "level": 22,
+     "xp": 100,
+     "owned": 2,
+     "equipped": 1
+    },
+    "cao_ren": {
+     "level": 5,
+     "owned": 2,
+     "equipped": 1
+    },
+    "guan_yu": {
+     "level": 9,
+     "xp": 10,
+     "owned": 1,
+     "equipped": 1
+    },
+    "huang_gai": {
+     "level": 15,
+     "owned": 1,
+     "equipped": 1
+    }
+   }
+  },
+  "focus": "tier_2"
+ },
+ {
+  "name": "weapon_armory_1920x1440",
+  "script": "res://scripts/ui/screens/weapon_screen.gd",
+  "size": [
+   1920,
+   1440
+  ],
+  "t": 1.5,
+  "ctx": {
+   "mode": "armory",
+   "cfg": {
+    "hero": "zhou_yu"
+   }
+  },
+  "profile": {
+   "gold": 2450,
+   "unlocked_heroes": [
+    "zhao_yun",
+    "guan_yu",
+    "zhang_fei",
+    "zhuge_liang",
+    "ma_chao",
+    "huang_zhong",
+    "liu_bei",
+    "huang_yueying",
+    "zhurong",
+    "meng_huo",
+    "cao_cao",
+    "xiahou_dun",
+    "zhang_liao",
+    "xu_chu",
+    "dian_wei",
+    "xu_huang",
+    "cao_ren",
+    "sima_yi",
+    "zhen_ji",
+    "cai_wenji",
+    "sun_ce",
+    "zhou_yu",
+    "sun_quan",
+    "taishi_ci",
+    "gan_ning",
+    "huang_gai",
+    "lu_xun",
+    "sun_shangxiang",
+    "da_qiao",
+    "xiao_qiao"
+   ],
+   "heroes": {
+    "zhao_yun": {
+     "level": 12,
+     "xp": 340,
+     "owned": 0,
+     "equipped": 0
+    },
+    "cao_cao": {
+     "level": 22,
+     "xp": 100,
+     "owned": 2,
+     "equipped": 1
+    },
+    "cao_ren": {
+     "level": 5,
+     "owned": 2,
+     "equipped": 1
+    },
+    "guan_yu": {
+     "level": 9,
+     "xp": 10,
+     "owned": 1,
+     "equipped": 1
+    },
+    "huang_gai": {
+     "level": 15,
+     "owned": 1,
+     "equipped": 1
+    }
+   }
+  }
+ },
+ {
+  "name": "weapon_select_1280x720",
+  "script": "res://scripts/ui/screens/weapon_screen.gd",
+  "size": [
+   1280,
+   720
+  ],
+  "t": 1.5,
+  "ctx": {
+   "mode": "select",
+   "cfg": {
+    "hero": "cao_cao",
+    "campaign": "guandu"
+   }
+  },
+  "profile": {
+   "gold": 1200,
+   "unlocked_heroes": [
+    "zhao_yun",
+    "guan_yu",
+    "zhang_fei",
+    "zhuge_liang",
+    "ma_chao",
+    "cao_cao",
+    "xiahou_dun",
+    "zhang_liao",
+    "xu_chu",
+    "sima_yi",
+    "sun_ce",
+    "zhou_yu",
+    "sun_shangxiang",
+    "lu_xun",
+    "huang_gai",
+    "cao_ren"
+   ],
+   "heroes": {
+    "zhao_yun": {
+     "level": 12,
+     "xp": 340,
+     "owned": 0,
+     "equipped": 0
+    },
+    "cao_cao": {
+     "level": 22,
+     "xp": 100,
+     "owned": 2,
+     "equipped": 1
+    },
+    "cao_ren": {
+     "level": 5,
+     "owned": 2,
+     "equipped": 1
+    },
+    "guan_yu": {
+     "level": 9,
+     "xp": 10,
+     "owned": 1,
+     "equipped": 1
+    },
+    "huang_gai": {
+     "level": 15,
+     "owned": 1,
+     "equipped": 1
+    }
+   }
+  },
+  "focus": "tier_3"
+ }
+]

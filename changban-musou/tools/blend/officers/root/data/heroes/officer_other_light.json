@@ -1,0 +1,262 @@
+{
+ "id": "officer_other_light",
+ "name": "Warlord light officer",
+ "kingdom": "other",
+ "gender": "m",
+ "height": 1.0,
+ "palette": {
+  "main": "#26221f",
+  "accent": "#7a1a12",
+  "metal": "#505256",
+  "trim": "#c8883a",
+  "fx": "#ff6a3a",
+  "fx2": "#ffb070"
+ },
+ "appearance": {
+  "body": {
+   "avatar": "Male_Adult_10",
+   "bulk": 0.96,
+   "sleeves": "cloth",
+   "trousers": "cloth",
+   "boots": "boot",
+   "sleeve_color": "#1c1a18",
+   "trousers_color": "#141210",
+   "boot_color": "#14110f"
+  },
+  "face": {
+   "expression": "sneer",
+   "shape": "gaunt",
+   "jaw": "sharp",
+   "eyes": "narrow",
+   "brows": "upswept thin",
+   "age": 32,
+   "skin": "#b8906a",
+   "scar": {
+    "at": "right_brow",
+    "kind": "slash",
+    "length": 0.035,
+    "angle": 80
+   }
+  },
+  "hair": {
+   "style": "ponytail",
+   "color": "#120f0d",
+   "pos": "high",
+   "length": 0.5,
+   "cord": "#7a1a12"
+  },
+  "beard": {
+   "style": "none"
+  },
+  "headgear": {
+   "style": "rag_wrap",
+   "color": "#7a1a12",
+   "strips": 4
+  },
+  "torso": {
+   "style": "leather_jerkin",
+   "color": "#262220",
+   "black": true,
+   "open": 0.35,
+   "strap": "#14110f",
+   "belt": "#7a1a12"
+  },
+  "skirt": {
+   "style": "kilt_straps",
+   "count": 10,
+   "length": 0.5,
+   "color": "#262220",
+   "robe": "#161412"
+  },
+  "shoulders": {
+   "style": "fur_mantle",
+   "fur": "bear",
+   "side": "left"
+  },
+  "arms": {
+   "style": "spiked_bracers",
+   "metal": "iron",
+   "color": "#34302c",
+   "side": "right"
+  },
+  "legs": {
+   "style": "wraps",
+   "wraps": "leather",
+   "wrap_color": "#262220",
+   "boots": "tall"
+  },
+  "cloak": {
+   "style": "half_cloak",
+   "side": "right",
+   "color": "#2a2420",
+   "lining": "#7a1a12"
+  },
+  "extras": [
+   {
+    "style": "sash_tails",
+    "color": "#7a1a12"
+   },
+   {
+    "style": "bandolier",
+    "items": "pouch"
+   }
+  ],
+  "materials": {
+   "sleeve": {
+    "tex": "cotton_fine",
+    "tint": "#1c1a18"
+   },
+   "skirt_robe": {
+    "tex": "cotton_fine",
+    "tint": "#161412"
+   }
+  }
+ },
+ "type": "light",
+ "stance": "two",
+ "weapon": "zhang_liao",
+ "guard_pose": {
+  "spine": [
+   8.0,
+   -12.0,
+   0.0
+  ],
+  "head": [
+   -3.0,
+   14.0,
+   0.0
+  ],
+  "ul_l": [
+   -26.0,
+   0.0,
+   4.0
+  ],
+  "ll_l": [
+   30.0,
+   0.0,
+   0.0
+  ],
+  "ul_r": [
+   10.0,
+   0.0,
+   -5.0
+  ],
+  "ll_r": [
+   15.3,
+   0.0,
+   0.0
+  ],
+  "grip_r": [
+   -0.3,
+   1.22,
+   0.42
+  ],
+  "aim": [
+   0.985,
+   0.105,
+   0.138
+  ],
+  "reach": 0.55,
+  "pole_r": [
+   -0.6,
+   0.6,
+   -0.2
+  ]
+ },
+ "idle_pose": {
+  "spine": [
+   6.0,
+   -8.0,
+   0.0
+  ],
+  "head": [
+   -2.0,
+   8.0,
+   0.0
+  ],
+  "ul_l": [
+   -14.0,
+   0.0,
+   4.0
+  ],
+  "ll_l": [
+   16.0,
+   0.0,
+   0.0
+  ],
+  "ul_r": [
+   10.0,
+   0.0,
+   -4.0
+  ],
+  "ll_r": [
+   1.5,
+   0.0,
+   0.0
+  ],
+  "grip_r": [
+   0.04,
+   1.1,
+   0.22
+  ],
+  "aim": [
+   -0.324,
+   -0.5,
+   0.803
+  ],
+  "reach": 0.19,
+  "pole_r": [
+   -0.5,
+   -0.8,
+   -0.2
+  ]
+ },
+ "run_pose": {
+  "spine": [
+   16.0,
+   0.0,
+   0.0
+  ],
+  "head": [
+   -8.0,
+   0.0,
+   0.0
+  ],
+  "ul_l": [
+   -24.0,
+   0.0,
+   3.0
+  ],
+  "ll_l": [
+   30.0,
+   0.0,
+   0.0
+  ],
+  "ul_r": [
+   14.0,
+   0.0,
+   -3.0
+  ],
+  "ll_r": [
+   2.5,
+   0.0,
+   0.0
+  ],
+  "grip_r": [
+   -0.25,
+   1.002,
+   -0.072
+  ],
+  "aim": [
+   -0.101,
+   -0.259,
+   0.961
+  ],
+  "reach": 0.08,
+  "pole_r": [
+   -0.7,
+   -0.6,
+   -0.3
+  ]
+ }
+}

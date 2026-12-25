@@ -1,0 +1,80 @@
+{
+	"id": "sun_ce",
+	"name": "Sun Ce",
+	"name_cn": "孫策",
+	"courtesy": "Bofu",
+	"kingdom": "wu",
+	"gender": "m",
+	"title": "The Little Conqueror",
+	"bio": "Sun Ce, eldest son of Sun Jian, gathered his father's old followers and won Jiangdong with his sworn friend Zhou Yu. By 200 he held much of the lower Yangtze. An assassin's arrow felled him that year, at twenty-five, and his brother Sun Quan took his place.",
+	"quote_start": "Jiangdong is mine, and I will not give it back!",
+	"quote_win": "Brother Gongjin, we did it again!",
+	"quote_defeat": "Quan, brother... take the river from here.",
+	"stats": {
+		"hp": 114,
+		"atk": 1.2,
+		"def": 1.0,
+		"speed": 7.0,
+		"musou": 1.1
+	},
+	"difficulty": 2,
+	"height": 1.04,
+	"weapon": "sun_ce",
+	"stance": "two",
+	"element": "none",
+	"palette": {
+		"main": "#a8321f",
+		"accent": "#5a1e14",
+		"metal": "#b8855a",
+		"trim": "#d99a52",
+		"fx": "#ff6a3a",
+		"fx2": "#ffc79a"
+	},
+	"moves": {
+		"L1": {
+			"name": "Rash Slash"
+		},
+		"L2": {
+			"name": "Young Tiger"
+		},
+		"L3": {
+			"name": "Bold Chop"
+		},
+		"L4": {
+			"name": "Dawn Edge"
+		},
+		"L5": {
+			"name": "Conqueror's Step"
+		},
+		"H1": {
+			"name": "Heavy Tide"
+		},
+		"H2": {
+			"name": "Jiangdong Cleave"
+		},
+		"H3": {
+			"name": "Rampart Smash"
+		},
+		"H4": {
+			"name": "Cub's Roar"
+		},
+		"H5": {
+			"name": "Shattered Gate"
+		},
+		"JL": {
+			"name": "Leaping Cub"
+		},
+		"JH": {
+			"name": "Eagle Plunge"
+		},
+		"DA": {
+			"name": "Charge Home"
+		},
+		"MU": {
+			"name": "Tiger Tempest"
+		},
+		"MF": {
+			"name": "Conquest Wave"
+		}
+	}
+}

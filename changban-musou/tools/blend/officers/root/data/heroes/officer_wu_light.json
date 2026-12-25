@@ -1,0 +1,263 @@
+{
+ "id": "officer_wu_light",
+ "name": "Wu light officer",
+ "kingdom": "wu",
+ "gender": "m",
+ "height": 0.99,
+ "palette": {
+  "main": "#c02a1c",
+  "accent": "#e8d8c0",
+  "metal": "#b8793a",
+  "trim": "#d8a84a",
+  "fx": "#ff8a6a",
+  "fx2": "#ffe0a0"
+ },
+ "appearance": {
+  "body": {
+   "avatar": "Male_Adult_10",
+   "bulk": 0.95,
+   "sleeves": "cloth",
+   "trousers": "cloth",
+   "boots": "boot",
+   "sleeve_color": "#c42a1c",
+   "trousers_color": "#3a2a24",
+   "boot_color": "#2a1a14"
+  },
+  "face": {
+   "expression": "smirk",
+   "shape": "oval",
+   "jaw": "pointed",
+   "eyes": "almond upturned",
+   "brows": "upswept thin",
+   "age": 26,
+   "skin": "#c89a70"
+  },
+  "hair": {
+   "style": "ponytail",
+   "color": "#14110e",
+   "pos": "high",
+   "length": 0.5,
+   "cord": "#c02a1c"
+  },
+  "beard": {
+   "style": "none"
+  },
+  "headgear": {
+   "style": "skull_cap",
+   "color": "#b8793a",
+   "rim": "#c02a1c",
+   "button": "#d8a84a",
+   "material": "iron"
+  },
+  "torso": {
+   "style": "brigandine",
+   "color": "#a01a10",
+   "trim": "#d8a84a",
+   "cord": "#d8a84a",
+   "belt": "#c02a1c",
+   "under": "#c02a1c",
+   "peplum": false
+  },
+  "skirt": {
+   "style": "short_skirt",
+   "length": 0.66,
+   "color": "#c02a1c",
+   "hem": "zigzag"
+  },
+  "shoulders": {
+   "style": "scallop_plates",
+   "motif": "scallop",
+   "size": 0.9,
+   "color": "#b8793a"
+  },
+  "arms": {
+   "style": "leather_bracers",
+   "color": "#5a3426"
+  },
+  "legs": {
+   "style": "wraps",
+   "wraps": "puttee",
+   "wrap_color": "#e8d8c0",
+   "boots": "soft"
+  },
+  "cloak": {
+   "style": "short_cape",
+   "color": "#c02a1c",
+   "lining": "#6a1008",
+   "length": "hip"
+  },
+  "extras": [
+   {
+    "style": "sash_tails",
+    "color": "#c02a1c"
+   },
+   {
+    "style": "neck_scarf",
+    "color": "#c02a1c"
+   }
+  ],
+  "materials": {
+   "torso_cord": {
+    "tint": "#d8a84a"
+   },
+   "torso_robe": {
+    "tint": "#c02a1c"
+   },
+   "sleeve": {
+    "tex": "cotton_fine",
+    "tint": "#c42a1c"
+   },
+   "skirt_robe": {
+    "tex": "cotton_fine",
+    "tint": "#c02a1c"
+   }
+  }
+ },
+ "type": "light",
+ "stance": "two",
+ "weapon": "zhang_liao",
+ "guard_pose": {
+  "spine": [
+   8.0,
+   -12.0,
+   0.0
+  ],
+  "head": [
+   -3.0,
+   14.0,
+   0.0
+  ],
+  "ul_l": [
+   -26.0,
+   0.0,
+   4.0
+  ],
+  "ll_l": [
+   30.0,
+   0.0,
+   0.0
+  ],
+  "ul_r": [
+   10.0,
+   0.0,
+   -5.0
+  ],
+  "ll_r": [
+   15.3,
+   0.0,
+   0.0
+  ],
+  "grip_r": [
+   -0.3,
+   1.22,
+   0.42
+  ],
+  "aim": [
+   0.985,
+   0.105,
+   0.138
+  ],
+  "reach": 0.55,
+  "pole_r": [
+   -0.6,
+   0.6,
+   -0.2
+  ]
+ },
+ "idle_pose": {
+  "spine": [
+   6.0,
+   -8.0,
+   0.0
+  ],
+  "head": [
+   -2.0,
+   8.0,
+   0.0
+  ],
+  "ul_l": [
+   -14.0,
+   0.0,
+   4.0
+  ],
+  "ll_l": [
+   16.0,
+   0.0,
+   0.0
+  ],
+  "ul_r": [
+   10.0,
+   0.0,
+   -4.0
+  ],
+  "ll_r": [
+   1.5,
+   0.0,
+   0.0
+  ],
+  "grip_r": [
+   0.04,
+   1.1,
+   0.22
+  ],
+  "aim": [
+   -0.324,
+   -0.5,
+   0.803
+  ],
+  "reach": 0.19,
+  "pole_r": [
+   -0.5,
+   -0.8,
+   -0.2
+  ]
+ },
+ "run_pose": {
+  "spine": [
+   16.0,
+   0.0,
+   0.0
+  ],
+  "head": [
+   -8.0,
+   0.0,
+   0.0
+  ],
+  "ul_l": [
+   -24.0,
+   0.0,
+   3.0
+  ],
+  "ll_l": [
+   30.0,
+   0.0,
+   0.0
+  ],
+  "ul_r": [
+   14.0,
+   0.0,
+   -3.0
+  ],
+  "ll_r": [
+   2.5,
+   0.0,
+   0.0
+  ],
+  "grip_r": [
+   -0.25,
+   1.002,
+   -0.072
+  ],
+  "aim": [
+   -0.101,
+   -0.259,
+   0.961
+  ],
+  "reach": 0.08,
+  "pole_r": [
+   -0.7,
+   -0.6,
+   -0.3
+  ]
+ }
+}

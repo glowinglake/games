@@ -1,0 +1,130 @@
+{
+ "id": "officer_wu_heavy",
+ "name": "Wu heavy officer",
+ "kingdom": "wu",
+ "gender": "m",
+ "height": 1.08,
+ "palette": {
+  "main": "#c02a1c",
+  "accent": "#e8d8c0",
+  "metal": "#b8793a",
+  "trim": "#d8a84a",
+  "fx": "#ff8a6a",
+  "fx2": "#ffe0a0"
+ },
+ "appearance": {
+  "body": {
+   "avatar": "Male_Adult_07",
+   "bulk": 1.2,
+   "belly": 0.05,
+   "sleeves": "cloth",
+   "trousers": "cloth",
+   "boots": "boot",
+   "sleeve_color": "#c42a1c",
+   "trousers_color": "#3a2a24",
+   "boot_color": "#2a1a14"
+  },
+  "face": {
+   "expression": "rage",
+   "shape": "broad square",
+   "jaw": "heavy",
+   "eyes": "wide",
+   "brows": "thick upswept",
+   "nose": "big",
+   "age": 38,
+   "weathered": 0.7,
+   "skin": "#b07c58"
+  },
+  "hair": {
+   "style": "messy_knot",
+   "color": "#16120f",
+   "band": "#c02a1c"
+  },
+  "beard": {
+   "style": "tiger",
+   "color": "#16120f",
+   "length": 0.16
+  },
+  "headgear": {
+   "style": "headband",
+   "color": "#c02a1c",
+   "plaque": "gem",
+   "plumes": 3,
+   "plume_color": "#e02818",
+   "tails": 2,
+   "tail_len": 0.5
+  },
+  "torso": {
+   "style": "brigandine",
+   "color": "#a01a10",
+   "trim": "#d8a84a",
+   "cord": "#d8a84a",
+   "belt": "#3a2a1a",
+   "under": "#c02a1c",
+   "collar": "#c02a1c",
+   "studs": "#d8a84a"
+  },
+  "skirt": {
+   "style": "kilt_straps",
+   "count": 12,
+   "length": 0.46,
+   "color": "#a01a10",
+   "robe": "#c02a1c"
+  },
+  "shoulders": {
+   "style": "round_plates",
+   "size": 1.3,
+   "shape": "disc",
+   "metal": "bronze",
+   "color": "#b8793a",
+   "trim": "#d8a84a",
+   "studs": true,
+   "lining": "#c02a1c"
+  },
+  "arms": {
+   "style": "banded_bracers",
+   "color": "#5a3426",
+   "band_color": "#b8793a",
+   "bands": 3
+  },
+  "legs": {
+   "style": "armored_legs",
+   "greaves": "bronze",
+   "cuisses": false,
+   "boots": "riding"
+  },
+  "cloak": {
+   "style": "short_cape",
+   "color": "#c02a1c",
+   "lining": "#6a1008",
+   "length": "waist"
+  },
+  "extras": [
+   {
+    "style": "sash_tails",
+    "color": "#c02a1c"
+   }
+  ],
+  "materials": {
+   "torso_collar": {
+    "tint": "#c02a1c"
+   },
+   "torso_cord": {
+    "tint": "#d8a84a"
+   },
+   "torso_robe": {
+    "tint": "#c02a1c"
+   },
+   "sleeve": {
+    "tex": "cotton_fine",
+    "tint": "#c42a1c"
+   },
+   "skirt_robe": {
+    "tex": "cotton_fine",
+    "tint": "#c02a1c"
+   }
+  }
+ },
+ "type": "heavy",
+ "body_only": true
+}

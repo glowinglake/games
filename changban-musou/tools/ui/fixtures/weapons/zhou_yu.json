@@ -1,0 +1,57 @@
+{
+	"id": "zhou_yu",
+	"hero": "zhou_yu",
+	"name": "Lyre Sword",
+	"name_cn": "琴劍",
+	"type": "sword",
+	"grip": "one",
+	"lore": "A slender sword with a bright blade and a hilt carved like a lyre. Its owner loved music and fire in about equal parts.",
+	"length": 1.1,
+	"dual": false,
+	"tiers": [
+		{
+			"name": "Music Master's Sword",
+			"atk": 1.0,
+			"reach": 1.0,
+			"speed": 1.0,
+			"element": "none",
+			"skill": "none",
+			"glow": 0.0,
+			"cost": 0,
+			"tint": "#c49a6e"
+		},
+		{
+			"name": "Lyre Sword",
+			"atk": 1.15,
+			"reach": 1.06,
+			"speed": 1.025,
+			"element": "none",
+			"skill": "fire",
+			"glow": 0.1,
+			"cost": 600,
+			"tint": "#d6955e"
+		},
+		{
+			"name": "Crimson Lyre Sword",
+			"atk": 1.32,
+			"reach": 1.15,
+			"speed": 1.075,
+			"element": "fire",
+			"skill": "musou_gain",
+			"glow": 0.4,
+			"cost": 1500,
+			"tint": "#ea904c"
+		},
+		{
+			"name": "Phoenix Lyre Sword",
+			"atk": 1.55,
+			"reach": 1.26,
+			"speed": 1.125,
+			"element": "fire",
+			"skill": "wave_on_h4",
+			"glow": 0.9,
+			"cost": 3200,
+			"tint": "#ff8a3a"
+		}
+	]
+}

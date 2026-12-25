@@ -1,0 +1,132 @@
+{
+  "id": "zhurong",
+  "hero": "zhurong",
+  "name": "Flying Knives",
+  "name_cn": "飛刀",
+  "type": "dagger",
+  "grip": "dual",
+  "lore": "Five leaf-bladed knives with a flame pattern etched into each blade, a ring pommel and a red silk-and-hemp cord of about four and a half metres. Two knives ride in her fists, reversed, and three wait in the rack on her back. The novel says her flying knives never miss; the cords that pull them home are our own invention.",
+  "length": 0.3,
+  "dual": true,
+  "tiers": [
+    {
+      "name": "Southern Throwing Knives",
+      "atk": 1.0,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "none",
+      "glow": 0.0,
+      "cost": 0,
+      "tint": "#d4d8dc",
+      "name_cn": "南蠻飛刀"
+    },
+    {
+      "name": "Ember-Tail Knives",
+      "atk": 1.1,
+      "reach": 1.2,
+      "speed": 1.05,
+      "element": "none",
+      "skill": "range",
+      "glow": 0.15,
+      "cost": 600,
+      "tint": "#ff9a3a",
+      "name_cn": "焰尾飛刀"
+    },
+    {
+      "name": "Fire Clan Knives",
+      "atk": 1.25,
+      "reach": 1.2,
+      "speed": 1.1,
+      "element": "fire",
+      "skill": "fire",
+      "glow": 0.35,
+      "cost": 1500,
+      "tint": "#ff7a1a",
+      "name_cn": "火族飛刀"
+    },
+    {
+      "name": "Five Tongues of Zhurong",
+      "atk": 1.45,
+      "reach": 1.3,
+      "speed": 1.15,
+      "element": "fire",
+      "skill": "wave_on_h4",
+      "glow": 0.8,
+      "cost": 3500,
+      "tint": "#ffd36b",
+      "name_cn": "祝融五焰"
+    }
+  ],
+  "model": {
+    "type": "dagger",
+    "dual": true,
+    "blade": {
+      "style": "dagger",
+      "length": 0.18,
+      "width": 0.0165,
+      "shape": "leaf",
+      "tip": "needle",
+      "tip_len": 0.06,
+      "thick": 0.0034,
+      "wave": {
+        "n": 3,
+        "amp": 0.0035
+      },
+      "fullers": [
+        {
+          "from": 0.1,
+          "to": 0.78,
+          "width": 0.24,
+          "depth": 0.4,
+          "glow": true
+        }
+      ]
+    },
+    "guard": {
+      "type": "bar",
+      "span": 0.05,
+      "depth": 0.009,
+      "thick": 0.007,
+      "boss": "none",
+      "ends": "ball"
+    },
+    "grip": {
+      "length": 0.12,
+      "radius": 0.0135,
+      "shape": "swell",
+      "wrap": "bands",
+      "wrap_material": "wrap",
+      "material": "leather",
+      "bands": 5,
+      "band_width": 0.011
+    },
+    "pommel": {
+      "type": "ring",
+      "size": 0.012,
+      "ring_radius": 0.021
+    },
+    "tassel": {
+      "at": "pommel",
+      "length": 0.34,
+      "size": 1.0
+    },
+    "colors": {
+      "wrap": "#a8261a",
+      "tassel": "#c23a22",
+      "leather": "#1e1a18",
+      "trim": "#d9a441",
+      "lacquer": "#1e1a18"
+    },
+    "left": {
+      "blade": {
+        "length": 0.18
+      },
+      "colors": {
+        "wrap": "#a8261a",
+        "tassel": "#c23a22"
+      }
+    }
+  },
+  "lore_cn": "五柄刻有火焰紋之柳葉飛刀，環首繫四公尺半紅絲麻繩。兩刀倒握於手，三刀備於背囊；演義載其飛刀百發百中，繩索回收皆出巧思。"
+}

@@ -1,0 +1,21 @@
+; Fixture project for the shader corpus (never opened by the engine)
+config_version=5
+
+[application]
+
+config/name="shader corpus"
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
+
+[shader_globals]
+
+wind_field={
+"type": "vec4",
+"value": Vector4(3, 0, 2, 0)
+}
+fog_amount={
+"type": "float",
+"value": 0.5
+}

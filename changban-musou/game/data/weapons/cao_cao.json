@@ -1,0 +1,118 @@
+{
+  "id": "cao_cao",
+  "hero": "cao_cao",
+  "name": "Seven-Star Saber",
+  "name_cn": "七星刀",
+  "type": "dao",
+  "grip": "one",
+  "lore": "A ring-pommel saber with a thick spine and no guard, the blade of a Han officer. Tradition says Wang Yun gave Cao Cao a sword like it, and small gold dots mark the Big Dipper on its flat.",
+  "length": 1.0,
+  "dual": false,
+  "model": {
+    "type": "dao",
+    "blade": {
+      "style": "tang",
+      "length": 0.68,
+      "width": 0.0225,
+      "back": 0.4,
+      "curve": 0.016,
+      "thick": 0.0062,
+      "tip": "clip",
+      "tip_len": 0.09,
+      "fullers": [
+        {
+          "from": 0.1,
+          "to": 0.66,
+          "width": 0.1,
+          "depth": 0.5,
+          "at": 0.68,
+          "glow": true
+        }
+      ]
+    },
+    "guard": {
+      "type": "disc",
+      "radius": 0.033,
+      "lobes": 0,
+      "thick": 0.006,
+      "squash": 0.8
+    },
+    "pommel": {
+      "type": "ring",
+      "size": 0.024,
+      "ring_radius": 0.03
+    },
+    "grip": {
+      "wrap": "rings",
+      "length": 0.19
+    },
+    "collar": {
+      "type": "habaki",
+      "length": 0.026
+    },
+    "tassel": {
+      "at": "pommel",
+      "length": 0.32,
+      "material": "tassel",
+      "mode": "socket"
+    },
+    "colors": {
+      "wrap": "#2a2570",
+      "lacquer": "#17161f",
+      "trim": "#c8a24a",
+      "tassel": "#5a4bd6",
+      "glow": "#6f5cff"
+    }
+  },
+  "tiers": [
+    {
+      "name": "Plain Ring Saber",
+      "name_cn": "素環刀",
+      "atk": 1.0,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "none",
+      "glow": 0.0,
+      "cost": 0,
+      "tint": "#9aa0ab"
+    },
+    {
+      "name": "Dipper-Studded Saber",
+      "name_cn": "北斗刀",
+      "atk": 1.1,
+      "reach": 1.0,
+      "speed": 1.08,
+      "element": "none",
+      "skill": "attack_speed",
+      "glow": 0.2,
+      "cost": 900,
+      "tint": "#7c74c9"
+    },
+    {
+      "name": "Indigo Star Saber",
+      "name_cn": "靛星刀",
+      "atk": 1.22,
+      "reach": 1.05,
+      "speed": 1.08,
+      "element": "lightning",
+      "skill": "lightning",
+      "glow": 0.5,
+      "cost": 2600,
+      "tint": "#5a4bd6"
+    },
+    {
+      "name": "Seven-Star Treasure Saber",
+      "name_cn": "七星寶刀",
+      "atk": 1.38,
+      "reach": 1.1,
+      "speed": 1.12,
+      "element": "lightning",
+      "skill": "musou_gain",
+      "glow": 0.9,
+      "cost": 6500,
+      "tint": "#b9a6ff"
+    }
+  ],
+  "lore_cn": "厚背無格之環首寶刀，漢室武將之器。相傳王允曾以七星寶刀相贈，刀身平嵌金星七點，形如北斗七星。"
+}

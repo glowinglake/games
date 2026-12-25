@@ -1,0 +1,4 @@
+[{"name":"t_ual1_sword_attack","src":"ual1:Sword_Attack"},
+ {"name":"t_accad_cross","src":"accad:Male2_E3_CrossLeft"},
+ {"name":"t_ual1_walk","src":"ual1:Walk_Loop","loop":true},
+ {"name":"t_ual1_jog","src":"ual1:Jog_Fwd_Loop","loop":true}]

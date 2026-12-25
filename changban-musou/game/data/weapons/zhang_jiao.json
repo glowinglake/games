@@ -1,0 +1,124 @@
+{
+  "id": "zhang_jiao",
+  "hero": "zhang_jiao",
+  "name": "Nine-Section Taoist Staff",
+  "name_cn": "九節杖",
+  "type": "staff",
+  "grip": "staff",
+  "lore": "A ritual staff of nine bamboo sections, each bound with an iron ring, and a crescent bar at the top where nine small bells hang. Zhang Jiao leans on it when he walks and strikes it on the ground when he calls the storm.",
+  "length": 1.9,
+  "dual": false,
+  "model": {
+    "type": "staff",
+    "top": {
+      "type": "crescent",
+      "radius": 0.12,
+      "material": "blade"
+    },
+    "bottom": {
+      "type": "ferrule",
+      "material": "iron"
+    },
+    "shaft": {
+      "length": 1.62,
+      "grip_at": 0.55,
+      "reach": 0.42,
+      "radius": 0.0155,
+      "material": "bamboo",
+      "hoops": {
+        "every": 0.17,
+        "from": 0.1,
+        "to": 1.55,
+        "width": 0.016,
+        "material": "iron",
+        "bulge": 1.35
+      },
+      "bands": [
+        {
+          "at": 1.52,
+          "width": 0.03,
+          "material": "trim"
+        },
+        {
+          "at": 0.1,
+          "width": 0.03,
+          "material": "trim"
+        },
+        {
+          "at": 0.84,
+          "width": 0.022,
+          "material": "glow"
+        }
+      ]
+    },
+    "tassel": {
+      "length": 0.3
+    },
+    "colors": {
+      "trim": "#f1d56a",
+      "wrap": "#1a1610",
+      "tassel": "#d4a017",
+      "iron": "#2a2418"
+    },
+    "materials": {
+      "bamboo": {
+        "tint": [
+          1.6,
+          1.42,
+          0.5
+        ]
+      }
+    }
+  },
+  "tiers": [
+    {
+      "name": "Bamboo Ritual Staff",
+      "atk": 1.0,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "none",
+      "glow": 0.0,
+      "cost": 0,
+      "tint": "#b8a468",
+      "name_cn": "竹製法杖"
+    },
+    {
+      "name": "Taiping Nine-Section Staff",
+      "atk": 1.2,
+      "reach": 1.03,
+      "speed": 1.03,
+      "element": "none",
+      "skill": "lightning",
+      "glow": 0.25,
+      "cost": 900,
+      "tint": "#d4a017",
+      "name_cn": "太平九節杖"
+    },
+    {
+      "name": "Staff of the Great Teacher",
+      "atk": 1.5,
+      "reach": 1.07,
+      "speed": 1.06,
+      "element": "dark",
+      "skill": "musou_gain",
+      "glow": 0.7,
+      "cost": 2800,
+      "tint": "#e6c04a",
+      "name_cn": "大賢良師杖"
+    },
+    {
+      "name": "Nine-Section Staff of Yellow Heaven",
+      "atk": 1.85,
+      "reach": 1.1,
+      "speed": 1.09,
+      "element": "lightning",
+      "skill": "lightning",
+      "glow": 1.3,
+      "cost": 7000,
+      "tint": "#fff0a0",
+      "name_cn": "黃天九節杖"
+    }
+  ],
+  "lore_cn": "九節竹身道家法杖，每節束鐵環，杖頂橫新月架並懸九枚小鈴。張角行則拄杖，呼風喚雨之時便以杖頓地。"
+}

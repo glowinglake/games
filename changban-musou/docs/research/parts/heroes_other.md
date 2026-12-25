@@ -1,0 +1,235 @@
+# PART heroes_other
+
+Scope: six enemy-only officers (kingdom=other). Notation in move lines: d = duration (s), t = first hit (s), c = cancel (s), r = range (m), half = half-angle (deg). Damage is at player-hero base scale; the engine multiplies it by the boss atk below. Boss hp is given as a real number (x multiplier of the base 100). Every musou cast of an officer ends with MF (MU loops first, then MF). Boss phases switch at hp 70% and 35%.
+
+<!--HERO id=lu_bu|kingdom=other|gender=m|weapon=Sky-Piercer Halberd 方天畫戟 two-branch ji 3.4 m|rhythm=fast and heavy, wide spins and leaps, no pause|effect=crimson-black arcs, red afterimages|element=dark|stance=two-->
+## Lu Bu 呂布 (Fengxian 奉先) - "The Flying General" [lu_bu]
+- **Role and combat personality:** The strongest enemy: he never stands still and chains fast wide spins and leaps, but each strike has a huge pose with a red afterimage so the player can read it. He punishes panic, yet every leap ends in a clear kneeling opening for a patient player.
+- **Facts:** [history] nicknamed "Flying General", famed archer and horseman, owned Red Hare; records give no description of his looks; shot the curved blade of a ji set at his camp gate to stop a battle; dodged a hand-axe Dong Zhuo threw. [novel] the name Fangtian Huaji, golden headdress, flowery battle robe, lion-motif belt, Hulao Gate duel with the three brothers. [opera/folk] pheasant-tail feathers on his crown. [invented] red afterimage telegraphs, dark element.
+- **Body:** 34, h1.15 (2.07 m), tall, long-limbed, deep chest, light on his toes; always bouncing, walks in long predator strides with the halberd on his shoulder.
+- **Face:** lean, strong jaw, sharp upturned eyes, thick straight brows, pale bronze skin, no scar, cold half-smile.
+- **Hair:** long black, high topknot through the crown, tail to mid-back.   **Beard:** none, thin short moustache.
+- **Headgear:** purple-gold three-prong hair crown with two 1.2 m banded pheasant-tail feathers arching up and curling forward; crimson cords.
+- **Armor:** scarlet lamellar breastplate, gold beast-head pauldrons, flowery crimson brocade robe under it, gold lion-face belt buckle, black lacquer vambraces with gold rivets, scarlet tasset skirt, black boots with red tops.
+- **Cloth:** brocade robe skirt, long scarlet sash tails at the waist, crown cords; all trail behind in motion.
+- **Colors:** main #a8101c, accent #15101a, metal #c8a24a, trim #e6d3a0, fx #e0142c, fx2 #1c0a18. Logic: scarlet and black like blood and ink, gold only for rank, red fx with a black core.
+- **Silhouette feature:** the two long curved pheasant-tail plumes rising 1.2 m above the head (plus the two-crescent halberd head).
+- **Weapon:** Sky-Piercer Halberd / 方天畫戟; ji (two-branch); 3.4 m; two hands; [history] the ji is a real Han polearm, [novel] the name and its fame, [invented] the red pennon and gold bands. Central spear blade 0.5 m, two crescent side blades (0.9 m span), red silk pennon under the head, black lacquer shaft with gold bands, iron butt spike. Idle: slanted across the back shoulder, tip forward. Guard: shaft level across the chest, both hands, front foot forward.
+- **Weapon tiers (4):** Xiliang Ji / Flying General's Ji / Sky-Piercer 方天畫戟 / Sky-Piercer, Crimson Dawn.
+- **Stance / element:** two, dark: a two-handed halberd for wide arcs; dark gives the crimson-black trails.
+- **Identity:** FORM: wide circular halberd arcs with full-body leaps, feet always moving. TIME: triplet bursts with 0.09-0.12 s between hits and no rest; the only gap is the 1.2 s kneel after the leap. EFFECT: crimson-black trails, a red ghost of every wind-up pose (0.25 s), a red ground circle before the leap.
+- **Suggested stats:** hp 900 (x9 of base 100), atk 1.5, def 1.3, speed 7.4, musou 1.2, boss tier (hardest).
+- **Title / quotes:** title "The Flying General"; start "Who dares stand before the Flying General?"; win "Is that all the heroes of the realm?"; defeat "Bind me tight... a tiger cannot be held loose."
+- **Boss behaviour:** Phase 1: chains L1-L3, then backsteps; DA to close the gap; MU one loop. Phase 2 (below 70%): chains to L5 and H2/H4, speed x1.15, red ghosts of his next dash stay 0.3 s; MU two loops. Phase 3 (below 35%): no backstep, H5 added, MU three loops, MF lands twice (second leap 5 m). Unblockable: MF, shown by a red circle r7 on the ground 0.6 s before takeoff. Weakness: dodge out of the circle, then hit him freely during the 1.2 s kneel (armor off, +50% damage).
+- **Moves** (chain: L1 to L5, then L1 again; heavy after n lights is H(n+1); H1 from neutral):
+  - **L1 Crimson Draw** d0.48 t0.16 c0.30: step-in, halberd cocked behind right hip with a red ghost, one flat right-to-left sweep. 1 hit, arc r3.8 half 75, dmg 13, stagger; crimson crescent trail.
+  - **L2 Twin Moon Snap** d0.44 t0.12 c0.28: reverses the sweep without pause, crescent blade then butt spike. 2 hits 0.12 s apart, arc r3.6 half 90, dmg 10 each, stagger; paired red arcs.
+  - **L3 Piercing Stab** d0.50 t0.18 c0.32: slides 2.5 m, two-hand thrust, red afterimage stretched behind. 1 hit, line r5.8 width 0.9, dmg 15; soldiers in the line fly back in a domino row; thin red streak.
+  - **L4 Whirl Fang** d0.62 t0.14 c0.38: full 360 spin, halberd at hip height. 3 hits 0.09 s apart, circle r3.6, dmg 10 each, stagger then push outward; red spiral trail.
+  - **L5 Skyfall Chop** d0.80 t0.30 c0.58 (finisher): leaps 2 m up and 3 m forward, overhead chop. Hit 1 arc r4.0 half 60 dmg 16; hit 2 at +0.12 ring r5.0 inner 2.5 dmg 12, knockdown; red-black ground crack.
+  - **H1 Sky-Rending Overhead** d0.95 t0.38 c0.65: both hands lift the halberd high, red ghost freezes 0.15 s, then smashes down. 1 hit, line r6.5 width 1.6, dmg 34, knockdown, hit-stop 0.1; ground crack.
+  - **H2 Rising Crescent** d0.80 t0.28 c0.55: crouch, upward diagonal cut from low left to high right. 1 hit, arc r4.2 half 100, dmg 26, launch 6 (juggle starter); rising crimson crescent.
+  - **H3 Twin Gale** d0.95 t0.24 c0.65: two full spins (720) with arms wide. 2 hits 0.28 s apart, circle r4.4, dmg 22 each; first knocks back, second launches; dark-red wind spirals.
+  - **H4 Falling Star Plunge** d1.15 t0.55 c0.85: leaps 6 m forward and 3 m high, lands tip-first; shadow circle shows 0.4 s before. Hit 1 circle r3.5 dmg 30; hit 2 at +0.12 ring r6 inner 3.5 dmg 18; ground slam ends juggles.
+  - **H5 Crimson Cross** d1.00 t0.30 c0.70: X-shaped cut, down-right then down-left. 2 hits 0.18 s apart, cone_far from 1.5 range 7.5 arc 45, dmg 24 each, knock 8, soldiers fall in a wedge; red X ghost frozen 0.2 s.
+  - **JL Spinning Fall** d0.55 t0.14 c0.38: mid-air tumble, halberd at arm's length. 2 hits 0.10 s apart, circle r3.4, dmg 11 each, stagger; small red ring on landing.
+  - **JH Meteor Dive** d0.70 t0.34 c0.55: tip-down diagonal dive. 1 hit, cone_far from 1.0 range 6.0 arc 40, dmg 28, knockdown; red streak and a dust fan.
+  - **DA Streak Through** d0.80 t0.16 c0.55: sprints 9 m leaving three red ghosts, thrusts, then back-hand slash. Hit 1 line r9 width 1.0 dmg 16; hit 2 at 0.36 arc r3.2 half 100 dmg 14; long red streak.
+  - **MU Crimson Typhoon** d1.6, loop 0.5 to 1.1, spin 720 per loop, min 1.0 s: arms extended, walks 1 m forward while whirling. 6 hits 0.10 s apart per loop, ring r6.0 inner 1.2 (safe close to him), dmg 14 each; red-black vortex lifts soldiers.
+  - **MF Heaven-Rend Leap** d2.8 t1.2 c2.8 (unblockable): crouches 0.6 s on a red circle r7, leaps 8 m. Hit 1 circle r4 dmg 30 launch 5; hit 2 at 1.4 ring r9 inner 4 dmg 40 knock 10; kneels 1.2 s. Time-stop 0.15 s.
+
+<!--HERO id=dong_zhuo|kingdom=other|gender=m|weapon=Xiliang Tyrant Falchion 西涼巨彎刀 huge curved sword 1.8 m|rhythm=slow tyrant with bodyguards, armor always|effect=gold shock rings, bodyguard call|element=none|stance=two-->
+## Dong Zhuo 董卓 (Zhongying 仲穎) - "The Tyrant of Chang'an" [dong_zhuo]
+- **Role and combat personality:** A slow, wide, always-armored tyrant: nothing staggers him except guard-break, and his huge gold-ringed cuts hit hard but come late. He stands back and calls Xiliang guards, so the fight is about crowd control and flanking, not speed.
+- **Facts:** [history] from Liang Province (Lintao), strong and a skilled horse archer; took Luoyang 189, deposed Emperor Shao, ransacked tombs, burned palaces, moved the court to Chang'an, built Mei fortress with 30 years of food; killed 192 by Lu Bu, his armor first stopped Li Su's ji; once threw a hand-axe at Lu Bu. [novel] Diaochan plot, Lu Bu spears his throat. [opera/folk] the glutton tyrant; navel-lamp tale is a later anecdote. [invented] gold shock rings, guard call, the falchion look.
+- **Body:** 55, h1.18 (2.12 m), huge and wide (build x1.35), big belly and thick neck; slow rolling walk, each step shakes the ground a little.
+- **Face:** heavy jowls, small shrewd eyes under thick brows, ruddy greasy skin, no scar, sneer.
+- **Hair:** black-grey, topknot under the crown.   **Beard:** full square grey-black beard to mid-chest, oiled.
+- **Headgear:** tall Han official crown, gold-chased front, purple cap, two hanging jade beads.
+- **Armor:** gold-chased black lacquer plate-and-lamellar cuirass with armored belly plate; huge round gold tiger-head shoulder discs; thick vambraces; heavy tasset skirt; iron boots.
+- **Cloth:** purple brocade under-robe, long purple cape (1.2 m) with gold cloud embroidery, gold sash, jade belt pendants.
+- **Colors:** main #4b2160, accent #d4a82c, metal #8a7a46, trim #e9d28a, fx #f0c030, fx2 #5a2a7a. Logic: purple and gold show wealth and cruelty; dull iron under the gold shows the soldier he was.
+- **Silhouette feature:** two huge round gold shoulder discs on a bell-wide body under a tall crown; the widest enemy.
+- **Weapon:** Xiliang Tyrant Falchion / 西涼巨彎刀; huge curved sword (dao); 1.8 m; two hands; [history] curved single-edged dao and Liang cavalry steel exist in Han armies, [invented] this exact blade. Blade 1.3 m, belly 0.28 m wide, gold-chased spine, wolf-head pommel, purple cord. Idle: rests on the right shoulder. Guard: blade upright before the face, two hands.
+- **Weapon tiers (4):** Liang Province Saber / Tyrant's Falchion / Gold-Chased Falchion / Xiliang Tyrant Falchion 西涼巨彎刀.
+- **Stance / element:** two, none: gold rings are visual only; no element so armor, not magic, is his identity.
+- **Identity:** FORM: planted wide stance, heavy swings with the whole upper body, stamps. TIME: slow two-beat (long-long), 0.8-1.6 s per move, 0.2-0.3 s between multi-hits. EFFECT: gold shock rings on every hit, guard summon.
+- **Suggested stats:** hp 700 (x7 of base 100), atk 1.3, def 1.8 (armor always), speed 4.4, musou 1.0, boss tier.
+- **Title / quotes:** title "The Tyrant of Chang'an"; start "Kneel! The Han belongs to Dong Zhongying now!"; win "Burn it all. Who will stop me?"; defeat "Fengxian... my own son... where is he?"
+- **Boss behaviour:** Phase 1: slow L chain, H1, one H4 call (4 guards). Phase 2 (below 70%): H4 returns when fewer than 2 guards live, adds H3 and H5; MU one loop. Phase 3 (below 35%): MU two loops, MF calls 6 guards. Unblockable: MF, 1.2 s gold glow circle r5 under him. Weakness: slow (4.4 m/s), 1.0 s recovery after H1 and MF, attack from flank and back; kill the guards before he calls more.
+- **Moves** (all moves have super armor; chain L1 to L5; heavy after n lights is H(n+1)):
+  - **L1 Tyrant Backhand** d0.80 t0.34 c0.60: heaves the falchion behind him, wide chest-high chop right to left. 1 hit, arc r3.6 half 85, dmg 14, knock 4; gold crescent.
+  - **L2 Two-Step Chop** d0.85 t0.30 c0.60: step, diagonal chop; step again, diagonal back. 2 hits 0.18 s apart, line r4.5 width 1.2, dmg 12 each, bowling-line knock 5; gold slash lines.
+  - **L3 Stomp Pulse** d0.75 t0.30 c0.55: lifts one knee, stamps twice. 2 hits 0.20 s apart, circle r3.2, dmg 10 each, stagger; gold shock ring pulses.
+  - **L4 Guard Shove** d0.60 t0.24 c0.45: left hand shoves the sword guard forward. 1 hit, cone_far from 0.5 range 3.5 arc 35, dmg 12, knock 7; dull gold flash.
+  - **L5 Grand Cleave** d1.00 t0.38 c0.75 (finisher): full body twist, sweeps out and back. 2 hits 0.25 s apart, arc r4.2 half 100, dmg 16 each, second launches 3; wide gold crescent.
+  - **H1 Gold Crusher** d1.30 t0.62 c1.00: both hands overhead, holds 0.2 s (telegraph), crushes down. 1 hit, circle r3.0 offset 2.0, dmg 38, ground slam; gold shock ring spreads 6 m and the floor cracks.
+  - **H2 Tyrant's Uppercut** d1.10 t0.50 c0.85: low-to-high rising slash. 1 hit, line r4.5 width 1.6, dmg 24, launch 5; gold rising streak.
+  - **H3 Spinning Throne** d1.40 t0.45 c1.05: three slow 360 spins (1080). 3 hits 0.30 s apart, circle r4.4, dmg 14 each, third launches; one gold ring per hit.
+  - **H4 Call the Guard** d1.50 t0.70 c1.10: raises the falchion, roars. 1 hit, ring r7.0 inner 2.5, dmg 18, knock 8; event call_guards: 4 Xiliang guards appear at the ring edge (max 8 alive, cooldown 12 s); gold ring.
+  - **H5 Execution Cleave** d1.60 t0.70 c1.20: lifts high, cleaves a long vertical line. 2 hits 0.30 s apart, cone_far from 1.5 range 7.5 arc 40, dmg 22 and 24, last launches; ground crack and gold dust.
+  - **JL Heavy Hop** d0.70 t0.28 c0.50: hops 0.5 m and chops down with one hand. 1 hit, arc r3.4 half 70, dmg 13, stagger; short gold arc.
+  - **JH Throne Collapse** d0.95 t0.50 c0.75: jumps 1 m, falls with full weight. 3 hits 0.15 s apart, circle r4.2 offset 1.0, dmg 12 each, aftershocks; gold dust ring.
+  - **DA Tyrant Charge** d1.00 t0.30 c0.70: lowers a shoulder and plows 5 m. 1 hit, line r5.0 width 1.8, dmg 18, knock 6, every soldier in the lane is shoved ahead; stomp dust.
+  - **MU Tyrant Quake** d2.0, loop 0.7 to 1.4, spin 360 per loop, min 1.0 s: stamps on the spot and swings the falchion around. 4 hits 0.18 s apart per loop, ring r7.0 inner 1.5, dmg 14 each; pulsing gold rings.
+  - **MF Throne of Gold** d2.6 t1.5 c2.6 (unblockable): gold glow circle r5 for 1.2 s, raises the falchion, roars, event call_guards (6 guards). Hit 1 circle r5 dmg 30; hit 2 at 1.8 ring r10 inner 5 dmg 40 knock 9; recovery 1.0 s.
+
+<!--HERO id=zhang_jiao|kingdom=other|gender=m|weapon=Nine-Section Taoist Staff 九節杖 and talismans|rhythm=storm caller, talisman volleys, delayed thunder circles|effect=yellow talismans, sickly gold-black storm|element=dark|stance=caster-->
+## Zhang Jiao 張角 (Great Teacher 大賢良師) - "General of Heaven" [zhang_jiao]
+- **Role and combat personality:** A frail Taoist caster who keeps his distance, throws talisman volleys and plants thunder circles under the player while rain thickens. Weak in melee and slow to move, but every cast is a puzzle of gaps and timing.
+- **Facts:** [history] founder of the Way of Great Peace, called Great Teacher and General of Heaven, healed with water from burned talismans, promised wounds would not harm followers, died of illness in late 184; [history] sources say he held a nine-section staff. [novel] gets the Taiping Jing from an old man and calls wind and rain. [invented] finale boss at Guangzong, storm that puts out torches, the gold-black palette.
+- **Body:** 50, h1.0 (1.80 m), thin, slightly stooped, sickly; hover-steps with the feet skimming the ground.
+- **Face:** gaunt, high cheekbones, deep-set eyes with gold ring pupils, sallow grey skin, thin brows, small yellow-black talisman marks on the cheeks.
+- **Hair:** long grey-black, loose to mid-back under the headband.   **Beard:** thin chest-long grey goatee.
+- **Headgear:** yellow cloth headband with a black glyph and two long tails; small black-gold Taoist crown on the topknot.
+- **Armor:** none to speak of: a gold-bronze mirror plate on the chest, gold bracers, a yellow rank mantle with black cloud pattern on the shoulders; black trousers, cloth shoes.
+- **Cloth:** yellow Taoist robe with 1.2 m wide sleeves and black trim; paper talisman strips (0.4 m) on the belt and sleeves flutter in the wind.
+- **Colors:** main #d4a017, accent #1a1610, metal #8f7a3a, trim #f1d56a, fx #d9b72a, fx2 #1e1a10. Logic: yellow for Yellow Heaven, black ink and a sick gold glow for the storm.
+- **Silhouette feature:** a halo of 4-5 yellow paper talismans orbiting his head and shoulders.
+- **Weapon:** Nine-Section Taoist Staff and Talismans / 九節杖; ritual staff; 1.9 m; staff (one hand; the other holds the talisman slips); [history] nine-section staff held by the movement's teachers, [invented] its look. Nine bamboo-jointed iron-ringed sections, a crescent bar with nine small bells on top; slips of yellow paper 0.15 x 0.4 m with red-black script. Idle: planted upright beside him, floating. Guard: staff crosswise at the chest, talismans fanned in the left hand.
+- **Weapon tiers (4):** Bamboo Ritual Staff / Taiping Nine-Section Staff / Staff of the Great Teacher / Nine-Section Staff of Yellow Heaven.
+- **Stance / element:** caster, dark: ranged talismans; the gold-black storm reads as a sickness of the sky, not a clean lightning.
+- **Identity:** FORM: stationary caster, arms flung from the chest, hover-steps away from danger. TIME: two quick casts, 0.6 s hold, then a delayed circle 0.8-1.0 s later (cast-cast-wait-boom). EFFECT: yellow talismans, rain curtains, gold-black sigil circles with lightning columns.
+- **Suggested stats:** hp 500 (x5 of base 100), atk 1.2, def 0.8, speed 5.2, musou 1.2, boss tier (fragile).
+- **Title / quotes:** title "General of Heaven"; start "Azure Heaven is dead. Yellow Heaven will rise."; win "Drink the water and repent!"; defeat "Great Peace... will come... without me."
+- **Boss behaviour:** Phase 1: stays 6-9 m away, L1, L2, L4 volleys, one H4 circle; uses L3 to push if the player is within 3 m. Phase 2 (below 70%): rain starts (visual only, 8 m torch quench), H3 and H5 added, MU one loop. Phase 3 (below 35%): constant rain, H4 doubles (two circles 0.5 s apart), MU plus MF. Unblockable: MF, rain thickens and a large gold-black circle grows for 1.4 s. Weakness: cannot move during H4, H5, MU; a heavy hit then interrupts him; low def.
+- **Moves** (chain L1 to L5; heavy after n lights is H(n+1); casts lock his feet):
+  - **L1 Talisman Flick** d0.50 t0.16 c0.32: wrist snap from the chest. 1 projectile, talisman speed 18 life 0.5 radius 0.5, no pierce, dmg 11, stagger; yellow slip spins with gold sparks.
+  - **L2 Twin Slips** d0.50 t0.14 c0.32: arms cross, two slips thrown in a V. 2 projectiles, talisman speed 16 life 0.55 radius 0.5 spread 20 homing 0.2, dmg 10 each; two yellow trails.
+  - **L3 Staff Rap** d0.55 t0.20 c0.36: raps the staff on the ground to push enemies off him. 1 hit, circle r3.0 offset 0, dmg 12, knock 6; yellow ripple ring and bell chime.
+  - **L4 Rain Needles** d0.60 t0.22 c0.40: staff raised, five thin water bolts fan out. 5 projectiles, water speed 20 life 0.4 radius 0.3 spread 50, dmg 8 each; grey-gold rain streaks.
+  - **L5 Thunder Tap** d0.70 t0.30 c0.50 (finisher): staff points down, gold marker 0.3 s, then a bolt column 4 m ahead. 1 hit, circle r2.5 offset 4.0, dmg 16, launch 4; gold-black lightning column.
+  - **H1 Nine-Ring Sweep** d1.00 t0.40 c0.70: both hands swing the staff in a flat arc, rings clang. 1 hit, arc r4.2 half 110, dmg 24, knock 6; yellow ring arc.
+  - **H2 Updraft Seal** d1.00 t0.35 c0.70: stabs the staff into the ground, a gust lifts the line. 1 hit, line r6.0 width 1.4, dmg 20, launch 5; gold-black wind column.
+  - **H3 Nine Slips Volley** d1.10 t0.40 c0.80: sleeves open, nine talismans fan out slowly. 9 projectiles, talisman speed 14 life 0.9 radius 0.45 spread 100, dmg 9 each; dodgeable gaps between slips.
+  - **H4 Thunder Circle** d1.40 t0.80 c1.00: plants the staff; a sigil circle shows under the player's position for 0.8 s, then lightning. 1 hit, circle r4.0 at target, dmg 30, launch 6; gold-black sigil and column.
+  - **H5 Great Rain Call** d1.60 t1.00 c1.20: arms to the sky, a rain curtain falls. 2 hits 0.5 s apart, ring r8 inner 3.0, dmg 14 each, stagger; grey-gold rain, torches within 8 m go out.
+  - **JL Hover Spin** d0.50 t0.14 c0.34: hovers 0.5 m, twirls the staff. 2 hits 0.12 s apart, circle r3.0, dmg 9 each; thin gold ring.
+  - **JH Sky Seal** d0.70 t0.40 c0.55: from the hover, slaps a large talisman down. 1 hit, cone_far from 0.5 range 6.0 arc 40, dmg 24, knock 5; yellow glyph on the ground.
+  - **DA Wind-Step Slips** d0.70 t0.20 c0.45: glides back 4 m while throwing three slips. 3 projectiles, talisman speed 20 life 0.5 radius 0.4 spread 12 homing 0.4, dmg 10 each; yellow fan trail.
+  - **MU Storm Dance** d1.8, loop 0.6 to 1.4, spin 360 per loop, min 1.0 s: hovers, staff circling, talismans orbit. 4 hits 0.20 s apart per loop, ring r5.5 inner 1.5, dmg 14 each; rain rings and gold sparks.
+  - **MF Heaven's Thunder** d3.0 t1.4 c3.0 (unblockable): rain thickens, gold-black circle r6.5 grows under the player 1.4 s. Hit 1 circle r6.5 at target dmg 36 launch 7; bolts at 1.7 and 2.0, ring r9 inner 3, dmg 14 each. Time-stop 0.12 s.
+
+<!--HERO id=yuan_shao|kingdom=other|gender=m|weapon=Horse-Cleaving Sword 斬馬劍 long Han war sword 1.6 m|rhythm=commander, slow grand cuts with a hesitation, arrow volley calls|effect=golden flashes, volley rain|element=light|stance=two-->
+## Yuan Shao 袁紹 (Benchu 本初) - "Lord of Hebei" [yuan_shao]
+- **Role and combat personality:** A rich commander who hangs back and calls arrow volleys on marked ground while he cuts slowly and grandly, with a proud pause after each combo. He wins by area denial; a player who closes in and stays under his own volley zone beats him.
+- **Facts:** [history] courtesy name Benchu, Governor of Ji Province and General-in-Chief, over 100,000 troops at Guandu; proud and indecisive (Cao Cao judged him lacking decision); Wuchao supplies burned, fled with a few hundred men; died of illness 202; Wikipedia only says his appearance was serious. [novel] sends Yan Liang and Wen Chou as his champions. [invented] volley marks, golden flashes, safe inner zone.
+- **Body:** 48, h1.06 (1.91 m), tall, straight, well fed, stately; slow measured walk, chin up, left hand on the belt.
+- **Face:** handsome long face, straight nose, calm brows, pale skin, warm proud eyes, no scar.
+- **Hair:** neat black, topknot under the crown.   **Beard:** long groomed black beard to the chest, thin moustache.
+- **Headgear:** gold-chased dark lacquer official crown with a rising gold crest and two jade beads.
+- **Armor:** gold-edged lamellar cuirass with red lining, gold lion pauldrons, gold-inlaid vambraces, red-gold tasset skirt, greaves, tall riding boots.
+- **Cloth:** crimson cloak with a high stiff collar and four-province embroidery, jade belt pendants, red sword tassel.
+- **Colors:** main #d0a830, accent #8a1428, metal #e3d9b4, trim #f7e9a5, fx #ffd84a, fx2 #fff6d0. Logic: gold and crimson for wealth and rank; pale steel keeps the sword readable.
+- **Silhouette feature:** a fan-shaped, gold-red high collar standing behind the head and shoulders like a peacock fan.
+- **Weapon:** Horse-Cleaving Sword / 斬馬劍; long straight war sword (jian); 1.6 m; two hands; [history] the zhanma jian is a recorded Han sword type, [invented] this blade. Straight two-edged blade 1.0 m, 0.10 m wide, gold-chased phoenix-wing guard, long grip 0.4 m, red tassel. Idle: point down before him, both hands on the pommel like a baton. Guard: blade upright beside the face, left foot back.
+- **Weapon tiers (4):** Hebei Long Sword / Horse-Cleaving Sword / Gold-Chased Zhanma Sword / Four-Generation Sword.
+- **Stance / element:** two, light: grand two-handed cuts; light gives the golden flashes of rank.
+- **Identity:** FORM: planted wide stance, big back-swings, left hand raised to command. TIME: long-long-short with a 0.5 s hesitation after every combo (his indecision). EFFECT: golden flash arcs and gold-edged arrow shadows on the ground.
+- **Suggested stats:** hp 600 (x6 of base 100), atk 1.3, def 1.4, speed 4.8, musou 1.0, boss tier.
+- **Title / quotes:** title "Lord of Hebei"; start "I command Hebei. Who are you to bar me?"; win "Archers, loose! Let nothing living stand."; defeat "My grain... my army... how can it end?"
+- **Boss behaviour:** Phase 1: slow chain with the 0.5 s hesitation, one L3 volley call at range. Phase 2 (below 70%): H4 four-spot volley, hesitation drops to 0.3 s, MU one loop. Phase 3 (below 35%): volleys every 6 s, MU two loops then MF. Unblockable: MF, a big gold circle r9 grows for 1.5 s. Weakness: his hesitation after each combo and the inner 2 m of every volley, where his own archers never fire.
+- **Moves** (event arrow_volley: arrows land 0.8 s after a gold shadow marks the ground; chain L1 to L5):
+  - **L1 Opening Cut** d0.70 t0.30 c0.50: planted stance, sword drawn back over the right shoulder, one slow diagonal cut. 1 hit, arc r3.6 half 80, dmg 14, knock 4; gold flash crescent.
+  - **L2 Gold Fan Slash** d0.65 t0.24 c0.45: sweeps the sword low, then high, left hand open. 2 hits 0.15 s apart, line r4.4 width 1.2, dmg 11 each, stagger; two gold fan lines.
+  - **L3 Command Gesture** d0.80 t0.30 c0.60: raises the left hand like a baton. Event arrow_volley: 1 hit, circle r2.5 at the player's position, 0.8 s after the gesture, dmg 12, stagger; gold arrow shadows.
+  - **L4 Noble Thrust** d0.60 t0.22 c0.42: steps in, one-handed thrust, free hand behind the back. 1 hit, cone_far from 0.5 range 4.2 arc 25, dmg 14, knock 5; gold point flash.
+  - **L5 Grand Return** d1.00 t0.38 c0.75 (finisher): wide two-handed sweep out and back. 2 hits 0.30 s apart, arc r4.4 half 110, dmg 16 each, second launches 3; wide gold arcs.
+  - **H1 Heaven-Split Cut** d1.30 t0.60 c0.95: sword high overhead, holds 0.25 s (telegraph), chops down. 1 hit, line r6.0 width 1.5, dmg 34, knockdown; gold line on the ground.
+  - **H2 Rising Gold Arc** d1.10 t0.45 c0.85: low-to-high diagonal. 1 hit, arc r4.0 half 100, dmg 24, launch 5; rising gold crescent.
+  - **H3 Standard Sweep** d1.30 t0.55 c1.00: slow 360 sweep, free hand raised. 1 hit, circle r4.2, dmg 28, knock 7; gold ring.
+  - **H4 Four-Province Volley** d1.50 t0.60 c1.10: raises the sword, points at four spots around the player. Event arrow_volley x4: circle r2.5 each, hits 0.3 s apart, dmg 12 each, stagger; gold arrow shadows.
+  - **H5 Horse-Cleaver** d1.40 t0.55 c1.00: crouches, low two-handed sweep at ankle height. 1 hit, cone_far from 1.0 range 6.5 arc 60, dmg 26, knockdown; low gold arc.
+  - **JL Noble Hop** d0.60 t0.24 c0.45: small hop and one cut. 1 hit, circle r3.0 offset 1.0, dmg 12, stagger; short gold flash.
+  - **JH Crown Drop** d0.90 t0.45 c0.70: leaps 3 m forward, plunges. 1 hit, ring r4.5 inner 1.0, dmg 26, knockdown; gold ring and dust.
+  - **DA Commander's Advance** d0.80 t0.26 c0.55: one measured 3 m step, thrust then rising slash. Hit 1 line r5.0 width 1.0 dmg 16; hit 2 at 0.42 arc r3.2 half 90 dmg 12; gold line.
+  - **MU Rain of Orders** d2.0, loop 0.7 to 1.5, spin 360 per loop, min 1.0 s: plants the sword, raises one hand, arrows fall. 4 hits 0.25 s apart per loop, ring r7.5 inner 2.0, dmg 14 each; gold arrow rain.
+  - **MF Ten-Thousand Arrow Edict** d3.0 t1.5 c3.0 (unblockable): horn call, gold circle r9 grows 1.5 s. 3 waves 0.4 s apart, ring r9 inner 2.0, dmg 20 each; final cut at 2.7 arc r4.5 half 180 dmg 14. Time-stop 0.12 s.
+
+<!--HERO id=hua_xiong|kingdom=other|gender=m|weapon=Ghost-Head Cleaver 鬼頭刀 broad cleaver 1.1 m|rhythm=quick heavy cleaves, duelist|effect=rusty-red cleave arcs|element=none|stance=one-->
+## Hua Xiong 華雄 (courtesy name not recorded) - "Dong Zhuo's Gate Champion" [hua_xiong]
+- **Role and combat personality:** A quick heavy duelist who closes the gap with short rushing steps and punishes late dodges with big cleaves. Strong in one-on-one, weaker against a player who sidesteps his single telegraphed cleave.
+- **Facts:** [history] officer of Dong Zhuo, beheaded by Sun Jian at Yangren in early 191 (one edition writes Ye Xiong 葉雄); Guan Yu was not in that campaign. [novel] holds Sishui Gate, is killed by Guan Yu while Cao Cao's wine is still warm. [opera/folk] the ghost-head cleaver is a later broad-sabre type, an anachronism for the Han. [invented] his face, body and armor details.
+- **Body:** 40, h1.12 (2.02 m), muscular, thick neck, hunched forward like a bull ready to rush; short fast steps, rolling shoulders.
+- **Face:** broad, heavy brow, deep-set ring eyes, bronze skin, old scar across the left cheek, sneer.
+- **Hair:** short black crop under the helm.   **Beard:** short bristly black full beard.
+- **Headgear:** black iron helm with cheek plates, a low ridge and a rust-red horsehair crest.
+- **Armor:** black lamellar cuirass with rust-red lacing, one oversized spiked left pauldron and a small plain right one, leather vambraces, black tasset plates, greaves with iron knee guards.
+- **Cloth:** rust-red sash, a torn rust-red surcoat hem, a short back cloth.
+- **Colors:** main #1d1d22, accent #8a3a1c, metal #6e6a64, trim #b06a3a, fx #b5472a, fx2 #3a1a12. Logic: dark iron and old rust, like dried blood on a gate.
+- **Silhouette feature:** the oversized three-spiked left pauldron that leaves him lopsided, with the broad cleaver on the right.
+- **Weapon:** Ghost-Head Cleaver / 鬼頭刀; broad cleaver; 1.1 m; one hand (two hands for H1); [opera/folk] name from later broad sabres, [invented] shape. Blade 0.8 m, very broad (0.2 m) with a notched demon-face on the spine near the tip; short leather hilt, rust-red cord. Idle: carried on the right shoulder, edge back. Guard: held diagonally across the body, left hand open.
+- **Weapon tiers (4):** Xiliang Cleaver / Ghost-Head Cleaver / Gate-Breaker Cleaver / Ghost-Head Cleaver, Blood-Rust.
+- **Stance / element:** one, none: a single heavy blade and a free left hand; no element so the rust-red arcs stay raw.
+- **Identity:** FORM: shoulder-turn cleaves, free hand as counterweight, short quick steps. TIME: tap-tap-THUD: two fast hits (0.11-0.14 s) then a long heavy (0.35 s wind-up). EFFECT: rust-red cleave arcs, chipped-iron sparks, red dust.
+- **Suggested stats:** hp 450 (x4.5 of base 100), atk 1.3, def 1.2, speed 7.0, musou 1.0, boss tier (mid).
+- **Title / quotes:** title "Dong Zhuo's Gate Champion"; start "Which coalition dog wants to die first?"; win "Next! Send me the next fool!"; defeat "My head... Lord Dong... forgive me."
+- **Boss behaviour:** Phase 1: L1-L3 string, then H1 telegraph. Phase 2 (below 70%): adds H3 and H4 rush, speed x1.1. Phase 3 (below 35%): berserk, speed x1.2, MU then MF. Unblockable: H1 Gate-Breaker Cleave, the cleaver glows rust-red and he lifts it for 0.4 s. Weakness: after H1 he is stuck 0.5 s with the cleaver in the ground; sidestep and counter.
+- **Moves** (chain L1 to L5; heavy after n lights is H(n+1)):
+  - **L1 Shoulder Cleave** d0.42 t0.14 c0.26: turns the shoulder, one cleave from the right. 1 hit, arc r3.0 half 70, dmg 14, stagger; rust-red arc.
+  - **L2 Twin Chop** d0.40 t0.12 c0.24: two fast downward chops. 2 hits 0.11 s apart, line r3.2 width 1.0, dmg 10 each, stagger; double red slash.
+  - **L3 Gate Kick** d0.44 t0.14 c0.28: kicks, then shoulder-checks. 1 hit, cone_far from 0.5 range 3.2 arc 40, dmg 12, knock 5; dust puff.
+  - **L4 Reverse Hack** d0.50 t0.12 c0.30: spins and hacks backhand twice. 2 hits 0.10 s apart, circle r2.8, dmg 10 each, stagger; red spin arc.
+  - **L5 Rust Finisher** d0.70 t0.26 c0.48 (finisher): rises on the toes, overhead slam. 1 hit, arc r3.4 half 60, dmg 18, launch 3; red-rust shock spark.
+  - **H1 Gate-Breaker Cleave** d1.10 t0.34 c0.80 (unblockable): cleaver glows rust-red, he lifts it 0.4 s with both hands, leaps 3 m, cleaves down. 1 hit, line r5.0 width 1.5, dmg 36, knockdown; ground crack; stuck 0.5 s.
+  - **H2 Rising Hack** d0.70 t0.24 c0.50: low-to-high diagonal. 1 hit, arc r3.6 half 90, dmg 22, launch 5; rising rust arc.
+  - **H3 Triple Hammer** d1.00 t0.30 c0.70: three heavy downward chops with a step each. 3 hits 0.18 s apart, cone_far from 0.5 range 4.2 arc 35, dmg 14 each, knock 4; three red slashes.
+  - **H4 Bull Rush Cleave** d1.00 t0.30 c0.70: shoulder-first dash 5 m, then a cleave. Hit 1 circle r2.6 offset 2.5 dmg 14 knock 7; hit 2 at +0.2 arc r3.4 half 80 dmg 20; dust trail.
+  - **H5 Executioner's Drop** d1.10 t0.45 c0.80: leaps 1.5 m, drops the cleaver two-handed. 1 hit, ring r4.0 inner 0.8, dmg 32, ground slam, knockdown; red shock ring.
+  - **JL Falling Chop** d0.50 t0.14 c0.34: one chop from the air. 1 hit, arc r3.0 half 80, dmg 11, stagger; short red arc.
+  - **JH Skull Splitter** d0.65 t0.30 c0.50: dives with a two-hand chop. 1 hit, line r4.2 width 1.2, dmg 26, knockdown; red line and dust.
+  - **DA Charging Hack** d0.60 t0.16 c0.42: lunges 5 m from a run, thrust then slash. 2 hits 0.14 s apart, line r5.5 width 1.0, dmg 12 each, knock 4; streak and sparks.
+  - **MU Whirling Cleaver** d1.5, loop 0.4 to 0.9, spin 720 per loop, min 1.0 s: spins, cleaver at arm's length. 4 hits 0.12 s apart per loop, circle r3.8, dmg 15 each; rust-red spiral and dust ring.
+  - **MF Gate-Smasher Rampage** d2.4 t0.8 c2.4: dashes 6 m, five wild cleaves, one ground slam. 5 hits 0.14 s apart, cone_far from 0.5 range 4.5 arc 60, dmg 9 each; final ring r6 inner 0 at 1.8 dmg 30, knockdown. Time-stop 0.12 s.
+
+<!--HERO id=yan_liang|kingdom=other|gender=m|weapon=Hebei Double-Edge Glaive 雙刃長刀 with spike counterweight 2.4 m|rhythm=charger, long charges then glaive sweep|effect=blue-black sweeps, dust charge|element=none|stance=two-->
+## Yan Liang 顏良 (courtesy name not recorded) - "Yuan Shao's Charging Vanguard" [yan_liang]
+- **Role and combat personality:** A charger whose every move carries him 4-9 m forward in a long glaive sweep, so distance is no safe place. He is fast in a straight line, but the player who sidesteps a charge gets a long opening on his flank.
+- **Facts:** [history] Yuan Shao's general, sent against Boma in 200; Ju Shou warned he was brave but narrow-minded; Guan Yu saw him in the ranks, rode in, killed him and fought out again, and the army broke. [novel] beats Song Xian and Wei Xu, fights Xu Huang for twenty bouts, dies to one stroke of Guan Yu. [invented] glaive form, blue-black charge dust.
+- **Body:** 40, h1.12 (2.02 m), broad shoulders, long strides, leans forward like a lancer; heavy stamping run.
+- **Face:** square, hard, hooded eyes, thin brows, weathered tan skin, old scar over the left eyebrow.
+- **Hair:** black topknot tied with a blue band.   **Beard:** short dark chin beard and a heavy moustache.
+- **Headgear:** blue-black iron helm with cheek flaps, a crescent crest and a tall blue horsehair plume.
+- **Armor:** blue-black lamellar cuirass with steel studs, layered curved shoulder plates, iron vambraces, three-tier tassets, greaves and boots.
+- **Cloth:** long blue-black war cloak (1.5 m) tied at the shoulders, pale blue sash.
+- **Colors:** main #1f2a44, accent #3d5a8c, metal #9aa6b8, trim #c0c8d8, fx #4a6fb0, fx2 #10142a. Logic: Hebei blue-black like a river at night; pale steel on the blade.
+- **Silhouette feature:** the glaive's spiked counterweight jutting 0.4 m behind his shoulder, with the tall swept-back blue plume.
+- **Weapon:** Hebei Double-Edge Glaive / 雙刃長刀; long glaive; 2.4 m; two hands; [history] long blades like this are a later type, [novel] he uses a big blade, [invented] the double edge. Curved blade 0.9 m with a second edge near the tip, shaft with blue cord, spiked counterweight 0.25 m at the butt. Idle: carried low on the right, blade down and forward. Guard: shaft diagonal, left hand forward near the blade.
+- **Weapon tiers (4):** Hebei Glaive / Double-Edge Glaive / Boma Vanguard Glaive / Banner-Breaker Glaive.
+- **Stance / element:** two, none: a long weapon for sweeps; blue-black effects are visual only.
+- **Identity:** FORM: low lunging stance, glaive swung flat from the hip, momentum carried forward. TIME: run-run-sweep three-count; the big charge has a 0.9 s stamp. EFFECT: blue-black sweep arcs, dust trail behind, stomp marks.
+- **Suggested stats:** hp 500 (x5 of base 100), atk 1.3, def 1.2, speed 6.2 (charge 13 m/s), musou 1.0, boss tier.
+- **Title / quotes:** title "Yuan Shao's Charging Vanguard"; start "Boma is mine! Cao's men, kneel or die!"; win "Hebei's spears never break!"; defeat "Who was that red-faced rider?"
+- **Boss behaviour:** Phase 1: L1-L3 chain, H1 charge from 6 m. Phase 2 (below 70%): adds H3 and H4, DA slide, MU one loop. Phase 3 (below 35%): MF within 6 s of the last one, speed x1.15. Unblockable: MF Hebei Charge, a blue lane 3 m wide and 14 m long on the ground, 0.9 s of stamping. Weakness: sidestep or dodge the lane; he overruns and is stuck 1.0 s, glaive planted.
+- **Moves** (every move carries him forward; chain L1 to L5; heavy after n lights is H(n+1)):
+  - **L1 Hip Sweep** d0.55 t0.18 c0.34: lunges 3 m, flat hip-high sweep right to left. 1 hit, arc r3.8 half 80, dmg 14, knock 4; blue-black crescent and a dust line.
+  - **L2 Butt Spike Jab** d0.40 t0.12 c0.24: flips the shaft, jabs the counterweight spike forward. 1 hit, line r3.0 width 0.8, dmg 11, stagger; short blue flash.
+  - **L3 Double Rising Edge** d0.60 t0.16 c0.36: step, upward slash; step, downward slash. 2 hits 0.14 s apart, cone_far from 1.0 range 4.6 arc 35, dmg 11 each; two blue-black slashes.
+  - **L4 Pivot Sweep** d0.70 t0.20 c0.42: pivots on the front foot, 360 sweep, then a half-pivot. 2 hits 0.18 s apart, circle r3.6, dmg 12 each, knock 4; blue ring.
+  - **L5 Banner Breaker** d0.90 t0.30 c0.62 (finisher): lunges 4 m and brings the glaive down like a banner pole. 1 hit, line r5.5 width 1.2, dmg 22, launch 3, ground slam; dust wall.
+  - **H1 Charge Thrust** d1.10 t0.45 c0.80: runs 7 m with the glaive level at the hip, thrusts through. 1 hit, line r8.0 width 1.2, pierces all, dmg 32, knock 6; blue lane and dust.
+  - **H2 Rising Hebei Arc** d0.90 t0.30 c0.62: low-to-high diagonal. 1 hit, arc r4.2 half 100, dmg 24, launch 5; rising blue-black arc.
+  - **H3 Double Pivot Sweep** d1.20 t0.34 c0.80: low sweep for the ankles, then a high sweep. 2 hits 0.30 s apart, arc r4.4 half 120, dmg 20 each, first knockdown, second launch; two wide blue arcs.
+  - **H4 Leaping Hew** d1.10 t0.45 c0.80: leaps 4 m, hews down. Hit 1 circle r3.2 offset 2.5 dmg 26; hit 2 at +0.12 ring r5.0 inner 3.0 dmg 14, knock 6; ground slam, dust ring.
+  - **H5 Out-and-Back Sweep** d1.30 t0.40 c0.90: long sweep out with a 2 m step, long sweep back. 2 hits 0.35 s apart, cone_far from 1.5 range 7.0 arc 50, dmg 20 each, knock 7; two long blue-black arcs.
+  - **JL Aerial Hook** d0.50 t0.14 c0.34: hooks the blade round in the air. 1 hit, circle r3.0, dmg 11, stagger; short blue arc.
+  - **JH Plunging Glaive** d0.70 t0.34 c0.55: dives with the blade angled down. 1 hit, line r4.5 width 1.0, dmg 26, knockdown; blue streak and dust.
+  - **DA Vanguard Slide** d0.80 t0.20 c0.55: from a run, slides 6 m low and sweeps the ankles. 1 hit, arc r4.0 half 150, dmg 18, knockdown; dust trail.
+  - **MU Whirl of the Banner** d1.6, loop 0.5 to 1.1, spin 360 per loop, min 1.0 s: spins with the glaive flat and creeps 0.8 m forward per loop. 5 hits 0.12 s apart per loop, circle r4.6, dmg 15 each; blue-black vortex.
+  - **MF Hebei Charge** d2.6 t1.1 c2.6 (unblockable): stamps 0.9 s on a blue lane 3 m by 14 m, runs 14 m. Hit 1 line r14 width 3.0 dmg 40 launch 6 pierce; hit 2 at 1.5 arc r5.0 half 180 dmg 30; stuck 1.0 s.
+
+## Sources
+- https://en.wikipedia.org/wiki/L%C3%BC_Bu (opened)
+- https://en.wikipedia.org/wiki/Red_Hare (search result)
+- https://en.wikipedia.org/wiki/Dong_Zhuo (opened)
+- https://kongming.net/encyclopedia/Dong-Zhuo (search result)
+- https://en.wikipedia.org/wiki/Zhang_Jue (opened)
+- https://en.wikipedia.org/wiki/Way_of_the_Taiping (search result)
+- http://www.chinaknowledge.de/Literature/Religion/schoolstaipingdao.html (search result)
+- https://en.wikipedia.org/wiki/Yuan_Shao (opened)
+- https://en.wikipedia.org/wiki/Yan_Liang (opened)
+- https://en.wikipedia.org/wiki/Battle_of_Boma (search result)
+- https://historica.fandom.com/wiki/Battle_of_Guandu_(200) (search result)
+- https://en.wikipedia.org/wiki/Hua_Xiong (search result)
+- https://threekingdoms.fandom.com/wiki/Guan_Yu_slays_Hua_Xiong (search result)
+- https://en.wikipedia.org/wiki/List_of_fictitious_stories_in_Romance_of_the_Three_Kingdoms (search result)

@@ -1,0 +1,136 @@
+{
+  "id": "gan_ning",
+  "hero": "gan_ning",
+  "name": "Chain Flying Claw",
+  "name_cn": "飛爪",
+  "type": "hammer",
+  "grip": "two",
+  "lore": "A four-tined iron grapple, as used on siege walls, on a chain of flat iron links with small bronze bells spaced along it and a leather-wrapped grip ring with a brocade tassel at the hand end. The history says Gan Ning went up the wall of Wan first with a cord or a chain in his hand; the claw as a thrown and pulling weapon is our own invention. It is cast, it hooks, and it drags a lane of men to his feet for the next kick. In the hands of a man who hung bells on himself, every pull rings.",
+  "length": 1.2,
+  "dual": false,
+  "model": {
+    "type": "flying_claw",
+    "haft": {
+      "rear": -0.095,
+      "front": 0.335,
+      "reach": 0.24,
+      "radius": 0.0155,
+      "ring_at": 0.12,
+      "ring_radius": 0.027
+    },
+    "pommel": {
+      "size": 0.034,
+      "material": "bronze"
+    },
+    "tassel": {
+      "length": 0.27,
+      "width": [
+        0.012,
+        0.055
+      ],
+      "size": 1.0,
+      "mode": "socket"
+    },
+    "chain": {
+      "from": 0.37,
+      "length": 0.53,
+      "link": 0.04,
+      "width": 0.026,
+      "strap": 0.0064,
+      "material": "steel"
+    },
+    "bells": {
+      "count": 7,
+      "first": 0.055,
+      "spacing": 0.068,
+      "radius": 0.0205,
+      "material": "bronze"
+    },
+    "claw": {
+      "tine_length": 0.245,
+      "spread": 0.125,
+      "curl": 0.04,
+      "tine_radius": 0.0158,
+      "tine_tip": 0.0007,
+      "hub_radius": 0.031,
+      "material": "iron",
+      "pearl": 0.0125,
+      "hub_bell": 0.028
+    },
+    "colors": {
+      "leather": "#3a2a20",
+      "wrap": "#1f7a8c",
+      "tassel": "#1f7a8c",
+      "iron": "#4a4f57",
+      "steel": "#9aa3ad",
+      "bronze": "#b87a3a",
+      "glow": "#e9eef2",
+      "trim": "#c9a24a"
+    },
+    "materials": {
+      "glow": {
+        "emission": [
+          0.91,
+          0.94,
+          0.96,
+          0.0
+        ]
+      }
+    },
+    "tier_roles": {
+      "iron": "tint",
+      "glow": "glow"
+    }
+  },
+  "tiers": [
+    {
+      "name": "Dockside Grapple",
+      "name_cn": "碼頭鉤",
+      "atk": 1.0,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "none",
+      "glow": 0.0,
+      "cost": 0,
+      "tint": "#7a7f85"
+    },
+    {
+      "name": "Silk-Cut Claw",
+      "name_cn": "斷錦爪",
+      "atk": 1.07,
+      "reach": 1.05,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "range",
+      "glow": 0.15,
+      "cost": 750,
+      "tint": "#aeb8c0"
+    },
+    {
+      "name": "Brocade Claw",
+      "name_cn": "錦帆爪",
+      "atk": 1.16,
+      "reach": 1.08,
+      "speed": 1.06,
+      "element": "none",
+      "skill": "lifesteal",
+      "glow": 0.35,
+      "cost": 2000,
+      "tint": "#2a8fa3"
+    },
+    {
+      "name": "Hundred-Bell Flying Claw",
+      "name_cn": "百鈴飛爪",
+      "atk": 1.28,
+      "reach": 1.12,
+      "speed": 1.1,
+      "element": "none",
+      "skill": "musou_gain",
+      "glow": 0.8,
+      "cost": 4800,
+      "tint": "#e9eef2"
+    }
+  ],
+  "lore_cn": "攻城所用之四齒鐵爪，繫於綴有小銅鈴的扁鐵長鏈，尾端為裹革握環與錦穗。甘寧昔日攀城先登，甩爪勾鎖直拖整列敵軍至腳下，每出一爪，鈴聲清脆作響。"
+}

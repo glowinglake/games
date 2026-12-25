@@ -1,0 +1,25 @@
+{
+ "sun_dir": [
+  0.648,
+  0.03201,
+  -0.76096
+ ],
+ "sun_color": [
+  1.0,
+  0.5716,
+  0.2703
+ ],
+ "sun_irradiance": 2.4543,
+ "ambient_color": [
+  0.69,
+  0.6905,
+  1.0
+ ],
+ "has_sun": true,
+ "ambient_luminance": 1.03123,
+ "sun_peak_radiance": 22.8,
+ "sun_elev_deg": 1.83,
+ "sun_azim_deg": 139.58,
+ "cone_half_angle_deg": 20.0,
+ "source": "belfast_sunset_puresky"
+}

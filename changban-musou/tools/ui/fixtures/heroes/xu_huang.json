@@ -1,0 +1,80 @@
+{
+	"id": "xu_huang",
+	"name": "Xu Huang",
+	"name_cn": "徐晃",
+	"courtesy": "Gongming",
+	"kingdom": "wei",
+	"gender": "m",
+	"title": "Axe of Hedong",
+	"bio": "Xu Huang began under Yang Feng and guarded the emperor on his flight before he turned to Cao Cao in 196. In 200 he burned a Yuan grain convoy during the long fight at Guandu. In 219 he led the relief of Fancheng and drove Guan Yu back.",
+	"quote_start": "A fine axe cuts straight through grain and banner.",
+	"quote_win": "The camp is burning. Good work.",
+	"quote_defeat": "I fought where I was needed. No regrets.",
+	"stats": {
+		"hp": 118,
+		"atk": 1.2,
+		"def": 1.05,
+		"speed": 6.1,
+		"musou": 1.0
+	},
+	"difficulty": 3,
+	"height": 1.07,
+	"weapon": "xu_huang",
+	"stance": "two",
+	"element": "fire",
+	"palette": {
+		"main": "#34608f",
+		"accent": "#1e3250",
+		"metal": "#bcc8d6",
+		"trim": "#9fb0c6",
+		"fx": "#63b5f0",
+		"fx2": "#d7efff"
+	},
+	"moves": {
+		"L1": {
+			"name": "Wedge Cut"
+		},
+		"L2": {
+			"name": "Grain Burner"
+		},
+		"L3": {
+			"name": "Cleaving Arc"
+		},
+		"L4": {
+			"name": "Hedong Swing"
+		},
+		"L5": {
+			"name": "Splitting Maul"
+		},
+		"H1": {
+			"name": "Heavy Chop"
+		},
+		"H2": {
+			"name": "Timber Fall"
+		},
+		"H3": {
+			"name": "Log Roll"
+		},
+		"H4": {
+			"name": "Spoke Breaker"
+		},
+		"H5": {
+			"name": "Axe Rain"
+		},
+		"JL": {
+			"name": "Hatchet Hop"
+		},
+		"JH": {
+			"name": "Maul Plunge"
+		},
+		"DA": {
+			"name": "Convoy Raid"
+		},
+		"MU": {
+			"name": "Wheel of Iron"
+		},
+		"MF": {
+			"name": "Siege Breaker"
+		}
+	}
+}

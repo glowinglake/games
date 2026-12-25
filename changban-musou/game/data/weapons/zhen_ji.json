@@ -1,0 +1,146 @@
+{
+  "id": "zhen_ji",
+  "hero": "zhen_ji",
+  "name": "Long Dance Sleeves",
+  "name_cn": "長袖",
+  "type": "sleeves",
+  "grip": "dual",
+  "lore": "A Han long-sleeve dance turned into a weapon. Each sleeve is 2.2 m of pale blue-white silk with a row of small silver weights stitched into the cuff end, so that a flick of the wrist makes the cloth strike like a whip and then fall as softly as water. The Ode to the Goddess of the Luo speaks of a goddess in long sleeves who treads the waves; the sleeves here do the same on dry ground.",
+  "length": 2.2,
+  "dual": true,
+  "model": {
+    "type": "sleeves",
+    "cuff": {
+      "a0": -0.175,
+      "a1": -0.078,
+      "radius": 0.056,
+      "weights": 11,
+      "weight_radius": 0.0085,
+      "pearls": 3
+    },
+    "frill": {
+      "length": 0.22,
+      "r0": 0.06,
+      "r1": 0.114,
+      "waves": 7,
+      "wave_depth": 0.011,
+      "droop": 0.05,
+      "ripple": 0.07,
+      "sag": 0.02,
+      "material": "cloth",
+      "trim": "cloth_trim"
+    },
+    "grip": {
+      "radius": 0.0145,
+      "material": "silver",
+      "wrap": "spiral",
+      "wrap_material": "cloth_trim",
+      "pitch": 0.014,
+      "depth": 0.0016,
+      "end_material": "silver"
+    },
+    "cloth": {
+      "kind": "ribbon",
+      "len": 1.95,
+      "width": [
+        0.3,
+        0.5
+      ],
+      "pins": 4,
+      "spread": 0.55,
+      "drag": 0.985,
+      "weight": 5.0,
+      "material": "cloth"
+    },
+    "tips": {
+      "base": 0.28,
+      "tip": 0.92
+    },
+    "colors": {
+      "glow": "#a9ccff"
+    },
+    "tier_roles": {
+      "cloth": "tint",
+      "glow": "glow"
+    },
+    "tier_min": {
+      "glow": 1
+    },
+    "left": {},
+    "materials": {
+      "cloth": {
+        "preset": "feather",
+        "tint": "#eef2f7",
+        "sway": 0.55,
+        "uv": [
+          4,
+          4
+        ]
+      },
+      "cloth_trim": {
+        "preset": "feather",
+        "tint": "#a9ccff",
+        "sway": 0.55,
+        "uv": [
+          4,
+          4
+        ]
+      },
+      "silver": {
+        "preset": "blade",
+        "tint": "#dfe6f0"
+      }
+    }
+  },
+  "tiers": [
+    {
+      "name": "Plain Silk Sleeves",
+      "name_cn": "素絹袖",
+      "atk": 1.0,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "water",
+      "skill": "none",
+      "glow": 0.0,
+      "cost": 0,
+      "tint": "#cfd8e4"
+    },
+    {
+      "name": "Silver-Weighted Sleeves",
+      "name_cn": "銀墜袖",
+      "atk": 1.05,
+      "reach": 1.05,
+      "speed": 1.05,
+      "element": "water",
+      "skill": "attack_speed",
+      "glow": 0.2,
+      "cost": 800,
+      "tint": "#d7dde8"
+    },
+    {
+      "name": "Mist-Silk Sleeves",
+      "name_cn": "霧綃袖",
+      "atk": 1.1,
+      "reach": 1.15,
+      "speed": 1.1,
+      "element": "water",
+      "skill": "range",
+      "glow": 0.45,
+      "cost": 2200,
+      "tint": "#b9cdf2"
+    },
+    {
+      "name": "Goddess Sleeves of the Luo",
+      "name_cn": "洛神袖",
+      "atk": 1.2,
+      "reach": 1.2,
+      "speed": 1.1,
+      "element": "water",
+      "skill": "heal_on_ko",
+      "glow": 0.85,
+      "cost": 5200,
+      "tint": "#a9ccff"
+    }
+  ],
+  "lore_cn": "化漢代長袖舞為兵刃，雙袖各長兩公尺二，淡藍白絲綢袖口縫入一排小銀墜，甩腕如鞭、收袖似水，恍若洛神踏波而行。"
+}

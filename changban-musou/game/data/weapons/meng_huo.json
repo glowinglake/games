@@ -1,0 +1,95 @@
+{
+  "id": "meng_huo",
+  "hero": "meng_huo",
+  "name": "Iron-Wood Spike Club",
+  "name_cn": "狼牙棒",
+  "type": "club",
+  "grip": "two",
+  "lore": "A two-handed club of iron-wood, 2.0 m long, with a swollen head of about thirty-six iron spikes. A red cloth strip hangs from the butt. It is a Nanzhong king's weapon, made for his size.",
+  "length": 2.0,
+  "dual": false,
+  "model": {
+    "type": "club",
+    "club": {
+      "length": 1.86,
+      "radius": 0.115,
+      "grip_radius": 0.018,
+      "reach": 0.3,
+      "spikes": 36,
+      "spike_length": 0.075,
+      "tip_spike": 0.09,
+      "bands": 3,
+      "spike_material": "steel",
+      "band_material": "steel",
+      "cap_material": "steel"
+    },
+    "tassel": {
+      "at": "butt",
+      "length": 0.3,
+      "material": "tassel"
+    },
+    "colors": {
+      "wrap": "#7a3010",
+      "tassel": "#a8261f"
+    },
+    "materials": {
+      "wood": {
+        "tint": "#6a4a2e"
+      }
+    },
+    "tier_roles": {
+      "steel": "tint"
+    }
+  },
+  "tiers": [
+    {
+      "name": "Iron-Wood Spike Club",
+      "name_cn": "鐵木狼牙棒",
+      "atk": 1.0,
+      "reach": 1.0,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "none",
+      "glow": 0.0,
+      "cost": 0,
+      "tint": "#6f6a62"
+    },
+    {
+      "name": "Tiger-Fang Club",
+      "name_cn": "虎牙棒",
+      "atk": 1.15,
+      "reach": 1.05,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "armor",
+      "glow": 0.1,
+      "cost": 800,
+      "tint": "#c9a13a"
+    },
+    {
+      "name": "Nanzhong King's Club",
+      "name_cn": "南中王棒",
+      "atk": 1.3,
+      "reach": 1.1,
+      "speed": 1.0,
+      "element": "none",
+      "skill": "guard_break",
+      "glow": 0.3,
+      "cost": 2400,
+      "tint": "#c8b08a"
+    },
+    {
+      "name": "Mountain-Cracker of the Seventh Release",
+      "name_cn": "七縱裂山棒",
+      "atk": 1.5,
+      "reach": 1.2,
+      "speed": 1.05,
+      "element": "none",
+      "skill": "wave_on_h4",
+      "glow": 0.6,
+      "cost": 6000,
+      "tint": "#e8c46a"
+    }
+  ],
+  "lore_cn": "兩公尺長鐵木狼牙棒，膨大棒首遍布三十六根鐵刺，柄尾繫紅布條，乃南中蠻王量身鑄就之重器。"
+}

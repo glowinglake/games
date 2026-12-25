@@ -1,0 +1,80 @@
+{
+	"id": "zhen_ji",
+	"name": "Zhen Ji",
+	"name_cn": "甄姬",
+	"courtesy": "",
+	"kingdom": "wei",
+	"gender": "f",
+	"title": "Beauty of Yecheng",
+	"bio": "Lady Zhen of Zhongshan was famed as a beauty, first wife to Yuan Xi and later wife to Cao Pi after Cao Cao took Ye in 204. She bore Cao Rui, who became the second emperor of Wei. She fell from favor and died in 221 by Cao Pi's order.",
+	"quote_start": "The river is cold, but I am not afraid.",
+	"quote_win": "Even a quiet song can end a war.",
+	"quote_defeat": "Tell the emperor I was true to the end.",
+	"stats": {
+		"hp": 84,
+		"atk": 0.85,
+		"def": 0.8,
+		"speed": 7.0,
+		"musou": 1.3
+	},
+	"difficulty": 4,
+	"height": 0.92,
+	"weapon": "zhen_ji",
+	"stance": "caster",
+	"element": "ice",
+	"palette": {
+		"main": "#8fb1d9",
+		"accent": "#4d6a9a",
+		"metal": "#dfe8f2",
+		"trim": "#e4ecf6",
+		"fx": "#aeeaff",
+		"fx2": "#ffffff"
+	},
+	"moves": {
+		"L1": {
+			"name": "Luo Ripple"
+		},
+		"L2": {
+			"name": "Frost Sleeve"
+		},
+		"L3": {
+			"name": "Silk Whirl"
+		},
+		"L4": {
+			"name": "Pearl Drop"
+		},
+		"L5": {
+			"name": "Mist Bow"
+		},
+		"H1": {
+			"name": "Snow Step"
+		},
+		"H2": {
+			"name": "River Curtain"
+		},
+		"H3": {
+			"name": "Ice Lotus"
+		},
+		"H4": {
+			"name": "Moon Veil"
+		},
+		"H5": {
+			"name": "Swan Return"
+		},
+		"JL": {
+			"name": "Willow Hop"
+		},
+		"JH": {
+			"name": "Glacier Dive"
+		},
+		"DA": {
+			"name": "Gliding Hem"
+		},
+		"MU": {
+			"name": "Frozen Ballad"
+		},
+		"MF": {
+			"name": "Goddess of Luo"
+		}
+	}
+}

@@ -1,0 +1,76 @@
+{
+ "id": "ex_staff_monk",
+ "hero": "example",
+ "name": "Monk Spade",
+ "name_cn": "月牙鏟",
+ "type": "staff",
+ "grip": "staff",
+ "lore": "A crescent moon on one end and a spade on the other.",
+ "length": 2.0,
+ "dual": false,
+ "model": {
+  "type": "staff",
+  "top": {
+   "type": "crescent",
+   "radius": 0.1
+  },
+  "bottom": {
+   "type": "spade",
+   "width": 0.07
+  },
+  "shaft": {
+   "length": 1.7,
+   "material": "wood"
+  },
+  "colors": {
+   "wrap": "#7a2a10",
+   "trim": "#d8a830"
+  }
+ },
+ "tiers": [
+  {
+   "name": "Monk Spade",
+   "atk": 1.0,
+   "reach": 1.0,
+   "speed": 1.0,
+   "element": "none",
+   "skill": "none",
+   "glow": 0.0,
+   "cost": 0,
+   "tint": "#9a9ea6"
+  },
+  {
+   "name": "Temple Spade",
+   "atk": 1.25,
+   "reach": 1.04,
+   "speed": 1.03,
+   "element": "none",
+   "skill": "armor",
+   "glow": 0.1,
+   "cost": 800,
+   "tint": "#c0b890"
+  },
+  {
+   "name": "Lotus Spade",
+   "atk": 1.55,
+   "reach": 1.08,
+   "speed": 1.06,
+   "element": "light",
+   "skill": "heal_on_ko",
+   "glow": 0.5,
+   "cost": 2400,
+   "tint": "#e8d890"
+  },
+  {
+   "name": "Buddha Spade",
+   "atk": 1.9,
+   "reach": 1.12,
+   "speed": 1.09,
+   "element": "light",
+   "skill": "heal_on_ko",
+   "glow": 1.0,
+   "cost": 6000,
+   "tint": "#fff0b0"
+  }
+ ]
+}

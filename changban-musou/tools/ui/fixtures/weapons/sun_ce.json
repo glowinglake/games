@@ -1,0 +1,57 @@
+{
+	"id": "sun_ce",
+	"hero": "sun_ce",
+	"name": "Tiger Cub Saber",
+	"name_cn": "虎子刀",
+	"type": "blade",
+	"grip": "two",
+	"lore": "A heavy saber with a curved tip, carried by a young leader who liked to fight in front. It cuts hard, and its owner never looks back to see who follows.",
+	"length": 1.5,
+	"dual": false,
+	"tiers": [
+		{
+			"name": "Young Tiger Saber",
+			"atk": 1.0,
+			"reach": 1.0,
+			"speed": 1.0,
+			"element": "none",
+			"skill": "none",
+			"glow": 0.0,
+			"cost": 0,
+			"tint": "#b8855a"
+		},
+		{
+			"name": "Jiangdong Saber",
+			"atk": 1.13,
+			"reach": 1.06,
+			"speed": 1.03,
+			"element": "none",
+			"skill": "attack_speed",
+			"glow": 0.1,
+			"cost": 600,
+			"tint": "#cd7d50"
+		},
+		{
+			"name": "Tiger Cub Saber",
+			"atk": 1.3,
+			"reach": 1.15,
+			"speed": 1.08,
+			"element": "none",
+			"skill": "critical_ko",
+			"glow": 0.4,
+			"cost": 1500,
+			"tint": "#e67345"
+		},
+		{
+			"name": "Conqueror's Dawn Saber",
+			"atk": 1.53,
+			"reach": 1.26,
+			"speed": 1.13,
+			"element": "none",
+			"skill": "wave_on_h4",
+			"glow": 0.9,
+			"cost": 3200,
+			"tint": "#ff6a3a"
+		}
+	]
+}

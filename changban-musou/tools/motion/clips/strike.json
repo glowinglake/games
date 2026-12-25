@@ -1,0 +1,869 @@
+[
+ {
+  "name": "strike_slash_hl",
+  "src": "ual2:Sword_Regular_B",
+  "hold_end": 0.2,
+  "tags": [
+   "strike",
+   "sword",
+   "slash"
+  ],
+  "use": "light sword cut from the left",
+  "note": "Horizontal backhand cut: starts at the left, sweeps across to the right side, big follow-through turn to the right. Hit at 0.23 s (right hand, 25.0 m/s)."
+ },
+ {
+  "name": "strike_slash_hr",
+  "src": "ual2:Sword_Regular_B",
+  "reverse": true,
+  "hold_end": 0.15,
+  "tags": [
+   "strike",
+   "sword",
+   "slash",
+   "reversed"
+  ],
+  "use": "light sword cut from the right",
+  "note": "Horizontal forehand cut from the right across to the left. Capture played backwards (follow-through becomes the wind-up). Hit at 0.33 s (right hand, 25.0 m/s)."
+ },
+ {
+  "name": "strike_slash_dr",
+  "src": "ual2:Melee_Hook",
+  "tags": [
+   "strike",
+   "sword",
+   "slash"
+  ],
+  "use": "diagonal cut from the right",
+  "note": "Diagonal downward cut from high on the right, forward lunge, ends low. Hit at 0.27 s (right hand, 27.5 m/s)."
+ },
+ {
+  "name": "strike_slash_dl",
+  "src": "ual2:Sword_Regular_A",
+  "reverse": true,
+  "hold_end": 0.15,
+  "tags": [
+   "strike",
+   "sword",
+   "slash",
+   "reversed"
+  ],
+  "use": "diagonal cut from the left",
+  "note": "Diagonal downward cut from high on the left to low right. Capture of the rising cut played backwards. Hit at 0.20 s (right hand, 30.8 m/s)."
+ },
+ {
+  "name": "strike_slash_up",
+  "src": "ual2:Sword_Regular_A",
+  "hold_end": 0.2,
+  "tags": [
+   "strike",
+   "sword",
+   "slash"
+  ],
+  "use": "rising cut",
+  "note": "Rising diagonal cut from low right up to high left, body turns left. Hit at 0.23 s (right hand, 30.8 m/s)."
+ },
+ {
+  "name": "strike_slash_overhead",
+  "src": "ual2:OverhandThrow",
+  "frames": [
+   0,
+   24
+  ],
+  "tags": [
+   "strike",
+   "sword",
+   "slash"
+  ],
+  "use": "single overhead chop",
+  "note": "One-hand overhead chop: arm goes up and back, then chops down in front with a big step. Hit at 0.37 s (right hand, 22.2 m/s)."
+ },
+ {
+  "name": "strike_thrust_sword",
+  "src": "ual2:Sword_Dash_RM",
+  "frames": [
+   0,
+   34
+  ],
+  "root": "exact",
+  "tags": [
+   "strike",
+   "sword",
+   "thrust"
+  ],
+  "use": "lunging thrust",
+  "note": "Dash into a deep lunge with the sword arm fully extended forward (thrust). Root travels about 3 m. Hit at 0.27 s (right hand, 34.1 m/s). Starts with a 110 degree wind-up twist of the body (spin 0 -> 117 -> 0 in 0.5 s, genuine in the source), then dash and lunge."
+ },
+ {
+  "name": "strike_lunge_slash",
+  "src": "ual1:Sword_Attack_RM",
+  "frames": [
+   3,
+   36
+  ],
+  "root": "exact",
+  "tags": [
+   "strike",
+   "sword",
+   "slash",
+   "lunge"
+  ],
+  "use": "long lunge cut",
+  "note": "Wide wind-up, long forward lunge (about 1.4 m) with a downward diagonal cut, then recover. Hit at 0.27 s (right hand, 28.2 m/s)."
+ },
+ {
+  "name": "strike_spin_slash",
+  "src": "ual2:Sword_Regular_Combo",
+  "frames": [
+   24,
+   62
+  ],
+  "tags": [
+   "strike",
+   "sword",
+   "slash",
+   "spin"
+  ],
+  "use": "spinning cut",
+  "note": "Leap and full turn (yaw shows about 340 deg) ending in a low lunge cut. Third cut of the UAL combo. Hit at 0.53 s (right hand, 29.9 m/s)."
+ },
+ {
+  "name": "strike_combo_3",
+  "src": "ual2:Sword_Regular_Combo",
+  "frames": [
+   0,
+   58
+  ],
+  "speed": 1.55,
+  "tags": [
+   "strike",
+   "sword",
+   "combo"
+  ],
+  "use": "three-cut light chain",
+  "note": "Three-cut chain: rising cut, horizontal back cut, leaping spin cut. Sped up from 3 s. Cuts land at 0.17 s (R hand), 0.47 s (R hand), 1.00 s (R hand)."
+ },
+ {
+  "name": "strike_heavy_overhead",
+  "src": "ual1:Sword_Attack",
+  "frames": [
+   3,
+   30
+  ],
+  "speed": 0.8,
+  "hold_start": 0.1,
+  "polearm": {
+   "rear": "r"
+  },
+  "tags": [
+   "strike",
+   "polearm",
+   "heavy",
+   "overhead"
+  ],
+  "use": "heavy two-handed chop",
+  "note": "Slow, big wind-up (arms wide and high), then a two-handed overhead chop with the shaft; same capture as strike_pole_overhead, slowed down. Hit at 0.47 s (right hand, 19.6 m/s)."
+ },
+ {
+  "name": "strike_cross_cut",
+  "src": "ual1:Sword_Attack",
+  "frames": [
+   3,
+   28
+  ],
+  "speed": 1.1,
+  "tags": [
+   "strike",
+   "sword",
+   "dual",
+   "cross"
+  ],
+  "use": "X cut with two blades",
+  "note": "Both hands cross: right hand cuts diagonally down to the left while the left hand rises across it (X of two blades, for dual-blade heroes). Same capture as slash_dr family, faster. Hit at 0.27 s (right hand, 26.5 m/s)."
+ },
+ {
+  "name": "strike_slash_hl_m",
+  "src": "ual2:Sword_Regular_B",
+  "mirror": true,
+  "hold_end": 0.2,
+  "tags": [
+   "strike",
+   "sword",
+   "slash",
+   "left"
+  ],
+  "use": "left-hand horizontal cut",
+  "note": "Mirror of strike_slash_hl: the LEFT hand cuts from the right across to the left (forehand for the left hand). For left-hand or dual-blade heroes. Hit at 0.23 s (left hand, 25.0 m/s)."
+ },
+ {
+  "name": "strike_slash_up_m",
+  "src": "ual2:Sword_Regular_A",
+  "mirror": true,
+  "hold_end": 0.2,
+  "tags": [
+   "strike",
+   "sword",
+   "slash",
+   "left"
+  ],
+  "use": "left-hand rising cut",
+  "note": "Mirror of strike_slash_up: the LEFT hand cuts a rising diagonal from low left to high right. Hit at 0.23 s (left hand, 30.8 m/s)."
+ },
+ {
+  "name": "strike_slash_dr_m",
+  "src": "ual2:Melee_Hook",
+  "mirror": true,
+  "tags": [
+   "strike",
+   "sword",
+   "slash",
+   "left"
+  ],
+  "use": "left-hand diagonal cut",
+  "note": "Mirror of strike_slash_dr: the LEFT hand cuts diagonally down from high left, lunge. Hit at 0.27 s (left hand, 27.5 m/s)."
+ },
+ {
+  "name": "strike_pole_thrust_1",
+  "src": "accad:Male2_E3_CrossLeft",
+  "frames": [
+   8,
+   40
+  ],
+  "speed": 1.2,
+  "polearm": {
+   "rear": "r",
+   "lateral": 20
+  },
+  "tags": [
+   "strike",
+   "polearm",
+   "thrust"
+  ],
+  "use": "spear thrust",
+  "note": "Straight shaft thrust from a boxing cross (real mocap), small step, shaft angled forward-left. Hit at 0.43 s (left hand, 7.2 m/s). Body turns about 57 degrees during the blow and the extension is held to the end: use to_keys with --face hit and a range such as 0.15..0.6 s. Checked on the guan_yu mesh: reads as a diagonal poke."
+ },
+ {
+  "name": "strike_pole_thrust_2",
+  "src": "ual1:Punch_Jab",
+  "frames": [
+   0,
+   16
+  ],
+  "polearm": {
+   "rear": "r",
+   "lateral": 20
+  },
+  "tags": [
+   "strike",
+   "polearm",
+   "thrust"
+  ],
+  "use": "fast spear poke",
+  "note": "Very quick shaft jab (game-style), almost no body motion. Hit at 0.17 s (left hand, 9.7 m/s)."
+ },
+ {
+  "name": "strike_pole_thrust_3",
+  "src": "ual1:Punch_Cross",
+  "frames": [
+   0,
+   24
+  ],
+  "polearm": {
+   "rear": "l",
+   "lateral": 20
+  },
+  "tags": [
+   "strike",
+   "polearm",
+   "thrust"
+  ],
+  "use": "spear thrust with turn",
+  "note": "Shaft thrust with hip turn from a cross punch, right hand leads. Hit at 0.20 s (right hand, 9.4 m/s)."
+ },
+ {
+  "name": "strike_pole_sweep",
+  "src": "accad:Male2_E5_HookLeft",
+  "frames": [
+   16,
+   46
+  ],
+  "speed": 1.25,
+  "polearm": {
+   "rear": "r",
+   "lateral": 35
+  },
+  "tags": [
+   "strike",
+   "polearm",
+   "sweep"
+  ],
+  "use": "horizontal sweep",
+  "note": "Horizontal shaft sweep from a hook punch: shaft swings across the front at chest height. Hit at 0.37 s (left hand, 11.3 m/s). Body turns about 50 degrees: use --face hit."
+ },
+ {
+  "name": "strike_pole_overhead",
+  "src": "ual1:Sword_Attack",
+  "frames": [
+   3,
+   32
+  ],
+  "polearm": {
+   "rear": "l"
+  },
+  "tags": [
+   "strike",
+   "polearm",
+   "overhead"
+  ],
+  "use": "overhead smash",
+  "note": "Shaft raised high behind, then brought down diagonally in front with a lunge. Hit at 0.30 s (right hand, 22.8 m/s)."
+ },
+ {
+  "name": "strike_pole_spin",
+  "src": "ual2:Sword_Regular_Combo",
+  "frames": [
+   24,
+   62
+  ],
+  "polearm": {
+   "rear": "r"
+  },
+  "tags": [
+   "strike",
+   "polearm",
+   "spin"
+  ],
+  "use": "spinning polearm attack",
+  "note": "Leap and full body turn with the shaft swung around (yaw shows the turn). Hit at 0.53 s (right hand, 29.9 m/s)."
+ },
+ {
+  "name": "strike_pole_stab_low",
+  "src": "ual2:Sword_Dash_RM",
+  "frames": [
+   0,
+   34
+  ],
+  "root": "exact",
+  "polearm": {
+   "rear": "r"
+  },
+  "tags": [
+   "strike",
+   "polearm",
+   "thrust",
+   "low"
+  ],
+  "use": "low stab / lunge",
+  "note": "Dash into a deep lunge, shaft tip pointing forward and down (low stab). Root travels about 3 m. Hit at 0.27 s (right hand, 34.1 m/s). Starts with a 110 degree wind-up twist of the body (spin 0 -> 105 -> 0 in 0.5 s), then dash and deep lunge; the shaft points forward and down. Checked on the guan_yu mesh."
+ },
+ {
+  "name": "strike_punch_jab",
+  "src": "ual1:Punch_Jab",
+  "frames": [
+   0,
+   18
+  ],
+  "tags": [
+   "strike",
+   "unarmed",
+   "punch"
+  ],
+  "use": "jab",
+  "note": "Quick straight jab with the left hand, guard stays up. Hit at 0.17 s (left hand, 9.2 m/s)."
+ },
+ {
+  "name": "strike_punch_cross",
+  "src": "ual1:Punch_Cross",
+  "frames": [
+   0,
+   24
+  ],
+  "tags": [
+   "strike",
+   "unarmed",
+   "punch"
+  ],
+  "use": "cross",
+  "note": "Straight right cross with hip turn. Hit at 0.20 s (right hand, 9.4 m/s)."
+ },
+ {
+  "name": "strike_punch_hook",
+  "src": "accad:Male2_E6_HookRight",
+  "frames": [
+   20,
+   52
+  ],
+  "speed": 1.3,
+  "tags": [
+   "strike",
+   "unarmed",
+   "punch"
+  ],
+  "use": "hook punch",
+  "note": "Right hook swinging in from the side (real mocap, sped up). Hit at 0.33 s (right hand, 9.5 m/s)."
+ },
+ {
+  "name": "strike_punch_upper",
+  "src": "accad:Male2_E8_UppercutRight",
+  "frames": [
+   6,
+   38
+  ],
+  "speed": 1.3,
+  "tags": [
+   "strike",
+   "unarmed",
+   "punch"
+  ],
+  "use": "uppercut",
+  "note": "Right uppercut: dip, then drive up. Hit at 0.33 s (right hand, 11.1 m/s)."
+ },
+ {
+  "name": "strike_punch_combo",
+  "src": "accad:Male2_Extended_1",
+  "frames": [
+   271,
+   349
+  ],
+  "speed": 1.65,
+  "tags": [
+   "strike",
+   "unarmed",
+   "punch",
+   "combo"
+  ],
+  "use": "punch string",
+  "note": "Alternating punch string (jab, cross, hooks; the first one is cut by the window start), real boxing mocap sped up. Punches land at 0.07 s (L hand), 0.30 s (R hand), 0.63 s (L hand), 0.80 s (R hand), 1.03 s (L hand), 1.30 s (R hand)."
+ },
+ {
+  "name": "strike_palm",
+  "tags": [
+   "strike",
+   "unarmed",
+   "palm"
+  ],
+  "src": "ual1:Punch_Cross",
+  "frames": [
+   0,
+   24
+  ],
+  "speed": 0.9,
+  "hold_end": 0.15,
+  "note": "Driving forward palm/cross strike (UAL1 CC0).",
+  "use": "palm strike"
+ },
+ {
+  "name": "strike_elbow",
+  "src": "accad:Male2_Extended_1",
+  "frames": [
+   60,
+   86
+  ],
+  "speed": 1.2,
+  "tags": [
+   "strike",
+   "unarmed",
+   "elbow"
+  ],
+  "use": "elbow strike",
+  "note": "Bent-arm horizontal swing of the right elbow after a quick left jab (low amplitude: exaggerate). Hit at 0.27 s (right hand, 10.5 m/s)."
+ },
+ {
+  "name": "strike_punch_hook_l",
+  "src": "accad:Male2_E5_HookLeft",
+  "frames": [
+   16,
+   46
+  ],
+  "speed": 1.3,
+  "tags": [
+   "strike",
+   "unarmed",
+   "punch",
+   "left"
+  ],
+  "use": "left hook",
+  "note": "Left hook swinging in from the side (real mocap, sped up). Hit at 0.33 s (left hand, 11.6 m/s)."
+ },
+ {
+  "name": "strike_punch_upper_l",
+  "src": "accad:Male2_E7_UppercutLeft",
+  "frames": [
+   15,
+   45
+  ],
+  "speed": 1.3,
+  "tags": [
+   "strike",
+   "unarmed",
+   "punch",
+   "left"
+  ],
+  "use": "left uppercut",
+  "note": "Left uppercut: dip, then drive up. Hit at 0.30 s (left hand, 10.8 m/s)."
+ },
+ {
+  "name": "strike_kick_front",
+  "src": "accad:Male2_G2_FrontKick",
+  "frames": [
+   8,
+   42
+  ],
+  "speed": 1.3,
+  "tags": [
+   "strike",
+   "kick"
+  ],
+  "use": "front kick",
+  "note": "Front kick with the right leg to hip height. Hit at 0.37 s (right foot, 11.2 m/s)."
+ },
+ {
+  "name": "strike_kick_side",
+  "src": "accad:Male2_G3_SidekickLeadingRight",
+  "frames": [
+   4,
+   38
+  ],
+  "speed": 1.3,
+  "tags": [
+   "strike",
+   "kick"
+  ],
+  "use": "side kick",
+  "note": "Side kick with the right leg, body leans away. Hit at 0.37 s (right foot, 8.8 m/s)."
+ },
+ {
+  "name": "strike_kick_round",
+  "src": "accad:Male2_G15_RoundhouseBodyRight",
+  "frames": [
+   6,
+   40
+  ],
+  "speed": 1.3,
+  "tags": [
+   "strike",
+   "kick"
+  ],
+  "use": "roundhouse kick",
+  "note": "Roundhouse kick with the right leg. Hit at 0.30 s (right foot, 10.9 m/s)."
+ },
+ {
+  "name": "strike_kick_spin_back",
+  "src": "accad:Male2_G4_SpinningBackKick",
+  "frames": [
+   12,
+   56
+  ],
+  "speed": 1.3,
+  "tags": [
+   "strike",
+   "kick",
+   "spin"
+  ],
+  "use": "spin kick",
+  "note": "Spinning back kick, full turn (yaw about 330 deg) ending in the kick with the left leg. Hit at 0.57 s (left foot, 9.8 m/s)."
+ },
+ {
+  "name": "strike_kick_axe",
+  "src": "accad:Male2_G6_AxeKick",
+  "frames": [
+   28,
+   70
+  ],
+  "speed": 1.3,
+  "tags": [
+   "strike",
+   "kick"
+  ],
+  "use": "axe kick",
+  "note": "Right leg raised straight up, then chopped down (axe kick). Hit at 0.50 s (right foot, 12.6 m/s)."
+ },
+ {
+  "name": "strike_kick_jump",
+  "src": "accad:Male2_Form_1",
+  "frames": [
+   366,
+   406
+  ],
+  "tags": [
+   "strike",
+   "kick",
+   "jump"
+  ],
+  "use": "jump kick",
+  "note": "Standing jump with a high right front kick (taekwondo form), lands on both feet. Hit at 0.33 s (right foot, 10.1 m/s)."
+ },
+ {
+  "name": "strike_kick_combo",
+  "src": "accad:Male2_Extended_3",
+  "frames": [
+   779,
+   840
+  ],
+  "speed": 1.4,
+  "tags": [
+   "strike",
+   "kick",
+   "combo"
+  ],
+  "use": "kick chain",
+  "note": "Kick, kick, and a turning kick in sequence (real mocap, sped up). Yaw shows the turn. Kicks land at 0.30 s (R foot), 0.60 s (R foot), 1.30 s (R foot)."
+ },
+ {
+  "name": "strike_kick_front_l",
+  "src": "accad:Male2_G2_FrontKick",
+  "frames": [
+   8,
+   42
+  ],
+  "speed": 1.3,
+  "mirror": true,
+  "tags": [
+   "strike",
+   "kick",
+   "left"
+  ],
+  "use": "left front kick",
+  "note": "Front kick with the left leg (mirror of strike_kick_front). Hit at 0.37 s (left foot, 11.2 m/s)."
+ },
+ {
+  "name": "strike_kick_side_l",
+  "src": "accad:Male2_G1_SidekickLeadingLeft",
+  "frames": [
+   14,
+   48
+  ],
+  "speed": 1.3,
+  "tags": [
+   "strike",
+   "kick",
+   "left"
+  ],
+  "use": "left side kick",
+  "note": "Side kick with the left leg. Hit at 0.43 s (left foot, 8.8 m/s)."
+ },
+ {
+  "name": "strike_kick_round_l",
+  "src": "accad:Male2_G14_RoundhouseBodyLeft",
+  "frames": [
+   4,
+   38
+  ],
+  "speed": 1.3,
+  "tags": [
+   "strike",
+   "kick",
+   "left"
+  ],
+  "use": "left roundhouse kick",
+  "note": "Roundhouse kick with the left leg. Hit at 0.33 s (left foot, 9.4 m/s)."
+ },
+ {
+  "name": "strike_air_slash",
+  "src": "ual2:Sword_Regular_C",
+  "frames": [
+   4,
+   38
+  ],
+  "tags": [
+   "strike",
+   "sword",
+   "air"
+  ],
+  "use": "jump slash",
+  "note": "Jump with a turn, downward diagonal cut at the top of the jump, lands in a lunge. Hit at 0.50 s (right hand, 30.7 m/s)."
+ },
+ {
+  "name": "strike_air_slam",
+  "src": "ual2:Sword_Regular_C",
+  "frames": [
+   4,
+   36
+  ],
+  "polearm": {
+   "rear": "r"
+  },
+  "tags": [
+   "strike",
+   "polearm",
+   "air",
+   "slam"
+  ],
+  "use": "plunging two-handed slam",
+  "note": "Jump, then plunge with the shaft raised overhead and brought down; lands in a lunge, shaft tip near the ground. Hit at 0.50 s (right hand, 33.6 m/s)."
+ },
+ {
+  "name": "strike_ground_slam",
+  "src": "ual2:OverhandThrow",
+  "frames": [
+   0,
+   21
+  ],
+  "polearm": {
+   "rear": "r"
+  },
+  "tags": [
+   "strike",
+   "polearm",
+   "slam"
+  ],
+  "use": "ground slam",
+  "note": "Shaft raised straight up, then slammed down in front with a big step; the body ends crouched forward with the tip near the ground. Hit at 0.37 s (right hand, 22.5 m/s)."
+ },
+ {
+  "name": "strike_leap_attack",
+  "src": "accad:Male2_C19_RunToJumpToWalk",
+  "frames": [
+   10,
+   52
+  ],
+  "root": "exact",
+  "arms": "free",
+  "tags": [
+   "strike",
+   "air",
+   "leap"
+  ],
+  "use": "leaping attack body",
+  "note": "Run-up, jump forward (about 3.4 m), land low. Arms are the capture's (free): the hero adds its weapon pose. Take-off at 0.17 s, apex at 0.43 s, touchdown (the impact) at 0.87 s; travels 3.5 m."
+ },
+ {
+  "name": "strike_bow_draw",
+  "tags": [
+   "strike",
+   "ranged",
+   "bow"
+  ],
+  "src": "ual1:Spell_Simple_Enter",
+  "frames": [
+   0,
+   13
+  ],
+  "speed": 0.55,
+  "hold_end": 0.25,
+  "note": "Raise arms into aimed draw posture (UAL1 CC0).",
+  "use": "bow draw"
+ },
+ {
+  "name": "strike_bow_shoot",
+  "tags": [
+   "strike",
+   "ranged",
+   "bow"
+  ],
+  "src": "ual1:Spell_Simple_Shoot",
+  "frames": [
+   0,
+   12
+  ],
+  "speed": 0.65,
+  "hold_end": 0.2,
+  "note": "Release snap and follow-through (UAL1 CC0).",
+  "use": "bow release"
+ },
+ {
+  "name": "strike_throw",
+  "src": "ual2:OverhandThrow",
+  "frames": [
+   0,
+   28
+  ],
+  "tags": [
+   "strike",
+   "ranged",
+   "throw"
+  ],
+  "use": "throw",
+  "note": "Overhand throw: wind-up with arm back, step, release in front. Hit at 0.37 s (right hand, 22.2 m/s)."
+ },
+ {
+  "name": "strike_spear_thrust_1",
+  "src": "accad:Male2_E4_QuickAdvance",
+  "frames": [
+   14,
+   42
+  ],
+  "speed": 1.15,
+  "hold_end": 0.15,
+  "spear": {
+   "t_hit": 0.45,
+   "rear": "r",
+   "t_in": 0.28,
+   "t_hold": 0.1,
+   "t_out": 0.3
+  },
+  "tags": [
+   "strike",
+   "polearm",
+   "thrust",
+   "spear"
+  ],
+  "use": "spear thrust with an advance step",
+  "note": "Real ACCAD advance footwork (a quick boxing step forward, left foot leads) with synthetic IK hands: the rear (right) hand drives from the hip, the front hand slides along the shaft, shaft pointing forward within 14 degrees. Hit at the landing of the step."
+ },
+ {
+  "name": "strike_spear_lunge",
+  "src": "accad:Male2_E4_QuickAdvance",
+  "frames": [
+   30,
+   64
+  ],
+  "speed": 1.1,
+  "hold_end": 0.2,
+  "spear": {
+   "t_hit": 0.52,
+   "rear": "r",
+   "t_in": 0.3,
+   "t_hold": 0.12,
+   "t_out": 0.35,
+   "reach_hit": 0.78
+  },
+  "tags": [
+   "strike",
+   "polearm",
+   "thrust",
+   "spear",
+   "lunge"
+  ],
+  "use": "long lunging spear thrust",
+  "note": "ACCAD quick advance (second, longer step; no body turn) with an added forward lean and 8 cm dip for a lunge, and synthetic IK hands: the thrust arrives as the front foot lands, reach 0.78 m.",
+  "react_add": {
+   "peak": 0.5,
+   "spine": [
+    12,
+    0,
+    0
+   ],
+   "head": [
+    -8,
+    0,
+    0
+   ],
+   "dip": 0.08
+  }
+ },
+ {
+  "name": "strike_spear_thrust_2",
+  "src": "accad:Male2_E3_Advance",
+  "frames": [
+   30,
+   70
+  ],
+  "speed": 1.3,
+  "hold_end": 0.15,
+  "spear": {
+   "t_hit": 0.5,
+   "rear": "r",
+   "t_in": 0.3,
+   "t_hold": 0.1,
+   "t_out": 0.3
+  },
+  "tags": [
+   "strike",
+   "polearm",
+   "thrust",
+   "spear"
+  ],
+  "use": "heavier spear thrust with a slower step",
+  "note": "ACCAD advance step (slower, planted) with synthetic IK hands."
+ }
+]
