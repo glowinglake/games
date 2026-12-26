@@ -1,0 +1,50 @@
+{
+  "name": "mon22",
+  "frameCount": 3855,
+  "chunkSize": 1000,
+  "blend": "normal",
+  "chunks": [
+    {
+      "idx": "c0.idx",
+      "pages": [
+        "c0_p0.png",
+        "c0_p1.png",
+        "c0_p2.png"
+      ]
+    },
+    {
+      "idx": "c1.idx",
+      "pages": [
+        "c1_p0.png",
+        "c1_p1.png",
+        "c1_p2.png"
+      ]
+    },
+    {
+      "idx": "c2.idx",
+      "pages": [
+        "c2_p0.png",
+        "c2_p1.png",
+        "c2_p2.png",
+        "c2_p3.png",
+        "c2_p4.png",
+        "c2_p5.png"
+      ]
+    },
+    {
+      "idx": "c3.idx",
+      "pages": [
+        "c3_p0.png",
+        "c3_p1.png",
+        "c3_p2.png",
+        "c3_p3.png",
+        "c3_p4.png",
+        "c3_p5.png",
+        "c3_p6.png",
+        "c3_p7.png",
+        "c3_p8.png",
+        "c3_p9.png"
+      ]
+    }
+  ]
+}

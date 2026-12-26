@@ -1,0 +1,80 @@
+{
+  "name": "mon23",
+  "frameCount": 5588,
+  "chunkSize": 1000,
+  "blend": "normal",
+  "chunks": [
+    {
+      "idx": "c0.idx",
+      "pages": [
+        "c0_p0.png",
+        "c0_p1.png",
+        "c0_p2.png"
+      ]
+    },
+    {
+      "idx": "c1.idx",
+      "pages": [
+        "c1_p0.png",
+        "c1_p1.png"
+      ]
+    },
+    {
+      "idx": "c2.idx",
+      "pages": [
+        "c2_p0.png",
+        "c2_p1.png",
+        "c2_p2.png",
+        "c2_p3.png",
+        "c2_p4.png",
+        "c2_p5.png",
+        "c2_p6.png",
+        "c2_p7.png"
+      ]
+    },
+    {
+      "idx": "c3.idx",
+      "pages": [
+        "c3_p0.png"
+      ]
+    },
+    {
+      "idx": "c4.idx",
+      "pages": [
+        "c4_p0.png",
+        "c4_p1.png",
+        "c4_p2.png",
+        "c4_p3.png",
+        "c4_p4.png",
+        "c4_p5.png",
+        "c4_p6.png",
+        "c4_p7.png",
+        "c4_p8.png",
+        "c4_p9.png",
+        "c4_p10.png",
+        "c4_p11.png",
+        "c4_p12.png",
+        "c4_p13.png"
+      ]
+    },
+    {
+      "idx": "c5.idx",
+      "pages": [
+        "c5_p0.png",
+        "c5_p1.png",
+        "c5_p2.png",
+        "c5_p3.png",
+        "c5_p4.png",
+        "c5_p5.png",
+        "c5_p6.png",
+        "c5_p7.png",
+        "c5_p8.png",
+        "c5_p9.png",
+        "c5_p10.png",
+        "c5_p11.png",
+        "c5_p12.png",
+        "c5_p13.png"
+      ]
+    }
+  ]
+}

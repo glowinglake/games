@@ -1,0 +1,19 @@
+{
+  "name": "mon13",
+  "frameCount": 1344,
+  "chunkSize": 1000,
+  "blend": "normal",
+  "chunks": [
+    {
+      "idx": "c0.idx",
+      "pages": [
+        "c0_p0.png",
+        "c0_p1.png"
+      ]
+    },
+    {
+      "idx": "c1.idx",
+      "pages": []
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "mon6",
+  "frameCount": 1720,
+  "chunkSize": 1000,
+  "blend": "normal",
+  "chunks": [
+    {
+      "idx": "c0.idx",
+      "pages": [
+        "c0_p0.png"
+      ]
+    },
+    {
+      "idx": "c1.idx",
+      "pages": [
+        "c1_p0.png"
+      ]
+    }
+  ]
+}
