@@ -1,0 +1,20 @@
+{
+  "name": "@mir2/server",
+  "version": "0.0.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "start": "node --import tsx src/main.ts",
+    "launch": "node --import tsx src/start.ts",
+    "data-check": "tsx src/dataCheck.ts",
+    "script-check": "tsx src/scriptCheck.ts"
+  },
+  "dependencies": {
+    "@mir2/shared": "*",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.5.12"
+  }
+}

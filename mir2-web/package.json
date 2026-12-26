@@ -1,0 +1,37 @@
+{
+  "name": "mir2-web",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "workspaces": ["packages/*"],
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json",
+    "assets:fetch": "npm run fetch -w @mir2/assets --",
+    "assets:convert": "npm run convert -w @mir2/assets --",
+    "assets:check": "npm run check -w @mir2/assets --",
+    "assets:sounds": "npm run sounds -w @mir2/assets --",
+    "assets:scan-map": "npm run scan-map -w @mir2/assets --",
+    "dev": "npm run dev -w @mir2/client",
+    "build": "npm run build -w @mir2/client",
+    "start": "npm run launch -w @mir2/server",
+    "setup": "npm install && npm run assets:fetch && npm run assets:convert && npm run assets:sounds && npm run assets:check",
+    "server": "npm run start -w @mir2/server",
+    "data:check": "npm run data-check -w @mir2/server",
+    "scripts:check": "npm run script-check -w @mir2/server",
+    "bots:bench": "node --max-old-space-size=8000 --import tsx packages/server/src/bots/bench/botBench.ts",
+    "bots:chat-probe": "node --max-old-space-size=8000 --import tsx packages/server/src/bots/bench/chatProbe.ts",
+    "bots:clone": "tsx packages/server/src/bots/bench/cloneBots.ts",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.1",
+    "@types/node": "^24",
+    "@types/pngjs": "^6.0.5",
+    "pngjs": "^7.0.0",
+    "tsx": "^4",
+    "typescript": "5.8.3",
+    "vitest": "^3.2.2"
+  }
+}

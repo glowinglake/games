@@ -8,6 +8,7 @@ Personal repository for game development projects across engines, genres, and pl
 | --- | --- | --- | --- |
 | [`ccz/`](ccz/README.md) | **Legend of Cao Cao (三国志曹操传)** | Tactical SRPG remake — TypeScript, React 19, Vite, Canvas 2D (+ legacy Python/Pygame prototype) | Active |
 | [`changban-musou/`](changban-musou/README.md) | **Banners of Han (長坂無雙)** | 3D Three Kingdoms musou action — Godot 4.8 (Forward+) | Active |
+| [`mir2-web/`](mir2-web/README.md) | **Legend of Mir 2 (热血传奇 1.76)** | Browser MMORPG client & server remake — TypeScript, Node 24+, Vite, SQLite | Active |
 
 ## Repository Structure
 
@@ -15,6 +16,7 @@ Personal repository for game development projects across engines, genres, and pl
 .
 ├── ccz/                # Legend of Cao Cao (SRPG remake: web/, python/, docs/)
 ├── changban-musou/     # Banners of Han (Godot 4.8 3D musou: game/, tools/, docs/, run.sh)
+├── mir2-web/           # Legend of Mir 2 v1.76 browser client & server (packages/, data/, e2e/)
 ├── AGENTS.md           # Agent & verification guidelines per project
 └── README.md           # This overview
 ```
@@ -59,6 +61,27 @@ python3 tools/ui/run_tests.py
 ```
 
 See [`changban-musou/README.md`](changban-musou/README.md) for controls, editor setup, and headless Godot tests.
+
+### Legend of Mir 2 (`mir2-web/`)
+
+All converted game assets and a pre-populated `data/mir2.sqlite` are bundled in the repo:
+
+```bash
+cd mir2-web
+npm install
+npm start
+```
+
+Then open `http://localhost:7000` in your browser.
+
+Checks:
+
+```bash
+cd mir2-web
+npm run typecheck && npm test && npm run build && npm run data:check && npm run scripts:check
+```
+
+See [`mir2-web/README.md`](mir2-web/README.md) for controls, world regions, settings, and developer notes.
 
 ## Archived Branches
 
