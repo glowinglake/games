@@ -1,0 +1,45 @@
+{
+  "name": "chrsel",
+  "frameCount": 618,
+  "chunkSize": 1000,
+  "blend": "normal",
+  "chunks": [
+    {
+      "idx": "c0.idx",
+      "pages": [
+        "c0_p0.png",
+        "c0_p1.png",
+        "c0_p2.png",
+        "c0_p3.png",
+        "c0_p4.png",
+        "c0_p5.png",
+        "c0_p6.png",
+        "c0_p7.png",
+        "c0_p8.png",
+        "c0_p9.png",
+        "c0_p10.png",
+        "c0_p11.png",
+        "c0_p12.png",
+        "c0_p13.png",
+        "c0_p14.png",
+        "c0_p15.png",
+        "c0_p16.png",
+        "c0_p17.png",
+        "c0_p18.png",
+        "c0_p19.png",
+        "c0_p20.png",
+        "c0_p21.png",
+        "c0_p22.png",
+        "c0_p23.png",
+        "c0_p24.png",
+        "c0_p25.png",
+        "c0_p26.png",
+        "c0_p27.png",
+        "c0_p28.png",
+        "c0_p29.png",
+        "c0_p30.png",
+        "c0_p31.png"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "name": "mmap",
+  "frameCount": 3183,
+  "chunkSize": 1000,
+  "blend": "normal",
+  "chunks": [
+    {
+      "idx": "c0.idx",
+      "pages": [
+        "c0_p0.png",
+        "c0_p1.png",
+        "c0_p2.png",
+        "c0_p3.png",
+        "c0_p4.png",
+        "c0_p5.png",
+        "c0_p6.png",
+        "c0_p7.png",
+        "c0_p8.png"
+      ]
+    },
+    {
+      "idx": "c1.idx",
+      "pages": []
+    },
+    {
+      "idx": "c2.idx",
+      "pages": []
+    },
+    {
+      "idx": "c3.idx",
+      "pages": [
+        "c3_p0.png",
+        "c3_p1.png",
+        "c3_p2.png",
+        "c3_p3.png",
+        "c3_p4.png",
+        "c3_p5.png",
+        "c3_p6.png",
+        "c3_p7.png"
+      ]
+    }
+  ]
+}

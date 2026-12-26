@@ -1,0 +1,116 @@
+{
+  "name": "hair2_mid",
+  "frameCount": 19200,
+  "chunkSize": 1000,
+  "blend": "normal",
+  "chunks": [
+    {
+      "idx": "c0.idx",
+      "pages": [
+        "c0_p0.png"
+      ]
+    },
+    {
+      "idx": "c1.idx",
+      "pages": [
+        "c1_p0.png"
+      ]
+    },
+    {
+      "idx": "c2.idx",
+      "pages": [
+        "c2_p0.png"
+      ]
+    },
+    {
+      "idx": "c3.idx",
+      "pages": [
+        "c3_p0.png"
+      ]
+    },
+    {
+      "idx": "c4.idx",
+      "pages": [
+        "c4_p0.png"
+      ]
+    },
+    {
+      "idx": "c5.idx",
+      "pages": [
+        "c5_p0.png"
+      ]
+    },
+    {
+      "idx": "c6.idx",
+      "pages": [
+        "c6_p0.png"
+      ]
+    },
+    {
+      "idx": "c7.idx",
+      "pages": [
+        "c7_p0.png"
+      ]
+    },
+    {
+      "idx": "c8.idx",
+      "pages": [
+        "c8_p0.png"
+      ]
+    },
+    {
+      "idx": "c9.idx",
+      "pages": [
+        "c9_p0.png"
+      ]
+    },
+    {
+      "idx": "c10.idx",
+      "pages": [
+        "c10_p0.png"
+      ]
+    },
+    {
+      "idx": "c11.idx",
+      "pages": [
+        "c11_p0.png"
+      ]
+    },
+    {
+      "idx": "c12.idx",
+      "pages": [
+        "c12_p0.png"
+      ]
+    },
+    {
+      "idx": "c13.idx",
+      "pages": [
+        "c13_p0.png"
+      ]
+    },
+    {
+      "idx": "c14.idx",
+      "pages": []
+    },
+    {
+      "idx": "c15.idx",
+      "pages": []
+    },
+    {
+      "idx": "c16.idx",
+      "pages": []
+    },
+    {
+      "idx": "c17.idx",
+      "pages": []
+    },
+    {
+      "idx": "c18.idx",
+      "pages": []
+    },
+    {
+      "idx": "c19.idx",
+      "pages": []
+    }
+  ]
+}

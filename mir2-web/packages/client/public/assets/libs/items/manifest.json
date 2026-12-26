@@ -1,0 +1,52 @@
+{
+  "name": "items",
+  "frameCount": 7964,
+  "chunkSize": 1000,
+  "blend": "normal",
+  "chunks": [
+    {
+      "idx": "c0.idx",
+      "pages": [
+        "c0_p0.png"
+      ]
+    },
+    {
+      "idx": "c1.idx",
+      "pages": [
+        "c1_p0.png"
+      ]
+    },
+    {
+      "idx": "c2.idx",
+      "pages": [
+        "c2_p0.png"
+      ]
+    },
+    {
+      "idx": "c3.idx",
+      "pages": [
+        "c3_p0.png"
+      ]
+    },
+    {
+      "idx": "c4.idx",
+      "pages": [
+        "c4_p0.png"
+      ]
+    },
+    {
+      "idx": "c5.idx",
+      "pages": [
+        "c5_p0.png"
+      ]
+    },
+    {
+      "idx": "c6.idx",
+      "pages": []
+    },
+    {
+      "idx": "c7.idx",
+      "pages": []
+    }
+  ]
+}

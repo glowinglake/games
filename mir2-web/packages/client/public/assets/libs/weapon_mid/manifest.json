@@ -1,0 +1,282 @@
+{
+  "name": "weapon_mid",
+  "frameCount": 45600,
+  "chunkSize": 1000,
+  "blend": "normal",
+  "chunks": [
+    {
+      "idx": "c0.idx",
+      "pages": []
+    },
+    {
+      "idx": "c1.idx",
+      "pages": [
+        "c1_p0.png"
+      ]
+    },
+    {
+      "idx": "c2.idx",
+      "pages": [
+        "c2_p0.png"
+      ]
+    },
+    {
+      "idx": "c3.idx",
+      "pages": [
+        "c3_p0.png"
+      ]
+    },
+    {
+      "idx": "c4.idx",
+      "pages": [
+        "c4_p0.png"
+      ]
+    },
+    {
+      "idx": "c5.idx",
+      "pages": [
+        "c5_p0.png"
+      ]
+    },
+    {
+      "idx": "c6.idx",
+      "pages": [
+        "c6_p0.png"
+      ]
+    },
+    {
+      "idx": "c7.idx",
+      "pages": [
+        "c7_p0.png"
+      ]
+    },
+    {
+      "idx": "c8.idx",
+      "pages": [
+        "c8_p0.png"
+      ]
+    },
+    {
+      "idx": "c9.idx",
+      "pages": [
+        "c9_p0.png"
+      ]
+    },
+    {
+      "idx": "c10.idx",
+      "pages": [
+        "c10_p0.png"
+      ]
+    },
+    {
+      "idx": "c11.idx",
+      "pages": [
+        "c11_p0.png"
+      ]
+    },
+    {
+      "idx": "c12.idx",
+      "pages": [
+        "c12_p0.png"
+      ]
+    },
+    {
+      "idx": "c13.idx",
+      "pages": [
+        "c13_p0.png"
+      ]
+    },
+    {
+      "idx": "c14.idx",
+      "pages": [
+        "c14_p0.png"
+      ]
+    },
+    {
+      "idx": "c15.idx",
+      "pages": [
+        "c15_p0.png"
+      ]
+    },
+    {
+      "idx": "c16.idx",
+      "pages": [
+        "c16_p0.png"
+      ]
+    },
+    {
+      "idx": "c17.idx",
+      "pages": [
+        "c17_p0.png"
+      ]
+    },
+    {
+      "idx": "c18.idx",
+      "pages": [
+        "c18_p0.png"
+      ]
+    },
+    {
+      "idx": "c19.idx",
+      "pages": [
+        "c19_p0.png"
+      ]
+    },
+    {
+      "idx": "c20.idx",
+      "pages": [
+        "c20_p0.png"
+      ]
+    },
+    {
+      "idx": "c21.idx",
+      "pages": [
+        "c21_p0.png"
+      ]
+    },
+    {
+      "idx": "c22.idx",
+      "pages": [
+        "c22_p0.png"
+      ]
+    },
+    {
+      "idx": "c23.idx",
+      "pages": [
+        "c23_p0.png"
+      ]
+    },
+    {
+      "idx": "c24.idx",
+      "pages": [
+        "c24_p0.png"
+      ]
+    },
+    {
+      "idx": "c25.idx",
+      "pages": [
+        "c25_p0.png"
+      ]
+    },
+    {
+      "idx": "c26.idx",
+      "pages": [
+        "c26_p0.png"
+      ]
+    },
+    {
+      "idx": "c27.idx",
+      "pages": [
+        "c27_p0.png"
+      ]
+    },
+    {
+      "idx": "c28.idx",
+      "pages": [
+        "c28_p0.png"
+      ]
+    },
+    {
+      "idx": "c29.idx",
+      "pages": [
+        "c29_p0.png"
+      ]
+    },
+    {
+      "idx": "c30.idx",
+      "pages": [
+        "c30_p0.png"
+      ]
+    },
+    {
+      "idx": "c31.idx",
+      "pages": [
+        "c31_p0.png"
+      ]
+    },
+    {
+      "idx": "c32.idx",
+      "pages": [
+        "c32_p0.png"
+      ]
+    },
+    {
+      "idx": "c33.idx",
+      "pages": [
+        "c33_p0.png"
+      ]
+    },
+    {
+      "idx": "c34.idx",
+      "pages": [
+        "c34_p0.png"
+      ]
+    },
+    {
+      "idx": "c35.idx",
+      "pages": [
+        "c35_p0.png"
+      ]
+    },
+    {
+      "idx": "c36.idx",
+      "pages": [
+        "c36_p0.png"
+      ]
+    },
+    {
+      "idx": "c37.idx",
+      "pages": [
+        "c37_p0.png"
+      ]
+    },
+    {
+      "idx": "c38.idx",
+      "pages": [
+        "c38_p0.png"
+      ]
+    },
+    {
+      "idx": "c39.idx",
+      "pages": [
+        "c39_p0.png"
+      ]
+    },
+    {
+      "idx": "c40.idx",
+      "pages": [
+        "c40_p0.png"
+      ]
+    },
+    {
+      "idx": "c41.idx",
+      "pages": [
+        "c41_p0.png"
+      ]
+    },
+    {
+      "idx": "c42.idx",
+      "pages": [
+        "c42_p0.png"
+      ]
+    },
+    {
+      "idx": "c43.idx",
+      "pages": [
+        "c43_p0.png"
+      ]
+    },
+    {
+      "idx": "c44.idx",
+      "pages": [
+        "c44_p0.png"
+      ]
+    },
+    {
+      "idx": "c45.idx",
+      "pages": [
+        "c45_p0.png"
+      ]
+    }
+  ]
+}

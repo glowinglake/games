@@ -1,0 +1,14 @@
+{
+  "name": "prguse2",
+  "frameCount": 761,
+  "chunkSize": 1000,
+  "blend": "normal",
+  "chunks": [
+    {
+      "idx": "c0.idx",
+      "pages": [
+        "c0_p0.png"
+      ]
+    }
+  ]
+}
