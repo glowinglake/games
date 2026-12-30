@@ -14,28 +14,35 @@ export function actorRole(kind: Kind, team: number, champion: number): ActorRole
 
 // Local +Z faces forward. Heroic ~1:5.5 Warcraft-3 proportions with full limb hierarchy:
 // root -> hips -> (torso -> (head, cape, arm-1 -> forearm-1, arm1 -> forearm1, cargo?), leg-1 -> shin-1, leg1 -> shin1)
-export function fighter(kind: Kind, team: number, champion: number) {
+export function fighter(kind: Kind, team: number, champion: number, courtRole?: string) {
   const hero = kind === 'hero'
   const guard = kind === 'guard'
-  const archer = kind === 'archer'
+  const archer = kind === 'archer' || courtRole === 'harrier'
   const worker = kind === 'worker'
   const beast = team === 3
-  const undead = team === 1 || (hero && champion === 2)
-  const sorc = hero && champion === 3
-  const paladin = hero && champion === 0
-  const crimson = hero && champion === 1
-  const warlock = archer && team === 1
+  const undead = !!courtRole || team === 1 || (hero && champion === 2)
+  const sorc = hero && champion === 3 && !courtRole
+  const paladin = hero && champion === 0 && !courtRole
+  const crimson = hero && champion === 1 && !courtRole
+  const warlock = courtRole
+    ? ['priest', 'sorceress', 'winter', 'sexton'].includes(courtRole)
+    : archer && team === 1
 
   // Material palettes tuned for realistic contrast under PBR lighting
-  const clothCol = beast
-    ? 0x7c4522
-    : team === 1 || sorc
-      ? 0x622699
-      : undead
-        ? 0x4b2170
-        : archer
-          ? 0x2d5e39
-          : 0x9c1e1e
+  const clothCol =
+    courtRole === 'winter' || courtRole === 'sorceress'
+      ? 0x1e849b
+      : courtRole === 'sexton' || courtRole === 'priest'
+        ? 0x392860
+        : beast
+          ? 0x7c4522
+          : team === 1 || sorc
+            ? 0x622699
+            : undead
+              ? 0x4b2170
+              : archer
+                ? 0x2d5e39
+                : 0x9c1e1e
   const accentCloth = beast ? 0x523118 : undead || sorc ? 0x3b1f54 : 0x7d1616
   const skinCol = beast ? 0x638f48 : undead ? 0x8d879e : sorc ? 0xb496c2 : 0xdca178
   const plateCol = worker
@@ -47,17 +54,20 @@ export function fighter(kind: Kind, team: number, champion: number) {
         : crimson
           ? 0xb5bcc7
           : 0x96a5b8
-  const trimCol = paladin
-    ? 0xd9a841
-    : crimson
-      ? 0xcfa14b
-      : undead || sorc
-        ? 0x8b7aa8
-        : hero
-          ? 0xd6a742
-          : guard
-            ? 0xc49f52
-            : 0x9c8b6d
+  const trimCol =
+    courtRole && hero
+      ? 0xe0bf78
+      : paladin
+        ? 0xd9a841
+        : crimson
+          ? 0xcfa14b
+          : undead || sorc
+            ? 0x8b7aa8
+            : hero
+              ? 0xd6a742
+              : guard
+                ? 0xc49f52
+                : 0x9c8b6d
   const trimMat = undead || sorc ? 'metal' : 'gold'
   const armorMat = worker ? 'leather' : archer && !undead ? 'leather' : 'metal'
   const leatherCol = 0x4a2f20
@@ -93,7 +103,10 @@ export function fighter(kind: Kind, team: number, champion: number) {
     torsoP.box(0x6b4f33, 3.7, 0.4, 0.4, 1.3, 2.0, 2.2, 'leather')
   }
   // Ribcage / upper chest cuirass (broad heroic V-taper)
-  if (worker) {
+  if (courtRole && worker) {
+    torsoP.round(0x492867, 0, 3, 0, 4.5, 5.8, 13, 'cloth', 9)
+    torsoP.round(0xbaa170, 0, 1, 0, 5, 5, 0.8, 'gold', 10)
+  } else if (worker) {
     torsoP.taperBox(0xc9bca2, 0, 5.6, 0, 7.8, 7.2, 5.0, 1.12, 1.04, 'cloth')
     // Leather vest front panels
     for (const s of [-1, 1]) {
@@ -135,6 +148,19 @@ export function fighter(kind: Kind, team: number, champion: number) {
     }
   }
 
+  if (courtRole && !worker) {
+    for (const s of [-1, 1])
+      for (let i = 0; i < 3; i++)
+        torsoP.rod(
+          0xe4d6ad,
+          [s * 0.15, 5 + i * 1.4, 3.25],
+          [s * 4.1, 6.9 + i * 1.3, 2.35],
+          0.24,
+          0.46,
+          'bone',
+        )
+    torsoP.orb(glowCol, 0, 8.8, 3.7, 1, 1.45, 0.75, 'light')
+  }
   const torso = torsoP.build()
   torso.name = 'torso'
   hips.add(torso)
@@ -183,7 +209,23 @@ export function fighter(kind: Kind, team: number, champion: number) {
     headP.box(skinCol, 0, 3.3, 3.0, 0.72, 1.1, 0.7, 'skin')
   }
 
-  if (paladin) {
+  if (courtRole && courtRole !== 'regent') {
+    const hood = worker || warlock || archer
+    headP.orb(hood ? clothCol : plateCol, 0, 5, -0.6, 3.8, 3.9, 3.55, hood ? 'cloth' : 'metal')
+    if (hood) headP.round(clothCol, 0, 7, -1, 0.45, 3.71, 5, 'cloth', 7, [-0.4, 0, 0])
+    headP.orb(worker ? 0x161121 : 0xe4dcc7, 0, 4, 1.65, 2.65, 2.84, 2, worker ? 'cloth' : 'bone')
+    if (!worker) headP.box(0xd3c5a0, 0, 1.99, 2.4, 3, 1.75, 2, 'bone')
+    for (const s of [-1, 1]) {
+      headP.orb(0x170f1d, 1.12 * s, 4.12, 3.35, 1.07, 1, 0.5, 'cloth')
+      headP.orb(glowCol, s * 1.12, 4.12, 3.8, 0.59, 0.47, 0.32, 'light')
+      if (courtRole === 'winter' || courtRole === 'breaker')
+        headP.rod(0xffedca, [s * 2, 4, 0], [s * 5, 13, -1], 0.12, 1.4, 'bone')
+      if (courtRole === 'harrier') headP.rod(0x915eb1, [s * 2, 4, -1], [s * 4, 10, -6], 0.08, 1.4, 'cloth')
+    }
+    if (courtRole === 'sexton')
+      headP.round(0xbebabc, 0, -0.1, 3.2, 1.89, 0.15, 6.6, 'cloth', 8, [-0.36, 0, 0])
+    if (courtRole === 'winter') headP.orb(glowCol, 0, 8.2, 2.6, 1.1, 2.5, 1, 'light')
+  } else if (paladin) {
     // Swept golden hair & noble short beard
     headP.orb(0xd99b38, 0, 5.5, -0.3, 3.25, 2.1, 3.35, 'cloth')
     for (let i = -2; i <= 2; i++) {
@@ -252,6 +294,9 @@ export function fighter(kind: Kind, team: number, champion: number) {
       headP.round(0xefe6d0, s * 1.1, 2.1, 2.7, 0.1, 0.42, 1.4, 'bone', 5, [0.3, 0, -s * 0.25])
     }
   }
+  if (courtRole === 'priest' || courtRole === 'regent')
+    for (let i = -2; i <= 2; i++)
+      headP.rod(0xe4bf7d, [i * 1.5, 6, 2], [i * 2.5, 12 - Math.abs(i), 1], 0.13, 0.68, 'gold')
   const head = headP.build()
   head.name = 'head'
   head.position.set(0, 11.4, 0)
@@ -694,12 +739,12 @@ export function animate(
   }
 }
 
-export function ballista() {
+export function ballista(undead = false) {
   const root = new T.Group()
   const p = new Parts()
-  const wood = 0x7c5330
+  const wood = undead ? 0x453155 : 0x7c5330
   const darkWood = 0x52351e
-  const steel = 0x8d99a8
+  const steel = undead ? 0xe5d5bc : 0x8d99a8
   const gold = 0xc99c42
 
   // Heavy iron-strapped oak chassis & axles
@@ -715,7 +760,8 @@ export function ballista() {
   for (const s of [-1, 1]) {
     p.box(steel, s * 2.4, 18.8, 2, 1.1, 1.6, 30, 'metal')
     // Heraldic side skirts
-    p.box(0x9a1e1e, s * 7.4, 10.5, 0, 0.9, 6.2, 12, 'cloth')
+    if (undead) p.rod(steel, [s * 6, 20, 13], [s * 10, 28, 18], 0.1, 1.8, 'bone')
+    p.box(undead ? 0x6e4592 : 0x9a1e1e, s * 7.4, 10.5, 0, 0.9, 6.2, 12, 'cloth')
     p.box(gold, s * 7.85, 10.5, 0, 0.35, 2.2, 2.2, 'gold', [Math.PI / 4, 0, 0])
     // Twin vertical torsion rope coils
     p.round(0xa68959, s * 6.5, 18.0, 10.5, 2.6, 2.6, 7.5, 'cloth', 10)
@@ -847,7 +893,7 @@ function wingedMount(
   return root
 }
 
-export function specialUnit(kind: Kind, heroClass?: string) {
+export function specialUnit(kind: Kind, heroClass?: string, undead = false) {
   if (kind === 'gryphon') return wingedMount(0x7c5432, 0xded4bf, 0x456080, 0x26548a, false)
   if (kind === 'dragonhawk') return wingedMount(0x8c231c, 0xd46b2a, 0xc7a246, 0x8f1d1d, true)
   if (kind === 'phoenix') return wingedMount(0xd9611a, 0xffd23f, 0xff8c22, 0xffe26b, true)
@@ -934,13 +980,18 @@ export function specialUnit(kind: Kind, heroClass?: string) {
     const root = new T.Group()
     const p = new Parts()
     // Armored warhorse
-    const horseCol = isArch ? 0xe6e1d4 : 0x5c402c
-    const barding = isArch ? 0x26548a : 0x9b1e1e
+    const horseCol = undead ? 0xb0a998 : isArch ? 0xe6e1d4 : 0x5c402c
+    const barding = undead ? 0x462856 : isArch ? 0x26548a : 0x9b1e1e
     p.orb(horseCol, 0, 12.5, 0, 5.8, 5.2, 12.8, 'leather')
     p.box(barding, 0, 12.8, 0, 11.8, 6.5, 15, 'cloth')
     p.rod(horseCol, [0, 14, 8], [0, 21.5, 13.5], 2.7, 3.8, 'leather', 8)
     p.orb(horseCol, 0, 22.8, 15.8, 2.5, 2.6, 4.4, 'leather')
     p.taperBox(0xc9a042, 0, 23.6, 17.5, 2.6, 3.0, 2.8, 0.7, 0.7, 'gold')
+    if (undead)
+      for (const s of [-1, 1]) {
+        p.rod(0xeee1c4, [s * 2, 30, -1], [s * 6, 36, -2], 0.1, 1.2, 'bone')
+        p.orb(0x75fafa, s * 2.3, 23, 17, 0.7, 0.7, 0.7, 'light')
+      }
     // Rider
     p.taperBox(isArch ? 0x26548a : 0x9eaaba, 0, 22.5, -1, 7.2, 8.6, 4.8, 1.15, 1.0, isArch ? 'cloth' : 'metal')
     p.orb(isArch ? 0xdca178 : 0x9eaaba, 0, 29.2, -1, 2.5, 2.8, 2.5, isArch ? 'skin' : 'metal')
@@ -952,9 +1003,9 @@ export function specialUnit(kind: Kind, heroClass?: string) {
       p.orb(0x6ee4ff, -5.2, 28.5, 14.5, 1.8, 2.3, 1.8, 'light')
     } else {
       // Knight crest + jousting lance + heater shield
-      p.taperBox(0x9b1e1e, 0, 32.5, -1.6, 1.2, 3.2, 4.5, 0.6, 0.8, 'cloth')
+      p.taperBox(barding, 0, 32.5, -1.6, 1.2, 3.2, 4.5, 0.6, 0.8, 'cloth')
       p.rod(0xd8e0eb, [-5.2, 20, -6], [-5.2, 22, 22], 0.3, 1.2, 'metal', 7)
-      p.box(0x9b1e1e, 5.2, 21.5, 2, 1.2, 9.5, 7.2, 'cloth')
+      p.box(barding, 5.2, 21.5, 2, 1.2, 9.5, 7.2, 'cloth')
     }
     root.add(p.build())
     for (const sx of [-3.4, 3.4])

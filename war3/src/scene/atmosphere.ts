@@ -103,7 +103,7 @@ export class Atmosphere {
       if (u.mobile || u.progress || Math.abs(x - center.x) > 550 || Math.abs(z - center.y) > 500)
         continue
       const y = height(x, z)
-      const blue = u.team === 1
+      const blue = u.undead
       const color = blue ? 0x40ebff : 0xff8025
       if (kind === 'keep') {
         for (const [i, lamp] of this.lamps.entries()) {
@@ -128,15 +128,8 @@ export class Atmosphere {
         }
       } else if (kind === 'mine' || kind === 'tower' || kind === 'altar') {
         const h = kind === 'mine' ? 51 : kind === 'altar' ? 25 : blue ? 74 : 52
-        this.glow.add(
-          x,
-          y + h,
-          z + (kind === 'altar' ? 0 : 4),
-          kind === 'altar' ? 56 : 48,
-          color,
-          0.42,
-        )
-        if (kind === 'altar') this.glow.add(x, y + 71, z, 36, 0xffd154, 0.48)
+        this.glow.add(x, y + h, z + (kind === 'altar' ? 0 : 4), kind === 'altar' ? 56 : 48, color, 0.42)
+        if (kind === 'altar') this.glow.add(x, y + 71, z, 36, blue ? 0x62ffd8 : 0xffd154, 0.48)
         for (let i = 0; i < 10; i++) {
           const t = (time * 0.42 + i * 0.1) % 1,
             a = i * 13 + t * 4
@@ -145,8 +138,24 @@ export class Atmosphere {
             y + h + (kind === 'altar' ? 32 : 25) * t,
             z + Math.sin(a) * (kind === 'altar' ? 8 : 12),
             3,
-            kind === 'altar' ? 0xffd65c : color,
+            kind === 'altar' && !blue ? 0xffd65c : color,
             1.5 * (1 - t),
+          )
+        }
+      } else if (
+        blue &&
+        (kind === 'farm' || kind === 'barracks' || kind === 'sanctum' || kind === 'aviary')
+      ) {
+        for (let i = 0; i < 8; i++) {
+          const phase = (time * 0.24 + i * 0.125) % 1
+          const a = i * 14 + phase * 3
+          this.glow.add(
+            x + Math.cos(a) * 24,
+            y + 6 + phase * 32,
+            z + Math.sin(a) * 22,
+            4,
+            0x5affe4,
+            1.55 * Math.sin(phase * Math.PI),
           )
         }
       } else if (kind === 'barracks' || kind === 'farm' || kind === 'blacksmith' || kind === 'workshop') {
@@ -206,8 +215,19 @@ export class Atmosphere {
         if (e.end || e.label || kind === 'red' || kind === 'point') continue
         const t = 1 - Math.max(0, e.life - T.MathUtils.clamp(time - game.time, 0, dt)) / e.total,
           y = height(x, z) + 4
-        const color = kind === 'heal' ? 0x5dff99 : kind === 'haste' ? 0x829bff : 0xffb431
-        const radius = kind === 'heal' ? 140 : kind === 'burst' ? 23 : 76
+        const color =
+          kind === 'frost'
+            ? 0x82dbff
+            : kind === 'volley' || kind === 'eclipse'
+              ? 0xbf76ff
+              : kind === 'soul'
+                ? 0x62ffd8
+                : kind === 'heal'
+                  ? 0x5dff99
+                  : kind === 'haste'
+                    ? 0x829bff
+                    : 0xffb431
+        const radius = e.radius ?? (kind === 'heal' ? 140 : kind === 'burst' ? 23 : 76)
         if (kind !== 'burst') {
           this.magic.color.setHex(color)
           this.magic.position.set(x, y + 27, z)
@@ -218,9 +238,28 @@ export class Atmosphere {
           for (let j = 0; j < 54; j++)
             this.glow.add(x, y + j * 5, z, 16 + j * 0.24, 0xffe680, 1.46 * (1 - t) ** 3)
         }
+        if (kind === 'volley') {
+          // A staggered fan of descending streaks.
+          for (let j = 0; j < 23; j++) {
+            const fall = Math.max(0, 1 - t * 2 + j * 0.03)
+            const r = Math.sqrt((j + 1) / 23) * radius
+            for (let i = 0; i < 5; i++) {
+              const h = fall * (115 + i * 10)
+              this.glow.add(
+                x + Math.sin(j * 2.4) * r - h * 0.32,
+                y + h,
+                z + Math.cos(j * 2.4) * r,
+                5 - i * 0.6,
+                color,
+                1 - t,
+              )
+            }
+          }
+          continue
+        }
         for (let j = 0; j < 40; j++) {
-          const a = j * 2.4,
-            r = radius * t * (0.5 + 0.5 * Math.sin(j * 13))
+          const a = kind === 'frost' ? (j * Math.PI) / 4 : j * 2.4 + (kind === 'eclipse' ? 3 * t : 0),
+            r = kind === 'eclipse' ? radius * (1 - t * 0.75) : radius * t * (0.5 + 0.5 * Math.sin(j * 13))
           this.glow.add(
             x + Math.cos(a) * r,
             y + t * (j + 23),

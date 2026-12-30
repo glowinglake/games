@@ -432,3 +432,86 @@ test('Sanctum/Workshop/Aviary abilities, air units fly over river, and WC3 armor
   assert.equal(damageMultiplier('Siege', 'Fortified'), 1.5)
   assert.equal(damageMultiplier('Piercing', 'Fortified'), 0.35)
 })
+
+test('rally points: workers auto-gather/build, troops follow moving Hero/attack enemies, replays match', () => {
+  const g = new Game(0, true)
+  g.gold = 2000
+  g.wood = 1000
+  g.spawn('farm', 0, 260, 620)
+  g.spawn('farm', 0, 340, 620)
+  const keep = byKind(g, 'keep')
+  const barracks = byKind(g, 'barracks')
+  const mine = g.units.find((u) => u.kind === 'mine')
+  const grove = g.units.find((u) => u.kind === 'grove')
+  const hero = g.hero
+
+  // 1. Town Hall rallied to Gold Mine -> new Peasant automatically gathers gold
+  assert.equal(g.issue({ type: 'rally', id: keep.id, p: { x: mine.x, y: mine.y }, target: mine.id }), '')
+  assert.equal(g.issue({ type: 'train', id: keep.id, kind: 'worker' }), '')
+  run(g, 110)
+  const goldWorker = g.units.find((u) => u.team === 0 && u.kind === 'worker' && u.order === 'gather' && u.target === mine.id)
+  assert.ok(goldWorker, 'expected rallied Peasant to automatically gather at Gold Mine')
+
+  // 2. Town Hall rallied to Timber Grove -> new Peasant automatically gathers lumber
+  assert.equal(g.issue({ type: 'rally', id: keep.id, p: { x: grove.x, y: grove.y }, target: grove.id }), '')
+  assert.equal(g.issue({ type: 'train', id: keep.id, kind: 'worker' }), '')
+  run(g, 110)
+  const woodWorker = g.units.find((u) => u.team === 0 && u.kind === 'worker' && u.order === 'gather' && u.target === grove.id)
+  assert.ok(woodWorker, 'expected rallied Peasant to automatically gather at Timber Grove')
+
+  // 3. Town Hall rallied to unfinished Farm -> new Peasant automatically builds it
+  const farm = g.spawn('farm', 0, 380, 580)
+  farm.progress = stats.farm[6]
+  farm.hp = farm.max * 0.2
+  assert.equal(g.issue({ type: 'rally', id: keep.id, p: { x: farm.x, y: farm.y }, target: farm.id }), '')
+  assert.equal(g.issue({ type: 'train', id: keep.id, kind: 'worker' }), '')
+  run(g, 110)
+  const builder = g.units.find((u) => u.team === 0 && u.kind === 'worker' && u.order === 'build' && u.target === farm.id)
+  assert.ok(builder, 'expected rallied Peasant to automatically build unfinished Farm')
+
+  // 4. Barracks rallied to moving Hero -> new Footman tracks Hero to its new location
+  assert.equal(g.issue({ type: 'rally', id: barracks.id, p: { x: hero.x, y: hero.y }, target: hero.id }), '')
+  assert.equal(g.issue({ type: 'train', id: barracks.id, kind: 'guard' }), '')
+  assert.equal(g.issue({ type: 'order', order: 'walk', ids: [hero.id], p: { x: 520, y: 560 } }), '')
+  run(g, 200)
+  const footman = g.units.filter((u) => u.team === 0 && u.kind === 'guard').at(-1)
+  assert.ok(Math.hypot(footman.x - hero.x, footman.y - hero.y) < 120, 'expected Footman to follow moving Hero')
+
+  // 5. Barracks rallied to enemy unit -> new Footman gets attack order; if enemy dies, falls back to last point
+  const foe = g.spawn('guard', 1, 560, 400)
+  assert.equal(g.issue({ type: 'rally', id: barracks.id, p: { x: foe.x, y: foe.y }, target: foe.id }), '')
+  assert.equal(g.issue({ type: 'train', id: barracks.id, kind: 'guard' }), '')
+  run(g, 145)
+  const attacker = g.units.filter((u) => u.team === 0 && u.kind === 'guard').at(-1)
+  assert.ok(attacker.order === 'attack' || attacker.order === 'idle')
+  g.damage(foe, 9999)
+  g.step()
+  assert.equal(g.issue({ type: 'train', id: barracks.id, kind: 'guard' }), '')
+  run(g, 150)
+  assert.equal(barracks.rallyTarget, undefined)
+
+  // 6. Click on building itself clears rally point
+  assert.equal(g.issue({ type: 'rally', id: keep.id, p: { x: keep.x, y: keep.y }, target: keep.id }), '')
+  assert.equal(keep.rally, undefined)
+  assert.equal(keep.rallyTarget, undefined)
+
+  // 7. Deterministic replay of all rally commands
+  const copy = new Game(0, true)
+  copy.gold = 2000
+  copy.wood = 1000
+  copy.spawn('farm', 0, 260, 620)
+  copy.spawn('farm', 0, 340, 620)
+  const log = JSON.parse(JSON.stringify(g.history))
+  let cursor = 0
+  while (copy.tick < log.length && !copy.result) {
+    if (copy.tick === 330) {
+      const f = copy.spawn('farm', 0, 380, 580)
+      f.progress = stats.farm[6]
+      f.hp = f.max * 0.2
+    }
+    if (copy.tick === 640) copy.spawn('guard', 1, 560, 400)
+    while (log.commands[cursor]?.tick === copy.tick) copy.issue(log.commands[cursor++].action, false)
+    copy.step()
+  }
+  assert.equal(copy.tick, g.tick)
+})

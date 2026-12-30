@@ -84,11 +84,16 @@ try {
 
     const walking = new Game()
     const unit = walking.units.find((u) => u.kind === 'worker' && u.team === 0)
+    // Fly across open ground south of Town Hall (height 148) so the ray isn't occluded by its roof.
+    const flyer = walking.spawn('gryphon', 0, 390, 525)
     walking.assign(unit, 'walk', { x: 105, y: 425 })
+    walking.assign(flyer, 'walk', { x: 160, y: 525 })
     view.zoom = 1
     view.render(walking, 0)
     let still = 0,
-      picked = 0
+      picked = 0,
+      flyPicked = 0,
+      flyBoxed = 0
     for (let i = 0; i < 64; i++) {
       const actor = view.actors.get(unit.id)
       const previous = actor.model.position.clone()
@@ -100,7 +105,13 @@ try {
       const pos = actor.model.position
       if (i > 0 && previous.distanceTo(pos) < 0.00001) still++
       const screen = view.project({ x: pos.x, y: pos.z }, 13)
-      if (view.hit(walking, view.world(screen.x, screen.y)) === unit) picked++
+      if (view.hit(walking, view.world(screen.x, screen.y), screen) === unit) picked++
+      const fb = view.unitScreenBounds(flyer)
+      const fmid = { x: (fb.head.x + fb.feet.x) * 0.5, y: (fb.head.y + fb.feet.y) * 0.5 }
+      if (view.hit(walking, view.world(fmid.x, fmid.y), fmid) === flyer) flyPicked++
+      // Grazing box touching only the upper right edge of the moving flying unit
+      if (view.enclosedBox(flyer, { x0: fb.right - 2, y0: fb.top - 12, x1: fb.right + 40, y1: fb.top + 8 }))
+        flyBoxed++
       await new Promise((r) => requestAnimationFrame(r))
     }
 
@@ -116,7 +127,16 @@ try {
       g.step()
       if (j > 2) orders.push(performance.now() - t)
     }
-    return { gpu, scenes, still, picked, orderMs: percentile(orders, 0.5), glError: gl.getError() }
+    return {
+      gpu,
+      scenes,
+      still,
+      picked,
+      flyPicked,
+      flyBoxed,
+      orderMs: percentile(orders, 0.5),
+      glError: gl.getError(),
+    }
   })
   console.log(results.gpu)
   console.table(results.scenes)
@@ -127,11 +147,17 @@ try {
     results.still,
     'Successful picks / 64',
     results.picked,
+    'Flyer picks / 64',
+    results.flyPicked,
+    'Flyer grazing boxes / 64',
+    results.flyBoxed,
   )
   assert.deepEqual(errors, [])
   assert.equal(results.glError, 0)
   assert.equal(results.still, 0)
   assert.equal(results.picked, 64)
+  assert.equal(results.flyPicked, 64)
+  assert.equal(results.flyBoxed, 64)
 } finally {
   await browser.close()
 }
