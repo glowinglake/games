@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 36" fill="none">
+  <defs>
+    <linearGradient id="brass" x2="0" y2="1">
+      <stop stop-color="#fff1a2"/><stop offset=".24" stop-color="#c8954b"/><stop offset=".4" stop-color="#73502a"/><stop offset=".56" stop-color="#ffdd86"/><stop offset=".82" stop-color="#9e6631"/><stop offset="1" stop-color="#4b2f1b"/>
+    </linearGradient>
+    <linearGradient id="steel" x2="0" y2="1">
+      <stop stop-color="#c0cede"/><stop offset=".33" stop-color="#445060"/><stop offset=".54" stop-color="#182031"/><stop offset="1" stop-color="#02060e"/>
+    </linearGradient>
+    <radialGradient id="gem" cx=".28" cy=".24" r=".82">
+      <stop stop-color="#fdffff"/><stop offset=".18" stop-color="#6ceaff"/><stop offset=".51" stop-color="#287ac6"/><stop offset="1" stop-color="#0e163c"/>
+    </radialGradient>
+    <g id="wing" stroke-linejoin="round">
+      <path d="M108 11Q88 9 79 5L84 12 55 9 62 15 27 14 5 20 33 24 74 24Q91 24 104 31L110 29Z" fill="url(#steel)" stroke="#130d09" stroke-width="2"/>
+      <path d="M107 12Q90 10 79 5Q83 17 103 20M91 16L55 9Q66 22 95 22M70 17L27 14L5 20 67 21" fill="url(#brass)" stroke="#563a1b"/>
+      <path d="M80 6Q92 11 103 11M58 10L86 14M27 15L68 17M12 19L38 18" stroke="#ffedb8"/>
+      <path d="M39 21H84L103 22 107 32Q94 24 65 24Z" fill="url(#brass)" stroke="#362515"/>
+      <path d="M65 22H93L100 25" stroke="#ffe19a"/>
+      <circle cx="78" cy="19" r="2.3" fill="url(#brass)" stroke="#352318"/>
+    </g>
+  </defs>
+  <use href="#wing"/><use href="#wing" transform="translate(220) scale(-1 1)"/>
+  <path d="M110 1L126 17 110 35 94 17Z" fill="url(#brass)" stroke="#201309" stroke-width="1.6"/>
+  <path d="M110 4L121 17 110 31 99 17Z" fill="url(#steel)" stroke="#ffe7a1"/>
+  <path d="M110 7L118 17 110 27 102 17Z" fill="url(#gem)" stroke="#0a1021"/>
+  <path d="M104 17L110 9 116 17 110 14Z" fill="#fff" opacity=".4"/>
+</svg>

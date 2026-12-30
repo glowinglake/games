@@ -21,9 +21,27 @@ try {
     const { View, loaded } = await import('/src/view.ts')
     const { Game, dt } = await import('/src/game.ts')
     await loaded
+    const { shades } = await import('/src/scene/portraitArt.ts')
+    const { court, tombNames } = await import('/src/undead.ts')
     const view = new View()
     window.capture = (time, quality, x, y, zoom, yaw, spell) => {
-      const game = new Game(0, true)
+      const roster = spell === 'court'
+      const game = new Game(0, true, roster ? 'undead' : 'human')
+      if (roster) {
+        // Keep the entire tech tree on screen, including transformed units and summons.
+        game.units = []
+        const buildings = Object.keys(tombNames).filter((k) => !shades.includes(k))
+        buildings.forEach((kind, i) => {
+          const b = game.spawn(kind, 0, 130 + (i % 7) * 84, 265 + Math.floor(i / 7) * 110)
+          if (kind === 'keep') b.tier = 3
+        })
+        shades.forEach((kind, i) => {
+          const x = 149 + (i % 10) * 51
+          const y = 469 + Math.floor(i / 10) * 70
+          if (court.includes(kind)) game.spawnHeroEntity(kind, x, y)
+          else game.spawn(kind, 0, x, y)
+        })
+      }
       view.quality = quality
       view.menu = x == null
       if (!view.menu) {
@@ -32,7 +50,7 @@ try {
         view.yaw = yaw
         game.tick = Math.round(time / dt)
       }
-      if (spell) {
+      if (spell && !roster) {
         game.effect({ x: 457, y: 458 }, 'strike', 0.85)
         game.effects[0].life = 0.59
       }
@@ -64,6 +82,7 @@ try {
     close: [1, 3, 419, 462, 1.59, 0.47],
     closeStrike: [1, 3, 419, 462, 1.59, 0.47, true],
     river: [3, 3, 729, 321, 1.4, -0.3],
+    court: [15, 3, 382, 410, 0.84, 0, 'court'],
     low: [1, 1, 382, 430, 1, 0],
     ultra: [1, 4, 382, 430, 1, 0.7],
     auto: [1, 0],

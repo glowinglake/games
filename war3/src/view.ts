@@ -1,3 +1,4 @@
+import {courtBeast} from './scene/court.ts'
 import * as T from 'three'
 import { Motion } from './scene/motion.ts'
 import { UnitInstances } from './scene/instances.ts'
@@ -112,6 +113,16 @@ type Actor = {
   cargoKind: 'gold' | 'wood'
 }
 
+export type ScreenBox = { x0: number; y0: number; x1: number; y1: number }
+
+function pointToSegDist(px: number, py: number, ax: number, ay: number, bx: number, by: number) {
+  const dx = bx - ax,
+    dy = by - ay
+  const lenSq = dx * dx + dy * dy
+  const t = lenSq > 0 ? clamp(((px - ax) * dx + (py - ay) * dy) / lenSq, 0, 1) : 0
+  return Math.hypot(px - (ax + dx * t), py - (ay + dy * t))
+}
+
 export class View {
   canvas = document.querySelector<HTMLCanvasElement>('#world')!
   overlay = document.querySelector<HTMLCanvasElement>('#labels')!
@@ -157,7 +168,8 @@ export class View {
   cursor: Point = { x: 0, y: 0 }
   placing?: Structure
   strike = false
-  box?: Point
+  ritual?:{caster:Entity,range:number,radius:number}
+  box?: ScreenBox
   preview?: T.Group
   ray = new T.Raycaster()
   constructor() {
@@ -227,14 +239,32 @@ export class View {
     }
     return { x: v.x, y: v.z }
   }
-  enclosed(u: Entity, a: Point, b: Point) {
-    const q = this.project(this.actors.get(u.id)?.motion.point ?? u, 16),
-      p = this.project(a),
-      r = this.project(b)
-    return (q.x - p.x) * (q.x - r.x) <= 0 && (q.y - p.y) * (q.y - r.y) <= 0
+  unitScreenBounds(u: Entity) {
+    const pos = this.actors.get(u.id)?.motion.point ?? u
+    const lift = u.flying ? 46 : 0
+    const feet = this.project(pos, lift)
+    const head = this.project(pos, lift + tall[u.kind])
+    const hw = Math.max(10, this.scale * Math.max(u.r * 1.05, 11))
+    const cx = (feet.x + head.x) * 0.5
+    const top = Math.min(head.y, feet.y) - 4
+    const bottom = Math.max(head.y, feet.y) + 6
+    return { left: cx - hw, right: cx + hw, top, bottom, feet, head }
   }
-  hit(game: Game, p: Point) {
-    const q = this.project(p)
+  enclosedBox(u: Entity, box: ScreenBox) {
+    const minX = Math.min(box.x0, box.x1)
+    const maxX = Math.max(box.x0, box.x1)
+    const minY = Math.min(box.y0, box.y1)
+    const maxY = Math.max(box.y0, box.y1)
+    const b = this.unitScreenBounds(u)
+    return b.right + 4 >= minX && b.left - 4 <= maxX && b.bottom + 4 >= minY && b.top - 4 <= maxY
+  }
+  enclosed(u: Entity, a: Point, b: Point) {
+    const p = this.project(a),
+      r = this.project(b)
+    return this.enclosedBox(u, { x0: p.x, y0: p.y, x1: r.x, y1: r.y })
+  }
+  hit(game: Game, p: Point, screen?: Point) {
+    const q = screen ?? this.project(p)
     this.ray.setFromCamera(
       new T.Vector2((q.x / innerWidth) * 2 - 1, 1 - (q.y / innerHeight) * 2),
       this.camera,
@@ -244,11 +274,17 @@ export class View {
     for (const u of game.units) {
       const a = this.actors.get(u.id)
       if (!a?.model.visible) continue
-      const center = this.project(a.motion.point, tall[u.kind] * 0.45)
-      if (distance(center, q) > this.scale * (u.r + tall[u.kind])) continue
+      const b = this.unitScreenBounds(u)
+      const segDist = pointToSegDist(q.x, q.y, b.head.x, b.head.y, b.feet.x, b.feet.y)
+      if (segDist > Math.max(26, this.scale * (u.r + tall[u.kind] * 0.65))) continue
+      if (!a.batched) a.model.updateMatrixWorld()
       const inter = this.ray.intersectObject(a.model, true)[0]
-      const d =
-        inter?.distance ?? (u.mobile && distance(center, q) < this.scale * 11 ? 10000 : Infinity)
+      const fallbackR = Math.max(16, this.scale * Math.max(u.r * 1.15, 14))
+      const fallbackDist =
+        u.mobile && segDist <= fallbackR
+          ? this.camera.position.distanceTo(a.model.position) + segDist * 0.5
+          : Infinity
+      const d = inter?.distance ?? fallbackDist
       if (d < near) {
         near = d
         hit = u
@@ -312,11 +348,17 @@ export class View {
     this.sun.position.copy(snapped).add(sunOffset)
     this.sun.castShadow = this.quality !== 1
   }
-  model(k: Kind, team: number, champion: number, tier = 1, heroClass?: string) {
-    const key = [k, team, champion, tier, heroClass ?? ''].join('/')
+  model(k: Kind, team: number, champion: number, tier = 1, heroClass?: string,undead=team===1) {
+    const key = [k, team, champion, tier, heroClass ?? '',undead].join('/')
     if (!this.models.has(key)) {
       let g: T.Group
-      if (k === 'ballista') g = ballista()
+      if(k==='ballista')g=ballista(undead)
+      else if(undead && ['gryphon','dragonhawk','copter','mortar','tank','elemental'].includes(k))g=courtBeast(k)
+      else if(undead && ['worker','guard','archer','hero','priest','sorceress','breaker','militia','phoenix'].includes(k)){
+        g=fighter(k==='phoenix'?'guard':k,team,champion,heroClass??k)
+        if(k==='phoenix')g.scale.setScalar(1.62)
+        if(k==='breaker')g.scale.set(1.3,1.13,1.3)
+      }
       else if (
         [
           'knight',
@@ -334,7 +376,7 @@ export class View {
         ].includes(k) ||
         (k === 'hero' && heroClass === 'archmage')
       ) {
-        g = specialUnit(k, heroClass)
+        g = specialUnit(k, heroClass,undead)
       } else if (['worker', 'guard', 'archer', 'hero'].includes(k)) {
         const mappedChamp =
           heroClass === 'mountain_king'
@@ -344,9 +386,9 @@ export class View {
               : heroClass === 'paladin'
                 ? 0
                 : champion
-        g = fighter(k, team, mappedChamp)
+        g = fighter(k, team===1?0:team, mappedChamp)
       } else {
-        g = building(k, team === 1, tier)
+        g = building(k, undead, tier)
       }
       this.models.set(key, g)
     }
@@ -362,7 +404,7 @@ export class View {
   }
   updateActor(game: Game, u: Entity, time: number, delta: number, heroCast: boolean) {
     const champion = u.kind === 'hero' ? game.history.champion : 0
-    const modelKey = [u.kind, u.team, champion, u.tier, u.heroClass ?? ''].join('/')
+    const modelKey = [u.kind, u.team, champion, u.tier, u.heroClass ?? '',u.undead].join('/')
     let a = this.actors.get(u.id)
     if (!a || a.modelKey !== modelKey) {
       if (a) {
@@ -372,7 +414,7 @@ export class View {
           flag?.geometry.dispose()
         }
       }
-      const model = this.model(u.kind, u.team, champion, u.tier, u.heroClass)
+      const model = this.model(u.kind, u.team, champion, u.tier,u.heroClass,u.undead)
       const angle = u.team === 1 ? -0.85 : 0.56
       const batched = u.kind === 'worker' || u.kind === 'guard' || u.kind === 'archer'
       a = {
@@ -383,7 +425,7 @@ export class View {
         batched,
         shadow: this.shadow.clone(),
         angle,
-        role: actorRole(u.kind, u.team, champion),
+        role: u.undead && ['priest','sorceress','winter','sexton'].includes(u.heroClass??u.kind)?'staff':u.heroClass==='harrier'?'bow':actorRole(u.kind, u.team===3?3:0, champion),
         prevSwing: 0,
         attackCount: 0,
         castAnim: 0,
@@ -438,7 +480,7 @@ export class View {
       if (u.kind === 'ballista') {
         animateBallista(model, t, u.moving, swing, a.angle, delta)
       } else if (
-        ['knight', 'copter', 'mortar', 'tank', 'gryphon', 'dragonhawk', 'elemental', 'phoenix'].includes(
+        (u.kind==='phoenix'&&!u.undead)||['knight', 'copter', 'mortar', 'tank', 'gryphon', 'dragonhawk', 'elemental'].includes(
           u.kind,
         ) ||
         (u.kind === 'hero' && u.heroClass === 'archmage')
@@ -469,10 +511,14 @@ export class View {
         }
       }
       if (u.kind === 'mill') {
-        const wheel = model.getObjectByName('wheel')
-        if (wheel) wheel.rotation.x = t * 1.4
+        const wheel = model.getObjectByName(u.undead?'courtWheel':'wheel')
+        if (wheel) wheel.rotation[u.undead?'z':'x'] = t * 1.4
       }
-      if ((u.kind === 'tower' && u.team === 1) || u.kind === 'arcane_tower') {
+      if(u.undead&&u.kind==='altar'){
+        const relic=model.getObjectByName('relic')
+        if(relic){relic.position.y=46+Math.sin(t*2.4)*3;relic.rotation.y=Math.sin(t)*.42}
+      }
+      if ((u.kind === 'tower' && u.undead) || u.kind === 'arcane_tower') {
         const crystal = model.getObjectByName('crystal')
         if (crystal) {
           crystal.position.y = (u.kind === 'arcane_tower' ? 66 : 74) + Math.sin(t * 2.2) * 3.0
@@ -504,7 +550,101 @@ export class View {
     c.fillStyle = color
     c.fillText(label, p.x, p.y)
   }
-  hud(game: Game, elapsed: number) {
+  drawRallyFlag(game: Game, source: Entity, time: number) {
+    const c = this.ctx,
+      m = this.mini.getContext('2d')!
+    const rallyEnt = source.rallyTarget ? game.find(source.rallyTarget) : undefined
+    const dest = rallyEnt ? (this.actors.get(rallyEnt.id)?.motion.point ?? rallyEnt) : source.rally
+    if (!dest) return
+    const isEnemy = rallyEnt && (rallyEnt.team === 1 || rallyEnt.team === 3)
+    const color =
+      rallyEnt?.kind === 'mine'
+        ? '#ffd452'
+        : rallyEnt?.kind === 'grove'
+          ? '#66e878'
+          : isEnemy
+            ? '#ff5c5c'
+            : source.undead
+              ? '#6bffe2'
+              : '#ffe078'
+    // Subtle pulsing ground ring around the rally target or point
+    const pulse = 1 + 0.06 * Math.sin(time * 4.5)
+    const ringR = rallyEnt ? rallyEnt.r * 1.18 * pulse : 12 * pulse
+    this.circle(dest, ringR, '#0a0e1488', 4)
+    this.circle(dest, ringR, color, 2)
+    // Project flagpole base above ground, resource/building, or moving unit/Hero
+    const lift = !rallyEnt
+      ? 1
+      : rallyEnt.mobile
+        ? (rallyEnt.flying ? 46 : 0) + tall[rallyEnt.kind] + 14
+        : tall[rallyEnt.kind] * 0.72
+    const base = this.project(dest, lift)
+    const poleH = 28
+    const topY = base.y - poleH
+    const wave = Math.sin(time * 5.2) * 2.5
+    c.save()
+    // Ground contact tick when rallying to terrain
+    if (!rallyEnt) {
+      c.fillStyle = '#070a10aa'
+      c.beginPath()
+      c.ellipse(base.x, base.y, 5, 2.6, 0, 0, Math.PI * 2)
+      c.fill()
+    }
+    // Pole shadow & metallic shaft
+    c.lineCap = 'round'
+    c.strokeStyle = '#090b12bb'
+    c.lineWidth = 4
+    c.beginPath()
+    c.moveTo(base.x, base.y)
+    c.lineTo(base.x, topY)
+    c.stroke()
+    c.strokeStyle = '#d8c38c'
+    c.lineWidth = 2
+    c.beginPath()
+    c.moveTo(base.x, base.y)
+    c.lineTo(base.x, topY)
+    c.stroke()
+    // Fluttering swallowtail pennant banner
+    c.beginPath()
+    c.moveTo(base.x, topY + 1)
+    c.quadraticCurveTo(base.x + 10, topY + 1 + wave * 0.5, base.x + 21, topY + 3 + wave)
+    c.lineTo(base.x + 15, topY + 7.5 + wave * 0.75)
+    c.lineTo(base.x + 21, topY + 12 + wave)
+    c.quadraticCurveTo(base.x + 10, topY + 13 + wave * 0.45, base.x, topY + 13)
+    c.closePath()
+    c.fillStyle = color
+    c.shadowColor = color
+    c.shadowBlur = 6
+    c.fill()
+    c.shadowBlur = 0
+    c.strokeStyle = '#24190e'
+    c.lineWidth = 1.4
+    c.stroke()
+    // Golden finial orb on top of flagpole
+    c.fillStyle = '#fff0b2'
+    c.strokeStyle = '#3d2a0d'
+    c.lineWidth = 1.2
+    c.beginPath()
+    c.arc(base.x, topY, 2.8, 0, Math.PI * 2)
+    c.fill()
+    c.stroke()
+    c.restore()
+    // Mini flag marker on minimap
+    m.save()
+    m.fillStyle = color
+    m.strokeStyle = '#0e1018'
+    m.lineWidth = 4
+    m.beginPath()
+    m.moveTo(dest.x, dest.y + 4)
+    m.lineTo(dest.x, dest.y - 38)
+    m.lineTo(dest.x + 32, dest.y - 26)
+    m.lineTo(dest.x, dest.y - 14)
+    m.closePath()
+    m.stroke()
+    m.fill()
+    m.restore()
+  }
+  hud(game: Game, elapsed: number, time = game.time) {
     const c = this.ctx,
       m = this.mini.getContext('2d')!
     m.setTransform(1, 0, 0, 1, 0, 0)
@@ -536,13 +676,26 @@ export class View {
       m.stroke()
     })
     const occupied: { x: number; y: number; width: number; h: number }[] = []
+    let boxSet: Set<number> | undefined
+    if (this.box) {
+      const boxUnits = game.units.filter(
+        (u) =>
+          !u.team &&
+          u.mobile &&
+          this.actors.get(u.id)?.model.visible &&
+          this.enclosedBox(u, this.box!),
+      )
+      const boxArmy = boxUnits.filter((u) => u.kind !== 'worker')
+      boxSet = new Set((boxArmy.length ? boxArmy : boxUnits).map((u) => u.id))
+    }
     for (const u of game.units) {
       const actor = this.actors.get(u.id)
       if (!actor?.model.visible) continue
       const display = actor.motion.point
       const hero = u.kind === 'hero',
         selected = this.selection.includes(u.id),
-        hover = u === this.hover
+        hover = u === this.hover,
+        preSelected = !!boxSet?.has(u.id)
       const r = u.kind === 'keep' ? 35 : u.mobile ? 14 : 20
       const color = !u.team
         ? '#79fa69'
@@ -556,26 +709,14 @@ export class View {
       m.lineWidth = 6
       m.strokeRect(display.x - r, display.y - r, r * 2, r * 2)
       m.fillRect(display.x - r, display.y - r, r * 2, r * 2)
-      if (selected || hero || hover) {
+      if (selected || hero || hover || preSelected) {
         const rad = u.r * (u.mobile ? 1.24 : 1.08)
         this.circle(display, rad, '#1823168c', 4)
-        this.circle(display, rad, hero ? '#ffdb57' : color)
+        if(selected&&u.undead&&!u.progress&&(u.kind==='keep'||u.kind==='farm'))this.circle(display,u.kind==='keep'?180:125,'#76f5dd77',1.5)
+        this.circle(display, rad, preSelected ? '#aaff70' : hero ? '#ffdb57' : color)
         if (hero && selected) this.circle(display, rad + 3, '#fff8b3a1', 1.5)
       }
-      if (selected && u.rally) {
-        const a = this.project(u, 10)
-        const b = this.project(u.rally, 5)
-        c.save()
-        c.setLineDash([7, 5])
-        c.strokeStyle = '#ffdb69aa'
-        c.lineWidth = 2
-        c.beginPath()
-        c.moveTo(a.x, a.y)
-        c.lineTo(b.x, b.y)
-        c.stroke()
-        c.restore()
-        this.text(b, '⚑', '#ffdb69')
-      }
+      if (selected && (u.rally || u.rallyTarget)) this.drawRallyFlag(game, u, time)
       if (
         !isResource(u) &&
         (selected || hover || u.progress || (this.bars && (u.mobile || u.hp < u.max)))
@@ -601,8 +742,8 @@ export class View {
         c.fillRect(q.x - w / 2, q.y, (w * u.hp) / u.max, 5)
         if (hero) {
           c.fillStyle = '#459aff'
-          c.fillRect(q.x - w / 2, q.y + 6, (w * game.mana) / 150, 5)
-          this.text({ x: q.x - w / 2 - 9, y: q.y + 10 }, String(game.level), '#ffdf86')
+          c.fillRect(q.x - w / 2, q.y + 6, (w*u.mana)/Math.max(1,u.maxMana), 5)
+          this.text({ x: q.x - w / 2 - 9, y: q.y + 10 }, String(u.level), '#ffdf86')
         }
         if (u.progress) {
           c.fillStyle = '#ffc345'
@@ -632,7 +773,7 @@ export class View {
       const f = 1 - Math.max(0, e.life - elapsed) / e.total,
         k = e.kind
       const color =
-        k === 'heal'
+        k==='frost'?'#96edff':k==='eclipse'||k==='volley'?'#c297ff':k==='soul'?'#6bffe2':k === 'heal'
           ? '#74ffa2'
           : k === 'haste'
             ? '#a7c3ff'
@@ -654,12 +795,12 @@ export class View {
         c.lineTo(x + (a.x - b.x) * 0.12, y + (a.y - b.y) * 0.12)
         c.shadowColor = color
         c.shadowBlur = 7
-        c.strokeStyle = '#fff5bd'
+        c.strokeStyle = k==='soul'?color:'#fff5bd'
         c.lineWidth = 3
         c.stroke()
       } else if (k === 'point' || k === 'red') this.circle(e, 25 - 20 * f, color, 3)
       else {
-        const r = k === 'heal' ? 140 : k === 'burst' ? 23 : 76
+        const r = e.radius ?? (k === 'heal' ? 140 : k === 'burst' ? 23 : 76)
         c.shadowColor = color
         c.shadowBlur = 12
         this.circle(e, r * f, color, 2)
@@ -670,6 +811,11 @@ export class View {
         }
       }
       c.restore()
+    }
+    if(this.ritual){
+      const {caster,range,radius}=this.ritual
+      this.circle(this.actors.get(caster.id)?.motion.point ?? caster,range,'#94eed998')
+      this.circle(this.cursor,radius,distance(this.cursor,caster)<=range?'#86ffdc':'#ff5656',2)
     }
     if (this.strike && game.hero) {
       this.circle(this.actors.get(game.hero.id)?.motion.point ?? game.hero, 215, '#ffeaa3a1')
@@ -683,13 +829,12 @@ export class View {
         4,
       )
     if (this.box) {
-      const a = this.project(this.box),
-        b = this.project(this.cursor)
+      const { x0, y0, x1, y1 } = this.box
       c.fillStyle = '#7bff882c'
       c.strokeStyle = '#aaff70'
       c.lineWidth = 1.5
-      c.fillRect(a.x, a.y, b.x - a.x, b.y - a.y)
-      c.strokeRect(a.x, a.y, b.x - a.x, b.y - a.y)
+      c.fillRect(x0, y0, x1 - x0, y1 - y0)
+      c.strokeRect(x0, y0, x1 - x0, y1 - y0)
     }
   }
   private lastPick = { x: NaN, y: NaN, tick: -1 }
@@ -716,7 +861,7 @@ export class View {
     let heroCast = false
     for (const e of game.effects) {
       if (
-        (e.kind === 'strike' || e.kind === 'heal' || e.kind === 'haste') &&
+        (e.radius || e.kind === 'strike' || e.kind === 'heal' || e.kind === 'haste') &&
         !this.seenSpells.has(e)
       ) {
         this.seenSpells.add(e)
@@ -745,7 +890,7 @@ export class View {
       // pointer/camera movement. Click handlers always test the live pose.
       if (p.x !== this.lastPick.x || p.y !== this.lastPick.y || this.lastPick.tick !== game.tick) {
         this.cursor = p
-        this.hover = this.hit(game, p)
+        this.hover = this.hit(game, p, pointer)
         this.lastPick = { ...p, tick: game.tick }
       }
     } else {
@@ -782,7 +927,7 @@ export class View {
       time,
     )
     this.ctx.clearRect(0, 0, innerWidth, innerHeight)
-    if (!this.menu) this.hud(game, clamp(time - game.time, 0, dt))
+    if (!this.menu) this.hud(game, clamp(time - game.time, 0, dt), time)
     else {
       const fade = 1 - Math.min(1, Math.abs((time % 19) - 19) * 2, time < 1 ? 1 : (time % 19) * 2)
       if (fade > 0) {

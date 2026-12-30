@@ -1,3 +1,4 @@
+import { courtBuilding } from './court.ts'
 import * as T from 'three'
 import type { Kind } from '../game.ts'
 import { Parts, rng } from './mesh.ts'
@@ -616,9 +617,12 @@ export function building(kind: Kind, evil = false, tier = 1) {
   const random = rng(101)
   const g = new T.Group()
 
-  if (kind === 'keep') {
-    if (evil) undeadKeep(p)
-    else {
+  if (evil && !['keep', 'barracks', 'tower'].includes(kind)) courtBuilding(g, p, kind, tier)
+  else if (kind === 'keep') {
+    if (evil) {
+      undeadKeep(p)
+      courtBuilding(g, p, kind, tier)
+    } else {
       humanKeep(p)
       // Tier 2 Keep & Tier 3 Castle add taller gilded spires
       if (tier >= 2) {

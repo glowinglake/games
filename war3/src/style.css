@@ -9,7 +9,7 @@
   --gold: #edcf82;
   --gold-bright: #ffe8a6;
   --gold-dark: #7a5522;
-  --hud: clamp(148px, 20vh, 186px);
+  --hud: clamp(154px, 21.5vh, 198px);
 }
 body {
   margin: 0;
@@ -166,11 +166,6 @@ button.primary {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 7px;
-}
-.lord {
-  background-image: url('/art/lords.png');
-  background-size: 200% 200%;
-  background-position: var(--x) var(--y);
 }
 #lords button {
   height: 72px;
@@ -407,34 +402,44 @@ input[type='range']:focus-visible {
 }
 #dial {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 108px;
+  height: 40px;
+  width: 110px;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 3px 4px #000b);
+}
+#dial::before {
+  content: '';
+  position: absolute;
+  inset: 4px -35px auto;
   height: 42px;
-  margin-top: 12px;
-  padding: 0 14px;
-  border-radius: 0 0 28px 28px;
-  background: radial-gradient(circle at 50% 20%, #30374f, #111420 75%);
-  border: 2px ridge #e6c373;
-  border-top: 0;
-  box-shadow: 0 4px 12px #000b, inset 0 0 10px #000c;
+  background: url('/art/hud-crest.svg') center / contain no-repeat;
 }
 #dial-ring {
   position: absolute;
-  inset: 2px;
-  border-radius: 0 0 24px 24px;
-  pointer-events: none;
-  background: radial-gradient(
-    circle at 50% 8%,
-    var(--dial-glow, rgba(255, 214, 110, 0.4)),
-    transparent 70%
-  );
+  width: 68px;
+  height: 68px;
+  top: -10px;
+  border-radius: 50%;
+  border: 3px ridge #e6c373;
+  background:
+    radial-gradient(circle at center, #fffce0 0 11%, #ffdd71 14%, transparent 30%),
+    repeating-conic-gradient(#fed277 0 2deg, transparent 4deg 15deg),
+    radial-gradient(#f4993a, #8b491e 42%, #111628 66%);
+  box-shadow: inset 0 0 0 3px #171923, inset 0 0 0 5px #bd904a, 0 0 0 2px #130c09;
+}
+#dial.night #dial-ring {
+  background: radial-gradient(circle at 58% 43%, #142144 0 17%, transparent 18%),
+    radial-gradient(#e0f8ff 0 24%, #3365aa 26%, #182340 58%, #0c1425);
 }
 #clock {
-  position: relative;
-  font-size: 13px;
-  font-weight: bold;
+  position: absolute;
+  top: 36px;
+  border: 1px solid #bd9954;
+  padding: 1px 8px;
+  border-radius: 3px 3px 10px 10px;
+  background: linear-gradient(#272b3c, #070910);
+  font: bold 11px/1.2 Georgia;
   color: #fff3c7;
   font-variant-numeric: tabular-nums;
 }
@@ -485,10 +490,6 @@ input[type='range']:focus-visible {
   background-image: url('/art/icons.png');
   background-size: 400% 400%;
   background-position: var(--x) var(--y);
-}
-.ballista {
-  background-image: url('/art/ballista.webp');
-  background-size: 100% 100%;
 }
 .cicon {
   background-repeat: no-repeat;
@@ -637,7 +638,7 @@ i.icon {
   box-shadow: 0 0 12px #ffc84466, 0 3px 10px #000b;
   z-index: 3;
 }
-#idle-btn i.icon {
+#idle-art {
   width: 100%;
   height: 100%;
   display: block;
@@ -671,8 +672,8 @@ i.icon {
   grid-template-columns: auto minmax(0, 1fr) auto auto;
   grid-template-rows: minmax(0, 1fr);
   align-items: end;
-  gap: 6px;
-  padding: 0 4px 0 4px;
+  gap: 4px;
+  padding: 0 4px;
   background: none;
   border: none;
   pointer-events: none;
@@ -680,6 +681,49 @@ i.icon {
 }
 #bottom > * {
   pointer-events: auto;
+  position: relative;
+  border: 3px ridge #c29a5b;
+  border-bottom: none;
+  box-shadow: 0 -3px 10px #05040b99, inset 0 0 0 2px #20170f,
+    inset 0 0 0 3px #a28b62, inset 0 0 15px 5px #040408;
+}
+#bottom > *, #top {
+  background:
+    linear-gradient(180deg, #35405688, #161e2bd4 32%, #0a101bcd 85%, #08090be8),
+    url('/art/details.png') right bottom / 210% 240%;
+}
+#bottom .console-wing::before,
+#selected::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  width: min(78%, 210px);
+  height: 34px;
+  top: -21px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: url('/art/hud-crest.svg') center / contain no-repeat;
+  filter: drop-shadow(0 2px 2px #000a);
+  z-index: 1;
+}
+#selected::before {
+  width: min(42%, 164px);
+}
+#bottom .console-wing {
+  padding: 10px 9px 7px;
+}
+#map, #commands, .minimap-wing {
+  isolation: isolate;
+}
+#bottom .console-wing::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  background: url('/art/hud-clasp.svg') left top / 42px 39px no-repeat;
+  pointer-events: none;
+}
+#bottom #commands::after {
+  transform: scaleX(-1);
 }
 
 /* 1. Left Minimap Tower (Full Height) */
@@ -697,7 +741,7 @@ i.icon {
   height: 100%;
   width: auto;
   aspect-ratio: 3 / 2;
-  max-width: 22vw;
+  max-width: 24vw;
   min-height: 0;
   border: 2px ridge #e6c678;
   box-shadow: 0 0 0 2px #090812, inset 0 0 6px #000;
@@ -709,7 +753,7 @@ i.icon {
   display: flex;
   flex-direction: column;
   gap: 3px;
-  width: 24px;
+  width: 28px;
   min-height: 0;
 }
 .mini-tools button {
@@ -730,13 +774,15 @@ i.icon {
   display: flex;
   align-items: center;
   gap: 10px;
+  width: min(100%, 500px);
+  justify-self: center;
   min-width: 0;
   min-height: 0;
-  height: calc(100% - 22px);
-  padding: 6px 10px;
-  border-radius: 8px 8px 0 0;
+  height: calc(100% - 24px);
+  padding: 6px 12px;
+  border-radius: 13px 13px 0 0;
   border-bottom: 0;
-  overflow: hidden;
+  text-shadow: 1px 2px 2px #020206;
 }
 .portrait-wrap {
   display: flex;
@@ -753,14 +799,20 @@ i.icon {
   max-height: 118px;
   min-height: 46px;
   aspect-ratio: 1;
+  padding: 0;
   border: 3px ridge #e5c375;
-  box-shadow: 0 0 0 2px #0b0b12;
+  border-radius: 16% 16% 4% 4%;
+  overflow: hidden;
+  box-shadow: 0 0 0 2px #0b0b12, 0 0 0 3px #8e734c, 0 4px 8px #05060b;
   position: relative;
   cursor: pointer;
 }
 .portrait-nums {
   display: flex;
   gap: 6px;
+  padding: 2px 5px;
+  background: #090d14;
+  border: 1px solid #67502f;
   font: bold 10px/1 Georgia;
   font-variant-numeric: tabular-nums;
 }
@@ -786,8 +838,17 @@ i.icon {
   gap: 4px;
   overflow: hidden;
 }
+.portrait-wrap + .info {
+  padding: 4px clamp(5px, 1.2vw, 22px);
+  margin: 2px 0;
+  height: calc(100% - 6px);
+  background: radial-gradient(ellipse, #1b2639dc, #090d15ec);
+  border: 2px inset #84693f;
+  box-shadow: 0 0 0 1px #15130e, inset 0 0 12px #0009;
+  text-align: center;
+}
 .name {
-  font-size: clamp(13px, 1.25vw, 20px);
+  font-size: clamp(14px, 1.28vw, 20px);
   font-weight: bold;
   color: #ffeab0;
   white-space: nowrap;
@@ -831,12 +892,16 @@ i.icon {
 .wc3-stats {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 3px 10px;
-  margin-top: 2px;
-  font-size: clamp(10px, 0.85vw, 12px);
+  gap: 4px 10px;
+  align-items: center;
+  width: 100%;
+  max-width: 420px;
+  align-self: center;
+  font-size: clamp(11px, 1vw, 14px);
   color: #e4d4ae;
 }
 .wc3-stat {
+  justify-content: center;
   display: flex;
   align-items: center;
   gap: 5px;
@@ -844,9 +909,29 @@ i.icon {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.wc3-stat:only-child, .wc3-stat.attributes {
+  grid-column: 1 / -1;
+}
+.wc3-stat.attributes {
+  font-size: .9em;
+}
+.wc3-stat i.attack {
+  --x: 33.3333%;
+  --y: 0%;
+}
+.wc3-stat i.defense {
+  --x: 100%;
+  --y: 0%;
+}
+.wc3-stat i.icon {
+  width: clamp(18px, 2.7vh, 26px);
+  height: clamp(18px, 2.7vh, 26px);
+  box-shadow: 0 0 0 1px #000;
+}
 .wc3-stat b {
   color: #ffe594;
 }
+.detail:empty { display: none; }
 .detail {
   font-size: clamp(10px, 0.85vw, 12px);
   color: #dfd0ae;
@@ -919,6 +1004,7 @@ i.icon {
   height: 100%;
   max-height: 110px;
   align-content: start;
+  justify-content: center;
 }
 .sel-card {
   position: relative;
@@ -957,9 +1043,9 @@ i.icon {
 #inventory.console-inv {
   display: flex;
   flex-direction: column;
-  height: calc(100% - 14px);
+  height: calc(100% - 12px);
   min-height: 0;
-  padding: 4px 5px 5px;
+  padding: 5px 6px 6px;
   border-radius: 7px 7px 0 0;
   border-bottom: 0;
   gap: 3px;
@@ -1026,9 +1112,9 @@ i.icon {
   gap: 4px;
   height: 100%;
   min-height: 0;
-  width: calc((var(--hud) - 18px) * 4 / 3);
+  width: calc((var(--hud) - 6px) * 4 / 3);
   max-width: 28vw;
-  padding: 6px;
+  padding: 10px 9px 7px;
   border-radius: 10px 6px 0 0;
   border-bottom: 0;
 }
@@ -1163,7 +1249,8 @@ kbd {
     display: none;
   }
   .portrait-nums {
-    display: none;
+    font-size: 9px;
+    gap: 3px;
   }
 }
 @media (max-width: 1000px) {
@@ -1183,10 +1270,12 @@ kbd {
   :root {
     --hud: 126px;
   }
+  .portrait {
+    max-height: 74px;
+  }
   .sel-grid {
     grid-template-columns: repeat(6, minmax(0, 40px));
   }
-  .portrait-wrap,
   #inventory.console-inv {
     display: none;
   }
@@ -1202,4 +1291,58 @@ kbd {
     padding: 2px 5px 2px 2px;
     font-size: 11px;
   }
+}
+
+.live-portrait {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 48% 57%, var(--aura), #0a1426 71%, #040713);
+}
+
+#factions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-bottom: 8px;
+}
+#factions button {
+  font-size: 15px;
+  letter-spacing: 1px;
+  height: 32px;
+}
+#factions [data-faction='undead'].active,
+.undead #start {
+  background: linear-gradient(#60516f, #31263e 47%, #201a31 51%, #132526);
+  border-color: #b4efcf;
+  color: #c1ffec;
+  box-shadow:
+    inset 0 0 10px #72f4d04a,
+    0 1px 5px #000;
+}
+.undead #menu h1 {
+  background-image: linear-gradient(#f3fff9 12%, #95fbde 42%, #429b92 65%, #292041 80%, #8cffe8);
+}
+.undead #lords .active {
+  border-color: #88ffde;
+  box-shadow: 0 0 10px #56f3e388;
+}
+.undead .frame {
+  background-color: #211931;
+}
+.undead #shade {
+  background:
+    linear-gradient(90deg, #0d081ef5, #170d27aa 20%, transparent 52%),
+    radial-gradient(ellipse at 60% 48%, transparent 53%, #24103575);
+}
+#souls {
+  color: #80ffde;
+  font: bold 13px Georgia;
+  white-space: nowrap;
+  text-shadow: 0 0 6px #15c798;
+}
+.undead #commands button:hover {
+  border-color: #aaf9e4;
 }

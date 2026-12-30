@@ -1,9 +1,11 @@
+import { lords, type Lord } from './undead.ts'
 // Declarative Warcraft III: The Frozen Throne — Human Alliance data definitions.
 // Pure data + combat math (no DOM or Three.js dependencies).
 
 export type AttackType = 'Normal' | 'Piercing' | 'Siege' | 'Magic' | 'Hero' | ''
 export type ArmorType = 'Unarmored' | 'Light' | 'Medium' | 'Heavy' | 'Fortified' | 'Hero' | 'Divine'
-export type HeroClass = 'paladin' | 'archmage' | 'mountain_king' | 'blood_mage'
+export type HumanHero = 'paladin' | 'archmage' | 'mountain_king' | 'blood_mage'
+export type HeroClass = HumanHero | Lord
 export type UpgradeId =
   | 'meleeAtk'
   | 'rangedAtk'
@@ -23,6 +25,7 @@ export type UpgradeId =
   | 'stormHammers'
 
 export type ItemId =
+  | 'soul_jar'
   | 'hp_potion'
   | 'mp_potion'
   | 'scroll_regen'
@@ -77,6 +80,7 @@ export type HeroDef = {
 export const HERO_CLASSES: HeroClass[] = ['archmage', 'mountain_king', 'paladin', 'blood_mage']
 
 export const HERO_DEFS: Record<HeroClass, HeroDef> = {
+  ...lords,
   paladin: {
     id: 'paladin',
     zh: '圣骑士',
@@ -681,6 +685,17 @@ export const ITEM_SHOP_ORDER: ItemId[] = [
 ]
 
 export const ITEM_DEFS: Record<ItemId, ItemDef> = {
+  soul_jar: {
+    id: 'soul_jar',
+    zh: '封魂瓶',
+    en: 'Soul Jar',
+    gold: 95,
+    key: 'j',
+    reqTier: 1,
+    charges: 1,
+    descZh: '释放 3 个灵魂，最多储存 12 个',
+    descEn: 'Release three souls into the Court reserve, up to 12.',
+  },
   scroll_regen: {
     id: 'scroll_regen',
     zh: '恢复卷轴',

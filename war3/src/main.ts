@@ -1,3 +1,4 @@
+import { court, halls, ritualRadius, soulCap, tombInfo, tombNames, tombResearch, tombTech } from './undead.ts'
 import {
   Game,
   HERO_CLASSES,
@@ -24,6 +25,8 @@ import {
 } from './game.ts'
 import { clamp, distance, W, H, type Point } from './navigation.ts'
 import { View, loaded, sprite } from './view.ts'
+import { LivePortrait } from './scene/portrait.ts'
+import { courtArt, champions, staticPortrait } from './scene/portraitArt.ts'
 import { applyCustomIcon } from './icons.ts'
 import { $, options as o, t, persist, sound } from './preferences.ts'
 
@@ -37,7 +40,8 @@ if (
 }
 await loaded
 const view = new View()
-let game = new Game(o.champion, true)
+const livePortrait = new LivePortrait()
+let game = new Game(o.champion, true, o.faction)
 let replay: RecordData | undefined,
   replayIndex = 0,
   speed = 1
@@ -64,20 +68,29 @@ let bindings: Record<string, () => void> = {}
 const groups: Record<string, number[]> = {}
 const held = new Set<string>()
 const modal = () => !$('overlay').hidden
-const names = () => [
-  t('曙光骑士', 'Dawn Knight'),
-  t('赤盾卫士', 'Crimson Guard'),
-  t('幽冥领主', 'Wraith Lord'),
-  t('夜影女王', 'Night Queen'),
-]
-const traits = () => [
-  t('法力回复加快', 'Faster mana regeneration'),
-  t('额外 170 生命', '170 extra health'),
-  t('额外 8 攻击', '8 extra damage'),
-  t('远程攻击', 'Ranged attacks'),
-]
-const kindName = (k: Kind, tier = 1, heroClass?: HeroClass): string => {
-  if (k === 'keep') return tier === 3 ? t('城堡', 'Castle') : tier === 2 ? t('要塞', 'Keep') : t('王城', 'Town Hall')
+const names = (undead = game.undead) =>
+  undead
+    ? court.map((id) => t(HERO_DEFS[id].zh, HERO_DEFS[id].en))
+    : [
+        t('曙光骑士', 'Dawn Knight'),
+        t('赤盾卫士', 'Crimson Guard'),
+        t('幽冥领主', 'Wraith Lord'),
+        t('夜影女王', 'Night Queen'),
+      ]
+const traits = () =>
+  game.undead
+    ? court.map((id) => t(HERO_DEFS[id].traitZh, HERO_DEFS[id].traitEn))
+    : [
+        t('法力回复加快', 'Faster mana regeneration'),
+        t('额外 170 生命', '170 extra health'),
+        t('额外 8 攻击', '8 extra damage'),
+        t('远程攻击', 'Ranged attacks'),
+      ]
+const kindName = (k: Kind, tier = 1, heroClass?: HeroClass, undead = game.undead): string => {
+  if (undead && k === 'keep') return t(...halls[tier - 1])
+  if (undead && tombNames[k]) return t(...tombNames[k]!)
+  if (k === 'keep')
+    return tier === 3 ? t('城堡', 'Castle') : tier === 2 ? t('要塞', 'Keep') : t('王城', 'Town Hall')
   if (k === 'hero' && heroClass) return t(HERO_DEFS[heroClass].zh, HERO_DEFS[heroClass].en)
   return (
     {
@@ -120,6 +133,7 @@ const kindName = (k: Kind, tier = 1, heroClass?: HeroClass): string => {
 const itemInfo = (id: ItemId) => {
   const def = ITEM_DEFS[id]
   const icons: Record<ItemId, string> = {
+    soul_jar: '✦',
     hp_potion: '🧪',
     mp_potion: '💧',
     scroll_regen: '💚',
@@ -152,8 +166,8 @@ function button(parent: HTMLElement, text: string, action: () => void, active = 
   return b
 }
 function tile(el: HTMLElement, atlas: string, i: number) {
-  const n = atlas === 'lords' ? 2 : atlas === 'icons' ? 4 : 3
-  el.classList.add(n === 2 ? 'lord' : n === 4 ? 'icon' : 'art')
+  const n = atlas === 'icons' ? 4 : 3
+  el.classList.add(n === 4 ? 'icon' : 'art')
   el.style.setProperty('--x', ((i % n) * 100) / (n - 1) + '%')
   el.style.setProperty('--y', (Math.floor(i / n) * 100) / (n === 4 ? 3 : 1) + '%')
   el.style.setProperty('--img', 'url(/art/' + atlas + '.png)')
@@ -306,6 +320,15 @@ function preferences() {
   settings(document.querySelector('.options')!, preferences)
 }
 function help() {
+  if (game.undead)
+    return dialog(
+      t('亡灵 · 幽冥王庭', 'Undead · Night Court'),
+      t(
+        '<p>选中守墓人，右键金矿驻守采金，或右键林场伐木。按 B 建造，守墓人到达后会启动仪式，建筑自行完成。</p><p>用 B → A 建造回魂祭坛，免费召唤第一位英雄。B → F 建墓园增加人口，B → B 建白骨地宫。王庭和墓园会治疗附近亡灵，夜间视野更远。</p><p>附近地面部队阵亡可获得灵魂，上限 12。选择王庭、祭坛或引魂师按 V 消耗 2 个灵魂召出两只游魂。升级王庭解锁法师、攻城部队和骸龙。攻破东岸人族王城获胜。</p>',
+        '<p>Send Gravetenders to channel gold at a mine or carry lumber from a grove. Press B to build. Once the worker reaches a site the ritual finishes on its own.</p><p>Build an Altar of Echoes (B → A) for a free first hero, Graveyards (B → F) for food and an Ossuary (B → B) for troops. Courts and Graveyards restore 4 HP/s. Undead see farther at night.</p><p>Nearby ground deaths yield souls, up to 12. At a Court, Altar or Soulkeeper press V to spend two souls on two temporary Shades. Upgrade your Court for casters, siege and flight. Destroy the eastern Human hall to win.</p>',
+      ),
+    )
+
   dialog(
     t('任务与说明 (F9)', 'Quests & Guide (F9)'),
     t(
@@ -318,7 +341,12 @@ function allies() {
   dialog(
     t('盟友与情报 (F11)', 'Allies & Intel (F11)'),
     '<p>' +
-      t('阵营：人族远征军（西岸） vs 幽冥军团（东岸）', 'Factions: Human Alliance (West) vs Dusk Scourge (East)') +
+      (game.undead
+        ? t('西岸亡灵王庭 对抗 东岸人族', 'Undead Court (West) vs Human Alliance (East)')
+        : t(
+            '阵营：人族远征军（西岸） vs 幽冥军团（东岸）',
+            'Factions: Human Alliance (West) vs Undead Court (East)',
+          )) +
       '</p><p>' +
       t('当前维护费：', 'Upkeep: ') +
       (game.upkeep === 'none'
@@ -341,7 +369,37 @@ function logDialog() {
     : t('暂无消息记录', 'No messages yet')
   dialog(t('消息记录 (F12)', 'Message Log (F12)'), '<p>' + lines + '</p>')
 }
+function theme() {
+  document.body.classList.toggle('undead', game.undead)
+  $('souls').hidden = !game.undead
+  $('souls').title = t(
+    '附近阵亡的地面部队留下灵魂。消耗 2 灵魂召唤游魂。',
+    'Nearby fallen ground troops yield souls. Spend two to summon Shades.',
+  )
+  $('objective').textContent = game.undead
+    ? t('⚔ 摧毁东岸王城', '⚔ Destroy the eastern hall')
+    : t('⚔ 摧毁幽冥主城', '⚔ Destroy the eastern keep')
+  portrait($('idle-art'), 'worker')
+}
 function menu() {
+  theme()
+  $('factions').replaceChildren()
+  for (const side of ['human', 'undead'] as const) {
+    const b = button(
+      $('factions'),
+      side === 'human' ? t('人族', 'Humans') : t('亡灵', 'Undead'),
+      () => {
+        if (side === o.faction) return
+        o.faction = side
+        o.champion = 0
+        persist()
+        home()
+      },
+      side === o.faction,
+    )
+    b.dataset.faction = side
+    b.setAttribute('aria-pressed', String(side === o.faction))
+  }
   document.documentElement.lang = o.english ? 'en' : 'zh'
   $('title').innerText = t('烬落', 'Emberfall')
   $('subtitle').innerText = t('古冢边境之战', 'The Tomb Marches')
@@ -354,8 +412,8 @@ function menu() {
         o.champion = i
         persist()
         menu()
-        game = new Game(i, true)
-        menuTime = i < 2 ? 3 : 21
+        game = new Game(i, true, o.faction)
+        menuTime = game.undead ? 2 + i * 2 : i < 2 ? 3 : 21
         notice(name + ' · ' + traits()[i])
       },
       i === o.champion,
@@ -401,7 +459,7 @@ function menu() {
   $('allies').innerText = t('盟友 (F11)', 'Allies (F11)')
   $('log').innerText = t('日志 (F12)', 'Log (F12)')
   $('inv-label').innerText = t('物品栏', 'INVENTORY')
-  $('objective').innerText = t('⚔ 摧毁幽冥主城', '⚔ Destroy the eastern keep')
+
   $('btn-bars').classList.toggle('active', o.bars)
   $('btn-fog').classList.toggle('active', view.fogTint)
   ;['gold', 'wood', 'food'].forEach(
@@ -412,7 +470,7 @@ function menu() {
 }
 function home() {
   view.menu = true
-  game = new Game(o.champion, true)
+  game = new Game(o.champion, true, o.faction)
   replay = undefined
   $('overlay').hidden = $('play').hidden = true
   $('shade').hidden = $('menu').hidden = false
@@ -440,7 +498,7 @@ function load(watch: boolean) {
   const rec: RecordData = JSON.parse(raw)
   dialog(
     watch ? t('战斗录像', 'Last replay') : t('读取游戏', 'Load game'),
-    '<p>' + names()[rec.champion] + ' · ' + fmt(rec.length * dt) + '</p>',
+    '<p>' + names(rec.faction === 'undead')[rec.champion] + ' · ' + fmt(rec.length * dt) + '</p>',
     [[watch ? t('播放', 'Play') : t('继续', 'Continue'), () => begin(false, rec, watch)]],
   )
 }
@@ -449,8 +507,8 @@ function playback(rec: RecordData) {
     game.issue(rec.commands[replayIndex++].action, false)
 }
 function begin(teach = false, rec?: RecordData, watch = false) {
-  // Always start real matches with authentic WC3 state: 1 Town Hall + 5 Peasants
-  game = new Game(rec?.champion ?? o.champion, false)
+  game = new Game(rec?.champion ?? o.champion, false, rec ? (rec.faction ?? 'legacy') : o.faction)
+  theme()
   speed = 1
   replayIndex = 0
   battleLog = []
@@ -479,7 +537,14 @@ function begin(teach = false, rec?: RecordData, watch = false) {
   select(keep ? [keep.id] : [])
   hudKey = ''
   hud()
-  if (!teach && !watch)
+  if (!teach && !watch && game.undead)
+    notice(
+      t(
+        '守墓人可驻矿采金 · B → A 建祭坛 · F9 查看亡灵指南',
+        'Channel gold at mines · B → A for an Altar · F9 for Undead guide',
+      ),
+    )
+  else if (!teach && !watch)
     notice(
       t(
         '开局：1 王城 + 5 农民 · F8 找农民 · 按 B 建造祭坛/兵营',
@@ -529,6 +594,7 @@ function end() {
 function resetMode() {
   mode = ''
   view.strike = false
+  view.ritual = undefined
   view.placing = undefined
   view.box = undefined
   drag = undefined
@@ -540,6 +606,26 @@ function aim(which: string, building?: Structure) {
   mode = which
   view.strike = mode === 'strike'
   view.placing = building
+  const caster = selected()
+  if (caster?.undead && which.startsWith('ability:')) {
+    const ab = which.slice('ability:'.length)
+    const spec: Record<string, [number, number]> = {
+      dispel: [200, 90],
+      flare: [500, 220],
+      cloud: [220, 105],
+      shackles: [200, 22],
+      spell_steal: [180, 22],
+      heal: [180, 22],
+      inner_fire: [180, 22],
+      slow: [180, 22],
+      invis: [180, 22],
+      polymorph: [180, 22],
+    }
+    if (ab in spec) {
+      const [range, radius] = spec[ab]
+      view.ritual = { caster, range, radius }
+    }
+  }
   view.canvas.style.cursor = 'crosshair'
 }
 function select(ids: number[]) {
@@ -556,25 +642,37 @@ function issue(cmd: Command) {
   const error = game.issue(cmd)
   if (error) {
     const messages: Record<string, string> = {
-      research: t('请先在王城研究攻城术', 'Research siegecraft at your Town Hall first'),
+      research: game.undead
+        ? t('请先研究相应科技', 'Research the required technology first')
+        : t('请先在王城研究攻城术', 'Research siegecraft at your Town Hall first'),
       potion: t('无法使用该物品', 'Cannot use that item right now'),
       range: t('超出施法距离', 'Out of range'),
       funds: t('黄金或木材不足', 'Not enough gold or lumber'),
-      supply: t('人口不足，请建造农舍', 'Build a Farm for more food'),
+      souls: t('灵魂不足 · 击杀附近部队或使用封魂瓶', 'Not enough souls. Fight nearby or use a Soul Jar.'),
+      supply: game.undead
+        ? t('建造墓园增加人口', 'Build a Graveyard for more food')
+        : t('人口不足，请建造农舍', 'Build a Farm for more food'),
       queue: t('队列已满（最多 7 个）', 'Queue full (max 7)'),
       site: t('请选择西岸的空地', 'Choose open ground west of the river'),
       cooldown: t('冷却中或法力不足', 'Recharging or low mana'),
-      tech: t('前置建筑或主城等级未满足', 'Prerequisite building or Town Hall tier required'),
+      tech: game.undead
+        ? t('需要前置建筑或主城升级', 'Requires another structure or a higher Court tier')
+        : t('前置建筑或主城等级未满足', 'Prerequisite building or Town Hall tier required'),
       level: t('需要英雄达到 6 级', 'Requires Hero Level 6'),
     }
-    notice(messages[error] ?? t('指令无效', 'Unavailable'))
+    notice(
+      messages[error] ??
+        (game.undead && ['tier2', 'tier3', 'workshop', 'aviary', 'knight'].includes(error)
+          ? messages.tech
+          : t('指令无效', 'Unavailable')),
+    )
     return
   }
   // Tutorial progression
   if (tutorial === 1 && cmd.type === 'order' && cmd.order === 'gather') tutorial = 2
   if (tutorial === 2 && cmd.type === 'place' && cmd.kind === 'altar') tutorial = 3
   if (tutorial === 3 && cmd.type === 'place' && cmd.kind === 'barracks') tutorial = 4
-  if (tutorial === 4 && cmd.type === 'train' && cmd.kind === 'hero') {
+  if (tutorial === 4 && (cmd.type === 'summonHero' || (cmd.type === 'train' && cmd.kind === 'hero'))) {
     tutorial = 5
     tutorialEnd = game.time + 12
   }
@@ -588,7 +686,7 @@ function army() {
 }
 function idleWorker() {
   const workers = game.units.filter((u) => u.team === 0 && u.kind === 'worker' && u.order === 'idle')
-  if (!workers.length) return notice(t('没有闲置农民', 'No idle Peasants'))
+  if (!workers.length) return notice(t('没有闲置工人', 'No idle workers'))
   const w = workers[idleCursor++ % workers.length]
   select([w.id])
   view.panTo(w)
@@ -608,7 +706,7 @@ function order(p: Point, context = false, enqueue = false) {
   if (!u) return
   if (view.placing) return issue({ type: 'place', id: u.id, kind: view.placing, p })
   if (mode === 'strike') return issue({ type: 'cast', skill: 'strike', p })
-  const hit = p === view.cursor ? view.hover : view.hit(game, p)
+  const hit = p === view.cursor ? view.hover : undefined
   if (mode.startsWith('heroSpell:')) {
     const [, hIdStr, slotStr] = mode.split(':')
     return issue({
@@ -625,7 +723,7 @@ function order(p: Point, context = false, enqueue = false) {
   }
   if (!u.mobile) {
     if (['keep', 'barracks', 'altar', 'sanctum', 'workshop', 'aviary'].includes(u.kind))
-      issue({ type: 'rally', id: u.id, p })
+      issue({ type: 'rally', id: u.id, p, target: hit?.id })
     return
   }
   let action: Order = mode === 'march' ? 'march' : mode === 'patrol' ? 'patrol' : 'walk',
@@ -657,11 +755,17 @@ function order(p: Point, context = false, enqueue = false) {
 
 let hudKey = ''
 function portrait(el: HTMLElement, kind: Kind, champion = game.history.champion) {
-  if (kind === 'hero') tile(el, 'lords', champion)
-  else if (kind === 'ballista') el.classList.add('ballista')
-  else if (kind === 'worker' || kind === 'guard' || kind === 'archer')
-    tile(el, 'icons', { worker: 15, guard: 13, archer: 14 }[kind])
-  else if (kind === 'keep' || kind === 'barracks' || kind === 'altar' || kind === 'tower' || kind === 'farm' || kind === 'mine' || kind === 'grove')
+  if (game.undead && courtArt(el, kind === 'hero' ? court[champion] : kind)) return
+  if (staticPortrait(el, kind === 'hero' ? champions[champion] : kind)) return
+  if (
+    kind === 'keep' ||
+    kind === 'barracks' ||
+    kind === 'altar' ||
+    kind === 'tower' ||
+    kind === 'farm' ||
+    kind === 'mine' ||
+    kind === 'grove'
+  )
     tile(el, ...sprite(kind))
   else applyCustomIcon(el, kind)
 }
@@ -725,6 +829,64 @@ function commands(u?: Entity) {
   ) {
     const key = classicKey === 'escape' ? 'escape' : o.gridKeys ? GRID_KEYS[slot] : classicKey
     const labelKey = key === 'escape' ? 'Esc' : key.toUpperCase()
+    if (game.undead && typeof icon === 'string') {
+      const trainable = [
+        'worker',
+        'guard',
+        'archer',
+        'knight',
+        'ballista',
+        'priest',
+        'sorceress',
+        'breaker',
+        'copter',
+        'mortar',
+        'tank',
+        'gryphon',
+        'dragonhawk',
+      ]
+      if (tombInfo[icon as Kind] && !u?.mobile) body = t(...tombInfo[icon as Kind]!)
+      if (tombNames[icon as Kind] && !u?.mobile && icon !== 'keep') {
+        titleBase = trainable.includes(icon)
+          ? t('训练 ', 'Train ') + kindName(icon as Kind)
+          : kindName(icon as Kind)
+      }
+      if (icon === 'call_to_arms') {
+        titleBase = t('化身收割者', 'Become Reaper')
+        body = t('变身近战部队 45 秒', 'Fight as a Reaper for 45s.')
+      }
+      if (icon === 'back_to_work') {
+        titleBase = t('回归守墓', 'Return to Gravetender')
+        body = t('变回守墓人', 'Return to Gravetender form.')
+      }
+      if (
+        icon === 'slow' ||
+        icon === 'invis' ||
+        icon === 'polymorph' ||
+        icon === 'heal' ||
+        icon === 'inner_fire' ||
+        icon === 'dispel'
+      )
+        costLine += t(' · 射程 ', ' · Range ') + (icon === 'dispel' ? 200 : 180)
+      if (icon === 'flare') costLine = t('射程 500 · 冷却 20 秒', 'Range 500 · 20s cooldown')
+      if (icon === 'cloud') costLine = t('射程 220 · 冷却 25 秒', 'Range 220 · 25s cooldown')
+      if (icon === 'spell_steal') costLine = t('射程 180 · 冷却 10 秒', 'Range 180 · 10s cooldown')
+      if (icon === 'shackles') costLine = t('射程 200 · 冷却 15 秒', 'Range 200 · 15s cooldown')
+      if (icon === 'defend' && u?.mobile) {
+        titleBase = t('骨盾', 'Bone Shield')
+        costLine = u?.defending ? t('已开启', 'Active') : t('白骨地宫研究', 'Research at the Ossuary')
+      }
+      if (icon === 'keep_up') {
+        titleBase = t('升级至 ', 'Upgrade to ') + kindName('keep', (u?.tier ?? 1) + 1)
+        body =
+          u?.tier === 1
+            ? t('解锁哀歌教堂、缝骨工坊和第二位英雄', 'Unlock Chapel, Boneworks and a second hero.')
+            : t(
+                '解锁龙墓、冥骑士、甲冢虫和第三位英雄',
+                'Unlock Dragon Tomb, Riders, Beetles and a third hero.',
+              )
+      }
+    }
     const title = titleBase + ' [' + labelKey + ']'
     bindings[key] = fn
     const b = document.createElement('button')
@@ -738,7 +900,7 @@ function commands(u?: Entity) {
     b.setAttribute('aria-label', title)
     if (typeof icon === 'number') tile(b, 'icons', icon)
     else if (icon in stats) portrait(b, icon as Kind)
-    else applyCustomIcon(b, icon)
+    else if (!(game.undead && courtArt(b, icon)) && !staticPortrait(b, icon)) applyCustomIcon(b, icon)
     b.innerHTML = '<strong></strong><kbd>' + labelKey + '</kbd>'
     b.onmouseenter = () => showTip(title, costLine, body)
     b.onmouseleave = () => {
@@ -759,9 +921,10 @@ function commands(u?: Entity) {
     place(
       slot,
       def.key,
-      t(def.zh, def.en) + (def.maxLevel > 1 ? ' (' + (lv + 1) + ')' : ''),
+      (game.undead ? t(...tombTech[upId]) : t(def.zh, def.en)) +
+        (def.maxLevel > 1 ? ' (' + (lv + 1) + ')' : ''),
       costText,
-      t(def.descZh, def.descEn),
+      game.undead && tombResearch[upId] ? t(...tombResearch[upId]!) : t(def.descZh, def.descEn),
       upId === 'siegecraft' ? 11 : upId,
       () => issue({ type: 'startUpgrade', id: bld.id, upgrade: upId }),
       locked || bld.researching ? 'waiting' : '',
@@ -791,7 +954,7 @@ function commands(u?: Entity) {
       () => issue({ type: 'cancelBuild', id: u.id }),
     )
   } else if (u?.mobile && u.kind === 'worker' && cardMenu === 'build') {
-    // Complete 12-slot Warcraft III Human Build Structure submenu
+    // Eleven structures plus the return command.
     const buildGrid: [number, Structure, string, string][] = [
       [0, 'keep', 'h', t('基地与农民训练', 'Main hall & Peasant drop-off')],
       [1, 'farm', 'f', t('人口上限 +6', '+6 Food cap')],
@@ -812,7 +975,7 @@ function commands(u?: Entity) {
         hk,
         kindName(k),
         price(k) + (req ? t(' (前置未满足)', ' (Locked)') : ''),
-        info,
+        game.undead && tombInfo[k] ? t(...tombInfo[k]!) : info,
         k,
         () => aim('build', k),
         req ? 'waiting' : '',
@@ -866,13 +1029,29 @@ function commands(u?: Entity) {
       aim('patrol'),
     )
     if (u.kind === 'worker') {
-      place(8, 'b', t('建造建筑', 'Build Structure'), '', t('打开全部 11 种人族建筑菜单', 'Open full Human build menu'), 'farm', () => {
-        cardMenu = 'build'
-        hudKey = ''
-        hud()
-      })
-      place(9, 'r', t('维修', 'Repair'), '', t('修复或加速建造建筑', 'Repair or power-build structures'), 11, () =>
-        aim('repair'),
+      place(
+        8,
+        'b',
+        t('建造建筑', 'Build Structure'),
+        '',
+        t('打开建筑菜单', 'Open build menu'),
+        'farm',
+        () => {
+          cardMenu = 'build'
+          hudKey = ''
+          hud()
+        },
+      )
+      place(
+        9,
+        'r',
+        t('维修', 'Repair'),
+        '',
+        game.undead
+          ? t('修复建筑或启动仪式', 'Repair or start a ritual')
+          : t('修复或加速建造建筑', 'Repair or power-build structures'),
+        11,
+        () => aim('repair'),
       )
       place(10, 'g', t('采集', 'Gather'), '', t('点击金矿或林场采集资源', 'Harvest gold or lumber'), 8, () =>
         aim('gather'),
@@ -899,24 +1078,56 @@ function commands(u?: Entity) {
       place(8, 'e', t('治疗', 'Heal'), t('5 法力', '5 mana'), t('自动或手动治疗友军 25 生命', 'Heal friendly unit 25 HP'), 'heal', () =>
         aim('ability:heal'),
       )
-      place(9, 'd', t('驱散魔法', 'Dispel Magic'), t('75 法力 · 需牧师训练 1 级', '75 mana · Priest Training 1'), t('驱散区域负面状态并重创召唤物', 'Dispel debuffs & damage summons'), 'dispel', () =>
-        aim('ability:dispel'),
+      place(
+        9,
+        'd',
+        t('驱散魔法', 'Dispel Magic'),
+        game.undead
+          ? t('75 法力 · 引魂术 1', '75 mana · Soulkeeping 1')
+          : t('75 法力 · 需牧师训练 1 级', '75 mana · Priest Training 1'),
+        t('驱散区域负面状态并重创召唤物', 'Dispel debuffs & damage summons'),
+        'dispel',
+        () => aim('ability:dispel'),
         game.upgrades.priestTrain >= 1 ? '' : 'waiting',
       )
-      place(10, 'f', t('心灵之火', 'Inner Fire'), t('35 法力 · 需牧师训练 2 级', '35 mana · Priest Training 2'), t('友军攻击 +10%、护甲 +5', '+10% damage & +5 armor'), 'inner_fire', () =>
-        aim('ability:inner_fire'),
+      place(
+        10,
+        'f',
+        t('心灵之火', 'Inner Fire'),
+        game.undead
+          ? t('35 法力 · 引魂术 2', '35 mana · Soulkeeping 2')
+          : t('35 法力 · 需牧师训练 2 级', '35 mana · Priest Training 2'),
+        t('友军攻击 +10%、护甲 +5', '+10% damage & +5 armor'),
+        'inner_fire',
+        () => aim('ability:inner_fire'),
         game.upgrades.priestTrain >= 2 ? '' : 'waiting',
       )
     } else if (u.kind === 'sorceress') {
       place(8, 'w', t('减速', 'Slow'), t('50 法力', '50 mana'), t('大幅降低敌军移速与攻速', 'Slows enemy movement & attack speed'), 'slow', () =>
         aim('ability:slow'),
       )
-      place(9, 'i', t('隐形术', 'Invisibility'), t('50 法力 · 需女巫训练 1 级', '50 mana · Sorceress Training 1'), t('隐身友军 30 秒', 'Turn ally invisible for 30s'), 'invis', () =>
-        aim('ability:invis'),
+      place(
+        9,
+        'i',
+        t('隐形术', 'Invisibility'),
+        game.undead
+          ? t('50 法力 · 哀歌 1', '50 mana · Dirges 1')
+          : t('50 法力 · 需女巫训练 1 级', '50 mana · Sorceress Training 1'),
+        t('隐身友军 30 秒', 'Turn ally invisible for 30s'),
+        'invis',
+        () => aim('ability:invis'),
         game.upgrades.sorcTrain >= 1 ? '' : 'waiting',
       )
-      place(10, 'o', t('变形术', 'Polymorph'), t('220 法力 · 需女巫训练 2 级', '220 mana · Sorceress Training 2'), t('将敌军变成绵羊 15 秒', 'Turn enemy into a sheep (15s)'), 'polymorph', () =>
-        aim('ability:polymorph'),
+      place(
+        10,
+        'o',
+        t('变形术', 'Polymorph'),
+        game.undead
+          ? t('220 法力 · 哀歌 2', '220 mana · Dirges 2')
+          : t('220 法力 · 需女巫训练 2 级', '220 mana · Sorceress Training 2'),
+        t('将敌军变成绵羊 15 秒', 'Turn enemy into a sheep (15s)'),
+        'polymorph',
+        () => aim('ability:polymorph'),
         game.upgrades.sorcTrain >= 2 ? '' : 'waiting',
       )
     } else if (u.kind === 'breaker') {
@@ -969,6 +1180,7 @@ function commands(u?: Entity) {
               issue({ type: 'heroSpell', heroId: u.id, slot: i as 0 | 1 | 2 | 3, p: { x: u.x, y: u.y } })
             } else {
               aim('heroSpell:' + u.id + ':' + i)
+              if (u.undead) view.ritual = { caster: u, range: sp.range, radius: ritualRadius(sp.id) }
             }
           },
           rank <= 0 ? 'waiting' : '',
@@ -986,15 +1198,24 @@ function commands(u?: Entity) {
           8,
           'u',
           u.tier === 1 ? t('升级为要塞', 'Upgrade to Keep') : t('升级为城堡', 'Upgrade to Castle'),
-          u.tier === 1 ? '320 金 · 210 木 · 22s' : '360 金 · 210 木 · 25s',
+          u.tier === 1 ? t('320 金 · 210 木 · 22s', '320 gold · 210 lumber · 22s') : t('360 金 · 210 木 · 25s', '360 gold · 210 lumber · 25s'),
           u.tier === 1 ? t('解锁圣地、车间与第 2 位英雄', 'Unlocks Sanctum, Workshop & 2nd Hero') : t('解锁狮鹫笼、骑士、坦克与第 3 位英雄', 'Unlocks Aviary, Knights, Tanks & 3rd Hero'),
           'keep_up',
           () => issue({ type: 'upgradeBuilding', id: u.id, to: nextTier }),
           u.upgradingTo ? 'waiting' : '',
         )
       }
-      place(7, 'y', t('设置集结点', 'Set Rally Point'), '', t('新单位将自动前往集结点', 'Trained units march here'), 0, () =>
-        aim('rally'),
+      place(
+        7,
+        'y',
+        t('设置集结点', 'Set Rally Point'),
+        '',
+        t(
+          '可指向空地、金矿/林场、建筑或友军/英雄，新单位将自动前往并工作或跟随',
+          'Target ground, Gold Mine/Grove, buildings, or allied units/Heroes',
+        ),
+        0,
+        () => aim('rally'),
       )
       if (u.queue.length)
         place(11, 'escape', t('取消队尾', 'Cancel Last'), t('全额退款', 'Full refund'), t('取消最后一个排队的单位', 'Refund last queued unit'), 2, () =>
@@ -1029,7 +1250,10 @@ function commands(u?: Entity) {
           issue({ type: 'cancel', id: u.id }),
         )
     } else if (u.kind === 'altar') {
-      HERO_CLASSES.forEach((hc, idx) => {
+      const available = game.undead
+        ? [game.chosenHero, ...court.filter((k) => k !== game.chosenHero)]
+        : HERO_CLASSES
+      available.forEach((hc, idx) => {
         const def = HERO_DEFS[hc]
         const rec = game.heroRecords.get(hc)
         const alive = game.heroes.some((h) => h.heroClass === hc)
@@ -1045,7 +1269,7 @@ function commands(u?: Entity) {
           idx,
           def.hotkey,
           (isRevive ? t('复活 ', 'Revive ') : t('召唤 ', 'Summon ')) + t(def.zh, def.en),
-          costStr + (locked ? t(' (需升本)', ' (Upgrade Town Hall)') : ''),
+          costStr + (locked ? t(' (需升本)', ' (Upgrade base)') : ''),
           t(def.traitZh, def.traitEn),
           hc,
           () => issue({ type: 'summonHero', id: u.id, heroClass: hc }),
@@ -1066,18 +1290,19 @@ function commands(u?: Entity) {
       placeUpgrade(4, 'plateArmor', u)
       placeUpgrade(5, 'leatherArmor', u)
     } else if (u.kind === 'scout_tower') {
-      place(0, 'g', t('升级为箭塔', 'Guard Tower'), '70 金 · 50 木 · 7s', t('对空对地穿刺防御', 'Anti-ground & anti-air tower'), 'tower', () =>
+      place(0, 'g', t('升级为箭塔', 'Guard Tower'), t('70 金 · 50 木 · 7s', '70 gold · 50 lumber · 7s'), t('对空对地穿刺防御', 'Anti-ground & anti-air tower'), 'tower', () =>
         issue({ type: 'upgradeBuilding', id: u.id, to: 'tower' }),
       )
-      place(1, 'c', t('升级为炮塔', 'Cannon Tower'), '170 金 · 100 木 · 10s', t('重型溅射攻城塔 (需车间)', 'Splash siege tower (Requires Workshop)'), 'cannon_tower', () =>
+      place(1, 'c', t('升级为炮塔', 'Cannon Tower'), t('170 金 · 100 木 · 10s', '170 gold · 100 lumber · 10s'), t('重型溅射攻城塔 (需车间)', 'Splash siege tower (Requires Workshop)'), 'cannon_tower', () =>
         issue({ type: 'upgradeBuilding', id: u.id, to: 'cannon_tower' }),
         game.hasFinished('workshop') ? '' : 'waiting',
       )
-      place(2, 'n', t('升级为奥术塔', 'Arcane Tower'), '70 金 · 50 木 · 7s', t('削蓝、克制召唤物并反隐', 'Feedback, anti-summon & true sight'), 'arcane_tower', () =>
+      place(2, 'n', t('升级为奥术塔', 'Arcane Tower'), t('70 金 · 50 木 · 7s', '70 gold · 50 lumber · 7s'), t('削蓝、克制召唤物并反隐', 'Feedback, anti-summon & true sight'), 'arcane_tower', () =>
         issue({ type: 'upgradeBuilding', id: u.id, to: 'arcane_tower' }),
       )
     } else if (u.kind === 'vault') {
-      ITEM_SHOP_ORDER.forEach((itemId, idx) => {
+      const shop: ItemId[] = game.undead ? [...ITEM_SHOP_ORDER, 'soul_jar'] : ITEM_SHOP_ORDER
+      shop.forEach((itemId, idx) => {
         const def = ITEM_DEFS[itemId]
         const locked = game.maxTier < def.reqTier || !game.hero
         place(
@@ -1119,7 +1344,7 @@ function commands(u?: Entity) {
       place(1, 'm', t('迫击炮小队', 'Mortar Team'), price('mortar'), t('超远溅射攻城与照明弹', 'Long-range splash & Flare'), 'mortar', () =>
         issue({ type: 'train', kind: 'mortar', id: u.id }),
       )
-      place(2, 'e', t('蒸汽坦克', 'Siege Engine'), price('tank') + (game.maxTier < 3 ? ' (Tier 3)' : ''), t('重甲魔免拆楼坦克 (需 3 本)', 'Heavy siege tank (Requires Castle)'), 'tank', () =>
+      place(2, 'e', t('蒸汽坦克', 'Siege Engine'), price('tank') + (game.maxTier < 3 ? t(' (需三阶主城)', ' (Tier 3)') : ''), t('重甲魔免拆楼坦克 (需 3 本)', 'Heavy siege tank (Requires Castle)'), 'tank', () =>
         issue({ type: 'train', kind: 'tank', id: u.id }),
         game.maxTier >= 3 ? '' : 'waiting',
       )
@@ -1147,6 +1372,44 @@ function commands(u?: Entity) {
     }
   }
 
+  if (!replay && u?.undead && cardMenu === 'main' && ['guard', 'knight', 'sorceress'].includes(u.kind)) {
+    const wail = u.kind === 'sorceress'
+    const cd = u.skillCds[0]
+    const skill = wail ? 'wail' : 'feast'
+    place(
+      6,
+      'v',
+      wail ? t('恸哭', 'Wail') : t('吞魂', 'Feast'),
+      wail
+        ? t('1 灵魂 · 60 法力 · 14 秒', '1 soul · 60 mana · 14s')
+        : t('每人 1 灵魂 · 10 秒', '1 soul each · 10s'),
+      wail
+        ? t('震慑附近敌军 2 秒并造成 45 伤害', 'Stun nearby foes for 2s and deal 45 damage.')
+        : t(
+            '每名受伤的骷髅卫士或冥骑士回复 100 生命',
+            'Each wounded Boneguard or Grave Rider restores 100 HP.',
+          ),
+      skill,
+      () => issue({ type: 'unitAbility', ids: view.selection, ability: skill }),
+      !game.souls[0] || cd > 0 ? 'waiting' : '',
+    )
+  }
+  if (!replay && u?.undead && !u.progress && ['keep', 'altar', 'priest'].includes(u.kind)) {
+    const cd = u.skillCds[0]
+    place(
+      6,
+      'v',
+      t('唤起游魂', 'Raise Shades'),
+      t('2 灵魂 · 冷却 12 秒', '2 souls · 12s cooldown'),
+      t(
+        '附近阵亡的地面部队提供灵魂。召唤两只游魂，持续 30 秒。',
+        'Nearby ground deaths grant souls. Call two Shades for 30s.',
+      ),
+      'raise',
+      () => issue({ type: 'unitAbility', ids: [u.id], ability: 'raise' }),
+      game.souls[0] < 2 || cd > 0 ? 'waiting' : '',
+    )
+  }
   for (let i = 0; i < 12; i++) {
     if (slots[i]) panel.append(slots[i]!)
     else {
@@ -1197,7 +1460,11 @@ function hero() {
   } else if (game.revive > 0) {
     notice(t('英雄召唤/复活中 ', 'Hero ready in ') + Math.ceil(game.revive) + 's')
   } else {
-    notice(t('请建造国王祭坛以召唤/复活英雄', 'Build an Altar of Kings to summon/revive your Hero'))
+    notice(
+      game.undead
+        ? t('请在回魂祭坛召唤或复活英雄', 'Summon or revive a lord at the Altar of Echoes.')
+        : t('请建造国王祭坛以召唤/复活英雄', 'Build an Altar of Kings to summon/revive your Hero'),
+    )
   }
 }
 
@@ -1209,6 +1476,7 @@ function hud() {
   view.selection = view.selection.filter((id) => game.find(id))
   const u = selected(),
     n = view.selection.length
+  if (game.undead) setText($('souls'), '✦ ' + game.souls[0] + ' / ' + soulCap)
   setText($('gold'), String(game.gold))
   setText($('wood'), String(game.wood))
   setText($('food'), game.supply + ' / ' + game.capacity)
@@ -1226,16 +1494,15 @@ function hud() {
   )
 
   const day = game.daylight
-  setText($('clock'), (day > 0.45 ? '☀ ' : '☾ ') + fmt(game.time))
-  $('dial-ring').style.setProperty(
-    '--dial-glow',
-    day > 0.45 ? 'rgba(255, 214, 110, 0.4)' : 'rgba(110, 165, 255, 0.4)',
-  )
+  setText($('clock'), fmt(game.time))
+  $('dial').classList.toggle('night', day <= 0.45)
 
   // Hero Portrait Rail: ONLY visible after Hero is summoned or queued at Altar
   const h = game.hero
   const allHeroes = game.heroes
-  const heroQueued = game.units.some((v) => v.team === 0 && v.kind === 'altar' && v.queue.includes('hero'))
+  const heroQueued = game.units.find((v) => v.team === 0 && v.kind === 'altar' && v.queue.includes('hero'))
+  const primary = h?.heroClass ?? heroQueued?.queueHeroes[0]
+  if (primary) staticPortrait($('hero-art'), primary)
   $('hero-rail').hidden = !game.heroSummoned && !heroQueued
   setText($('hero-lvl'), String(h ? h.level : game.level))
   $('hero-pts').hidden = !h || !h.points
@@ -1258,7 +1525,7 @@ function hud() {
         btn.setAttribute('aria-label', kindName('hero', 1, eh.heroClass))
         const art = document.createElement('div')
         art.className = 'hero-extra-art'
-        if (eh.heroClass) applyCustomIcon(art, eh.heroClass)
+        if (eh.heroClass) staticPortrait(art, eh.heroClass)
         else portrait(art, 'hero')
         const lvl = document.createElement('span')
         lvl.className = 'hero-extra-lvl'
@@ -1311,6 +1578,11 @@ function hud() {
     u?.upgradingTo,
     u?.researching,
     u?.defending,
+    game.undead ? game.souls[0] : 0,
+    game.maxTier,
+    game.hasFinished('workshop'),
+    game.hasFinished('mill'),
+    game.hasFinished('blacksmith'),
     cardMenu,
     Math.sign(game.research),
     upSig,
@@ -1348,7 +1620,8 @@ function hud() {
         card.className = 'sel-card' + (unit.kind === leadKind ? ' active-sub' : '')
         const ico = document.createElement('div')
         ico.className = 'sel-ico'
-        portrait(ico, unit.kind)
+        if (unit.heroClass) staticPortrait(ico, unit.heroClass)
+        else portrait(ico, unit.kind)
         const hp = document.createElement('div')
         hp.className = 'sel-hp'
         const hpFrac = unit.hp / unit.max
@@ -1373,8 +1646,10 @@ function hud() {
       panel.innerHTML =
         '<div class="portrait-wrap"><button class="portrait"></button><div class="portrait-nums"><span class="hp-txt"></span><span class="mp-txt"></span></div></div><div class="info"></div>'
       const art = panel.querySelector<HTMLButtonElement>('.portrait')!
-      if (isHero && u.heroClass && u !== game.hero) applyCustomIcon(art, u.heroClass)
+      if (u.heroClass) staticPortrait(art, u.heroClass)
       else portrait(art, u.kind)
+      art.setAttribute('aria-label', t('定位 ', 'Center on ') + kindName(u.kind, u.tier, u.heroClass))
+      if (u.mobile) livePortrait.attach(art, u, game.history.champion)
       art.onclick = () => view.panTo(u)
       const info = panel.querySelector<HTMLElement>('.info')!
 
@@ -1391,7 +1666,7 @@ function hud() {
         const curBtn = info.querySelector<HTMLButtonElement>('.q-cur')!
         const first = u.queue[0]
         const firstHero = u.kind === 'altar' ? u.queueHeroes[0] : undefined
-        if (firstHero) applyCustomIcon(curBtn, firstHero)
+        if (firstHero) staticPortrait(curBtn, firstHero)
         else portrait(curBtn, first)
         curBtn.title = t('点击取消', 'Click to cancel')
         curBtn.onclick = () => {
@@ -1405,7 +1680,7 @@ function hud() {
           const qb = document.createElement('button')
           qb.className = qk ? 'qslot' : 'qslot empty'
           if (qk) {
-            if (qh) applyCustomIcon(qb, qh)
+            if (qh) staticPortrait(qb, qh)
             else portrait(qb, qk)
             qb.innerHTML = '<kbd>' + (qi + 1) + '</kbd>'
             qb.title = t('点击取消 ', 'Click to cancel ') + kindName(qk, 1, qh)
@@ -1420,7 +1695,7 @@ function hud() {
         // Single-unit WC3 stats panel (Attack, Armor, Hero STR/AGI/INT & XP)
         const baseAtk = game.power(u)
         const atkLine = baseAtk
-          ? '<div class="wc3-stat">⚔ <b>' +
+          ? '<div class="wc3-stat"><i class="icon attack"></i><b>' +
             Math.max(1, baseAtk - meta.spread) +
             '-' +
             (baseAtk + meta.spread) +
@@ -1429,18 +1704,24 @@ function hud() {
             '</div>'
           : ''
         const armorLine =
-          '<div class="wc3-stat">🛡 <b>' +
+          '<div class="wc3-stat"><i class="icon defense"></i><b>' +
           game.armorOf(u) +
           '</b> ' +
           meta.armorType +
           '</div>'
         const hDef = isHero && u.heroClass ? HERO_DEFS[u.heroClass] : undefined
         const heroAttrs = isHero
-          ? '<div class="wc3-stat">💪 <b>' +
+          ? '<div class="wc3-stat attributes">' +
+            t('力量', 'STR') +
+            ' <b>' +
             Math.floor((hDef?.str ?? meta.str ?? 20) + (u.level - 1) * (hDef?.strPerLv ?? 3)) +
-            '</b> · 🏃 <b>' +
+            '</b> · ' +
+            t('敏捷', 'AGI') +
+            ' <b>' +
             Math.floor((hDef?.agi ?? meta.agi ?? 14) + (u.level - 1) * (hDef?.agiPerLv ?? 2)) +
-            '</b> · 🔮 <b>' +
+            '</b> · ' +
+            t('智力', 'INT') +
+            ' <b>' +
             Math.floor((hDef?.int ?? meta.int ?? 16) + (u.level - 1) * (hDef?.intPerLv ?? 2)) +
             '</b></div>'
           : ''
@@ -1474,7 +1755,14 @@ function hud() {
       pbar.style.width = pct + '%'
       setText(ptxt, pct + '%')
       const det = document.querySelector('.detail')
-      setText(det, t('建造中 · 可增派农民加速', 'Constructing · Add Peasants to power-build'))
+      setText(
+        det,
+        u.undead
+          ? u.manifesting
+            ? t('仪式进行中 · 工人已释放', 'Ritual active · Worker released')
+            : t('等待守墓人', 'Awaiting Gravetender')
+          : t('建造中 · 可增派农民加速', 'Constructing · Add Peasants to power-build'),
+      )
     } else if (u.upgradingTo && pbar && ptxt) {
       const total =
         u.upgradingTo === 'keep2' ? 22 : u.upgradingTo === 'keep3' ? 25 : u.upgradingTo === 'cannon_tower' ? 10 : 7
@@ -1484,9 +1772,9 @@ function hud() {
       const det = document.querySelector('.detail')
       const targetName =
         u.upgradingTo === 'keep2'
-          ? t('要塞', 'Keep')
+          ? kindName('keep', 2)
           : u.upgradingTo === 'keep3'
-            ? t('城堡', 'Castle')
+            ? kindName('keep', 3)
             : kindName(u.upgradingTo)
       setText(det, t('升级为 ', 'Upgrading to ') + targetName + ' · ' + Math.ceil(u.researchLeft) + 's')
     } else if (u.researching && pbar && ptxt) {
@@ -1495,7 +1783,14 @@ function hud() {
       pbar.style.width = pct + '%'
       setText(ptxt, pct + '%')
       const det = document.querySelector('.detail')
-      setText(det, t('研究中: ', 'Researching: ') + t(def.zh, def.en) + ' · ' + Math.ceil(u.researchLeft) + 's')
+      setText(
+        det,
+        t('研究中: ', 'Researching: ') +
+          (game.undead ? t(...tombTech[u.researching]) : t(def.zh, def.en)) +
+          ' · ' +
+          Math.ceil(u.researchLeft) +
+          's',
+      )
     } else if (u.queue.length > 0 && pbar && ptxt) {
       const qk = u.queue[0]
       const qh = u.kind === 'altar' ? u.queueHeroes[0] : undefined
@@ -1517,30 +1812,69 @@ function hud() {
         setText(
           det,
           isHero
-            ? (u.points
-                ? '★ ' + t('可升级技能 [O]: ', 'Skill pts [O]: ') + u.points + ' '
-                : '') + (game.haste > 0 ? '⚡ ' + Math.ceil(game.haste) + 's' : '')
-            : u.kind === 'keep' && game.research !== 0
-              ? game.research > 0
-                ? t('攻城术研究中 ', 'Siegecraft ') + Math.ceil(game.research) + 's'
-                : t('已解锁弩炮', 'Ballistas unlocked')
-              : u.kind === 'worker'
-                ? t('按 B 建造建筑 · 右键采集/维修', 'Press B to build · Right-click gather/repair')
-                : u.kind === 'farm'
-                  ? t('提供 6 点人口上限', 'Provides +6 Food')
-                  : u.kind === 'mill'
-                    ? t('木材交回处 · 可升级伐木/石工', 'Lumber drop-off · Lumber & Masonry upgrades')
-                    : u.kind === 'blacksmith'
-                      ? t('研究近战/远程武器与护甲', 'Weapon & armor upgrades')
-                      : u.kind === 'vault'
-                        ? t('选择英雄后点击物品购买', 'Buy items for your Hero')
-                        : u.kind === 'altar'
-                          ? t('可召唤/复活 4 位人族英雄', 'Summon or revive 4 Human Heroes')
-                          : !u.mobile && !['tower', 'cannon_tower', 'arcane_tower', 'scout_tower'].includes(u.kind)
-                            ? t('右键设置集结点', 'Right-click to set rally point')
-                            : t('射程 ', 'Range ') + game.reach(u),
+            ? (u.points ? '★ ' + t('可升级技能 [O]: ', 'Skill pts [O]: ') + u.points + ' ' : '') +
+                (game.haste > 0 ? '⚡ ' + Math.ceil(game.haste) + 's' : '')
+            : game.undead && tombInfo[u.kind]
+              ? t(...tombInfo[u.kind]!)
+              : u.kind === 'keep' && game.research !== 0
+                ? game.research > 0
+                  ? t('攻城术研究中 ', 'Siegecraft ') + Math.ceil(game.research) + 's'
+                  : t('已解锁弩炮', 'Ballistas unlocked')
+                : u.kind === 'worker'
+                  ? t('按 B 建造建筑 · 右键采集/维修', 'Press B to build · Right-click gather/repair')
+                  : u.kind === 'farm'
+                    ? t('提供 6 点人口上限', 'Provides +6 Food')
+                    : u.kind === 'mill'
+                      ? t('木材交回处 · 可升级伐木/石工', 'Lumber drop-off · Lumber & Masonry upgrades')
+                      : u.kind === 'blacksmith'
+                        ? t('研究近战/远程武器与护甲', 'Weapon & armor upgrades')
+                        : u.kind === 'vault'
+                          ? t('选择英雄后点击物品购买', 'Buy items for your Hero')
+                          : u.kind === 'altar'
+                            ? t('可召唤/复活 4 位人族英雄', 'Summon or revive 4 Human Heroes')
+                            : !u.mobile &&
+                                !['tower', 'cannon_tower', 'arcane_tower', 'scout_tower'].includes(u.kind)
+                              ? t('右键设置集结点', 'Right-click to set rally point')
+                              : t('射程 ', 'Range ') + game.reach(u),
         )
       }
+    }
+  }
+  if (u?.undead && cardMenu === 'main') {
+    const slot6 = document.querySelector<HTMLButtonElement>('#commands [data-slot="6"]')
+    if (slot6 && !replay && !u.progress) {
+      const raise = ['keep', 'altar', 'priest'].includes(u.kind)
+      const wail = u.kind === 'sorceress'
+      const feast = u.kind === 'guard' || u.kind === 'knight'
+      if (raise || wail || feast) {
+        const maxCd = raise ? 12 : wail ? 14 : 10
+        const cd = u.skillCds[0]
+        const needSouls = raise ? 2 : 1
+        const noMana = wail && u.mana < 60 && cd <= 0
+        slot6.classList.toggle('waiting', cd > 0 || game.souls[0] < needSouls)
+        slot6.classList.toggle('nomana', noMana)
+        slot6.style.setProperty('--cd', cd > 0 ? Math.min(100, (cd / maxCd) * 100) + '%' : '0%')
+        setText(slot6.querySelector('strong'), cd > 0 ? String(Math.ceil(cd)) : '')
+      }
+    }
+    const unitCds: [number, number, number][] =
+      u.kind === 'dragonhawk'
+        ? [
+            [8, 1, 25],
+            [9, 0, 15],
+          ]
+        : u.kind === 'breaker'
+          ? [[8, 0, 10]]
+          : u.kind === 'mortar'
+            ? [[8, 0, 20]]
+            : []
+    for (const [slot, index, maxCd] of unitCds) {
+      const button = document.querySelector<HTMLButtonElement>('#commands [data-slot="' + slot + '"]')
+      if (!button) continue
+      const cd = u.skillCds[index]
+      button.classList.toggle('waiting', cd > 0)
+      button.style.setProperty('--cd', cd > 0 ? Math.min(100, (cd / maxCd) * 100) + '%' : '0%')
+      setText(button.querySelector('strong'), cd > 0 ? String(Math.ceil(cd)) : '')
     }
   }
   if (u?.mobile && u.kind === 'hero' && cardMenu === 'main') {
@@ -1574,14 +1908,26 @@ function hud() {
   }
 
   if (tutorial === 5 && game.time > tutorialEnd) tutorial = 0
-  const steps = [
-    '',
-    t('① 按 F8 选中农民，右键金矿或林场采集', '① Press F8 for a Peasant, right-click Gold Mine or Grove'),
-    t('② 选中农民按 B → A 建造国王祭坛', '② Select a Peasant, press B → A to build Altar of Kings'),
-    t('③ 选中农民按 B → B 建造兵营', '③ Select a Peasant, press B → B to build Barracks'),
-    t('④ 祭坛建成后按 H 免费召唤英雄', '④ Select Altar and press H to summon your Hero free'),
-    t('利用小地图进攻橙色营地获取经验与药水！', 'Attack-move (A) to an orange camp for XP & potions!'),
-  ]
+  const steps = game.undead
+    ? [
+        '',
+        t('① F8 选守墓人，右键金矿驻守采金', '① F8 selects a Gravetender. Right-click a mine.'),
+        t('② 按 B → A 建回魂祭坛，仪式启动后可离开', '② B → A builds an Altar. Leave once the rite starts.'),
+        t('③ 按 B → B 建白骨地宫', '③ B → B builds an Ossuary.'),
+        t('④ 选中祭坛，点击第一位英雄免费召唤', '④ At the Altar click the first hero to summon for free.'),
+        t(
+          '⑤ 附近地面部队死亡留下灵魂。主城按 V 唤起游魂',
+          '⑤ Nearby deaths give souls. Press V at your Court to raise Shades.',
+        ),
+      ]
+    : [
+        '',
+        t('① 按 F8 选中农民，右键金矿或林场采集', '① Press F8 for a Peasant, right-click Gold Mine or Grove'),
+        t('② 选中农民按 B → A 建造国王祭坛', '② Select a Peasant, press B → A to build Altar of Kings'),
+        t('③ 选中农民按 B → B 建造兵营', '③ Select a Peasant, press B → B to build Barracks'),
+        t('④ 祭坛建成后按 H 免费召唤英雄', '④ Select Altar and press H to summon your Hero free'),
+        t('利用小地图进攻橙色营地获取经验与药水！', 'Attack-move (A) to an orange camp for XP & potions!'),
+      ]
   setText(
     $('hint'),
     replay
@@ -1628,7 +1974,7 @@ function cursor(e: PointerEvent) {
   pointer = { x: e.clientX, y: e.clientY }
   pointerInside = true
   view.cursor = view.world(pointer.x, pointer.y)
-  view.hover = view.hit(game, view.cursor)
+  view.hover = view.hit(game, view.cursor, pointer)
 }
 const field = view.canvas
 field.onpointerdown = (e) => {
@@ -1645,7 +1991,7 @@ field.onpointerdown = (e) => {
     return
   }
   if (mode) order(view.cursor, false, e.shiftKey)
-  else drag = view.cursor
+  else if (e.button === 0) drag = { x: e.clientX, y: e.clientY }
 }
 field.onpointermove = (e) => {
   if (view.menu || modal()) return
@@ -1657,19 +2003,38 @@ field.onpointermove = (e) => {
     view.pan((pan.x - pointer.x) / view.scale, (pan.y - pointer.y) / view.scale)
     pan = pointer
   }
-  if (drag && !view.box && distance(drag, view.world(pointer.x, pointer.y)) > 4) view.box = drag
+  if (drag && (view.box || distance(drag, pointer) >= 8))
+    view.box = { x0: drag.x, y0: drag.y, x1: pointer.x, y1: pointer.y }
 }
 field.onpointerup = (e) => {
+  if (e.button === 1) {
+    pan = undefined
+    return
+  }
+  if (e.button !== 0 || !drag || view.menu || modal()) return
   pan = undefined
-  if (!drag || view.menu || modal()) return
   cursor(e)
-  const p = view.cursor,
-    b = drag
+  const box = view.box
+  if (box) {
+    box.x1 = pointer.x
+    box.y1 = pointer.y
+  }
   let ids = e.shiftKey ? view.selection : []
-  if (view.box) {
-    const units = game.units.filter((u) => !u.team && u.mobile && view.enclosed(u, b, p))
-    const army = units.filter((u) => u.kind !== 'worker')
-    ids = ids.concat((army.length ? army : units).map((u) => u.id))
+  if (box) {
+    const units = game.units.filter(
+      (u) => !u.team && u.mobile && view.actors.get(u.id)?.model.visible && view.enclosedBox(u, box),
+    )
+    if (units.length === 0) {
+      if (Math.hypot(box.x1 - box.x0, box.y1 - box.y0) < 24 && view.hover && !view.hover.team) {
+        ids = ids.concat(view.hover.id)
+      } else {
+        resetMode()
+        return
+      }
+    } else {
+      const army = units.filter((u) => u.kind !== 'worker')
+      ids = ids.concat((army.length ? army : units).map((u) => u.id))
+    }
   } else if (view.hover && !view.hover.team) {
     const u = view.hover
     const now = performance.now()
@@ -1750,12 +2115,19 @@ window.onkeydown = (e) => {
     targetZoom = clamp(targetZoom + (k === 'pageup' ? 0.15 : -0.15), 0.65, 2)
     e.preventDefault()
   }
-  if (['f1', 'f2', 'f8', 'tab', ' '].includes(k) || (e.ctrlKey && /^\d$/.test(k))) e.preventDefault()
+  if (['f1', 'f2', 'f3', 'f4', 'f8', 'tab', ' '].includes(k) || (e.ctrlKey && /^\d$/.test(k)))
+    e.preventDefault()
   held.add(k)
   if (e.repeat) return
   if (k === 'f1') hero()
   else if (k === 'f2') army()
-  else if (k === 'f8' || k === '.') idleWorker()
+  else if (k === 'f3' || k === 'f4') {
+    const lord = game.heroes[k === 'f3' ? 1 : 2]
+    if (lord) {
+      select([lord.id])
+      view.panTo(lord)
+    }
+  } else if (k === 'f8' || k === '.') idleWorker()
   else if (k === 'tab') cycleSubgroup()
   else if (k === ' ') {
     view.yaw = 0
@@ -1829,7 +2201,7 @@ $('btn-bars').onclick = () => {
 
 function edgeVector(): [number, number] {
   const speedSetting = o.edgeScroll ?? 0.55
-  if (speedSetting <= 0 || !pointerInside || pan || pointer.x < 0 || pointer.y < 0) return [0, 0]
+  if (speedSetting <= 0 || !pointerInside || pan || drag || pointer.x < 0 || pointer.y < 0) return [0, 0]
   const margin = pointerOverControl ? 6 : 18
   const w = innerWidth
   const h = innerHeight
@@ -1909,11 +2281,26 @@ function frame(now: number) {
       if (game.message) {
         notice(
           game.message === 'research'
-            ? t('研究完成 · 兵营可训练弩炮', 'Siegecraft complete · train Ballistas at Barracks')
+            ? game.undead
+              ? t('白骨地宫已解锁骨刺弩', 'Spine Throwers unlocked at the Ossuary')
+              : t('研究完成 · 兵营可训练弩炮', 'Siegecraft complete · train Ballistas at Barracks')
             : game.message === 'tier2'
-              ? t('王城已升级为要塞 · 解锁圣地与车间', 'Town Hall upgraded to Keep · Sanctum & Workshop unlocked')
+              ? game.undead
+                ? t('永夜堡建成 · 解锁哀歌教堂和缝骨工坊', 'Night Fortress · Chapel and Boneworks unlocked')
+                : t(
+                    '王城已升级为要塞 · 解锁圣地与车间',
+                    'Town Hall upgraded to Keep · Sanctum & Workshop unlocked',
+                  )
               : game.message === 'tier3'
-                ? t('要塞已升级为城堡 · 解锁狮鹫笼、骑士与坦克', 'Keep upgraded to Castle · Aviary, Knights & Tanks unlocked')
+                ? game.undead
+                  ? t(
+                      '冥界帝宫建成 · 解锁龙墓、冥骑士与甲冢虫',
+                      'Death Palace · Tomb, Riders and Beetles unlocked',
+                    )
+                  : t(
+                      '要塞已升级为城堡 · 解锁狮鹫笼、骑士与坦克',
+                      'Keep upgraded to Castle · Aviary, Knights & Tanks unlocked',
+                    )
                 : game.message === 'upgradeDone'
                   ? t('科技研究完成！', 'Upgrade complete!')
                   : game.message === 'camp'
@@ -1924,9 +2311,13 @@ function frame(now: number) {
                     : game.message === 'defend'
                       ? t('敌方援军抵达', 'Enemy reinforcements have arrived')
                       : game.message === 'raid'
-                        ? t('敌军正向王城进发！', 'A raiding party approaches!')
+                        ? game.undead
+                          ? t('敌军正向王庭进发！', 'A raiding party approaches!')
+                          : t('敌军正向王城进发！', 'A raiding party approaches!')
                         : game.message === 'heroDead'
-                          ? t('英雄已阵亡！可在国王祭坛复活', 'Your Hero fell! Revive at Altar of Kings')
+                          ? game.undead
+                            ? t('英雄已阵亡 · 可在回魂祭坛复活', 'Revive your lord at the Altar of Echoes')
+                            : t('英雄已阵亡！可在国王祭坛复活', 'Your Hero fell! Revive at Altar of Kings')
                           : t('英雄已降临战场！', 'Your Hero has entered the battlefield!'),
         )
         game.message = ''
@@ -1954,6 +2345,7 @@ function frame(now: number) {
     playing && pointerInside ? pointer : undefined,
   )
   if (playing) {
+    livePortrait.render(now)
     if (!mode) {
       const cursorStyle = view.hover ? 'pointer' : 'default'
       if (field.style.cursor !== cursorStyle) field.style.cursor = cursorStyle
@@ -1961,25 +2353,12 @@ function frame(now: number) {
     if (view.hover && !mode && !drag && pointer.y > 46 && pointer.y < innerHeight - 120) {
       const v = view.hover
       const name =
-        v.team === 3
-          ? t('荒野守卫', 'Wild guard')
-          : v.team === 1
-            ? (
-                {
-                  keep: t('幽冥主城', 'Dusk Keep'),
-                  tower: t('魂塔', 'Soul spire'),
-                  barracks: t('地穴', 'Crypt'),
-                  guard: t('掠夺者', 'Raider'),
-                  archer: t('术士', 'Warlock'),
-                  worker: t('侍从', 'Thrall'),
-                } as Partial<Record<Kind, string>>
-              )[v.kind]
-            : kindName(v.kind, v.tier, v.heroClass)
+        v.team === 3 ? t('荒野守卫', 'Wild guard') : kindName(v.kind, v.tier, v.heroClass, v.undead)
       setText(
         $('hover'),
         name +
           (isResource(v)
-            ? t(' · 派遣农民采集', ' · Send a Peasant')
+            ? t(' · 派遣工人采集', ' · Send a worker')
             : ' · ' + Math.ceil(v.hp) + ' / ' + v.max),
       )
       $('hover').style.left = clamp(pointer.x, 110, innerWidth - 110) + 'px'

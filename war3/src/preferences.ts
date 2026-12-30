@@ -9,6 +9,7 @@ export const options = {
   fx: 0.78,
   edgeScroll: 0.55,
   gridKeys: false,
+  faction: 'human',
   champion: 0,
   ...JSON.parse(localStorage.getItem('ember.settings') || '{}'),
 } as {
@@ -21,6 +22,7 @@ export const options = {
   fx: number
   edgeScroll: number
   gridKeys: boolean
+  faction: import('./undead.ts').Faction
   champion: number
 }
 export const t = (zh: string, en: string) => (options.english ? en : zh)
@@ -56,6 +58,7 @@ export function sound(kind: string) {
     gain = audio.createGain()
   const [freq, end, len] = (
     {
+      soul: [155, 530, 0.82],
       hit: [220, 43, 0.11],
       click: [850, 390, 0.08],
       ready: [620, 900, 0.28],

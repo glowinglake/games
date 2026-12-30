@@ -23,7 +23,11 @@ export class Vision {
         shader.fragmentShader.replace(
           '#include <opaque_fragment>',
           `
-        float sight = texture2D(visionMap, vMapUv).r;
+        vec3 terrainMask = texture2D(visionMap, vMapUv).rgb;
+        float sight = terrainMask.r;
+        float ash = max(0., sight-terrainMask.g);
+        float luma = dot(outgoingLight, vec3(.27,.61,.12));
+        outgoingLight = mix(outgoingLight, luma*vec3(.53,.38,.74), ash*.92);
         outgoingLight *= mix(vec3(.11,.145,.245),vec3(1.),sight);
         #include <opaque_fragment>`,
         )
@@ -73,6 +77,21 @@ export class Vision {
       c.drawImage(this.memory, 0, 0)
       discs(c, '#ffffff')
     }
+    // Green stores the ritual soil tint independently of red visibility.
+    c.globalCompositeOperation = 'multiply'
+    for (const u of game.units) {
+      if (!u.undead || u.progress || !(u.kind === 'keep' || u.kind === 'farm')) continue
+      const x = u.x / 4,
+        y = u.y / 4,
+        r = (u.kind === 'keep' ? 180 : 125) / 4
+      const g = c.createRadialGradient(x, y, r * 0.35, x, y, r)
+      g.addColorStop(0, '#ff00ff')
+      g.addColorStop(0.64, '#ff50ff')
+      g.addColorStop(1, '#ffffff')
+      c.fillStyle = g
+      c.fillRect(x - r, y - r, r * 2, r * 2)
+    }
+    c.globalCompositeOperation = 'source-over'
     this.texture.needsUpdate = true
   }
 }

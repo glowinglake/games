@@ -1,5 +1,6 @@
 import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
+import { undeadBattle } from './undead-browser.mjs'
 
 const browser = await chromium.launch({ channel: 'chrome', headless: true })
 try {
@@ -95,6 +96,9 @@ try {
 
   // Queue Peasants at Town Hall using Classic WC3 hotkey [P] and verify 7-slot production queue
   await p.waitForSelector('[data-key="u"]')
+  // Right-click the Gold Mine (west of Town Hall) to set the rally flag with no dotted line
+  await p.mouse.click(310, 255, { button: 'right' })
+  await shot('rally')
   const peasant = await artwork('[data-key="p"]')
   assert.deepEqual(await artwork('#idle-art'), peasant)
   await p.locator('[data-key="p"]').click()
@@ -128,6 +132,7 @@ try {
   await p.mouse.move(1000, 670, { steps: 4 })
   await p.mouse.up()
   await p.waitForSelector('.sel-card')
+  assert.equal(await p.locator('#selected canvas').count(), 0)
   assert.deepEqual(await artwork('.sel-ico'), peasant)
   const portraits = await p.locator('.sel-ico').evaluateAll((icons) =>
     icons.map((icon) => icon.getBoundingClientRect().toJSON()),
@@ -136,10 +141,41 @@ try {
   assert.ok(portraits.every((r) => r.width === r.height && r.width > 0))
   assert.ok(portraits[1].left - portraits[0].right <= 10)
 
+  // Moving-unit selection checks: empty box preserves selection, grazing marquee box selects moving worker
+  await p.keyboard.press('F8')
+  await p.waitForSelector('#selected .name:text("Peasant")')
+  await p.mouse.click(1020, 560, { button: 'right' })
+  await p.waitForTimeout(300)
+  // Re-center on Town Hall so (720, 450) hits it, then verify an empty marquee box preserves Town Hall
+  await p.keyboard.press('Space')
+  await p.waitForTimeout(150)
+  await p.mouse.click(720, 450)
+  await p.waitForSelector('#selected .name:text("Town Hall")')
+  await p.mouse.move(1100, 200)
+  await p.mouse.down()
+  await p.mouse.move(1240, 310, { steps: 4 })
+  await p.mouse.up()
+  assert.match(await p.locator('#selected .name').innerText(), /Town Hall/)
+
+  // Drag a grazing marquee box over the western settlement lane to re-select moving Peasant(s)
+  await p.mouse.move(500, 330)
+  await p.mouse.down()
+  await p.mouse.move(1080, 620, { steps: 6 })
+  await p.mouse.up()
+  await p.waitForSelector('#selected .portrait, #selected .sel-card')
+  const pickedText = await p.locator('#selected').innerText()
+  assert.ok(!pickedText.includes('Town Hall'), 'expected box drag over moving workers to select worker(s)')
+
   // Select idle Peasant via F8 -> verify WC3 Row 3 slots (Build B, Repair R, Gather G) -> Build submenu (B -> A)
   await p.keyboard.press('F8')
   await p.waitForSelector('#commands [data-slot="8"][data-key="b"]')
-  assert.deepEqual(await artwork('#selected .portrait'), peasant)
+  const livePortrait = p.locator('#selected .portrait canvas')
+  await livePortrait.waitFor({ state: 'visible' })
+  assert.ok(await livePortrait.evaluate((canvas) => !!canvas.getContext('webgl2')))
+  const firstFrame = await livePortrait.screenshot()
+  await p.waitForTimeout(450)
+  assert.notDeepEqual(await livePortrait.screenshot(), firstFrame)
+  assert.equal(await p.locator('#commands canvas, .wc3-queue canvas').count(), 0)
   await p.waitForSelector('#commands [data-slot="9"][data-key="r"]')
   await p.waitForSelector('#commands [data-slot="10"][data-key="g"]')
   await p.keyboard.press('b')
@@ -184,6 +220,8 @@ try {
   await p.keyboard.press('x')
   await p.waitForSelector('#dialog h2:text("Replay finished")', { timeout: 25000 })
   await p.locator('#dialog').getByText('Main menu', { exact: true }).click()
+
+  await undeadBattle(p, shot)
 
   // Compact 1024x600 layout check
   await p.setViewportSize({ width: 1024, height: 600 })

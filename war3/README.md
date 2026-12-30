@@ -23,38 +23,42 @@ Use **Ultra** for additional multisampling on a fast GPU. **Medium** skips light
 
 [Daylight](docs/day.jpg) · [Night](docs/night.jpg) · [Hero spell](docs/strike.jpg)
 
-## First battle
+## Factions & Opening
 
-Three workers start gathering gold and timber. Select the barracks northeast of your castle and queue swordsmen and archers. Build a farm with a worker before you run out of supply. The first enemy wave mobilizes at 90 seconds. The rival spends its income on raids and redirects reinforcements when you threaten its base. Attacking its workers or destroying its barracks limits later waves.
+Pick either the **Human Alliance** or the **Undead Night Court** in the main menu before pressing **遭遇战 / Skirmish**. Both factions start with 1 main hall and 5 idle workers (500 Gold / 150 Lumber / 5/12 Food, No Upkeep). The computer rival automatically plays the opposing faction.
 
-Two orange markers on the minimap indicate neutral camps. Clear one to earn a skill point through combat XP, 120 gold and a healing potion. The hero starts with one point. Upgrade Smite for +40 damage, Mend for +55 healing, or War Cry for four extra seconds per rank. A day lasts 200 seconds including night, when allied vision shrinks by 26%. Terrain outside sight is dimmed. Enemy structures remain marked, while moving enemies disappear.
+- **Human Alliance:** Peasants gather gold and lumber and power-build together (extra Peasants accelerate construction). Build Farms, Barracks, Lumber Mill, Blacksmith, Scout Towers (→ Guard / Cannon / Arcane Tower), Altar of Kings, Arcane Vault, Arcane Sanctum, Workshop, and Gryphon Aviary. Summon up to 3 of the 4 Heroes (**Paladin**, **Mountain King**, **Archmage**, **Blood Mage**) with 16 spells, 16 upgrades, and Arcane Vault items.
+- **Undead Night Court:** Gravetenders channel gold continuously at a Gold Mine, haul lumber from Timber Groves, and start self-completing building rituals so they can leave immediately once construction begins. Night Courts and Graveyards emit healing ritual ground (4 HP/s within 180 / 125) and Undead units see farther at night. Nearby ground deaths grant **Souls** (up to 12), spent on **Raise Shades** (`V`), **Feast** (`V`), **Wail** (`V`), or refilled via the **Soul Jar** at the Night Market. Summon up to 3 of the 4 Lords (**Bone Regent**, **Rime Queen**, **Lamplighter**, **Dusk Huntress**) with 16 spells across all 11 matching structures (Ossuary, Deadwood Mill, Ember Forge, Watchstones, Altar of Echoes, Night Market, Dirge Chapel, Boneworks, Dragon Tomb) and 16 upgrades.
 
-Research siegecraft at the citadel for 160 gold and 90 timber. After 15 seconds, you can build ballistas at the barracks. They outrange towers and deal quadruple damage to buildings. Escort them with swordsmen and archers.
+Neutral orange camps on the minimap drop gold, XP, and healing/mana potions. A day lasts 200 seconds; Human sight shrinks at night while Undead sight grows.
 
-Select the army with F2. Press A, then click the ground across the river to advance and fight. Crossing at either bridge works. Right-clicking an enemy focuses the group on that target. Heroes gain levels from kills and return at home 20 seconds after falling.
+## Controls & Hotkeys
+
+Toggle **Classic** or **Grid (QWER/ASDF/ZXCV)** in Settings.
 
 | Control | Action |
 | --- | --- |
-| Left click / drag / Shift-click | Select a unit, group or structure and adjust the group |
+| Left click / drag / Shift-click | Select a unit, group (up to 12) or structure |
 | Right click | Move, attack, gather, build, repair or set a rally point |
-| Arrow keys / middle drag / minimap | Move the camera |
+| Arrow keys / screen edge / middle drag / minimap | Move the camera |
 | Mouse wheel or Page Up / Page Down | Zoom and tilt the perspective camera |
-| [ or ] / Space | Rotate / reset camera at home |
+| `[` or `]` / Space | Rotate / reset camera at home |
 | Shift + right click | Queue a waypoint or target |
-| F1 / F2 | Find hero / select all combat units |
-| Ctrl + number / number | Assign / recall a group |
-| M / A / S / H | Move / attack-move / stop / hold |
-| Q + click / W / E | Area strike / nearby healing / army attack speed |
-| Hero T / Y / U | Upgrade Q / W / E respectively, up to rank 3 |
-| Hero R | Drink a potion for up to 240 HP |
-| Citadel B / barracks B | Research siegecraft / train a ballista |
-| Worker F / T / B | Place a farm, tower or barracks on open western ground |
-| Citadel W / barracks G or A | Recruit a worker / swordsman or archer |
-| R / X at a production building | Set rally point / refund last queued unit |
-| Esc | Cancel targeting, close a dialog or pause |
+| F1 / F3 / F4 / F2 | Select primary / 2nd / 3rd hero / all combat units |
+| F8 / `.` | Cycle idle workers |
+| Tab | Cycle unit subgroups inside a mixed selection |
+| Ctrl + number / number | Assign / recall a control group |
+| M / S / H / A / P | Move / Stop / Hold / Attack-move / Patrol |
+| Worker B / R / G | Build Structure menu (11 buildings) / Repair or Ritual / Gather |
+| Main hall P / U / Y | Train worker / Upgrade hall tier (I → II → III) / Rally point |
+| Hero O / Q / W / E / R | Abilities submenu / Cast spells |
+| Undead V | Spend Souls (`Raise Shades`, `Feast`, `Wail`) |
+| Numpad 7/8/4/5/1/2 | Use hero inventory slots |
+| F9 / F10 / F11 / F12 | Quests & Guide / Menu / Allies & Intel / Battle Log |
+| Esc | Cancel targeting, submenu, construction/queue or pause |
 | X in replay | Cycle 1×, 2× and 4× playback |
 
-**Menu → Save game** writes one local save. Finishing or leaving a battle records the last replay separately. Settings, save and replay live in browser storage for the current origin. Replays use tick-stamped orders and depend on the simulation version. The 3D version stores saves and replays separately from the previous 2D prototype because neutral camps and new simulation rules change deterministic playback. Previous browser data is left intact. There is one map and one relaxed AI opponent.
+**Menu → Save game** writes one local save (preserving faction and command history). Finishing or leaving a battle records the last replay separately. Settings, save and replay live in browser storage for the current origin. Replays use tick-stamped orders and depend on the simulation version. The 3D version stores saves and replays separately from the previous 2D prototype. There is one map and one relaxed AI opponent.
 
 ## Verify
 
@@ -64,7 +68,7 @@ npm test
 npm run build
 ```
 
-Start the dev server at http://127.0.0.1:5173 with `npm run dev -- --host 127.0.0.1`. With Google Chrome installed, run `npm run e2e` from a second terminal. It uses an isolated Playwright profile. Screenshots are written to the temporary directory. With the same server running, `npm run test:lighting` captures fixed cameras at different zoom levels, checks WebGL errors and compares brightness across spell casts, day, night and graphics presets. It writes `/tmp/ember-light-*.jpg` for visual review.
+Start the dev server at http://127.0.0.1:5173 with `npm run dev -- --host 127.0.0.1`. With Google Chrome installed, run `npm run e2e` from a second terminal (covers both Human and Undead flows, live portraits, save/load/replay, and compact 1024×600 layout). With the same server running, `npm run test:lighting` captures fixed cameras including the full Night Court 3D roster (`/tmp/ember-light-court.jpg`), checks WebGL errors, and compares brightness across spell casts, day, night and graphics presets.
 
 ### Performance checks
 
