@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>烬落 · Emberfall</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="world" aria-label="Battlefield"></canvas>
+    <canvas id="labels" aria-hidden="true"></canvas>
+    <div id="shade"></div>
+    <main id="menu" hidden>
+      <header>
+        <h1 id="title"></h1>
+        <div id="subtitle"></div>
+      </header>
+      <section class="frame">
+        <div id="lords"></div>
+        <div class="rule"></div>
+        <button id="start" class="primary"></button>
+        <div class="pairs" id="choices"></div>
+        <div id="settings"></div>
+      </section>
+    </main>
+    <section id="play" hidden>
+      <div id="top" class="metal">
+        <div class="top-left">
+          <button id="help"></button>
+          <button id="pause"></button>
+          <button id="allies"></button>
+          <button id="log"></button>
+          <span id="objective"></span>
+        </div>
+        <div id="dial" aria-label="Day-Night Clock">
+          <div id="dial-ring"></div>
+          <span id="clock"></span>
+        </div>
+        <div class="top-right">
+          <div class="resource"><i class="icon" style="--x: 0%; --y: 66.666%"></i><b id="gold"></b></div>
+          <div class="resource"><i class="icon" style="--x: 33.333%; --y: 66.666%"></i><b id="wood"></b></div>
+          <div class="resource" id="supply-wrap"><i class="icon" style="--x: 66.666%; --y: 66.666%"></i><b id="food"></b></div>
+          <span id="upkeep"></span>
+        </div>
+      </div>
+      <div id="hero-rail" hidden>
+        <button id="hero-btn" aria-label="Hero">
+          <div id="hero-art"></div>
+          <span id="hero-lvl"></span>
+          <em id="hero-pts" hidden>+</em>
+          <span id="hero-revive" hidden></span>
+          <div class="mini-bar hp"><div id="hero-hp"></div></div>
+          <div class="mini-bar mp"><div id="hero-mp"></div></div>
+        </button>
+      </div>
+      <button id="idle-btn" hidden aria-label="Idle worker">
+        <i class="icon" style="--x: 100%; --y: 100%"></i>
+        <em id="idle-count">0</em>
+        <kbd>F8</kbd>
+      </button>
+      <div id="bottom">
+        <div class="minimap-wing console-wing">
+          <canvas id="map" width="420" height="280" aria-label="Minimap"></canvas>
+          <div class="mini-tools">
+            <button id="btn-home" title="Home (Space)">⌂</button>
+            <button id="btn-ping" title="Ping Camps">◎</button>
+            <button id="btn-fog" title="Fog Contrast">◐</button>
+            <button id="btn-army" title="Army (F2)">⚔</button>
+            <button id="btn-bars" title="Health Bars">≡</button>
+          </div>
+        </div>
+        <div id="selected" class="console-arch"></div>
+        <div id="inventory" class="console-inv">
+          <div class="inv-head" id="inv-label"></div>
+          <div class="inv-grid" id="inv-grid"></div>
+        </div>
+        <div id="commands" class="cmd-grid console-wing"></div>
+      </div>
+      <div id="hover" hidden></div>
+      <div id="hint"></div>
+      <div id="tip" hidden></div>
+    </section>
+    <div id="overlay" hidden><div id="dialog" class="frame"></div></div>
+    <div id="toast" hidden></div>
+    <div id="loading">烬 落</div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

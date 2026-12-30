@@ -9,6 +9,7 @@ Personal repository for game development projects across engines, genres, and pl
 | [`ccz/`](ccz/README.md) | **Legend of Cao Cao (三国志曹操传)** | Tactical SRPG remake — TypeScript, React 19, Vite, Canvas 2D (+ legacy Python/Pygame prototype) | Active |
 | [`changban-musou/`](changban-musou/README.md) | **Banners of Han (長坂無雙)** | 3D Three Kingdoms musou action — Godot 4.8 (Forward+) | Active |
 | [`mir2-web/`](mir2-web/README.md) | **Legend of Mir 2 (热血传奇 1.76)** | Browser MMORPG client & server remake — TypeScript, Node 24+, Vite, SQLite | Active |
+| [`war3/`](war3/README.md) | **Emberfall (烬落)** | 3D browser fantasy RTS — TypeScript, Three.js WebGL, Vite | Playable skirmish |
 
 ## Repository Structure
 
@@ -17,6 +18,7 @@ Personal repository for game development projects across engines, genres, and pl
 ├── ccz/                # Legend of Cao Cao (SRPG remake: web/, python/, docs/)
 ├── changban-musou/     # Banners of Han (Godot 4.8 3D musou: game/, tools/, docs/, run.sh)
 ├── mir2-web/           # Legend of Mir 2 v1.76 browser client & server (packages/, data/, e2e/)
+├── war3/               # Emberfall browser RTS (src/, public/, tests/)
 ├── AGENTS.md           # Agent & verification guidelines per project
 └── README.md           # This overview
 ```
@@ -82,6 +84,16 @@ npm run typecheck && npm test && npm run build && npm run data:check && npm run 
 ```
 
 See [`mir2-web/README.md`](mir2-web/README.md) for controls, world regions, settings, and developer notes.
+
+### Emberfall (`war3/`)
+
+```bash
+cd war3
+npm ci
+npm run dev
+```
+
+Open the local Vite URL and choose **遭遇战** or switch to **English** and choose **Skirmish**. See [war3/README.md](war3/README.md) for controls and verification.
 
 ## Archived Branches
 
