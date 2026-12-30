@@ -30,6 +30,11 @@ This repository is a multi-game development workspace. Each game lives in its ow
   - Run `npm run assets:check` and `npm run assets:scan-map` when touching assets or maps.
   - Run `npm run e2e` for end-to-end Playwright verification when changing gameplay or UI flows.
 
+### `war3/` — Emberfall (烬落)
+- Self-contained TypeScript, Three.js and Vite browser RTS. Keep deterministic simulation and navigation separate from browser rendering, audio and input.
+- Run `npm run typecheck`, `npm test`, and `npm run build` inside `war3/`.
+- For gameplay and UI changes, run `npm run e2e` with Chrome installed and the Vite server running on port 5173.
+
 ## General Rules
 - Do not commit with failing tests unless the user explicitly approves and the failure is documented.
 - Keep new games self-contained in their own top-level folder and register them in the root `README.md` and `AGENTS.md`.

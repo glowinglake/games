@@ -1,0 +1,67 @@
+import * as T from 'three'
+import { W, H } from '../navigation.ts'
+import type { Game } from '../game.ts'
+
+// Full brightness within allied sight, a dim memory of explored ground elsewhere.
+export class Vision {
+  field = document.createElement('canvas')
+  memory = document.createElement('canvas')
+  texture = new T.CanvasTexture(this.field)
+  previous?: Game
+  last = -1
+  menu = true
+  constructor(land: T.Mesh) {
+    this.memory.width = this.field.width = W / 4
+    this.memory.height = this.field.height = H / 4
+    const mat = land.material as T.MeshStandardMaterial
+    const prevCompile = mat.onBeforeCompile
+    mat.onBeforeCompile = (shader, renderer) => {
+      prevCompile.call(mat, shader, renderer)
+      shader.uniforms.visionMap = { value: this.texture }
+      shader.fragmentShader =
+        'uniform sampler2D visionMap;\n' +
+        shader.fragmentShader.replace(
+          '#include <opaque_fragment>',
+          `
+        float sight = texture2D(visionMap, vMapUv).r;
+        outgoingLight *= mix(vec3(.11,.145,.245),vec3(1.),sight);
+        #include <opaque_fragment>`,
+        )
+    }
+    mat.customProgramCacheKey = () => 'terrain-vision-detail'
+  }
+  update(game: Game, menu: boolean) {
+    if (game === this.previous && menu === this.menu && (menu || game.tick - this.last < 3)) return
+    const c = this.field.getContext('2d')!,
+      m = this.memory.getContext('2d')!
+    if (this.previous !== game) {
+      m.fillStyle = '#171717'
+      m.fillRect(0, 0, W, H)
+    }
+    this.previous = game
+    this.last = game.tick
+    this.menu = menu
+    if (menu) {
+      c.fillStyle = 'white'
+      c.fillRect(0, 0, W, H)
+    } else {
+      const discs = (ctx: CanvasRenderingContext2D, color: string) => {
+        for (const u of game.units)
+          if (u.team === 0) {
+            const x = u.x / 4,
+              y = u.y / 4,
+              r = game.sight(u) / 4
+            const g = ctx.createRadialGradient(x, y, r * 0.76, x, y, r * 1.09)
+            g.addColorStop(0, color)
+            g.addColorStop(1, color + '00')
+            ctx.fillStyle = g
+            ctx.fillRect(x - r * 1.1, y - r * 1.1, r * 2.2, r * 2.2)
+          }
+      }
+      discs(m, '#777777')
+      c.drawImage(this.memory, 0, 0)
+      discs(c, '#ffffff')
+    }
+    this.texture.needsUpdate = true
+  }
+}
