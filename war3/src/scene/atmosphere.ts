@@ -2,7 +2,7 @@ import * as T from 'three'
 import { height } from './landscape.ts'
 import { rng } from './mesh.ts'
 import { W, H, type Point } from '../navigation.ts'
-import type { Game } from '../game.ts'
+import { dt, type Game } from '../game.ts'
 
 // Two depth-tested batches. The particles use world units, including their
 // diameter, so zooming doesn't turn a spark into a floating UI marker.
@@ -128,7 +128,14 @@ export class Atmosphere {
         }
       } else if (kind === 'mine' || kind === 'tower' || kind === 'altar') {
         const h = kind === 'mine' ? 51 : kind === 'altar' ? 25 : blue ? 74 : 52
-        this.glow.add(x, y + h, z + (kind === 'altar' ? 0 : 4), kind === 'altar' ? 56 : 48, color, 0.42)
+        this.glow.add(
+          x,
+          y + h,
+          z + (kind === 'altar' ? 0 : 4),
+          kind === 'altar' ? 56 : 48,
+          color,
+          0.42,
+        )
         if (kind === 'altar') this.glow.add(x, y + 71, z, 36, 0xffd154, 0.48)
         for (let i = 0; i < 10; i++) {
           const t = (time * 0.42 + i * 0.1) % 1,
@@ -142,27 +149,62 @@ export class Atmosphere {
             1.5 * (1 - t),
           )
         }
-      } else if (kind === 'barracks' || kind === 'farm') {
+      } else if (kind === 'barracks' || kind === 'farm' || kind === 'blacksmith' || kind === 'workshop') {
         const farm = kind === 'farm'
-        for (let j = 0; j < 17; j++) {
-          const t = (time * 0.27 + j / 17 + u.id * 0.46) % 1
+        const offX = kind === 'blacksmith' ? 16 : kind === 'workshop' ? -15 : (farm ? 41 : 61) * 0.24
+        const offZ = kind === 'blacksmith' ? -4 : kind === 'workshop' ? -10 : -(farm ? 32 : 44) * 0.24
+        const topY = kind === 'workshop' ? 58 : kind === 'blacksmith' ? 46 : farm ? 45 : 57
+        if (kind === 'blacksmith') this.glow.add(x + 16, y + 12, z + 5, 38, 0xff8c24, 0.52)
+        for (let j = 0; j < 14; j++) {
+          const t = (time * 0.27 + j / 14 + u.id * 0.46) % 1
           const drift = t * t * 32 + Math.sin(8 * t - time * 1.6) * t * 6
           this.smoke.add(
-            x + (farm ? 41 : 61) * 0.24 + drift,
-            y + (farm ? 45 : 57) + t * 56,
-            z - (farm ? 32 : 44) * 0.24 + t * 8 + Math.cos(j * 8) * 3 * t,
-            14 + 37 * t,
+            x + offX + drift,
+            y + topY + t * 54,
+            z + offZ + t * 8 + Math.cos(j * 8) * 3 * t,
+            14 + 34 * t,
             day > 0.5 ? 0xc5c2b6 : 0x727ca0,
-            0.19 * (1 - t),
+            0.18 * (1 - t),
           )
         }
+      } else if (kind === 'sanctum' || kind === 'vault' || kind === 'arcane_tower') {
+        const col = kind === 'sanctum' ? 0xdf7cff : kind === 'vault' ? 0xffd24c : 0x52eaff
+        const h = kind === 'arcane_tower' ? 66 : 54
+        this.glow.add(x, y + h, z, 42, col, 0.44)
       }
     }
+    if (!menu)
+      for (const z of game.zones) {
+        const zy = height(z.x, z.y) + 8
+        const f = z.life / z.total
+        if (z.kind === 'blizzard') {
+          for (let j = 0; j < 14; j++) {
+            const p = (time * 1.8 + j * 0.27) % 1
+            const a = j * 2.1 + time
+            const rr = z.r * (0.2 + 0.7 * ((j * 0.37) % 1))
+            this.glow.add(z.x + Math.cos(a) * rr, zy + (1 - p) * 115, z.y + Math.sin(a) * rr, 6, 0x9ce8ff, 1.3 * f)
+          }
+        } else if (z.kind === 'flame_strike') {
+          this.glow.add(z.x, zy + 10, z.y, z.r * 1.3, 0xff7e24, 0.9 * f)
+          for (let j = 0; j < 16; j++) {
+            const p = (time * 1.4 + j * 0.21) % 1
+            const a = j * 2.4 + time * 0.8
+            this.glow.add(z.x + Math.cos(a) * z.r * 0.6, zy + p * 68, z.y + Math.sin(a) * z.r * 0.6, 10 - p * 4, 0xffbd38, 1.2 * (1 - p) * f)
+          }
+        } else if (z.kind === 'cloud') {
+          for (let j = 0; j < 10; j++) {
+            const a = j * 0.63 + time * 0.4
+            this.smoke.add(z.x + Math.cos(a) * z.r * 0.5, zy + 45 + Math.sin(time + j) * 8, z.y + Math.sin(a) * z.r * 0.5, 42, 0xc9d8e0, 0.28 * f)
+          }
+        } else if (z.kind === 'flare') {
+          this.glow.add(z.x, zy + 95, z.y, 44, 0xfff099, 0.95 * f)
+        }
+      }
     if (!menu)
       for (const e of game.effects) {
         const { kind, x, y: z } = e
         if (e.end || e.label || kind === 'red' || kind === 'point') continue
-        const t = 1 - e.life / e.total,
+        const t = 1 - Math.max(0, e.life - T.MathUtils.clamp(time - game.time, 0, dt)) / e.total,
           y = height(x, z) + 4
         const color = kind === 'heal' ? 0x5dff99 : kind === 'haste' ? 0x829bff : 0xffb431
         const radius = kind === 'heal' ? 140 : kind === 'burst' ? 23 : 76

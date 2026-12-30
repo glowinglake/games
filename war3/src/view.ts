@@ -1,42 +1,76 @@
 import * as T from 'three'
+import { Motion } from './scene/motion.ts'
+import { UnitInstances } from './scene/instances.ts'
 import { Atmosphere } from './scene/atmosphere.ts'
 import { Optics } from './scene/optics.ts'
 import { createEnvironment, materials } from './scene/mesh.ts'
 import { Vision } from './scene/vision.ts'
-import { Game, camps, type Entity, type Kind, type Structure, isResource, stats } from './game.ts'
+import {
+  Game,
+  dt,
+  camps,
+  type Entity,
+  type Kind,
+  type Recruit,
+  type Structure,
+  isResource,
+  stats,
+} from './game.ts'
 import { clamp, distance, H, W, type Point, river } from './navigation.ts'
 import { building } from './scene/buildings.ts'
 import {
   actorRole,
   animate,
   animateBallista,
+  animateSpecial,
   ballista,
   fighter,
+  specialUnit,
   type ActorRole,
 } from './scene/actors.ts'
 import { height, landscape } from './scene/landscape.ts'
 export { loaded } from './scene/mesh.ts'
 
 // These crops are for command cards only. The world is rendered entirely as meshes.
-export function sprite(k: Kind): [string, number] {
-  if (k === 'farm' || k === 'mine' || k === 'grove')
-    return ['structures', { farm: 3, mine: 4, grove: 5 }[k]]
-  if (k === 'altar') return ['citadels', 2]
+export function sprite(k: Exclude<Kind, Recruit>): [string, number] {
+  if (k === 'tower' || k === 'farm' || k === 'mine' || k === 'grove')
+    return ['structures', { tower: 2, farm: 3, mine: 4, grove: 5 }[k]]
   return ['citadels', k === 'keep' ? 0 : k === 'barracks' ? 1 : 2]
 }
 const tall: Record<Kind, number> = {
-  ballista: 28,
-  hero: 50,
-  guard: 38,
-  archer: 37,
-  worker: 31,
-  grove: 76,
-  mine: 58,
   keep: 148,
   altar: 82,
   barracks: 74,
+  mill: 54,
+  blacksmith: 58,
+  scout_tower: 76,
   tower: 98,
+  cannon_tower: 72,
+  arcane_tower: 86,
+  vault: 64,
+  sanctum: 68,
+  workshop: 66,
+  aviary: 76,
   farm: 52,
+  mine: 58,
+  grove: 76,
+  hero: 50,
+  worker: 31,
+  militia: 36,
+  guard: 38,
+  archer: 37,
+  knight: 46,
+  priest: 38,
+  sorceress: 38,
+  breaker: 40,
+  copter: 28,
+  mortar: 30,
+  tank: 34,
+  ballista: 28,
+  gryphon: 40,
+  dragonhawk: 40,
+  elemental: 38,
+  phoenix: 42,
 }
 const vec = (p: Point, h = 0) => new T.Vector3(p.x, height(p.x, p.y) + h, p.y)
 
@@ -62,9 +96,12 @@ const lightAxes = new T.Quaternion().setFromRotationMatrix(
 const toLight = lightAxes.clone().invert()
 
 type Actor = {
+  entity: Entity
+  motion: Motion
+  batched: boolean
+  modelKey: string
   model: T.Group
   shadow: T.Mesh
-  tag: string
   angle: number
   role: ActorRole
   prevSwing: number
@@ -88,6 +125,7 @@ export class View {
   })
   optics = new Optics(this.renderer)
   scene = new T.Scene()
+  instances = new UnitInstances(this.scene)
   skylight = new T.DirectionalLight(0xffdab6, 0.58)
   mist = new T.FogExp2(0x94b2c4, 0.00038)
   atmosphere = new Atmosphere(this.scene)
@@ -100,6 +138,7 @@ export class View {
   miniGround = document.createElement('canvas')
   models = new Map<string, T.Group>()
   actors = new Map<number, Actor>()
+  private live = new Set<Entity>()
   seenSpells = new WeakSet<object>()
   lastTime = 0
   center = { x: 382, y: 430 }
@@ -189,7 +228,7 @@ export class View {
     return { x: v.x, y: v.z }
   }
   enclosed(u: Entity, a: Point, b: Point) {
-    const q = this.project(u, 16),
+    const q = this.project(this.actors.get(u.id)?.motion.point ?? u, 16),
       p = this.project(a),
       r = this.project(b)
     return (q.x - p.x) * (q.x - r.x) <= 0 && (q.y - p.y) * (q.y - r.y) <= 0
@@ -205,7 +244,7 @@ export class View {
     for (const u of game.units) {
       const a = this.actors.get(u.id)
       if (!a?.model.visible) continue
-      const center = this.project(u, tall[u.kind] * 0.45)
+      const center = this.project(a.motion.point, tall[u.kind] * 0.45)
       if (distance(center, q) > this.scale * (u.r + tall[u.kind])) continue
       const inter = this.ray.intersectObject(a.model, true)[0]
       const d =
@@ -273,34 +312,75 @@ export class View {
     this.sun.position.copy(snapped).add(sunOffset)
     this.sun.castShadow = this.quality !== 1
   }
-  model(k: Kind, team: number, champion: number) {
-    const key = [k, team, champion].join('/')
+  model(k: Kind, team: number, champion: number, tier = 1, heroClass?: string) {
+    const key = [k, team, champion, tier, heroClass ?? ''].join('/')
     if (!this.models.has(key)) {
-      const g =
-        k === 'ballista'
-          ? ballista()
-          : stats[k][3] < 20
-            ? fighter(k, team, champion)
-            : building(k, team === 1)
+      let g: T.Group
+      if (k === 'ballista') g = ballista()
+      else if (
+        [
+          'knight',
+          'copter',
+          'mortar',
+          'tank',
+          'gryphon',
+          'dragonhawk',
+          'elemental',
+          'phoenix',
+          'priest',
+          'sorceress',
+          'breaker',
+          'militia',
+        ].includes(k) ||
+        (k === 'hero' && heroClass === 'archmage')
+      ) {
+        g = specialUnit(k, heroClass)
+      } else if (['worker', 'guard', 'archer', 'hero'].includes(k)) {
+        const mappedChamp =
+          heroClass === 'mountain_king'
+            ? 1
+            : heroClass === 'blood_mage'
+              ? 3
+              : heroClass === 'paladin'
+                ? 0
+                : champion
+        g = fighter(k, team, mappedChamp)
+      } else {
+        g = building(k, team === 1, tier)
+      }
       this.models.set(key, g)
     }
     const clone = this.models.get(key)!.clone()
-    // Ensure keep banner geometry is unique per instance so wave animation never collides
     const banner = clone.getObjectByName('banner') as T.Mesh | undefined
     if (banner) banner.geometry = banner.geometry.clone()
     return clone
   }
+  // When one browser frame spans several ticks, retain the penultimate state.
+  beforeStep(game: Game) {
+    for (const actor of this.actors.values())
+      if (actor.entity.mobile) actor.motion.observe(actor.entity, game.tick)
+  }
   updateActor(game: Game, u: Entity, time: number, delta: number, heroCast: boolean) {
     const champion = u.kind === 'hero' ? game.history.champion : 0
-    const tag = [u.kind, u.team, champion].join('/')
+    const modelKey = [u.kind, u.team, champion, u.tier, u.heroClass ?? ''].join('/')
     let a = this.actors.get(u.id)
-    if (!a || a.tag !== tag) {
-      if (a) this.scene.remove(a.model, a.shadow)
-      const model = this.model(u.kind, u.team, champion)
+    if (!a || a.modelKey !== modelKey) {
+      if (a) {
+        this.scene.remove(a.model, a.shadow)
+        if (a.entity.kind === 'keep') {
+          const flag = a.model.getObjectByName('banner') as T.Mesh | undefined
+          flag?.geometry.dispose()
+        }
+      }
+      const model = this.model(u.kind, u.team, champion, u.tier, u.heroClass)
       const angle = u.team === 1 ? -0.85 : 0.56
+      const batched = u.kind === 'worker' || u.kind === 'guard' || u.kind === 'archer'
       a = {
         model,
-        tag,
+        entity: u,
+        modelKey,
+        motion: a?.motion ?? new Motion(u, game.tick),
+        batched,
         shadow: this.shadow.clone(),
         angle,
         role: actorRole(u.kind, u.team, champion),
@@ -313,13 +393,16 @@ export class View {
       }
       model.rotation.y = u.mobile ? angle : 0
       this.actors.set(u.id, a)
-      this.scene.add(model, a.shadow)
+      if (!a.batched) this.scene.add(model)
+      this.scene.add(a.shadow)
     }
     const { model, shadow } = a
     model.visible = shadow.visible = this.menu || game.visible(u)
     if (!model.visible) return
-    let x = u.x,
-      z = u.y
+    const elapsed = this.menu ? 0 : clamp(time - game.time, 0, dt)
+    const sample = a.motion.sample(u, game.tick, elapsed / dt)
+    let x = sample.x,
+      z = sample.y
     const t = time + u.id * 2.3
     if (this.menu && u.kind === 'worker') {
       const node = game.find(u.target)!,
@@ -330,31 +413,40 @@ export class View {
       a.angle =
         Math.atan2(node.x - keep.x, node.y - keep.y) + (Math.cos(t * 0.84) < 0 ? Math.PI : 0)
     }
-    model.position.set(x, height(x, z) - 0.3, z)
-    shadow.position.copy(model.position)
-    shadow.position.y += 1.0
-    shadow.scale.set(u.r * 3.35, 1, u.r * 2.65)
+    const baseY = height(x, z)
+    const flyLift = u.flying ? 46 + Math.sin(t * 2.8) * 2.8 : -0.3
+    model.position.set(x, baseY + flyLift, z)
+    shadow.position.set(x, baseY + 0.8, z)
+    shadow.scale.set(u.r * (u.flying ? 2.8 : 3.35), 1, u.r * (u.flying ? 2.2 : 2.65))
+    if (u.kind === 'hero' && u.avatarTimer > 0) model.scale.setScalar(1.62)
+    else if (u.kind === 'hero') model.scale.setScalar(u.heroClass === 'archmage' ? 1.0 : 1.24)
     if (u.mobile) {
-      // Detect fresh melee/ranged swing to alternate attack arcs
       if (u.swing > a.prevSwing + 0.1) a.attackCount++
       a.prevSwing = u.swing
-      // Detect damage taken for subtle backward torso recoil instead of vertical bounce
       if (u.hp < a.prevHp) a.flinch = 0.18
       a.prevHp = u.hp
       a.flinch = Math.max(0, a.flinch - delta)
       if (u.kind === 'hero' && heroCast) a.castAnim = 0.45
       a.castAnim = Math.max(0, a.castAnim - delta)
-      // Track worker resource type for cargo sack/logs mesh toggle
       if (u.kind === 'worker' && u.order === 'gather') {
         const node = game.find(u.target)
         if (node) a.cargoKind = node.kind === 'grove' ? 'wood' : 'gold'
       }
       const target = u.moving ? u.route[0] : game.find(u.focus ?? u.target)
       if (!this.menu && target) a.angle = Math.atan2(target.x - u.x, target.y - u.y)
+      const swing = u.kind === 'worker' ? u.swing : u.swing - elapsed
       if (u.kind === 'ballista') {
-        animateBallista(model, t, u.moving, u.swing, a.angle)
+        animateBallista(model, t, u.moving, swing, a.angle, delta)
+      } else if (
+        ['knight', 'copter', 'mortar', 'tank', 'gryphon', 'dragonhawk', 'elemental', 'phoenix'].includes(
+          u.kind,
+        ) ||
+        (u.kind === 'hero' && u.heroClass === 'archmage')
+      ) {
+        animateSpecial(model, u.kind, t, u.moving, a.angle, delta)
       } else {
-        animate(model, t, u.moving || (this.menu && u.kind === 'worker'), u.swing, a.angle, {
+        animate(model, t, u.moving || (this.menu && u.kind === 'worker'), swing, a.angle, {
+          delta,
           role: a.role,
           attackCount: a.attackCount,
           castAnim: a.castAnim,
@@ -363,6 +455,7 @@ export class View {
           cargoKind: a.cargoKind,
         })
       }
+      if (a.batched) this.instances.add(model)
     } else {
       model.scale.y = u.progress ? 1 - (0.85 * u.progress) / stats[u.kind][6] : 1
       if (u.kind === 'keep') {
@@ -375,10 +468,14 @@ export class View {
           flag.geometry.computeVertexNormals()
         }
       }
-      if (u.kind === 'tower' && u.team === 1) {
+      if (u.kind === 'mill') {
+        const wheel = model.getObjectByName('wheel')
+        if (wheel) wheel.rotation.x = t * 1.4
+      }
+      if ((u.kind === 'tower' && u.team === 1) || u.kind === 'arcane_tower') {
         const crystal = model.getObjectByName('crystal')
         if (crystal) {
-          crystal.position.y = 74 + Math.sin(t * 2.2) * 3.0
+          crystal.position.y = (u.kind === 'arcane_tower' ? 66 : 74) + Math.sin(t * 2.2) * 3.0
           crystal.rotation.y = t * 1.1
         }
       }
@@ -407,7 +504,7 @@ export class View {
     c.fillStyle = color
     c.fillText(label, p.x, p.y)
   }
-  hud(game: Game) {
+  hud(game: Game, elapsed: number) {
     const c = this.ctx,
       m = this.mini.getContext('2d')!
     m.setTransform(1, 0, 0, 1, 0, 0)
@@ -440,7 +537,9 @@ export class View {
     })
     const occupied: { x: number; y: number; width: number; h: number }[] = []
     for (const u of game.units) {
-      if (!game.visible(u)) continue
+      const actor = this.actors.get(u.id)
+      if (!actor?.model.visible) continue
+      const display = actor.motion.point
       const hero = u.kind === 'hero',
         selected = this.selection.includes(u.id),
         hover = u === this.hover
@@ -455,13 +554,13 @@ export class View {
       m.fillStyle = selected ? 'white' : color
       m.strokeStyle = '#191725'
       m.lineWidth = 6
-      m.strokeRect(u.x - r, u.y - r, r * 2, r * 2)
-      m.fillRect(u.x - r, u.y - r, r * 2, r * 2)
+      m.strokeRect(display.x - r, display.y - r, r * 2, r * 2)
+      m.fillRect(display.x - r, display.y - r, r * 2, r * 2)
       if (selected || hero || hover) {
         const rad = u.r * (u.mobile ? 1.24 : 1.08)
-        this.circle(u, rad, '#1823168c', 4)
-        this.circle(u, rad, hero ? '#ffdb57' : color)
-        if (hero && selected) this.circle(u, rad + 3, '#fff8b3a1', 1.5)
+        this.circle(display, rad, '#1823168c', 4)
+        this.circle(display, rad, hero ? '#ffdb57' : color)
+        if (hero && selected) this.circle(display, rad + 3, '#fff8b3a1', 1.5)
       }
       if (selected && u.rally) {
         const a = this.project(u, 10)
@@ -481,7 +580,7 @@ export class View {
         !isResource(u) &&
         (selected || hover || u.progress || (this.bars && (u.mobile || u.hp < u.max)))
       ) {
-        const q = this.project(u, tall[u.kind] + 3),
+        const q = this.project(display, tall[u.kind] + 3),
           w = hero ? 66 : u.mobile ? clamp(16 * this.scale, 24, 38) : 75
         const h = hero || u.progress ? 13 : 7
         let obstacle
@@ -510,7 +609,7 @@ export class View {
           c.fillRect(q.x - w / 2, q.y + 6, w * (1 - u.progress / stats[u.kind][6]), 5)
         }
       }
-      if (u.cargo) this.text(this.project(u, 22), '♦', '#ffd250')
+      if (u.cargo) this.text(this.project(display, 22), '♦', '#ffd250')
     }
     const bottomEl = document.getElementById('bottom')
     const bottomTop = bottomEl?.offsetTop || innerHeight
@@ -530,7 +629,7 @@ export class View {
     m.strokeStyle = 'white'
     m.stroke()
     for (const e of game.effects) {
-      const f = 1 - e.life / e.total,
+      const f = 1 - Math.max(0, e.life - elapsed) / e.total,
         k = e.kind
       const color =
         k === 'heal'
@@ -573,7 +672,7 @@ export class View {
       c.restore()
     }
     if (this.strike && game.hero) {
-      this.circle(game.hero, 215, '#ffeaa3a1')
+      this.circle(this.actors.get(game.hero.id)?.motion.point ?? game.hero, 215, '#ffeaa3a1')
       this.circle(this.cursor, 76, distance(this.cursor, game.hero) <= 215 ? '#ffdc6a' : '#ff5656')
     }
     if (this.placing)
@@ -593,7 +692,8 @@ export class View {
       c.strokeRect(a.x, a.y, b.x - a.x, b.y - a.y)
     }
   }
-  render(game: Game, time: number) {
+  private lastPick = { x: NaN, y: NaN, tick: -1 }
+  render(game: Game, time: number, pointer?: Point) {
     const delta = clamp(time - this.lastTime, 0, 0.2)
     this.lastTime = time
     if (this.pingTime > 0) this.pingTime = Math.max(0, this.pingTime - delta)
@@ -615,17 +715,43 @@ export class View {
     this.landscape.grassTime.value = time
     let heroCast = false
     for (const e of game.effects) {
-      if ((e.kind === 'strike' || e.kind === 'heal' || e.kind === 'haste') && !this.seenSpells.has(e)) {
+      if (
+        (e.kind === 'strike' || e.kind === 'heal' || e.kind === 'haste') &&
+        !this.seenSpells.has(e)
+      ) {
         this.seenSpells.add(e)
         heroCast = true
       }
     }
+    this.live.clear()
+    for (const u of game.units) this.live.add(u)
+    // IDs repeat when loading a game. Compare entities by identity so a
+    // new match cannot inherit the old pose or movement history.
     for (const [id, a] of this.actors)
-      if (!game.find(id)) {
+      if (!this.live.has(a.entity)) {
         this.scene.remove(a.model, a.shadow)
+        if (a.entity.kind === 'keep') {
+          const flag = a.model.getObjectByName('banner') as T.Mesh | undefined
+          flag?.geometry.dispose()
+        }
         this.actors.delete(id)
       }
+    this.instances.begin()
     for (const u of game.units) this.updateActor(game, u, time, delta, heroCast)
+    this.instances.finish()
+    if (pointer) {
+      const p = this.world(pointer.x, pointer.y)
+      // Refresh once per tick under a stationary pointer, or immediately on
+      // pointer/camera movement. Click handlers always test the live pose.
+      if (p.x !== this.lastPick.x || p.y !== this.lastPick.y || this.lastPick.tick !== game.tick) {
+        this.cursor = p
+        this.hover = this.hit(game, p)
+        this.lastPick = { ...p, tick: game.tick }
+      }
+    } else {
+      this.lastPick.tick = -1
+      this.hover = undefined
+    }
     if (this.preview?.name !== this.placing) {
       if (this.preview) this.scene.remove(this.preview)
       this.preview = undefined
@@ -656,7 +782,7 @@ export class View {
       time,
     )
     this.ctx.clearRect(0, 0, innerWidth, innerHeight)
-    if (!this.menu) this.hud(game)
+    if (!this.menu) this.hud(game, clamp(time - game.time, 0, dt))
     else {
       const fade = 1 - Math.min(1, Math.abs((time % 19) - 19) * 2, time < 1 ? 1 : (time % 19) * 2)
       if (fade > 0) {

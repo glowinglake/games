@@ -510,16 +510,148 @@ function altar(p: Parts) {
   p.round(0xd9e4f0, 0, 47.5, -4, 0.12, 1.6, 4.8, 'metal', 4)
 }
 
-export function building(kind: Kind, evil = false) {
+export function mill(g: T.Group, p: Parts) {
+  p.box(0x7c7468, 0, 2.5, 0, 56, 6, 40, 'stone')
+  p.box(0xdfd3bc, 0, 16, 0, 48, 22, 32, 'plaster')
+  p.box(0xffffff, 0, 34, 8, 54, 3, 24, 'tile', [0.65, 0, 0])
+  p.box(0xffffff, 0, 34, -8, 54, 3, 24, 'tile', [-0.65, 0, 0])
+  // Stacked timber logs
+  for (let i = 0; i < 3; i++)
+    p.round(0x7c502c, -18, 4 + i * 3.2, 22, 2.0, 2.0, 14, 'bark', 7, [0, 0, Math.PI / 2])
+  // Spinning wooden water/saw wheel
+  const wp = new Parts()
+  wp.round(0x6e4728, 0, 0, 0, 11, 11, 2.8, 'wood', 12, [0, 0, Math.PI / 2])
+  for (let i = 0; i < 6; i++)
+    wp.box(0x4f3018, 0, 0, 0, 4.2, 1.4, 21, 'wood', [(i * Math.PI) / 6, 0, 0])
+  const wheel = wp.build()
+  wheel.name = 'wheel'
+  wheel.position.set(27, 13, 0)
+  g.add(wheel)
+}
+
+export function blacksmith(p: Parts) {
+  p.box(0x6e685e, 0, 2.5, 0, 54, 6, 44, 'stone')
+  p.box(0xc9bca4, -8, 16, -2, 36, 22, 34, 'stone')
+  p.round(0x454140, -8, 34, -2, 2, 27, 16, 'slate', 4, [0, Math.PI / 4, 0])
+  // Glowing forge hearth & chimney
+  p.box(0x28211f, 16, 13, -4, 16, 22, 16, 'stone')
+  p.orb(0xff8c24, 16, 10, 5, 5.5, 6.2, 4.2, 'light')
+  p.box(0x524c48, 16, 33, -4, 10, 22, 10, 'stone')
+  // Anvil outside
+  p.taperBox(0x3a3f4a, 14, 5.2, 14, 5.0, 5.5, 3.6, 1.4, 0.85, 'metal')
+}
+
+export function scoutTower(p: Parts) {
+  p.round(0x72695e, 0, 3, 0, 14, 17, 7, 'stone', 8)
+  p.box(0x825934, 0, 24, 0, 16, 38, 16, 'wood')
+  p.box(0xdfd3bc, 0, 48, 0, 24, 12, 24, 'plaster')
+  p.round(0xffffff, 0, 62, 0, 0.6, 21, 18, 'tile', 4, [0, Math.PI / 4, 0])
+}
+
+export function cannonTower(p: Parts) {
+  p.round(0x6e685e, 0, 4, 0, 24, 28, 9, 'stone', 10)
+  p.round(cream, 0, 24, 0, 19, 23, 34, 'stone', 10)
+  p.round(0x40444d, 0, 44, 0, 21, 21, 6, 'metal', 10)
+  for (let i = 0; i < 4; i++) {
+    const a = (i * Math.PI) / 2
+    p.round(0x2d323a, 19 * Math.sin(a), 41, 19 * Math.cos(a), 2.2, 2.8, 14, 'metal', 8, [
+      Math.cos(a) * Math.PI * 0.45,
+      0,
+      -Math.sin(a) * Math.PI * 0.45,
+    ])
+  }
+  p.round(0xffffff, 0, 58, 0, 1, 21, 20, 'slate', 8)
+}
+
+export function arcaneTower(g: T.Group, p: Parts) {
+  p.round(0x7d7687, 0, 4, 0, 18, 22, 8, 'stone', 8)
+  p.round(0xebe4d8, 0, 28, 0, 10, 16, 42, 'plaster', 8)
+  p.round(gold, 0, 50, 0, 14, 12, 3, 'gold', 8)
+  const cp = new Parts()
+  cp.round(0x52eaff, 0, -5, 0, 5.5, 0.8, 12, 'light', 6)
+  cp.round(0xd1fcff, 0, 7, 0, 0.15, 5.5, 13, 'light', 6)
+  const crystal = cp.build()
+  crystal.name = 'crystal'
+  crystal.position.set(0, 66, 0)
+  g.add(crystal)
+}
+
+export function vault(p: Parts) {
+  p.round(0x7c7468, 0, 3, 0, 32, 36, 6, 'stone', 8)
+  p.round(cream, 0, 16, 0, 26, 26, 22, 'plaster', 8)
+  p.orb(0x3a6ba8, 0, 34, 0, 22, 16, 22, 'cloth')
+  p.round(gold, 0, 28, 0, 26.5, 26.5, 2.2, 'gold', 8)
+  p.orb(0xffd24c, 0, 50, 0, 4.5, 5.8, 4.5, 'light')
+}
+
+export function sanctum(p: Parts) {
+  p.box(0x7c7468, 0, 3, 0, 60, 7, 46, 'stone')
+  p.box(0xebe2d0, 0, 19, 0, 50, 28, 36, 'plaster')
+  p.round(0x9b1e1e, 0, 40, 0, 4, 29, 20, 'tile', 8)
+  p.round(gold, 0, 33, 0, 26, 26, 2.2, 'gold', 8)
+  p.orb(0xdf7cff, 0, 56, 0, 5.2, 6.4, 5.2, 'light')
+  for (const sx of [-1, 1]) p.box(0xffc952, sx * 14, 18, 18.8, 6.5, 11, 1.0, 'light')
+}
+
+export function workshop(p: Parts) {
+  p.box(0x6e685e, 0, 3, 0, 58, 7, 46, 'stone')
+  p.box(0xc9bda4, 0, 18, 0, 52, 26, 38, 'stone')
+  p.box(0xffffff, 0, 36, 9, 58, 3.2, 26, 'slate', [0.6, 0, 0])
+  p.box(0xffffff, 0, 36, -9, 58, 3.2, 26, 'slate', [-0.6, 0, 0])
+  // Twin iron smokestacks & front brass gear emblem
+  for (const sx of [-15, 15]) p.round(0x3a3f4a, sx, 44, -10, 3.5, 4.4, 28, 'metal', 8)
+  p.round(gold, 0, 20, 20, 9.5, 9.5, 2.2, 'gold', 10, [Math.PI / 2, 0, 0])
+}
+
+export function aviary(p: Parts) {
+  p.round(0x696764, 0, 14, 0, 22, 34, 30, 'rock', 9)
+  p.round(cream, 0, 38, 0, 16, 22, 24, 'stone', 8)
+  p.round(0xffffff, 0, 56, 0, 0.8, 22, 20, 'tile', 8)
+  // Wooden aerial roost perches
+  for (const sx of [-1, 1]) p.rod(0x6e4728, [sx * 14, 42, 0], [sx * 30, 46, 6], 1.6, 1.6, 'wood', 6)
+}
+
+export function building(kind: Kind, evil = false, tier = 1) {
   const p = new Parts()
   const random = rng(101)
   const g = new T.Group()
 
   if (kind === 'keep') {
     if (evil) undeadKeep(p)
-    else humanKeep(p)
+    else {
+      humanKeep(p)
+      // Tier 2 Keep & Tier 3 Castle add taller gilded spires
+      if (tier >= 2) {
+        p.round(gold, 0, 118, -8, 12, 16, 22, 'stone', 8)
+        p.round(0xffffff, 0, 140, -8, 1, 18, 28, 'tile', 8)
+      }
+      if (tier >= 3) {
+        for (const sx of [-1, 1]) {
+          p.round(gold, sx * 24, 108, -8, 0.8, 9, 36, 'gold', 8)
+          p.orb(0xffd24c, sx * 24, 128, -8, 3.0, 4.0, 3.0, 'light')
+        }
+      }
+    }
   } else if (kind === 'altar') {
     altar(p)
+  } else if (kind === 'mill') {
+    mill(g, p)
+  } else if (kind === 'blacksmith') {
+    blacksmith(p)
+  } else if (kind === 'scout_tower') {
+    scoutTower(p)
+  } else if (kind === 'cannon_tower') {
+    cannonTower(p)
+  } else if (kind === 'arcane_tower') {
+    arcaneTower(g, p)
+  } else if (kind === 'vault') {
+    vault(p)
+  } else if (kind === 'sanctum') {
+    sanctum(p)
+  } else if (kind === 'workshop') {
+    workshop(p)
+  } else if (kind === 'aviary') {
+    aviary(p)
   } else if (kind === 'barracks') {
     if (evil) undeadCrypt(p)
     else humanBarracks(p)

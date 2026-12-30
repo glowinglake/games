@@ -25,6 +25,11 @@ try {
     await p.waitForTimeout(350)
     await p.screenshot({ path: '/tmp/ember-' + name + '.jpg', quality: 89 })
   }
+  const artwork = (selector) =>
+    p.locator(selector).first().evaluate((element) => {
+      const style = getComputedStyle(element)
+      return [style.backgroundImage, style.backgroundSize, style.backgroundPosition]
+    })
   await shot('menu')
   await p.getByText('English', { exact: true }).click()
   await p.locator('#lords button').nth(2).click()
@@ -34,8 +39,10 @@ try {
   assert.equal(await p.locator('audio').evaluate((a) => a.paused), true)
   await p.getByText('Sound off', { exact: false }).click()
   await p.locator('#lords button').first().click()
+  const champion = await artwork('#lords button.active')
   await p.locator('#start').click()
   await p.waitForSelector('#map')
+  assert.deepEqual(await artwork('#hero-art'), champion)
   assert.ok(await p.locator('#world').evaluate((canvas) => !!canvas.getContext('webgl2')))
 
   // Verify authentic WC3 Human starting state: 1 Town Hall + 5 idle Peasants, 500 gold, 150 wood, 5 / 12 food, NO hero yet
@@ -87,10 +94,15 @@ try {
   await p.mouse.move(700, 450)
 
   // Queue Peasants at Town Hall using Classic WC3 hotkey [P] and verify 7-slot production queue
+  await p.waitForSelector('[data-key="u"]')
+  const peasant = await artwork('[data-key="p"]')
+  assert.deepEqual(await artwork('#idle-art'), peasant)
   await p.locator('[data-key="p"]').click()
   await p.locator('[data-key="p"]').click()
   await p.waitForSelector('.wc3-queue')
   await p.waitForFunction(() => document.querySelector('#food').innerText.startsWith('7'))
+  assert.deepEqual(await artwork('.q-cur'), peasant)
+  assert.deepEqual(await artwork('.q-row .qslot'), peasant)
   await shot('queue')
   // Cancel last queued peasant via Esc (authentic WC3 Cancel Training)
   await p.keyboard.press('Escape')
@@ -110,14 +122,39 @@ try {
   await p.waitForSelector('#commands [data-slot="0"][data-key="p"]')
   await p.waitForSelector('#commands [data-slot="7"][data-key="y"]')
 
+  // Box-select the workers. Portraits stay square and close together on wide HUDs.
+  await p.mouse.move(360, 250)
+  await p.mouse.down()
+  await p.mouse.move(1000, 670, { steps: 4 })
+  await p.mouse.up()
+  await p.waitForSelector('.sel-card')
+  assert.deepEqual(await artwork('.sel-ico'), peasant)
+  const portraits = await p.locator('.sel-ico').evaluateAll((icons) =>
+    icons.map((icon) => icon.getBoundingClientRect().toJSON()),
+  )
+  assert.ok(portraits.length >= 2)
+  assert.ok(portraits.every((r) => r.width === r.height && r.width > 0))
+  assert.ok(portraits[1].left - portraits[0].right <= 10)
+
   // Select idle Peasant via F8 -> verify WC3 Row 3 slots (Build B, Repair R, Gather G) -> Build submenu (B -> A)
   await p.keyboard.press('F8')
   await p.waitForSelector('#commands [data-slot="8"][data-key="b"]')
+  assert.deepEqual(await artwork('#selected .portrait'), peasant)
   await p.waitForSelector('#commands [data-slot="9"][data-key="r"]')
   await p.waitForSelector('#commands [data-slot="10"][data-key="g"]')
   await p.keyboard.press('b')
   await p.waitForSelector('[data-key="a"]')
   await p.waitForSelector('[data-key="f"]')
+  const buildingIcons = await p.locator('#commands button').evaluateAll((buttons) =>
+    buttons
+      .filter((b) => b.dataset.key !== 'escape')
+      .map((button) => {
+        const style = getComputedStyle(button)
+        return style.backgroundImage + '|' + style.backgroundPosition
+      }),
+  )
+  assert.equal(buildingIcons.length, 11)
+  assert.equal(new Set(buildingIcons).size, 11)
   await shot('build')
   await p.keyboard.press('a')
   await p.mouse.click(1145, 500)

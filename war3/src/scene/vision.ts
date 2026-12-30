@@ -57,6 +57,17 @@ export class Vision {
             ctx.fillStyle = g
             ctx.fillRect(x - r * 1.1, y - r * 1.1, r * 2.2, r * 2.2)
           }
+        for (const z of game.zones) {
+          if (z.kind !== 'flare' || z.team !== 0) continue
+          const x = z.x / 4,
+            y = z.y / 4,
+            r = z.r / 4
+          const g = ctx.createRadialGradient(x, y, r * 0.72, x, y, r * 1.05)
+          g.addColorStop(0, color)
+          g.addColorStop(1, color + '00')
+          ctx.fillStyle = g
+          ctx.fillRect(x - r * 1.1, y - r * 1.1, r * 2.2, r * 2.2)
+        }
       }
       discs(m, '#777777')
       c.drawImage(this.memory, 0, 0)
