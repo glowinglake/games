@@ -1,6 +1,6 @@
 import * as T from 'three'
 import { clamp, river, W, H } from '../navigation.ts'
-import { Parts, rng, surfaces, fbm2, hash2 } from './mesh.ts'
+import { materials, Parts, rng, surfaces, fbm2, hash2 } from './mesh.ts'
 
 const { sin, cos, abs, max, min, sqrt } = Math
 
@@ -323,13 +323,22 @@ function terrainMaps() {
 
 // Detailed multi-layered conifer pine with furrowed bark trunk & fuller needle boughs.
 export function pine(seed: number) {
+  const spraysByLevel: number[][] = []
   const p = new Parts(),
     random = rng(seed)
   // Flared root buttresses + bark trunk
   p.round(0x6b4730, 0, 14, 0, 1.8, 4.4, 28, 'bark', 8)
   for (let i = 0; i < 4; i++) {
     const a = (i * Math.PI) / 2 + random() * 0.5
-    p.rod(0x5c3c28, [sin(a) * 1.4, 8, cos(a) * 1.4], [sin(a) * 5.2, -1, cos(a) * 5.2], 1.1, 2.2, 'bark', 6)
+    p.rod(
+      0x5c3c28,
+      [sin(a) * 1.4, 8, cos(a) * 1.4],
+      [sin(a) * 5.2, -1, cos(a) * 5.2],
+      1.1,
+      2.2,
+      'bark',
+      6,
+    )
   }
   const palette = [
     [0x1a3f2f, 0x245539, 0x356d42, 0x4f8444, 0x6c9c4a],
@@ -360,6 +369,8 @@ export function pine(seed: number) {
     // Dark underside shadow volume for bough massing
     p.round(0x162b21, 0, y + 2.5, 0, r * 0.86, 3.2, 7, 'needles', 9)
     // Radial protruding branch sprays breaking up the cone silhouette
+    const indices = p.batches.get('needles')!.faces
+    const start = indices.length
     const sprays = 7 - Math.floor(level / 3)
     for (let j = 0; j < sprays; j++) {
       const a = ((j + random() * 0.52) * Math.PI * 2) / sprays
@@ -376,8 +387,21 @@ export function pine(seed: number) {
         [-cos(a) * 0.62, 0, sin(a) * 0.62],
       )
     }
+    spraysByLevel.push(indices.splice(start))
   }
-  return p.build()
+  // Place branch tips after the full canopy in the shared index buffer.
+  // Drawing a shorter prefix omits just the fine detail, one tier at a time.
+  const faces = p.batches.get('needles')!.faces
+  const tierEnds = [faces.length]
+  for (const tier of spraysByLevel) {
+    faces.push(...tier)
+    tierEnds.push(faces.length)
+  }
+  const tree = p.build()
+  for (const child of tree.children as T.Mesh[]) {
+    if (child.material === materials.needles) child.geometry.userData.tierEnds = tierEnds
+  }
+  return tree
 }
 
 function forest(scene: T.Scene) {
@@ -409,13 +433,26 @@ function forest(scene: T.Scene) {
         matrices.forEach((m, j) => mesh.setMatrixAt(j, m))
         mesh.castShadow = true
         mesh.receiveShadow = true
+        const tierEnds: number[] | undefined = geometry.userData.tierEnds
+        if (tierEnds) {
+          mesh.computeBoundingSphere()
+          const center = mesh.boundingSphere!.center
+          // Scope the distance adjustment to the camera draw. Other passes,
+          // including shadows, always get the complete original index buffer.
+          mesh.onBeforeRender = (_renderer, _scene, camera) => {
+            const dist = center.distanceTo(camera.position)
+            const tier = clamp(Math.floor((940 - dist) / 56), 0, tierEnds.length - 1)
+            geometry.setDrawRange(0, tierEnds[tier])
+          }
+          mesh.onAfterRender = () => geometry.setDrawRange(0, Infinity)
+        }
         scene.add(mesh)
       }
   }
 }
 
 // Multi-blade curved meadow grass tuft geometry (6 blades per tuft) with root-to-tip vertex color AO.
-function buildGrassTuftGeometry() {
+function buildGrassTuftGeometry(distant = false) {
   const positions: number[] = []
   const normals: number[] = []
   const colors: number[] = []
@@ -441,8 +478,16 @@ function buildGrassTuftGeometry() {
     // Lower quad (2 triangles) + upper tip triangle
     const b0 = [ox - sideX, 0, oz - sideZ]
     const b1 = [ox + sideX, 0, oz + sideZ]
-    const m0 = [ox - sideX * 0.58 + dirX * lean * 0.42, h * 0.54, oz - sideZ * 0.58 + dirZ * lean * 0.42]
-    const m1 = [ox + sideX * 0.58 + dirX * lean * 0.42, h * 0.54, oz + sideZ * 0.58 + dirZ * lean * 0.42]
+    const m0 = [
+      ox - sideX * 0.58 + dirX * lean * 0.42,
+      h * 0.54,
+      oz - sideZ * 0.58 + dirZ * lean * 0.42,
+    ]
+    const m1 = [
+      ox + sideX * 0.58 + dirX * lean * 0.42,
+      h * 0.54,
+      oz + sideZ * 0.58 + dirZ * lean * 0.42,
+    ]
     const tip = [ox + dirX * lean, h, oz + dirZ * lean]
     const pushV = (p: number[], t: number) => {
       positions.push(p[0], p[1], p[2])
@@ -452,12 +497,16 @@ function buildGrassTuftGeometry() {
     }
     pushV(b0, 0)
     pushV(b1, 0)
-    pushV(m1, 0.55)
-    pushV(b0, 0)
-    pushV(m1, 0.55)
-    pushV(m0, 0.55)
-    pushV(m0, 0.55)
-    pushV(m1, 0.55)
+    // At distance the bend is smaller than a pixel. Retain every tip,
+    // its colour and the wind animation with a single triangle per blade.
+    if (!distant) {
+      pushV(m1, 0.55)
+      pushV(b0, 0)
+      pushV(m1, 0.55)
+      pushV(m0, 0.55)
+      pushV(m0, 0.55)
+      pushV(m1, 0.55)
+    }
     pushV(tip, 1)
   }
   const g = new T.BufferGeometry()
@@ -468,7 +517,8 @@ function buildGrassTuftGeometry() {
 }
 
 function meadows(scene: T.Scene) {
-  const geo = buildGrassTuftGeometry()
+  const geo = buildGrassTuftGeometry(),
+    far = buildGrassTuftGeometry(true)
   const grassTime = { value: 0 }
   const mat = new T.MeshStandardMaterial({
     vertexColors: true,
@@ -483,7 +533,7 @@ function meadows(scene: T.Scene) {
       shader.vertexShader.replace(
         '#include <begin_vertex>',
         `#include <begin_vertex>
-        vec4 wp = instanceMatrix * vec4(0.,0.,0.,1.);
+        vec4 wp = modelMatrix * instanceMatrix * vec4(0.,0.,0.,1.);
         float sway = sin(grassTime * 1.85 + wp.x * 0.065 + wp.z * 0.045) * 0.95
                    + sin(grassTime * 3.1 + wp.x * 0.13 - wp.z * 0.09) * 0.32;
         float hMask = smoothstep(0.5, 6.0, position.y);
@@ -524,13 +574,32 @@ function meadows(scene: T.Scene) {
     col.setRGB(tone * (0.95 + dry), tone * (1.02 - dry * 0.15), tone * (0.82 - dry * 0.2))
     colors.push(col.clone())
   }
-  const inst = new T.InstancedMesh(geo, mat, matrices.length)
+  // Spatial batches let the renderer reject whole patches beyond the view.
+  const tiles = new Map<number, number[]>()
   matrices.forEach((m, i) => {
-    inst.setMatrixAt(i, m)
-    inst.setColorAt(i, colors[i])
+    const key = Math.floor(m.elements[12] / 256) + Math.floor(m.elements[14] / 256) * 8
+    if (!tiles.has(key)) tiles.set(key, [])
+    tiles.get(key)!.push(i)
   })
-  inst.receiveShadow = true
-  scene.add(inst)
+  for (const [key, indices] of tiles) {
+    const patch = new T.LOD()
+    patch.position.set((key % 8) * 256 + 128, 0, Math.floor(key / 8) * 256 + 128)
+    const nearMesh = new T.InstancedMesh(geo, mat, indices.length)
+    const farMesh = new T.InstancedMesh(far, mat, indices.length)
+    indices.forEach((index, i) => {
+      const m = matrices[index]
+      m.elements[12] -= patch.position.x
+      m.elements[14] -= patch.position.z
+      nearMesh.setMatrixAt(i, m)
+      nearMesh.setColorAt(i, colors[index])
+    })
+    farMesh.instanceMatrix = nearMesh.instanceMatrix
+    farMesh.instanceColor = nearMesh.instanceColor
+    nearMesh.receiveShadow = farMesh.receiveShadow = true
+    patch.addLevel(nearMesh, 0)
+    patch.addLevel(farMesh, 760, 0.1)
+    scene.add(patch)
+  }
   return grassTime
 }
 
@@ -728,13 +797,20 @@ export function landscape(scene: T.Scene) {
 
   const rand = rng(576)
   const p = new Parts()
+  // Small landscape props used to share one map-wide bounding volume.
+  const patches = new Map<number,Parts>()
+  function patchAt(x:number,z:number){
+    const key=Math.floor(x/384)+Math.floor(z/342)*4
+    if (!patches.has(key)) patches.set(key,new Parts())
+    return patches.get(key)!
+  }
   // Natural mossy riverbank boulders
   for (let z = 0; z < H; z += 5.5) {
     if (abs(z - 277) < 28 || abs(z - 697) < 28) continue
     for (const edge of river(z)) {
       const x = edge + rand() * 20 - 10
       const r = 3.2 + rand() * 7.2
-      p.orb(
+      patchAt(x,z).orb(
         rand() < 0.5 ? 0x767b78 : 0x6c6556,
         x,
         height(x, z) - 2.1,
@@ -758,7 +834,7 @@ export function landscape(scene: T.Scene) {
       const a = x + reeds() * 6
       const b = z + reeds() * 8
       const h = 6 + reeds() * 9
-      p.round(
+      patchAt(x,z).round(
         j % 2 ? 0x7f9a3e : 0x456638,
         a,
         height(a, b) + h * 0.36,
@@ -785,7 +861,7 @@ export function landscape(scene: T.Scene) {
     const y = height(x, z)
     if (i < 130) {
       const r = 2.4 + rand() * 4.8
-      p.orb(rand() < 0.6 ? 0x7a786e : 0x676b5e, x, y - 0.4, z, r * 1.35, r * 0.72, r, 'rock', [
+      patchAt(x,z).orb(rand() < 0.6 ? 0x7a786e : 0x676b5e, x, y - 0.4, z, r * 1.35, r * 0.72, r, 'rock', [
         rand() * 0.3,
         rand() * 3,
         rand() * 0.3,
@@ -794,10 +870,11 @@ export function landscape(scene: T.Scene) {
       // Tiny wildflower cluster
       const col = rand() > 0.5 ? 0xeed264 : rand() > 0.5 ? 0xd9c2f5 : 0xf4eee0
       for (let f = 0; f < 3; f++) {
-        p.orb(col, x + (rand() - 0.5) * 6, y + 1.8, z + (rand() - 0.5) * 6, 1.0, 0.75, 1.0, 'cloth')
+        patchAt(x,z).orb(col, x + (rand() - 0.5) * 6, y + 1.8, z + (rand() - 0.5) * 6, 1.0, 0.75, 1.0, 'cloth')
       }
     }
   }
+  for(const patch of patches.values()) scene.add(patch.build())
   // Road-marker stone lantern posts near bridge approaches
   for (const bz of [277, 697]) {
     const [rw, re] = river(bz)

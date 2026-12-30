@@ -35,20 +35,57 @@ const cell = 10,
   cols = 154,
   rows = 103,
   size = cols * rows
-const point = (i: number) => ({ x: (i % cols) * cell + 5, y: Math.floor(i / cols) * cell + 5 })
+const xs = Uint16Array.from({ length: size }, (_, i) => (i % cols) * cell + 5)
+const ys = Uint16Array.from({ length: size }, (_, i) => Math.floor(i / cols) * cell + 5)
+const point = (i: number) => ({ x: xs[i], y: ys[i] })
 const index = (p: Point) =>
   clamp(Math.floor(p.y / cell), 0, rows - 1) * cols + clamp(Math.floor(p.x / cell), 0, cols - 1)
 const terrain = Uint8Array.from({ length: size }, (_, i) => Number(land(point(i))))
 const steps = [1, -1, cols, -cols, cols + 1, cols - 1, -cols + 1, -cols - 1]
 
+// A bit per legal exit, in replay tie-break order. Diagonals require both side cells.
+function exits(grid: Uint8Array, i: number) {
+  if (!grid[i]) return 0
+  const e = grid[i + 1],
+    w = grid[i - 1],
+    s = grid[i + cols],
+    n = grid[i - cols]
+  return (
+    e |
+    (w << 1) |
+    (s << 2) |
+    (n << 3) |
+    ((s & e & grid[i + cols + 1]) << 4) |
+    ((s & w & grid[i + cols - 1]) << 5) |
+    ((n & e & grid[i - cols + 1]) << 6) |
+    ((n & w & grid[i - cols - 1]) << 7)
+  )
+}
+const terrainExits = terrain.map((_, i) => exits(terrain, i))
+
 export class Navigation {
   grid = terrain.slice()
+  private links = terrainExits.slice()
+  private queue = new Uint16Array(size)
+  private prev = new Int16Array(size)
+
   block(p: Point, r: number) {
-    for (let i = 0; i < size; i++) {
-      if (!this.grid[i]) continue
-      const q = point(i)
-      if (Math.hypot(q.x - p.x, (q.y - p.y) * 1.45) < r + 5) this.grid[i] = 0
-    }
+    // Only the footprint and its immediate neighbours can change connectivity.
+    const d = r + 5
+    const left = Math.max(0, Math.floor((p.x - d) / cell)),
+      right = Math.min(cols - 1, Math.floor((p.x + d) / cell))
+    const top = Math.max(0, Math.floor((p.y - d) / cell)),
+      bottom = Math.min(rows - 1, Math.floor((p.y + d) / cell))
+    for (let y = top; y <= bottom; y++)
+      for (let x = left; x <= right; x++) {
+        const i = y * cols + x
+        if (Math.hypot(xs[i] - p.x, (ys[i] - p.y) * 1.45) < d) this.grid[i] = 0
+      }
+    for (let y = Math.max(0, top - 1); y <= Math.min(rows - 1, bottom + 1); y++)
+      for (let x = Math.max(0, left - 1); x <= Math.min(cols - 1, right + 1); x++) {
+        const i = y * cols + x
+        this.links[i] = exits(this.grid, i)
+      }
   }
   free(p: Point) {
     return !!this.grid[index(p)]
@@ -59,8 +96,7 @@ export class Navigation {
       result = 0
     for (let i = 0; i < size; i++)
       if (this.grid[i]) {
-        const q = point(i),
-          d = (q.x - p.x) ** 2 + (q.y - p.y) ** 2
+        const d = (xs[i] - p.x) ** 2 + (ys[i] - p.y) ** 2
         if (d < best) {
           best = d
           result = i
@@ -71,15 +107,16 @@ export class Navigation {
   clear(a: Point, b: Point) {
     const n = Math.ceil(distance(a, b) / 4)
     for (let i = 1; i <= n; i++)
-      if (!this.free({ x: a.x + ((b.x - a.x) * i) / n, y: a.y + ((b.y - a.y) * i) / n })) return false
+      if (!this.free({ x: a.x + ((b.x - a.x) * i) / n, y: a.y + ((b.y - a.y) * i) / n }))
+        return false
     return true
   }
   route(from: Point, to: Point, reach: number) {
     // Stop at the nearest accessible edge of a target, even if its center is blocked.
     if (this.clear(from, to)) return [{ x: to.x, y: to.y }]
     const start = index(this.nearest(from))
-    const queue = new Int32Array(size),
-      prev = new Int32Array(size)
+    const { queue, prev, links } = this
+    prev.fill(0)
     let head = 0,
       tail = 1,
       best = start,
@@ -87,33 +124,37 @@ export class Navigation {
     queue[0] = start
     prev[start] = -1
     while (head < tail) {
-      const i = queue[head++],
-        p = point(i)
-      const d = (p.x - to.x) ** 2 + (p.y - to.y) ** 2
+      const i = queue[head++]
+      const d = (xs[i] - to.x) ** 2 + (ys[i] - to.y) ** 2
       if (d < min) {
         min = d
         best = i
       }
       if (d <= reach ** 2) break
-      for (const step of steps) {
-        const j = i + step
-        if (!this.grid[j] || prev[j]) continue
-        if (Math.abs(step) > cols - 2 && Math.abs(step) !== cols) {
-          const vertical = Math.sign(step) * cols
-          if (!this.grid[i + vertical] || !this.grid[j - vertical]) continue
-        }
+      for (let mask = links[i]; mask; mask &= mask - 1) {
+        const j = i + steps[31 - Math.clz32(mask & -mask)]
+        if (prev[j]) continue
         prev[j] = i
         queue[tail++] = j
       }
     }
-    const path = []
-    for (let i = best; i !== start; i = prev[i]) path.push(point(i))
+    // Reuse the finished BFS queue as the reverse path. Only returned
+    // waypoints escape this call, so orders never alias search storage.
+    let length = 0
+    for (let i = best; i !== start; i = prev[i]) queue[length++] = i
+    const candidate = { x: 0, y: 0 }
     const result: Point[] = []
     let p = from
-    for (let i = path.length - 1; i >= 0; ) {
+    for (let i = length - 1; i >= 0; ) {
       let j = i
-      while (j > 0 && this.clear(p, path[j - 1])) j--
-      p = path[j]
+      while (j > 0) {
+        const next = queue[j - 1]
+        candidate.x = xs[next]
+        candidate.y = ys[next]
+        if (!this.clear(p, candidate)) break
+        j--
+      }
+      p = point(queue[j])
       result.push(p)
       i = j - 1
     }

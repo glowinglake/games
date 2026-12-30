@@ -66,9 +66,34 @@ npm run build
 
 Start the dev server at http://127.0.0.1:5173 with `npm run dev -- --host 127.0.0.1`. With Google Chrome installed, run `npm run e2e` from a second terminal. It uses an isolated Playwright profile. Screenshots are written to the temporary directory. With the same server running, `npm run test:lighting` captures fixed cameras at different zoom levels, checks WebGL errors and compares brightness across spell casts, day, night and graphics presets. It writes `/tmp/ember-light-*.jpg` for visual review.
 
+### Performance checks
+
+Run `npm run benchmark` with Chrome and the same Vite server. It measures the opening, 24 nearby soldiers, an offscreen army, and a wide view on High at 1440×900 with a 2× display scale. Each scene gets 14 warm-up frames and 100 measured frames. Close other GPU-heavy apps for consistent comparisons.
+
+The report separates browser frame intervals from CPU time spent submitting the scene and picking the Town Hall. It also times a 12-unit cross-river order through its first simulation tick and checks that a moving worker stays selectable. Frame timing varies with hardware and background load.
+
+The renderer interpolates consecutive simulation ticks, including unit markers. This adds up to one tick (50 ms at normal speed) of visual delay. Commands, combat and replay timing use the authoritative simulation state. Distant grass and tree branches use less detail in the camera view.
+
 ## Source and media
 
 - `src/game.ts` runs combat, production, the rival economy and command history at 20 ticks per second. `src/navigation.ts` shares the river geometry and crossings with the terrain generator.
 - `src/view.ts` manages the perspective camera, 3D picking, rendering and minimap. `src/scene/` builds indexed 3D models, articulated fighters, instanced trees, blended ground materials, fog of war and animated water. The minimap, labels and tactical markers use a 2D overlay. `src/main.ts` handles the menus, input, replay and battle HUD. `src/preferences.ts` handles settings and audio.
 - [ART.md](ART.md) lists the built-in image generation prompts and atlas files. The two supplied recordings guided the menu, palette and settlement designs. The new texture atlases supply eight materials to the 3D meshes. The legacy illustrations are used only in the UI. The battle mechanics and combat interface are original additions.
-- `public/emberfall.mp3` is an edited loop from the supplied IMG_1310 2.MOV audio, combining 0–12.3 and 46–90 seconds with a crossfade, high-pass filtering and level adjustment. The phone recordings themselves are outside the project. Short action effects use Web Audio.
+- The browser loops [The Watchfires](public/emberfall.mp3), a 3:55 stereo orchestral score. Short action effects use Web Audio.
+
+### Editing the music
+
+Import [Watchfires.mid](music/Watchfires.mid) with its tempo map and place [Opening.flac](music/Opening.flac) at the start of bar 1 without time stretching. The MIDI has 19 instrument tracks plus a conductor track with tempo changes and section markers. The two cello tracks share a channel, as do the two horn tracks. The glockenspiel and tremolo strings alternate on channel 14 using program changes. Both editing files stay outside the browser build.
+
+The opening combines an arrangement of the theme with 35.45 seconds of the previous loop, starting at 18.33 seconds. That loop came from the supplied `IMG_1310 2.MOV`. The recording has been filtered to reduce hum. A sustained violin note connects the last bar of the recording to the cello melody over pipe organ chords. The oboe echoes the opening phrase as the march begins. Brass, strings and organ bring the theme back at bar 65.
+
+| Time | Bar | Section |
+| --- | ---: | --- |
+| 0:00 | 1 | Ashes at Dawn |
+| 0:43 | 17 | The Riders of the Pass |
+| 1:21 | 33 | River Glass |
+| 2:09 | 49 | The Siege |
+| 2:48 | 65 | The Banners Rise |
+| 3:31 | 81 | Homeward |
+
+The game mix uses individual instrument samples from [Versilian Studios Chamber Orchestra Community Edition](https://github.com/sgossner/VSCO-2-CE) (CC0), layered brass and strings, and stereo hall reverb. The end of the reverb carries into the opening. MIDI playback depends on the instruments in your editor. The MP3 includes the complete mix.

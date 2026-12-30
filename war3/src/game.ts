@@ -1,78 +1,227 @@
 import { clamp, Navigation, distance, land, type Point } from './navigation.ts'
+import {
+  HERO_DEFS,
+  ITEM_DEFS,
+  UPGRADE_DEFS,
+  armorFactor,
+  damageMultiplier,
+  type ArmorType,
+  type AttackType,
+  type HeroClass,
+  type ItemId,
+  type ItemSlot,
+  type UpgradeId,
+} from './human.ts'
+
+export {
+  HERO_CLASSES,
+  HERO_DEFS,
+  ITEM_DEFS,
+  ITEM_SHOP_ORDER,
+  UPGRADE_DEFS,
+  type AttackType,
+  type ArmorType,
+  type HeroClass,
+  type ItemId,
+  type ItemSlot,
+  type UpgradeId,
+} from './human.ts'
 
 export const dt = 0.05
+
+// [hp, dmg, reach, footprint, gold, timber, build/train seconds]
 export const stats = {
-  keep: [1500, 0, 0, 57, 0, 0, 0],
+  keep: [1500, 0, 0, 57, 385, 205, 20],
   altar: [900, 0, 0, 38, 180, 50, 12],
   barracks: [850, 0, 0, 42, 160, 60, 10],
-  tower: [510, 21, 147, 30, 115, 50, 9],
+  mill: [600, 0, 0, 38, 120, 0, 9],
+  blacksmith: [750, 0, 0, 38, 140, 60, 10],
+  scout_tower: [300, 0, 0, 26, 30, 20, 5],
+  tower: [510, 21, 147, 30, 70, 50, 7],
+  cannon_tower: [600, 48, 168, 32, 170, 100, 10],
+  arcane_tower: [500, 16, 158, 30, 70, 50, 7],
+  vault: [550, 0, 0, 36, 130, 30, 8],
+  sanctum: [750, 0, 0, 40, 150, 140, 11],
+  workshop: [750, 0, 0, 40, 140, 140, 11],
+  aviary: [850, 0, 0, 40, 140, 150, 12],
   farm: [500, 0, 0, 30, 80, 20, 6],
   mine: [1, 0, 0, 42, 0, 0, 0],
   grove: [1, 0, 0, 35, 0, 0, 0],
   hero: [570, 33, 22, 13, 0, 0, 10],
-  ballista: [235, 24, 192, 14, 175, 65, 11],
-  guard: [195, 16, 15, 10, 135, 0, 6],
-  archer: [115, 15, 120, 10, 125, 30, 7],
   worker: [96, 6, 14, 9, 75, 0, 5],
-} as const // hp, damage, reach, footprint, gold, timber, build/train seconds
+  militia: [220, 12, 15, 10, 0, 0, 0],
+  guard: [210, 16, 15, 10, 135, 0, 6],
+  archer: [145, 19, 125, 10, 155, 30, 7],
+  knight: [430, 30, 18, 12, 245, 60, 10],
+  priest: [135, 10, 130, 9, 135, 10, 7],
+  sorceress: [145, 12, 130, 9, 155, 20, 8],
+  breaker: [320, 18, 68, 10, 215, 30, 8],
+  copter: [155, 13, 115, 11, 90, 30, 5],
+  mortar: [195, 38, 195, 11, 180, 70, 9],
+  tank: [480, 32, 24, 15, 195, 60, 11],
+  ballista: [235, 24, 192, 14, 175, 65, 11],
+  gryphon: [390, 34, 110, 12, 280, 70, 11],
+  dragonhawk: [290, 20, 102, 11, 200, 30, 9],
+  elemental: [320, 20, 72, 12, 0, 0, 0],
+  phoenix: [580, 38, 125, 13, 0, 0, 0],
+} as const
 
 export type Kind = keyof typeof stats
+
 export const foodCost: Record<Kind, number> = {
   keep: 0,
   altar: 0,
   barracks: 0,
+  mill: 0,
+  blacksmith: 0,
+  scout_tower: 0,
   tower: 0,
+  cannon_tower: 0,
+  arcane_tower: 0,
+  vault: 0,
+  sanctum: 0,
+  workshop: 0,
+  aviary: 0,
   farm: 0,
   mine: 0,
   grove: 0,
   worker: 1,
+  militia: 1,
   guard: 2,
   archer: 2,
+  knight: 4,
+  priest: 2,
+  sorceress: 2,
+  breaker: 3,
+  copter: 1,
+  mortar: 3,
+  tank: 3,
   ballista: 3,
+  gryphon: 4,
+  dragonhawk: 3,
+  elemental: 0,
+  phoenix: 0,
   hero: 5,
 }
+
 export const unitMeta: Record<
   Kind,
-  { armor: number; armorType: string; attackType: string; spread: number; str?: number; agi?: number; int?: number }
+  {
+    armor: number
+    armorType: ArmorType
+    attackType: AttackType
+    spread: number
+    hitsAir?: boolean
+    flying?: boolean
+    str?: number
+    agi?: number
+    int?: number
+  }
 > = {
   keep: { armor: 5, armorType: 'Fortified', attackType: '', spread: 0 },
   altar: { armor: 5, armorType: 'Fortified', attackType: '', spread: 0 },
   barracks: { armor: 5, armorType: 'Fortified', attackType: '', spread: 0 },
-  tower: { armor: 5, armorType: 'Fortified', attackType: 'Piercing', spread: 3 },
+  mill: { armor: 5, armorType: 'Fortified', attackType: '', spread: 0 },
+  blacksmith: { armor: 5, armorType: 'Fortified', attackType: '', spread: 0 },
+  scout_tower: { armor: 5, armorType: 'Fortified', attackType: '', spread: 0 },
+  tower: { armor: 5, armorType: 'Fortified', attackType: 'Piercing', spread: 3, hitsAir: true },
+  cannon_tower: { armor: 5, armorType: 'Fortified', attackType: 'Siege', spread: 8 },
+  arcane_tower: { armor: 5, armorType: 'Fortified', attackType: 'Piercing', spread: 2, hitsAir: true },
+  vault: { armor: 5, armorType: 'Fortified', attackType: '', spread: 0 },
+  sanctum: { armor: 5, armorType: 'Fortified', attackType: '', spread: 0 },
+  workshop: { armor: 5, armorType: 'Fortified', attackType: '', spread: 0 },
+  aviary: { armor: 5, armorType: 'Fortified', attackType: '', spread: 0 },
   farm: { armor: 5, armorType: 'Fortified', attackType: '', spread: 0 },
   mine: { armor: 0, armorType: 'Divine', attackType: '', spread: 0 },
   grove: { armor: 0, armorType: 'Fortified', attackType: '', spread: 0 },
   hero: { armor: 4, armorType: 'Hero', attackType: 'Hero', spread: 5, str: 22, agi: 14, int: 17 },
-  ballista: { armor: 2, armorType: 'Heavy', attackType: 'Siege', spread: 6 },
-  guard: { armor: 2, armorType: 'Heavy', attackType: 'Normal', spread: 2 },
-  archer: { armor: 0, armorType: 'Medium', attackType: 'Piercing', spread: 3 },
   worker: { armor: 0, armorType: 'Medium', attackType: 'Normal', spread: 1 },
+  militia: { armor: 4, armorType: 'Heavy', attackType: 'Normal', spread: 2 },
+  guard: { armor: 2, armorType: 'Heavy', attackType: 'Normal', spread: 2 },
+  archer: { armor: 0, armorType: 'Medium', attackType: 'Piercing', spread: 3, hitsAir: true },
+  knight: { armor: 5, armorType: 'Heavy', attackType: 'Normal', spread: 4 },
+  priest: { armor: 0, armorType: 'Unarmored', attackType: 'Magic', spread: 2, hitsAir: true },
+  sorceress: { armor: 0, armorType: 'Unarmored', attackType: 'Magic', spread: 2, hitsAir: true },
+  breaker: { armor: 3, armorType: 'Medium', attackType: 'Normal', spread: 3 },
+  copter: { armor: 2, armorType: 'Heavy', attackType: 'Piercing', spread: 2, hitsAir: true, flying: true },
+  mortar: { armor: 0, armorType: 'Heavy', attackType: 'Siege', spread: 6 },
+  tank: { armor: 4, armorType: 'Fortified', attackType: 'Siege', spread: 5 },
+  ballista: { armor: 2, armorType: 'Heavy', attackType: 'Siege', spread: 6 },
+  gryphon: { armor: 0, armorType: 'Light', attackType: 'Magic', spread: 6, hitsAir: true, flying: true },
+  dragonhawk: { armor: 1, armorType: 'Light', attackType: 'Piercing', spread: 3, hitsAir: true, flying: true },
+  elemental: { armor: 2, armorType: 'Heavy', attackType: 'Piercing', spread: 4, hitsAir: true },
+  phoenix: { armor: 1, armorType: 'Light', attackType: 'Magic', spread: 6, hitsAir: true, flying: true },
 }
 
-export type ItemId = 'hp_potion' | 'mp_potion' | 'scroll_speed'
-export type ItemSlot = { id: ItemId; charges: number }
-export type Recruit = 'worker' | 'guard' | 'archer' | 'ballista' | 'hero'
-export type Structure = 'farm' | 'tower' | 'barracks' | 'altar'
+export type Recruit =
+  | 'worker'
+  | 'guard'
+  | 'archer'
+  | 'knight'
+  | 'priest'
+  | 'sorceress'
+  | 'breaker'
+  | 'copter'
+  | 'mortar'
+  | 'tank'
+  | 'ballista'
+  | 'gryphon'
+  | 'dragonhawk'
+  | 'hero'
+
+export type Structure =
+  | 'keep'
+  | 'farm'
+  | 'barracks'
+  | 'mill'
+  | 'blacksmith'
+  | 'scout_tower'
+  | 'tower'
+  | 'altar'
+  | 'vault'
+  | 'sanctum'
+  | 'workshop'
+  | 'aviary'
+
 export type Order = 'idle' | 'walk' | 'march' | 'patrol' | 'hold' | 'attack' | 'gather' | 'build' | 'repair'
 export type Spell = 'strike' | 'heal' | 'haste'
-export type Upkeep = 'none' | 'low' | 'high'
+
+export type Zone = Point & {
+  kind: 'blizzard' | 'flame_strike' | 'cloud' | 'flare'
+  team: number
+  r: number
+  life: number
+  total: number
+  tickAcc: number
+  dmg: number
+}
+
 export type Command =
   | { type: 'order'; order: Order; ids: number[]; p: Point; target?: number; enqueue?: boolean }
   | { type: 'talent'; skill: Spell }
   | { type: 'potion' }
-  | { type: 'useItem'; slot: number }
+  | { type: 'useItem'; slot: number; heroId?: number }
+  | { type: 'buyItem'; shopId: number; heroId: number; item: ItemId }
   | { type: 'research' }
+  | { type: 'startUpgrade'; id: number; upgrade: UpgradeId }
+  | { type: 'upgradeBuilding'; id: number; to: 'keep2' | 'keep3' | 'tower' | 'cannon_tower' | 'arcane_tower' }
   | { type: 'place'; kind: Structure; id: number; p: Point }
-  | { type: 'train'; id: number; kind: Recruit }
+  | { type: 'train'; id: number; kind: Recruit; heroClass?: HeroClass }
+  | { type: 'summonHero'; id: number; heroClass: HeroClass }
+  | { type: 'heroSpell'; heroId: number; slot: 0 | 1 | 2 | 3; p: Point; target?: number }
+  | { type: 'learnSkill'; heroId: number; slot: 0 | 1 | 2 | 3 }
+  | { type: 'unitAbility'; ids: number[]; ability: string; p?: Point; target?: number }
   | { type: 'cast'; skill: Spell; p: Point }
   | { type: 'rally'; id: number; p: Point }
   | { type: 'cancel'; id: number; index?: number }
   | { type: 'cancelBuild'; id: number }
+
 export type RecordData = {
   champion: number
   commands: { tick: number; action: Command }[]
   length: number
 }
+
 export type Entity = Point & {
   id: number
   team: number
@@ -81,6 +230,29 @@ export type Entity = Point & {
   max: number
   r: number
   mobile: boolean
+  flying: boolean
+  spellImmune: boolean
+  tier: 1 | 2 | 3
+  heroClass?: HeroClass
+  level: number
+  xp: number
+  mana: number
+  maxMana: number
+  points: number
+  skillRanks: [number, number, number, number]
+  skillCds: [number, number, number, number]
+  items: (ItemSlot | null)[]
+  timedLife: number
+  stunTimer: number
+  slowTimer: number
+  banishTimer: number
+  divineTimer: number
+  avatarTimer: number
+  innerFireTimer: number
+  invisTimer: number
+  polyTimer: number
+  cloudTimer: number
+  defending: boolean
   cooldown: number
   flash: number
   swing: number
@@ -97,11 +269,16 @@ export type Entity = Point & {
   work: number
   progress: number
   queue: Recruit[]
+  queueHeroes: (HeroClass | undefined)[]
+  upgradingTo?: 'keep2' | 'keep3' | 'tower' | 'cannon_tower' | 'arcane_tower'
+  researching?: UpgradeId
+  researchLeft: number
   rally?: Point
   home: Point
   camp?: number
   pending: { order: Order; p: Point; target?: number; bridge?: Point }[]
 }
+
 export type Effect = Point & {
   kind: string
   life: number
@@ -110,6 +287,7 @@ export type Effect = Point & {
   label?: string
   launch?: number
 }
+
 export const cost = { strike: 35, heal: 45, haste: 30 }
 export const enemies = (a: Entity, b: Entity) =>
   a.team + b.team === 1 || (a.team + b.team === 3 && (a.team === 0 || b.team === 0))
@@ -118,7 +296,17 @@ export const camps = [
   { x: 404, y: 721 },
 ]
 export const isResource = (u: Entity) => u.kind === 'mine' || u.kind === 'grove'
+export const isDropoff = (u: Entity, lumber: boolean) =>
+  u.kind === 'keep' || (lumber && u.kind === 'mill')
 export const pos = (p: Point) => ({ x: p.x, y: p.y })
+
+const CHAMP_TO_HERO: HeroClass[] = ['paladin', 'mountain_king', 'archmage', 'blood_mage']
+const HERO_TO_CHAMP: Record<HeroClass, number> = {
+  paladin: 0,
+  mountain_king: 1,
+  archmage: 2,
+  blood_mage: 3,
+}
 
 export class Game {
   tick = 0
@@ -126,49 +314,140 @@ export class Game {
   units: Entity[] = []
   nav = new Navigation()
   effects: Effect[] = []
+  zones: Zone[] = []
+  deadAllies: { kind: Kind; x: number; y: number }[] = []
   gold = 500
   wood = 150
-  mana = 150
-  level = 1
-  xp = 0
   research = 0
-  points = 1
-  ranks = { strike: 1, heal: 1, haste: 1 }
+  upgrades: Record<UpgradeId, number> = {
+    meleeAtk: 0,
+    rangedAtk: 0,
+    plateArmor: 0,
+    leatherArmor: 0,
+    lumber: 0,
+    masonry: 0,
+    defend: 0,
+    longRifles: 0,
+    animalWar: 0,
+    priestTrain: 0,
+    sorcTrain: 0,
+    controlMagic: 0,
+    flak: 0,
+    barrage: 0,
+    siegecraft: 0,
+    stormHammers: 0,
+  }
   heroSummoned = false
   heroDead = false
-  items: (ItemSlot | null)[] = [null, null, null, null, null, null]
-  get potions(): number {
-    return this.items.reduce((n, s) => n + (s?.id === 'hp_potion' ? s.charges : 0), 0)
-  }
-  get daylight() {
-    return clamp(1.2 + Math.cos((this.time * Math.PI) / 100) * 1.6, 0, 1)
-  }
-  sight(u: Entity) {
-    return (u.kind === 'tower' ? 305 : u.mobile ? 223 : 252) * (0.74 + 0.26 * this.daylight)
-  }
+  // Per-hero persistence across death/revival
+  heroRecords = new Map<
+    HeroClass,
+    { level: number; xp: number; points: number; skillRanks: [number, number, number, number]; items: (ItemSlot | null)[]; dead: boolean; maxMana: number; maxHp: number }
+  >()
+  // Fallback legacy items/stats for primary hero when not yet summoned
+  private _items: (ItemSlot | null)[] = [null, null, null, null, null, null]
+  private _fallbackLevel = 1
+  private _fallbackXp = 0
+  private _fallbackMana = 150
+  private _fallbackPoints = 1
+  private _fallbackRanks: [number, number, number, number] = [1, 1, 1, 0]
+  private _fallbackCds: [number, number, number, number] = [0, 0, 0, 0]
   kills = 0
   enemyGold = 60
   enemyWood = 30
-  nextRaid = 3000 // 150s grace period for WC3 opening from 5 peasants + Town Hall
+  nextRaid = 3000
   raids = 0
   haste = 0
-  cds = { strike: 0, heal: 0, haste: 0 }
   result = '' as '' | 'win' | 'loss'
   history: RecordData
   message = ''
   sound = (_name: string) => {}
 
+  // Compatibility getters forwarding to primary player Hero
+  get heroes() {
+    return this.units.filter((u) => u.team === 0 && u.kind === 'hero' && u.hp > 0)
+  }
+  get hero() {
+    return this.heroes[0]
+  }
+  get level() {
+    return this.hero?.level ?? this._fallbackLevel
+  }
+  set level(v: number) {
+    if (this.hero) this.hero.level = v
+    this._fallbackLevel = v
+  }
+  get xp() {
+    return this.hero?.xp ?? this._fallbackXp
+  }
+  set xp(v: number) {
+    if (this.hero) this.hero.xp = v
+    this._fallbackXp = v
+  }
+  get mana() {
+    return this.hero?.mana ?? this._fallbackMana
+  }
+  set mana(v: number) {
+    if (this.hero) this.hero.mana = clamp(v, 0, this.hero.maxMana)
+    this._fallbackMana = clamp(v, 0, 285)
+  }
+  get points() {
+    return this.hero?.points ?? this._fallbackPoints
+  }
+  set points(v: number) {
+    if (this.hero) this.hero.points = v
+    this._fallbackPoints = v
+  }
+  get ranks() {
+    const r = this.hero?.skillRanks ?? this._fallbackRanks
+    return { strike: r[0], heal: r[1], haste: r[2] }
+  }
+  get cds() {
+    const c = this.hero?.skillCds ?? this._fallbackCds
+    return { strike: c[0], heal: c[1], haste: c[2] }
+  }
+  get items(): (ItemSlot | null)[] {
+    return this.hero?.items ?? this._items
+  }
+  get potions(): number {
+    return this.items.reduce((n, s) => n + (s?.id === 'hp_potion' ? s.charges : 0), 0)
+  }
+  get maxTier(): 1 | 2 | 3 {
+    let tier: 1 | 2 | 3 = 1
+    for (const u of this.units) {
+      if (u.team === 0 && u.kind === 'keep' && !u.progress && u.hp > 0 && u.tier > tier) {
+        tier = u.tier
+      }
+    }
+    return tier
+  }
+  get daylight() {
+    return clamp(1.2 + Math.cos((this.time * Math.PI) / 100) * 1.6, 0, 1)
+  }
+  sight(u: Entity) {
+    const base =
+      u.kind === 'scout_tower'
+        ? 340
+        : u.kind === 'tower' || u.kind === 'cannon_tower' || u.kind === 'arcane_tower'
+          ? 305
+          : u.flying
+            ? 280
+            : u.mobile
+              ? 223
+              : 252
+    return base * (0.74 + 0.26 * this.daylight)
+  }
+
   constructor(champion = 0, showcase = false) {
     this.history = { champion, commands: [], length: 0 }
     this.spawn('keep', 0, 361, 424)
-    // Shared map resources
     const mine = this.spawn('mine', 2, 145, 313)
     const grove = this.spawn('grove', 2, 189, 568)
     this.spawn('grove', 2, 547, 210)
     this.spawn('mine', 2, 492, 778)
     this.spawn('grove', 2, 1050, 774)
     this.spawn('mine', 2, 985, 295)
-    // Enemy base
+    // Enemy Undead base
     this.spawn('keep', 1, 1218, 444)
     this.spawn('barracks', 1, 1170, 578)
     this.spawn('tower', 1, 1071, 410)
@@ -195,15 +474,13 @@ export class Game {
     })
 
     if (showcase) {
-      // Lively scenic base for Main Menu backdrop & lighting benchmark
       this.spawn('barracks', 0, 488, 362)
       this.spawn('tower', 0, 243, 432)
       this.spawn('farm', 0, 319, 537)
       this.spawn('altar', 0, 455, 530)
-      const h = this.spawn('hero', 0, 441, 471)
-      if (champion === 1) h.hp = h.max = 740
+      const h = this.spawnHeroEntity(CHAMP_TO_HERO[champion] ?? 'paladin', 441, 471)
+      h.items[0] = { id: 'hp_potion', charges: 1 }
       this.heroSummoned = true
-      this.items[0] = { id: 'hp_potion', charges: 1 }
       this.spawn('guard', 0, 481, 449)
       this.spawn('guard', 0, 486, 494)
       this.spawn('archer', 0, 401, 518)
@@ -226,12 +503,49 @@ export class Game {
     }
   }
 
-  heroReviveCost() {
-    return 100 + this.level * 25
+  hasFinished(kind: Kind, minTier = 1) {
+    return this.units.some(
+      (u) => u.team === 0 && u.kind === kind && !u.progress && u.hp > 0 && u.tier >= minTier,
+    )
   }
+
+  buildingReq(kind: Structure): string {
+    if (kind === 'sanctum') return this.maxTier >= 2 ? '' : 'tier2'
+    if (kind === 'workshop')
+      return this.maxTier >= 2 && this.hasFinished('blacksmith') ? '' : 'workshop'
+    if (kind === 'aviary')
+      return this.maxTier >= 3 && this.hasFinished('mill') ? '' : 'aviary'
+    return ''
+  }
+
+  recruitReq(kind: Recruit): string {
+    if (kind === 'ballista') return this.upgrades.siegecraft > 0 || this.research === -1 ? '' : 'research'
+    if (kind === 'knight')
+      return this.maxTier >= 3 && this.hasFinished('blacksmith') ? '' : 'knight'
+    if (kind === 'tank') return this.maxTier >= 3 ? '' : 'tier3'
+    return ''
+  }
+
+  heroCountAll(): number {
+    const alive = this.heroes.length
+    const queued = this.units.reduce(
+      (n, u) => n + (u.team === 0 ? u.queue.filter((q) => q === 'hero').length : 0),
+      0,
+    )
+    return alive + queued
+  }
+
+  heroReviveCost(heroClass?: HeroClass) {
+    const hc = heroClass ?? CHAMP_TO_HERO[this.history.champion] ?? 'paladin'
+    const rec = this.heroRecords.get(hc)
+    const lv = rec?.level ?? this.level
+    return 100 + lv * 25
+  }
+
   buildTime(kind: Recruit, heroReviving = this.heroDead) {
     return kind === 'hero' ? (heroReviving ? 12 : 10) : stats[kind][6]
   }
+
   get revive(): number {
     const altar = this.units.find(
       (u) => u.team === 0 && u.kind === 'altar' && u.queue[0] === 'hero',
@@ -239,32 +553,42 @@ export class Game {
     if (!altar) return 0
     return Math.max(0, this.buildTime('hero', this.heroDead) - altar.work)
   }
-  get upkeep(): Upkeep {
+
+  get upkeep(): 'none' | 'low' | 'high' {
     const s = this.supply
     return s <= 50 ? 'none' : s <= 80 ? 'low' : 'high'
   }
-  addItem(id: ItemId, count = 1) {
-    const existing = this.items.find((s) => s?.id === id)
-    if (existing) {
+
+  addItem(id: ItemId, count = 1, targetHero?: Entity) {
+    const inv = targetHero?.items ?? this.hero?.items ?? this._items
+    const existing = inv.find((s) => s?.id === id)
+    if (existing && id !== 'orb_fire') {
       existing.charges += count
       return true
     }
-    const idx = this.items.findIndex((s) => !s)
+    const idx = inv.findIndex((s) => !s)
     if (idx === -1) return false
-    this.items[idx] = { id, charges: count }
+    inv[idx] = { id, charges: count }
     return true
   }
+
   visible(u: Entity) {
-    return (
-      u.team === 0 || !u.mobile || this.units.some((v) => v.team === 0 && distance(v, u) < this.sight(v))
-    )
+    if (u.team === 0 || !u.mobile) return true
+    // Invisible enemies require Arcane Tower true sight nearby
+    if (u.invisTimer > 0) {
+      const revealed = this.units.some(
+        (v) => v.team === 0 && v.kind === 'arcane_tower' && !v.progress && distance(v, u) < 220,
+      )
+      if (!revealed) return false
+    }
+    if (this.units.some((v) => v.team === 0 && distance(v, u) < this.sight(v))) return true
+    return this.zones.some((z) => z.kind === 'flare' && z.team === 0 && distance(z, u) < z.r)
   }
-  get hero() {
-    return this.units.find((u) => u.kind === 'hero' && u.hp > 0)
-  }
+
   get army() {
     return this.units.filter((u) => u.team === 0 && u.mobile && u.kind !== 'worker')
   }
+
   get capacity() {
     let cap = 0
     for (const u of this.units) {
@@ -274,6 +598,7 @@ export class Game {
     }
     return cap
   }
+
   get supply() {
     let total = 0
     for (const u of this.units) {
@@ -283,25 +608,64 @@ export class Game {
     }
     return total
   }
+
   get time() {
     return this.tick * dt
   }
+
   find(id?: number) {
     return this.units.find((u) => u.id === id && u.hp > 0)
   }
-  spawn(kind: Kind, team: number, x: number, y: number) {
-    const [hp, , , r] = stats[kind],
-      mobile = r < 20
-    const p = mobile ? this.nav.nearest({ x, y }) : { x, y }
-    const unit: Entity = {
+
+  private createEntity(kind: Kind, team: number, x: number, y: number): Entity {
+    const [hp, , , r] = stats[kind]
+    const mobile = !['keep', 'altar', 'barracks', 'mill', 'blacksmith', 'scout_tower', 'tower', 'cannon_tower', 'arcane_tower', 'vault', 'sanctum', 'workshop', 'aviary', 'farm', 'mine', 'grove'].includes(kind)
+    const meta = unitMeta[kind]
+    const flying = !!meta.flying
+    const p = mobile && !flying ? this.nav.nearest({ x, y }) : { x, y }
+    const masonryBonus = !mobile && team === 0 ? 1 + this.upgrades.masonry * 0.2 : 1
+    const animalBonus =
+      team === 0 && this.upgrades.animalWar > 0 && ['knight', 'gryphon', 'dragonhawk'].includes(kind)
+        ? 120
+        : 0
+    const maxHp = Math.round(hp * masonryBonus) + animalBonus
+    const maxMana =
+      kind === 'priest'
+        ? 200 + (team === 0 ? this.upgrades.priestTrain * 100 : 0)
+        : kind === 'sorceress'
+          ? 200 + (team === 0 ? this.upgrades.sorcTrain * 100 : 0)
+          : 0
+    return {
       kind,
       team,
       ...p,
-      hp,
-      max: hp,
+      hp: maxHp,
+      max: maxHp,
       r,
       id: ++this.serial,
       mobile,
+      flying,
+      spellImmune: kind === 'breaker' || kind === 'tank',
+      tier: 1,
+      level: 1,
+      xp: 0,
+      mana: maxMana,
+      maxMana,
+      points: 1,
+      skillRanks: [1, 1, 1, 0],
+      skillCds: [0, 0, 0, 0],
+      items: [null, null, null, null, null, null],
+      timedLife: 0,
+      stunTimer: 0,
+      slowTimer: 0,
+      banishTimer: 0,
+      divineTimer: 0,
+      avatarTimer: 0,
+      innerFireTimer: 0,
+      invisTimer: 0,
+      polyTimer: 0,
+      cloudTimer: 0,
+      defending: false,
       home: pos(p),
       pending: [],
       cooldown: 0,
@@ -315,14 +679,56 @@ export class Game {
       progress: 0,
       cargo: false,
       queue: [],
+      queueHeroes: [],
+      researchLeft: 0,
     }
+  }
+
+  spawn(kind: Kind, team: number, x: number, y: number) {
+    const unit = this.createEntity(kind, team, x, y)
     this.units.push(unit)
-    if (!mobile) this.nav.block(unit, r)
+    if (!unit.mobile) this.nav.block(unit, unit.r)
     return unit
   }
+
+  spawnHeroEntity(heroClass: HeroClass, x: number, y: number) {
+    const def = HERO_DEFS[heroClass]
+    const h = this.createEntity('hero', 0, x, y)
+    const rec = this.heroRecords.get(heroClass)
+    h.heroClass = heroClass
+    if (rec) {
+      h.level = rec.level
+      h.xp = rec.xp
+      h.points = rec.points
+      h.skillRanks = [...rec.skillRanks] as [number, number, number, number]
+      h.items = rec.items.map((s) => (s ? { ...s } : null))
+      h.max = h.hp = rec.maxHp
+      h.maxMana = h.mana = rec.maxMana
+      rec.dead = false
+    } else {
+      h.hp = h.max = def.hp
+      h.maxMana = h.mana = def.mana
+      h.skillRanks = [1, 0, 0, 0]
+      h.points = 1
+      this.heroRecords.set(heroClass, {
+        level: 1,
+        xp: 0,
+        points: 1,
+        skillRanks: [...h.skillRanks] as [number, number, number, number],
+        items: h.items,
+        dead: false,
+        maxMana: def.mana,
+        maxHp: def.hp,
+      })
+    }
+    this.units.push(h)
+    return h
+  }
+
   effect(p: Point, kind: string, total = 0.55, label?: string, end?: Point, launch?: number) {
     this.effects.push({ ...pos(p), kind, total, life: total, label, launch, end: end && pos(end) })
   }
+
   assign(u: Entity, order: Order, p?: Point, target?: number) {
     u.order = order
     u.bridge = undefined
@@ -334,6 +740,7 @@ export class Game {
     u.work = 0
     if (order !== 'gather') u.cargo = false
   }
+
   valid(kind: Structure, p: Point) {
     const r = stats[kind][3]
     return (
@@ -344,6 +751,7 @@ export class Game {
       this.units.every((u) => distance(p, u) > r + u.r + (u.mobile ? 0 : 18))
     )
   }
+
   pay(k: Kind) {
     const [, , , , gold, wood] = stats[k]
     if (this.gold < gold || this.wood < wood) return false
@@ -351,64 +759,170 @@ export class Game {
     this.wood -= wood
     return true
   }
+
   private rebuildNav() {
     this.nav = new Navigation()
     for (const u of this.units) if (!u.mobile && u.hp > 0) this.nav.block(u, u.r)
   }
+
+  private upgradeCost(id: UpgradeId): [number, number, number] {
+    const def = UPGRADE_DEFS[id]
+    const lv = this.upgrades[id]
+    return [def.gold + def.goldStep * lv, def.wood + def.woodStep * lv, def.time]
+  }
+
   issue(a: Command, record = true): string {
     if (this.result) return 'ended'
     if (a.type === 'research') {
-      if (this.research !== 0) return 'invalid'
+      if (this.research !== 0 || this.upgrades.siegecraft > 0) return 'invalid'
       if (this.gold < 160 || this.wood < 90) return 'funds'
       this.gold -= 160
       this.wood -= 90
       this.research = 15
+    } else if (a.type === 'startUpgrade') {
+      const b = this.find(a.id)
+      if (!b || b.team !== 0 || b.progress || b.researching || b.upgradingTo) return 'invalid'
+      const def = UPGRADE_DEFS[a.upgrade]
+      const cur = this.upgrades[a.upgrade]
+      if (cur >= def.maxLevel) return 'invalid'
+      if (def.reqTier && this.maxTier < def.reqTier) return 'tech'
+      const [g, w, t] = this.upgradeCost(a.upgrade)
+      if (this.gold < g || this.wood < w) return 'funds'
+      this.gold -= g
+      this.wood -= w
+      b.researching = a.upgrade
+      b.researchLeft = t
+    } else if (a.type === 'upgradeBuilding') {
+      const b = this.find(a.id)
+      if (!b || b.team !== 0 || b.progress || b.upgradingTo || b.researching) return 'invalid'
+      let g = 0,
+        w = 0,
+        time = 10
+      if (a.to === 'keep2' && b.kind === 'keep' && b.tier === 1) {
+        g = 320
+        w = 210
+        time = 22
+      } else if (a.to === 'keep3' && b.kind === 'keep' && b.tier === 2) {
+        g = 360
+        w = 210
+        time = 25
+      } else if (a.to === 'tower' && b.kind === 'scout_tower') {
+        g = 70
+        w = 50
+        time = 7
+      } else if (a.to === 'arcane_tower' && b.kind === 'scout_tower') {
+        g = 70
+        w = 50
+        time = 7
+      } else if (a.to === 'cannon_tower' && b.kind === 'scout_tower') {
+        if (!this.hasFinished('workshop')) return 'tech'
+        g = 170
+        w = 100
+        time = 10
+      } else return 'invalid'
+      if (this.gold < g || this.wood < w) return 'funds'
+      this.gold -= g
+      this.wood -= w
+      b.upgradingTo = a.to
+      b.researchLeft = time
+    } else if (a.type === 'buyItem') {
+      const shop = this.find(a.shopId)
+      const h = this.find(a.heroId)
+      if (!shop || shop.kind !== 'vault' || shop.team !== 0 || shop.progress) return 'invalid'
+      if (!h || h.team !== 0 || h.kind !== 'hero') return 'invalid'
+      const def = ITEM_DEFS[a.item]
+      if (this.maxTier < def.reqTier) return 'tech'
+      if (this.gold < def.gold) return 'funds'
+      if (!this.addItem(a.item, def.charges, h)) return 'invalid'
+      this.gold -= def.gold
+      this.sound('ready')
     } else if (a.type === 'talent') {
-      if (!this.points || this.ranks[a.skill] >= 3 || !this.hero) return 'invalid'
-      this.ranks[a.skill]++
-      this.points--
-      this.effect(this.hero, 'heal', 0.85, '★')
+      const h = this.hero
+      const idx = a.skill === 'strike' ? 0 : a.skill === 'heal' ? 1 : 2
+      if (!h || !h.points || h.skillRanks[idx] >= 3) return 'invalid'
+      h.skillRanks[idx]++
+      h.points--
+      this.effect(h, 'heal', 0.85, '★')
+    } else if (a.type === 'learnSkill') {
+      const h = this.find(a.heroId)
+      if (!h || h.team !== 0 || h.kind !== 'hero' || !h.points) return 'invalid'
+      const def = HERO_DEFS[h.heroClass ?? 'paladin'].spells[a.slot]
+      if (def.ultimate && h.level < 6) return 'level'
+      if (h.skillRanks[a.slot] >= def.maxRank) return 'invalid'
+      h.skillRanks[a.slot]++
+      h.points--
+      this.effect(h, 'heal', 0.85, '★')
     } else if (a.type === 'potion') {
       const slot = this.items.findIndex((s) => s?.id === 'hp_potion' && s.charges > 0)
       if (slot === -1) return 'potion'
       return this.issue({ type: 'useItem', slot }, record)
     } else if (a.type === 'useItem') {
-      const s = this.items[a.slot]
-      const h = this.hero
-      if (!h || !s || s.charges <= 0) return 'potion'
+      const h = a.heroId ? this.find(a.heroId) : this.hero
+      if (!h || h.team !== 0 || h.kind !== 'hero') return 'potion'
+      const s = h.items[a.slot]
+      if (!s || s.charges <= 0 || s.id === 'orb_fire') return 'potion'
       if (s.id === 'hp_potion') {
         if (h.hp >= h.max) return 'potion'
-        h.hp = Math.min(h.hp + 240, h.max)
-        this.effect(h, 'heal', 0.7, '+240')
+        h.hp = Math.min(h.max, h.hp + 250)
+        this.effect(h, 'heal', 0.7, '+250')
         this.sound('heal')
       } else if (s.id === 'mp_potion') {
-        if (this.mana >= 150) return 'potion'
-        this.mana = Math.min(150, this.mana + 100)
-        this.effect(h, 'haste', 0.7, '+100 MP')
+        if (h.mana >= h.maxMana) return 'potion'
+        h.mana = Math.min(h.maxMana, h.mana + 150)
+        this.effect(h, 'haste', 0.7, '+150 MP')
+        this.sound('heal')
+      } else if (s.id === 'scroll_regen') {
+        for (const u of this.units)
+          if (u.team === 0 && u.mobile && distance(u, h) < 160)
+            u.hp = Math.min(u.max, u.hp + 140)
+        this.effect(h, 'heal', 0.9, '+140')
         this.sound('heal')
       } else if (s.id === 'scroll_speed') {
-        this.haste = Math.max(this.haste, 8)
+        this.haste = Math.max(this.haste, 10)
         this.effect(h, 'haste', 0.85)
+        this.sound('haste')
+      } else if (s.id === 'scroll_tp') {
+        const keep = this.units.find((u) => u.team === 0 && u.kind === 'keep' && u.hp > 0)
+        if (!keep) return 'invalid'
+        const group = this.units.filter((u) => u.team === 0 && u.mobile && distance(u, h) < 140)
+        for (const u of group) {
+          const dest = u.flying ? { x: keep.x + 20, y: keep.y + 65 } : this.nav.nearest({ x: keep.x + (u === h ? 0 : 28), y: keep.y + 72 })
+          u.x = dest.x
+          u.y = dest.y
+          this.assign(u, 'idle')
+          this.effect(u, 'haste', 0.7)
+        }
         this.sound('haste')
       }
       s.charges--
-      if (s.charges <= 0) this.items[a.slot] = null
+      if (s.charges <= 0) h.items[a.slot] = null
     } else if (a.type === 'cast') {
       const h = this.hero,
         s = a.skill
-      if (!h || this.cds[s] > 0 || this.mana < cost[s]) return 'cooldown'
+      if (!h || this.cds[s] > 0 || h.mana < cost[s]) return 'cooldown'
       if (s === 'strike' && distance(h, a.p) > 215) return 'range'
-      this.mana -= cost[s]
-      this.cds[s] = { strike: 7, heal: 15, haste: 21 }[s]
+      h.mana -= cost[s]
+      const idx = s === 'strike' ? 0 : s === 'heal' ? 1 : 2
+      h.skillCds[idx] = { strike: 7, heal: 15, haste: 21 }[s]
       this.effect(s === 'strike' ? a.p : h, s, 0.85)
       this.sound(s)
-      if (s === 'haste') this.haste = 10 + 4 * (this.ranks.haste - 1)
+      if (s === 'haste') this.haste = 10 + 4 * (h.skillRanks[2] - 1)
       for (const u of this.units) {
         if (s === 'strike' && enemies(h, u) && distance(u, a.p) < 76 + u.r)
-          this.damage(u, 80 + this.level * 12 + 40 * (this.ranks.strike - 1))
+          this.damage(u, 80 + h.level * 12 + 40 * (h.skillRanks[0] - 1), 'Hero', true)
         if (s === 'heal' && u.team === 0 && u.mobile && distance(u, h) < 145)
-          u.hp = Math.min(u.max, u.hp + 115 + 55 * (this.ranks.heal - 1))
+          u.hp = Math.min(u.max, u.hp + 115 + 55 * (h.skillRanks[1] - 1))
       }
+    } else if (a.type === 'heroSpell') {
+      const h = this.find(a.heroId)
+      if (!h || h.team !== 0 || h.kind !== 'hero' || !h.heroClass) return 'invalid'
+      const err = this.castHeroSpell(h, a.slot, a.p, a.target)
+      if (err) return err
+    } else if (a.type === 'unitAbility') {
+      const err = this.castUnitAbility(a.ids, a.ability, a.p, a.target)
+      if (err) return err
+    } else if (a.type === 'summonHero') {
+      return this.issue({ type: 'train', id: a.id, kind: 'hero', heroClass: a.heroClass }, record)
     } else if (a.type === 'order') {
       const squad = a.ids
         .map((id) => this.find(id))
@@ -420,15 +934,16 @@ export class Game {
           ? { x: 746, y: (lead.y + a.p.y) / 2 < 487 ? 277 : 697 }
           : undefined
       squad.forEach((u, i) => {
-        const p = a.target
-          ? a.p
-          : this.nav.nearest({
-              x: a.p.x + 28 * ((i % cols) - (cols - 1) / 2),
-              y: a.p.y + 26 * (Math.floor(i / cols) - (Math.ceil(squad.length / cols) - 1) / 2),
-            })
+        const p =
+          a.target || u.flying
+            ? a.p
+            : this.nav.nearest({
+                x: a.p.x + 28 * ((i % cols) - (cols - 1) / 2),
+                y: a.p.y + 26 * (Math.floor(i / cols) - (Math.ceil(squad.length / cols) - 1) / 2),
+              })
         if (['build', 'gather', 'repair'].includes(a.order) && u.kind !== 'worker') return
         const crossing =
-          !a.enqueue && (a.order === 'march' || a.order === 'walk' || a.order === 'patrol')
+          !u.flying && !a.enqueue && (a.order === 'march' || a.order === 'walk' || a.order === 'patrol')
             ? bridge
             : undefined
         if (a.enqueue && ['walk', 'attack', 'march', 'patrol', 'build', 'repair'].includes(u.order)) {
@@ -462,6 +977,8 @@ export class Game {
       if (!u || u.team || u.progress) return 'invalid'
       if (a.type === 'place') {
         if (u.kind !== 'worker' || !this.valid(a.kind, a.p)) return 'site'
+        const req = this.buildingReq(a.kind)
+        if (req) return req
         if (!this.pay(a.kind)) return 'funds'
         const b = this.spawn(a.kind, 0, a.p.x, a.p.y)
         b.progress = stats[b.kind][6]
@@ -474,36 +991,63 @@ export class Game {
         this.effect(u.rally, 'point')
       } else if (a.type === 'train') {
         const expected =
-          a.kind === 'worker' ? 'keep' : a.kind === 'hero' ? 'altar' : 'barracks'
+          a.kind === 'worker'
+            ? 'keep'
+            : a.kind === 'hero'
+              ? 'altar'
+              : ['priest', 'sorceress', 'breaker'].includes(a.kind)
+                ? 'sanctum'
+                : ['copter', 'mortar', 'tank'].includes(a.kind)
+                  ? 'workshop'
+                  : ['gryphon', 'dragonhawk'].includes(a.kind)
+                    ? 'aviary'
+                    : 'barracks'
         if (u.kind !== expected) return 'invalid'
-        if (a.kind === 'ballista' && this.research !== -1) return 'research'
-        if (a.kind === 'hero') {
-          const alreadyQueued = this.units.some(
-            (v) => v.team === 0 && v.kind === 'altar' && v.queue.includes('hero'),
-          )
-          if (this.hero || alreadyQueued) return 'invalid'
-        }
+        const req = this.recruitReq(a.kind)
+        if (req) return req
         if (u.queue.length >= 7) return 'queue'
         if (this.supply + foodCost[a.kind] > this.capacity) return 'supply'
         if (a.kind === 'hero') {
-          if (this.heroDead) {
-            const gCost = this.heroReviveCost()
+          const hc = a.heroClass ?? CHAMP_TO_HERO[this.history.champion] ?? 'paladin'
+          const alreadyAlive = this.heroes.some((h) => h.heroClass === hc)
+          const alreadyQueued = this.units.some(
+            (v) => v.team === 0 && v.kind === 'altar' && v.queueHeroes.includes(hc),
+          )
+          if (alreadyAlive || alreadyQueued) return 'invalid'
+          const rec = this.heroRecords.get(hc)
+          const isRevive = !!rec?.dead
+          if (!isRevive && this.heroCountAll() >= this.maxTier) return 'tech'
+          if (isRevive) {
+            const gCost = this.heroReviveCost(hc)
             if (this.gold < gCost) return 'funds'
             this.gold -= gCost
+          } else if (this.heroSummoned || this.heroCountAll() > 0) {
+            // 2nd & 3rd heroes cost 425G / 100L
+            if (this.gold < 425 || this.wood < 100) return 'funds'
+            this.gold -= 425
+            this.wood -= 100
           }
-          // First hero summon is free of gold & lumber in Warcraft III
-        } else if (!this.pay(a.kind)) {
-          return 'funds'
+          u.queue.push('hero')
+          u.queueHeroes.push(hc)
+        } else {
+          if (!this.pay(a.kind)) return 'funds'
+          u.queue.push(a.kind)
+          u.queueHeroes.push(undefined)
         }
-        u.queue.push(a.kind)
       } else if (a.type === 'cancel') {
         if (!u.queue.length) return 'invalid'
         const idx =
           a.index !== undefined ? clamp(a.index, 0, u.queue.length - 1) : u.queue.length - 1
         const [k] = u.queue.splice(idx, 1)
+        const [hc] = u.queueHeroes.splice(idx, 1)
         if (k) {
-          if (k === 'hero') {
-            if (this.heroDead) this.gold += this.heroReviveCost()
+          if (k === 'hero' && hc) {
+            const rec = this.heroRecords.get(hc)
+            if (rec?.dead) this.gold += this.heroReviveCost(hc)
+            else if (this.heroSummoned) {
+              this.gold += 425
+              this.wood += 100
+            }
           } else {
             this.gold += stats[k][4]
             this.wood += stats[k][5]
@@ -515,24 +1059,344 @@ export class Game {
     if (record) this.history.commands.push({ tick: this.tick, action: a })
     return ''
   }
+
+  private castHeroSpell(h: Entity, slot: 0 | 1 | 2 | 3, p: Point, targetId?: number): string {
+    const def = HERO_DEFS[h.heroClass ?? 'paladin'].spells[slot]
+    if (def.passive) return 'invalid'
+    const rank = h.skillRanks[slot]
+    if (rank <= 0) return 'invalid'
+    if (h.skillCds[slot] > 0 || h.mana < def.mana) return 'cooldown'
+    const target = targetId ? this.find(targetId) : undefined
+    if (def.range > 0 && def.targeted !== 'none' && distance(h, target ?? p) > def.range + (target?.r ?? 0))
+      return 'range'
+    h.mana -= def.mana
+    h.skillCds[slot] = def.cd
+    switch (def.id) {
+      case 'holy_light': {
+        const t = target ?? this.units.find((v) => v.team === 0 && v.mobile && v.hp < v.max && distance(v, p) < 40)
+        if (!t) return 'invalid'
+        const amt = rank * 200
+        if (t.team === 0) t.hp = Math.min(t.max, t.hp + amt)
+        else this.damage(t, amt * 0.5, 'Hero', true)
+        this.effect(t, 'heal', 0.85, t.team === 0 ? '+' + amt : '-' + Math.round(amt * 0.5))
+        this.sound('heal')
+        break
+      }
+      case 'divine_shield': {
+        h.divineTimer = rank * 15
+        this.effect(h, 'haste', 0.9, 'SHIELD')
+        this.sound('heal')
+        break
+      }
+      case 'resurrection': {
+        const revived = this.deadAllies.splice(0, 6)
+        for (const d of revived) {
+          const u = this.spawn(d.kind, 0, h.x + (d.x % 40) - 20, h.y + (d.y % 40) - 20)
+          this.effect(u, 'heal', 1.1, '↑')
+        }
+        for (const u of this.units)
+          if (u.team === 0 && u.mobile && distance(u, h) < 185) u.hp = u.max
+        this.effect(h, 'heal', 1.2, 'RESURRECT')
+        this.sound('heal')
+        break
+      }
+      case 'blizzard': {
+        this.zones.push({
+          x: p.x,
+          y: p.y,
+          kind: 'blizzard',
+          team: 0,
+          r: 82,
+          life: 5,
+          total: 5,
+          tickAcc: 0,
+          dmg: 20 + rank * 15,
+        })
+        this.effect(p, 'haste', 1.0, 'BLIZZARD')
+        this.sound('strike')
+        break
+      }
+      case 'water_elemental': {
+        const el = this.spawn('elemental', 0, h.x + 24, h.y + 20)
+        el.max = el.hp = 320 + rank * 100
+        el.timedLife = 45
+        el.level = rank
+        this.effect(el, 'haste', 0.9, 'SUMMON')
+        this.sound('ready')
+        break
+      }
+      case 'mass_teleport': {
+        const keep = this.units.find((u) => u.team === 0 && !u.mobile && distance(u, p) < 140)
+        const dest = keep ?? this.units.find((u) => u.team === 0 && u.kind === 'keep')
+        if (!dest) return 'invalid'
+        const group = this.units.filter((u) => u.team === 0 && u.mobile && distance(u, h) < 150)
+        for (const u of group) {
+          const spot = u.flying ? { x: dest.x + 22, y: dest.y + 62 } : this.nav.nearest({ x: dest.x + (u === h ? 0 : 28), y: dest.y + 72 })
+          u.x = spot.x
+          u.y = spot.y
+          this.assign(u, 'idle')
+          this.effect(u, 'haste', 0.7)
+        }
+        this.sound('haste')
+        break
+      }
+      case 'storm_bolt': {
+        if (!target || !enemies(h, target)) return 'invalid'
+        const dmg = [0, 100, 210, 325][rank]
+        this.damage(target, dmg, 'Hero', true)
+        if (!target.spellImmune) target.stunTimer = Math.max(target.stunTimer, 3)
+        this.effect(h, 'bolt', 0.25, undefined, target, 24)
+        this.effect(target, 'strike', 0.7, 'STUN')
+        this.sound('strike')
+        break
+      }
+      case 'thunder_clap': {
+        const dmg = 20 + rank * 40
+        for (const u of this.units)
+          if (enemies(h, u) && !u.flying && distance(u, h) < 110 + u.r) {
+            this.damage(u, dmg, 'Hero', true)
+            if (!u.spellImmune) u.slowTimer = Math.max(u.slowTimer, 5)
+          }
+        this.effect(h, 'strike', 0.85, 'CLAP')
+        this.sound('strike')
+        break
+      }
+      case 'avatar': {
+        h.avatarTimer = 20
+        h.spellImmune = true
+        h.max += 300
+        h.hp += 300
+        this.effect(h, 'strike', 1.1, 'AVATAR')
+        this.sound('haste')
+        break
+      }
+      case 'flame_strike': {
+        this.zones.push({
+          x: p.x,
+          y: p.y,
+          kind: 'flame_strike',
+          team: 0,
+          r: 86,
+          life: 5,
+          total: 5,
+          tickAcc: 0,
+          dmg: 15 + rank * 30,
+        })
+        this.effect(p, 'strike', 1.1, 'FLAME')
+        this.sound('strike')
+        break
+      }
+      case 'banish': {
+        if (!target || !enemies(h, target) || target.spellImmune) return 'invalid'
+        target.banishTimer = 4 + rank * 2
+        target.slowTimer = Math.max(target.slowTimer, target.banishTimer)
+        this.effect(target, 'haste', 0.8, 'BANISH')
+        this.sound('haste')
+        break
+      }
+      case 'siphon_mana': {
+        if (!target || !enemies(h, target) || target.spellImmune) return 'invalid'
+        const drain = 20 + rank * 40
+        this.damage(target, drain * 0.65, 'Magic', true)
+        h.mana = Math.min(h.maxMana, h.mana + drain)
+        this.effect(h, 'bolt', 0.35, '+' + drain + ' MP', target, 24)
+        this.sound('heal')
+        break
+      }
+      case 'phoenix': {
+        const ph = this.spawn('phoenix', 0, h.x + 28, h.y + 18)
+        ph.timedLife = 40
+        this.effect(ph, 'strike', 1.2, 'PHOENIX')
+        this.sound('strike')
+        break
+      }
+    }
+    return ''
+  }
+
+  private castUnitAbility(ids: number[], ability: string, p?: Point, targetId?: number): string {
+    const units = ids.map((id) => this.find(id)).filter((u): u is Entity => !!u && u.team === 0)
+    if (!units.length) return 'invalid'
+    const target = targetId ? this.find(targetId) : undefined
+    if (ability === 'call_to_arms') {
+      for (const u of units) {
+        if (u.kind !== 'worker') continue
+        u.kind = 'militia'
+        u.max = stats.militia[0]
+        u.hp = Math.min(u.max, u.hp + 124)
+        u.timedLife = 45
+        u.cargo = false
+        this.assign(u, 'idle')
+        this.effect(u, 'haste', 0.6, 'MILITIA')
+      }
+      this.sound('haste')
+    } else if (ability === 'back_to_work') {
+      for (const u of units) {
+        if (u.kind !== 'militia') continue
+        u.kind = 'worker'
+        u.max = stats.worker[0]
+        u.hp = Math.min(u.hp, u.max)
+        u.timedLife = 0
+        this.assign(u, 'idle')
+      }
+    } else if (ability === 'defend') {
+      if (!this.upgrades.defend) return 'research'
+      for (const u of units) if (u.kind === 'guard') u.defending = !u.defending
+    } else if (ability === 'heal') {
+      const caster = units.find((u) => u.kind === 'priest' && u.mana >= 5)
+      const t = target ?? this.units.find((v) => v.team === 0 && v.mobile && v.hp < v.max && distance(v, caster ?? { x: 0, y: 0 }) < 170)
+      if (!caster || !t) return 'invalid'
+      caster.mana -= 5
+      t.hp = Math.min(t.max, t.hp + 25)
+      this.effect(t, 'heal', 0.55, '+25')
+      this.sound('heal')
+    } else if (ability === 'dispel') {
+      if (this.upgrades.priestTrain < 1 || !p) return 'research'
+      const caster = units.find((u) => u.kind === 'priest' && u.mana >= 75)
+      if (!caster) return 'cooldown'
+      caster.mana -= 75
+      for (const u of this.units)
+        if (distance(u, p) < 90) {
+          u.slowTimer = u.banishTimer = u.polyTimer = 0
+          if (enemies(caster, u) && u.timedLife > 0) this.damage(u, 200, 'Magic', true)
+        }
+      this.effect(p, 'heal', 0.75, 'DISPEL')
+      this.sound('heal')
+    } else if (ability === 'inner_fire') {
+      if (this.upgrades.priestTrain < 2) return 'research'
+      const caster = units.find((u) => u.kind === 'priest' && u.mana >= 35)
+      const t = target ?? this.units.find((v) => v.team === 0 && v.mobile && distance(v, caster ?? { x: 0, y: 0 }) < 170)
+      if (!caster || !t) return 'invalid'
+      caster.mana -= 35
+      t.innerFireTimer = 60
+      this.effect(t, 'strike', 0.65, 'INNER FIRE')
+      this.sound('haste')
+    } else if (ability === 'slow') {
+      const caster = units.find((u) => u.kind === 'sorceress' && u.mana >= 50)
+      if (!caster || !target || !enemies(caster, target) || target.spellImmune) return 'cooldown'
+      caster.mana -= 50
+      target.slowTimer = 15
+      this.effect(target, 'haste', 0.6, 'SLOW')
+    } else if (ability === 'invis') {
+      if (this.upgrades.sorcTrain < 1) return 'research'
+      const caster = units.find((u) => u.kind === 'sorceress' && u.mana >= 50)
+      const t = target ?? units[0]
+      if (!caster || !t || t.team !== 0) return 'cooldown'
+      caster.mana -= 50
+      t.invisTimer = 30
+      this.effect(t, 'haste', 0.7, 'INVIS')
+    } else if (ability === 'polymorph') {
+      if (this.upgrades.sorcTrain < 2) return 'research'
+      const caster = units.find((u) => u.kind === 'sorceress' && u.mana >= 220)
+      if (!caster || !target || !enemies(caster, target) || target.spellImmune) return 'cooldown'
+      caster.mana -= 220
+      target.polyTimer = 15
+      target.stunTimer = Math.max(target.stunTimer, 15)
+      this.effect(target, 'haste', 0.8, 'SHEEP')
+    } else if (ability === 'spell_steal') {
+      const caster = units.find((u) => u.kind === 'breaker')
+      if (!caster || !target) return 'invalid'
+      this.damage(target, 35 + this.upgrades.controlMagic * 25, 'Magic', true)
+      caster.innerFireTimer = 25
+      this.effect(caster, 'haste', 0.65, 'STEAL')
+    } else if (ability === 'flare') {
+      if (!p) return 'invalid'
+      this.zones.push({ x: p.x, y: p.y, kind: 'flare', team: 0, r: 220, life: 15, total: 15, tickAcc: 0, dmg: 0 })
+      this.effect(p, 'heal', 0.9, 'FLARE')
+      this.sound('ready')
+    } else if (ability === 'cloud') {
+      if (!p) return 'invalid'
+      this.zones.push({ x: p.x, y: p.y, kind: 'cloud', team: 0, r: 105, life: 15, total: 15, tickAcc: 0, dmg: 0 })
+      this.effect(p, 'haste', 1.0, 'CLOUD')
+      this.sound('haste')
+    } else if (ability === 'shackles') {
+      const caster = units.find((u) => u.kind === 'dragonhawk')
+      if (!caster || !target || !enemies(caster, target)) return 'invalid'
+      target.stunTimer = Math.max(target.stunTimer, 6)
+      this.damage(target, 120, 'Magic', true)
+      this.effect(caster, 'bolt', 0.4, 'SHACKLE', target, 46)
+    }
+    return ''
+  }
+
+  canAttack(u: Entity, v: Entity) {
+    if (!v.flying) return true
+    return !!unitMeta[u.kind].hitsAir || (u.kind === 'hero' && u.items.some((s) => s?.id === 'orb_fire'))
+  }
+
   reach(u: Entity) {
-    return u.kind === 'hero' && this.history.champion === 3 ? 115 : stats[u.kind][2]
+    if (u.kind === 'hero') {
+      if (u.heroClass) return HERO_DEFS[u.heroClass].reach
+      return this.history.champion === 3 ? 115 : stats.hero[2]
+    }
+    if (u.kind === 'archer' && u.team === 0 && this.upgrades.longRifles > 0) return stats.archer[2] + 45
+    return stats[u.kind][2]
   }
-  power(u: Entity) {
-    return (
-      stats[u.kind][1] +
-      (u.kind === 'hero' ? (this.level - 1) * 6 + (this.history.champion === 2 ? 8 : 0) : 0)
-    )
+
+  power(u: Entity): number {
+    let base: number = stats[u.kind][1]
+    if (u.kind === 'hero') {
+      const def = HERO_DEFS[u.heroClass ?? 'paladin']
+      base =
+        (u.heroClass ? def.dmg : stats.hero[1]) +
+        (u.level - 1) * Math.round(def.strPerLv + 2) +
+        (u.avatarTimer > 0 ? 20 : 0) +
+        (u.items.some((s) => s?.id === 'orb_fire') ? 10 : 0)
+      if (!u.heroClass && this.history.champion === 2) base += 8
+    } else if (u.team === 0) {
+      if (['guard', 'knight', 'militia'].includes(u.kind)) base += this.upgrades.meleeAtk * 3
+      if (['archer', 'mortar', 'copter', 'tank'].includes(u.kind)) base += this.upgrades.rangedAtk * 3
+      if (u.kind === 'elemental') base += (u.level - 1) * 8
+    }
+    if (u.innerFireTimer > 0) base = Math.round(base * 1.1)
+    return base
   }
-  damage(u: Entity, n: number) {
-    if (u.hp <= 0) return
-    u.hp -= n
+
+  armorOf(u: Entity) {
+    let a = unitMeta[u.kind].armor
+    if (u.kind === 'hero') {
+      a += Math.floor((u.level - 1) * 0.5)
+      if (u.avatarTimer > 0) a += 5
+    } else if (u.team === 0) {
+      if (!u.mobile) a += this.upgrades.masonry
+      else if (['guard', 'knight', 'copter', 'tank', 'militia'].includes(u.kind)) a += this.upgrades.plateArmor * 2
+      else if (['archer', 'mortar', 'gryphon', 'dragonhawk'].includes(u.kind)) a += this.upgrades.leatherArmor * 2
+    }
+    if (u.innerFireTimer > 0) a += 5
+    // Devotion Aura from nearby allied Paladins
+    if (u.team === 0 && u.mobile) {
+      for (const h of this.heroes) {
+        if (h.heroClass === 'paladin' && h.skillRanks[2] > 0 && distance(h, u) < 200) {
+          a += h.skillRanks[2] * 2
+          break
+        }
+      }
+    }
+    return a
+  }
+
+  damage(u: Entity, n: number, attackType: AttackType = '', isSpell = false) {
+    if (u.hp <= 0 || u.divineTimer > 0) return
+    if (isSpell && u.spellImmune) return
+    let mult = 1
+    if (!isSpell && attackType) {
+      mult = damageMultiplier(attackType, unitMeta[u.kind].armorType) * armorFactor(this.armorOf(u))
+      if (u.defending && attackType === 'Piercing') mult *= 0.5
+    }
+    if (u.banishTimer > 0 && (attackType === 'Magic' || isSpell)) mult *= 1.66
+    const dealt = Math.max(1, n * mult)
+    u.hp -= dealt
     u.flash = 0.15
     if (u.hp > 0) return
     this.effect(u, 'burst', 0.65)
+    if (u.team === 0 && u.mobile && u.kind !== 'hero' && u.timedLife === 0) {
+      this.deadAllies.unshift({ kind: u.kind, x: u.x, y: u.y })
+      if (this.deadAllies.length > 24) this.deadAllies.pop()
+    }
     if (u.team === 1 || u.team === 3) {
       this.kills++
-      this.xp += u.team === 3 ? 35 : u.mobile ? 25 : 50
+      const xpGain = u.team === 3 ? 35 : u.mobile ? 25 : 50
+      this.awardXp(xpGain)
       if (u.team === 3 && !this.units.some((v) => v.camp === u.camp && v.hp > 0)) {
         this.gold += 120
         this.addItem('hp_potion', 1)
@@ -540,33 +1404,84 @@ export class Game {
         this.message = 'camp'
         this.effect(u, 'mine', 1.8, '+120')
       }
-      if (this.xp >= 100) {
-        this.xp -= 100
-        this.level++
-        if (this.level < 7) this.points++
-        if (this.hero) {
-          this.hero.max += 55
-          this.hero.hp = this.hero.max
-          this.effect(this.hero, 'heal', 1.2, '↑ ' + this.level)
-        }
-      }
     }
     if (u.kind === 'hero') {
-      this.heroDead = true
+      const hc = u.heroClass ?? CHAMP_TO_HERO[this.history.champion] ?? 'paladin'
+      this.heroRecords.set(hc, {
+        level: u.level,
+        xp: u.xp,
+        points: u.points,
+        skillRanks: [...u.skillRanks] as [number, number, number, number],
+        items: u.items.map((s) => (s ? { ...s } : null)),
+        dead: true,
+        maxMana: u.maxMana,
+        maxHp: u.max - (u.avatarTimer > 0 ? 300 : 0),
+      })
+      this.heroDead = this.heroes.length <= 1
       this.message = 'heroDead'
     }
     if (u.kind === 'keep') this.result = u.team ? 'win' : 'loss'
   }
+
+  private awardXp(gain: number) {
+    const alive = this.heroes
+    if (!alive.length) {
+      this._fallbackXp += gain
+      if (this._fallbackXp >= 100) {
+        this._fallbackXp -= 100
+        this._fallbackLevel++
+        if (this._fallbackLevel < 10) this._fallbackPoints++
+      }
+      return
+    }
+    const share = Math.max(10, Math.round(gain / alive.length))
+    for (const h of alive) {
+      h.xp += share
+      while (h.xp >= 100 && h.level < 10) {
+        h.xp -= 100
+        h.level++
+        h.points++
+        h.max += 55
+        h.hp = h.max
+        h.maxMana += 25
+        h.mana = h.maxMana
+        this.effect(h, 'heal', 1.2, '↑ ' + h.level)
+      }
+    }
+  }
+
   move(u: Entity, to: Point, reach: number) {
     if (distance(u, to) <= reach) return true
+    const slowMult = u.slowTimer > 0 ? 0.52 : u.defending ? 0.65 : 1.0
+    const baseSpeed = u.kind === 'hero'
+      ? (u.heroClass ? HERO_DEFS[u.heroClass].speed : 64)
+      : u.kind === 'knight'
+        ? 74
+        : u.kind === 'copter'
+          ? 80
+          : u.kind === 'gryphon' || u.kind === 'dragonhawk' || u.kind === 'phoenix'
+            ? 72
+            : u.kind === 'ballista' || u.kind === 'tank'
+              ? 36
+              : !u.team
+                ? 56
+                : 43
+    const step = dt * baseSpeed * slowMult
+    if (u.flying) {
+      const d = distance(u, to)
+      u.moving = true
+      if (Math.abs(to.x - u.x) > 1) u.facing = Math.sign(to.x - u.x)
+      u.x = clamp(u.x + ((to.x - u.x) / d) * Math.min(d, step), 48, 1488)
+      u.y = clamp(u.y + ((to.y - u.y) / d) * Math.min(d, step), 48, 976)
+      return false
+    }
     if (!u.dest || distance(to, u.dest) > 9 || !u.route.length) {
       u.dest = pos(to)
       u.route = this.nav.route(u, to, reach)
     }
     const p = u.route[0]
     if (!p) return false
-    const d = distance(u, p),
-      step = dt * (u.kind === 'ballista' ? 33 : u.kind === 'hero' ? 64 : !u.team ? 56 : 43)
+    const d = distance(u, p)
     if (d > 0) {
       u.moving = true
       if (Math.abs(p.x - u.x) > 1) u.facing = Math.sign(p.x - u.x)
@@ -576,10 +1491,15 @@ export class Game {
     if (d <= step) u.route.shift()
     return false
   }
+
   labor(u: Entity) {
     const b = this.find(u.target)
     if (!b) return this.assign(u, 'idle')
-    const target = u.cargo ? this.units.find((v) => v.team === u.team && v.kind === 'keep')! : b
+    const lumber = b.kind === 'grove'
+    const dropoff = this.units
+      .filter((v) => v.team === u.team && !v.progress && isDropoff(v, lumber))
+      .sort((x, y) => distance(x, u) - distance(y, u))[0]
+    const target = u.cargo ? dropoff : b
     if (!target || !this.move(u, target, target.r + 13)) return
     u.work += dt
     if (u.order === 'gather') {
@@ -599,7 +1519,7 @@ export class Game {
               : 18
             : mining
               ? Math.round(18 * upkMult)
-              : 20
+              : 20 + this.upgrades.lumber * 5
         if (u.team === 1) {
           if (mining) this.enemyGold += amount
           else this.enemyWood += amount
@@ -613,16 +1533,10 @@ export class Game {
     } else {
       u.swing = u.work % 0.5
       if (b.progress > 0) {
-        // Human Power-Building: first builder contributes 1.0x, each extra builder adds 0.6x
         let rank = 0
         for (const w of this.units) {
           if (w === u) break
-          if (
-            w.team === u.team &&
-            w.order === 'build' &&
-            w.target === b.id &&
-            distance(w, b) <= b.r + 22
-          )
+          if (w.team === u.team && w.order === 'build' && w.target === b.id && distance(w, b) <= b.r + 22)
             rank++
         }
         const rate = rank === 0 ? 1.0 : 0.6
@@ -638,27 +1552,128 @@ export class Game {
       }
     }
   }
+
+  private tickBuildingProgress(u: Entity) {
+    if (u.upgradingTo && (u.researchLeft -= dt) <= 0.0001) {
+      const to = u.upgradingTo
+      u.upgradingTo = undefined
+      u.researchLeft = 0
+      if (to === 'keep2') {
+        u.tier = 2
+        u.max += 500
+        u.hp += 500
+        this.message = 'tier2'
+      } else if (to === 'keep3') {
+        u.tier = 3
+        u.max += 500
+        u.hp += 500
+        this.message = 'tier3'
+      } else {
+        u.kind = to
+        u.max = Math.round(stats[to][0] * (1 + this.upgrades.masonry * 0.2))
+        u.hp = u.max
+      }
+      this.sound('ready')
+      this.effect(u, 'heal', 1.0, '★')
+    }
+    if (u.researching && (u.researchLeft -= dt) <= 0.0001) {
+      const up = u.researching
+      u.researching = undefined
+      u.researchLeft = 0
+      this.upgrades[up]++
+      if (up === 'masonry') {
+        for (const b of this.units)
+          if (b.team === 0 && !b.mobile && b.hp > 0) {
+            const delta = Math.round(stats[b.kind][0] * 0.2)
+            b.max += delta
+            b.hp += delta
+          }
+      } else if (up === 'animalWar') {
+        for (const b of this.units)
+          if (b.team === 0 && ['knight', 'gryphon', 'dragonhawk'].includes(b.kind)) {
+            b.max += 120
+            b.hp += 120
+          }
+      } else if (up === 'priestTrain') {
+        for (const b of this.units)
+          if (b.team === 0 && b.kind === 'priest') {
+            b.maxMana += 100
+            b.mana += 100
+          }
+      } else if (up === 'sorcTrain') {
+        for (const b of this.units)
+          if (b.team === 0 && b.kind === 'sorceress') {
+            b.maxMana += 100
+            b.mana += 100
+          }
+      }
+      this.message = 'upgradeDone'
+      this.sound('ready')
+    }
+  }
+
   act(u: Entity) {
     u.moving = false
     u.cooldown -= dt
     u.flash -= dt
     u.swing -= dt
+    for (let i = 0; i < 4; i++) u.skillCds[i] = Math.max(0, u.skillCds[i] - dt)
+    u.stunTimer = Math.max(0, u.stunTimer - dt)
+    u.slowTimer = Math.max(0, u.slowTimer - dt)
+    u.banishTimer = Math.max(0, u.banishTimer - dt)
+    u.divineTimer = Math.max(0, u.divineTimer - dt)
+    u.innerFireTimer = Math.max(0, u.innerFireTimer - dt)
+    u.invisTimer = Math.max(0, u.invisTimer - dt)
+    u.polyTimer = Math.max(0, u.polyTimer - dt)
+    u.cloudTimer = Math.max(0, u.cloudTimer - dt)
+    if (u.avatarTimer > 0 && (u.avatarTimer -= dt) <= 0) {
+      u.spellImmune = false
+      u.max = Math.max(400, u.max - 300)
+      u.hp = Math.min(u.hp, u.max)
+    }
+    if (u.timedLife > 0 && (u.timedLife -= dt) <= 0) {
+      if (u.kind === 'militia') {
+        u.kind = 'worker'
+        u.max = stats.worker[0]
+        u.hp = Math.min(u.hp, u.max)
+      } else {
+        u.hp = 0
+        this.effect(u, 'burst', 0.45)
+        return
+      }
+    }
+    // Mana regeneration (with Brilliance Aura bonus from nearby Archmage)
+    if (u.maxMana > 0) {
+      let regen = u.kind === 'hero' ? 1.8 : 1.6
+      if (u.team === 0) {
+        for (const h of this.heroes) {
+          if (h.heroClass === 'archmage' && h.skillRanks[2] > 0 && distance(h, u) < 215) {
+            regen += 1.0 * h.skillRanks[2]
+            break
+          }
+        }
+      }
+      u.mana = Math.min(u.maxMana, u.mana + dt * regen)
+    }
     if (u.progress || isResource(u) || u.hp <= 0) return
+    if (!u.mobile) this.tickBuildingProgress(u)
     if (u.queue.length) {
       const nextKind = u.queue[0]
+      const nextHero = u.queueHeroes[0]
+      const isRevive = nextKind === 'hero' && !!nextHero && !!this.heroRecords.get(nextHero)?.dead
       u.work += dt
-      const needed = this.buildTime(nextKind, this.heroDead)
-      if (u.work >= needed) {
+      if (u.work >= this.buildTime(nextKind, isRevive)) {
         u.queue.shift()
+        u.queueHeroes.shift()
         const spawnP = { x: u.x + 10, y: u.y + u.r + 8 }
-        const recruit = this.spawn(nextKind, 0, spawnP.x, spawnP.y)
+        const recruit =
+          nextKind === 'hero'
+            ? this.spawnHeroEntity(nextHero ?? CHAMP_TO_HERO[this.history.champion] ?? 'paladin', spawnP.x, spawnP.y)
+            : this.spawn(nextKind, 0, spawnP.x, spawnP.y)
         if (nextKind === 'hero') {
-          recruit.hp = recruit.max =
-            (this.history.champion === 1 ? 740 : 570) + (this.level - 1) * 55
-          this.mana = 150
           if (!this.heroSummoned) {
             this.heroSummoned = true
-            this.addItem('hp_potion', 1)
+            this.addItem('hp_potion', 1, recruit)
           }
           this.heroDead = false
           this.message = 'revived'
@@ -668,6 +1683,31 @@ export class Game {
         else if (nextKind !== 'worker') this.assign(recruit, 'march', { x: u.x + 64, y: u.y + 54 })
         u.work = 0
         this.sound('ready')
+      }
+    }
+    if (u.stunTimer > 0 || u.cloudTimer > 0) return
+    // Priest auto-Heal & Sorceress auto-Slow
+    if (u.team === 0 && u.kind === 'priest' && u.mana >= 5 && u.cooldown <= 0) {
+      const injured = this.units.find(
+        (v) => v.team === 0 && v.mobile && v.hp < v.max && distance(v, u) < 155,
+      )
+      if (injured) {
+        u.mana -= 5
+        u.cooldown = 1.25
+        injured.hp = Math.min(injured.max, injured.hp + 25)
+        this.effect(injured, 'heal', 0.45, '+25')
+        return
+      }
+    }
+    if (u.team === 0 && u.kind === 'sorceress' && u.mana >= 50 && u.cooldown <= 0) {
+      const foe = this.units.find(
+        (v) => enemies(u, v) && v.mobile && !v.spellImmune && v.slowTimer <= 0 && distance(v, u) < 160,
+      )
+      if (foe) {
+        u.mana -= 50
+        u.cooldown = 1.5
+        foe.slowTimer = 10
+        this.effect(foe, 'haste', 0.45, 'SLOW')
       }
     }
     if (!this.power(u)) return
@@ -691,17 +1731,18 @@ export class Game {
       return
     }
     let t = this.find(u.order === 'attack' ? u.target : u.focus)
+    if (t && !this.canAttack(u, t)) t = undefined
     if (u.order === 'attack' && !t) {
       this.assign(u, 'idle')
       return
     }
     const reach = this.reach(u)
-    const sight = u.team === 3 ? 87 : u.order === 'hold' || !u.mobile ? reach : Math.max(104, reach + 12)
+    const sight = u.team === 3 ? 87 : u.order === 'hold' || !u.mobile ? reach : Math.max(110, reach + 16)
     if (t && u.order !== 'attack' && distance(u, t) > sight + t.r + 20) t = undefined
     if (!t) {
       let min = Infinity
       for (const v of this.units)
-        if (enemies(u, v) && v.hp > 0) {
+        if (enemies(u, v) && v.hp > 0 && this.canAttack(u, v)) {
           const d = distance(u, v) - v.r
           const priority = d + (v.mobile ? 0 : 45)
           if (d <= sight && priority < min) {
@@ -715,19 +1756,65 @@ export class Game {
       if (distance(u, t) <= reach + t.r) {
         u.facing = t.x >= u.x ? 1 : -1
         if (u.cooldown <= 0) {
-          u.cooldown =
-            (u.kind === 'ballista' ? 2.4 : u.kind === 'hero' ? 0.93 : 1.25) *
-            (!u.team && this.haste > 0 ? 0.6 : 1)
+          const interval =
+            u.kind === 'hero' && u.heroClass
+              ? HERO_DEFS[u.heroClass].attackInterval
+              : u.kind === 'ballista' || u.kind === 'mortar'
+                ? 2.4
+                : u.kind === 'cannon_tower'
+                  ? 2.0
+                  : 1.25
+          u.cooldown = interval * (!u.team && this.haste > 0 ? 0.6 : 1) * (u.slowTimer > 0 ? 1.45 : 1)
           u.swing = 0.3
+          u.invisTimer = 0
+          const atkType = unitMeta[u.kind].attackType
+          const dmg = this.power(u) * (u.kind === 'ballista' && !t.mobile ? 4 : 1)
           this.effect(
             u,
             reach > 80 ? 'bolt' : 'hit',
             0.21,
             undefined,
             t,
-            u.mobile ? 19 : u.team === 1 ? 70 : 50,
+            u.flying ? 48 : u.mobile ? 19 : u.team === 1 ? 70 : 50,
           )
-          this.damage(t, this.power(u) * (u.kind === 'ballista' && !t.mobile ? 4 : 1))
+          this.damage(t, dmg, atkType)
+          // Special on-hit mechanics
+          if (u.kind === 'mortar' || u.kind === 'cannon_tower' || u.kind === 'phoenix') {
+            for (const s of this.units)
+              if (s !== t && enemies(u, s) && !s.flying && distance(s, t) < 52)
+                this.damage(s, dmg * 0.45, atkType)
+          }
+          if (u.kind === 'copter' && this.upgrades.flak > 0 && t.flying) {
+            for (const s of this.units)
+              if (s !== t && enemies(u, s) && s.flying && distance(s, t) < 60)
+                this.damage(s, dmg * 0.5, atkType)
+          }
+          if (u.kind === 'tank' && this.upgrades.barrage > 0) {
+            for (const s of this.units)
+              if (s !== t && enemies(u, s) && distance(s, u) < 120)
+                this.damage(s, 14, 'Piercing')
+          }
+          if (u.kind === 'gryphon' && this.upgrades.stormHammers > 0) {
+            const bounce = this.units.find((s) => s !== t && enemies(u, s) && distance(s, t) < 75)
+            if (bounce) this.damage(bounce, dmg * 0.5, 'Magic')
+          }
+          if (u.kind === 'breaker' || u.kind === 'arcane_tower') {
+            if (t.maxMana > 0) t.mana = Math.max(0, t.mana - 20)
+            if (t.timedLife > 0) this.damage(t, 20, 'Magic', true)
+          }
+          if (u.kind === 'hero' && u.heroClass === 'mountain_king' && u.skillRanks[2] > 0) {
+            const chance = 15 + u.skillRanks[2] * 10
+            if ((this.tick * 17 + u.id * 31) % 100 < chance) {
+              this.damage(t, 25, 'Hero', true)
+              if (!t.spellImmune) t.stunTimer = Math.max(t.stunTimer, 1.5)
+              this.effect(t, 'strike', 0.45, 'BASH')
+            }
+          }
+          if (u.kind === 'hero' && u.items.some((s) => s?.id === 'orb_fire')) {
+            for (const s of this.units)
+              if (s !== t && enemies(u, s) && distance(s, t) < 55)
+                this.damage(s, 10, 'Magic', true)
+          }
           this.sound('hit')
         }
       } else if (u.mobile && u.order !== 'hold') this.move(u, t, reach + t.r)
@@ -743,6 +1830,25 @@ export class Game {
     } else if ((u.team === 1 || u.team === 3) && u.mobile && distance(u, u.home) > 50)
       this.move(u, u.home, 12)
   }
+
+  private tickZones() {
+    this.zones = this.zones.filter((z) => {
+      z.life -= dt
+      z.tickAcc += dt
+      if (z.kind === 'cloud') {
+        for (const u of this.units)
+          if (u.team === 1 && !u.mobile && distance(u, z) < z.r + u.r) u.cloudTimer = 0.25
+      } else if ((z.kind === 'blizzard' || z.kind === 'flame_strike') && z.tickAcc >= 1.0) {
+        z.tickAcc -= 1.0
+        for (const u of this.units)
+          if (u.team !== z.team && u.team !== 2 && u.hp > 0 && distance(u, z) < z.r + u.r)
+            this.damage(u, z.dmg, 'Magic', true)
+        this.effect(z, z.kind === 'blizzard' ? 'haste' : 'strike', 0.65)
+      }
+      return z.life > 0
+    })
+  }
+
   raid() {
     this.raids++
     const barracks = this.units.find((u) => u.team === 1 && u.kind === 'barracks')
@@ -763,22 +1869,24 @@ export class Game {
     this.message = threat ? 'defend' : 'raid'
     this.nextRaid = this.tick + 1500
   }
+
   step() {
     if (this.result) return
     this.tick++
     this.history.length = this.tick
     this.effects = this.effects.filter((e) => (e.life -= dt) > 0)
-    for (const k of ['strike', 'heal', 'haste'] as const) this.cds[k] = Math.max(0, this.cds[k] - dt)
+    for (let i = 0; i < 4; i++) this._fallbackCds[i] = Math.max(0, this._fallbackCds[i] - dt)
     this.haste = Math.max(0, this.haste - dt)
-    this.mana = Math.min(150, this.mana + dt * (this.history.champion === 0 ? 2.6 : 1.8))
     if (this.research > 0 && (this.research -= dt) <= 0.00001) {
       this.research = -1
+      this.upgrades.siegecraft = 1
       this.message = 'research'
       this.sound('ready')
     }
+    this.tickZones()
     if (this.tick >= this.nextRaid) this.raid()
     for (const u of this.units) this.act(u)
-    const moving = this.units.filter((u) => u.mobile)
+    const moving = this.units.filter((u) => u.mobile && !u.flying)
     for (const u of moving)
       for (const v of moving) {
         if (u === v) continue

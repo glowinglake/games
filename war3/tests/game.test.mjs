@@ -1,6 +1,15 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { Game, stats, foodCost } from '../src/game.ts'
+import {
+  Game,
+  HERO_CLASSES,
+  HERO_DEFS,
+  ITEM_DEFS,
+  UPGRADE_DEFS,
+  stats,
+  foodCost,
+} from '../src/game.ts'
+import { armorFactor, damageMultiplier } from '../src/human.ts'
 import { land } from '../src/navigation.ts'
 
 const run = (game, n) => {
@@ -85,7 +94,7 @@ test('Altar of Kings summons first Hero free (5 food), revives for gold after de
   run(g, 210)
   assert.ok(g.hero)
   assert.equal(g.heroSummoned, true)
-  assert.equal(g.hero.max, 740)
+  assert.equal(g.hero.max, HERO_DEFS.mountain_king.hp)
   assert.equal(g.items[0].id, 'hp_potion')
 
   // Kill hero -> must revive at Altar for gold (no auto-revive)
@@ -102,7 +111,7 @@ test('Altar of Kings summons first Hero free (5 food), revives for gold after de
   run(g, 250)
   assert.ok(g.hero)
   assert.equal(g.heroDead, false)
-  assert.equal(g.hero.max, 740)
+  assert.equal(g.hero.max, HERO_DEFS.mountain_king.hp)
 })
 
 test('7-slot production queue, indexed cancel refund and food cap', () => {
@@ -139,12 +148,12 @@ test('neutral camps drop HP & Mana potions into 6-slot inventory and grant XP', 
   assert.equal(g.level, 2)
   g.damage(g.hero, 300)
   assert.equal(g.issue({ type: 'potion' }), '')
-  assert.equal(g.hero.hp, g.hero.max - 60)
+  assert.equal(g.hero.hp, g.hero.max - 50)
   assert.equal(g.potions, 1)
   g.mana = 20
   const mpSlot = g.items.findIndex((s) => s?.id === 'mp_potion')
   assert.equal(g.issue({ type: 'useItem', slot: mpSlot }), '')
-  assert.equal(g.mana, 120)
+  assert.equal(g.mana, 170)
 })
 
 test('siegecraft research unlocks anti-structure ballistas', () => {
@@ -170,7 +179,9 @@ test('siegecraft research unlocks anti-structure ballistas', () => {
     ids: [siege.id],
   })
   g.step()
-  assert.equal(tower.hp, tower.max - 96)
+  // WC3 Ballista: 24 dmg * 4 (anti-building) * 1.5 (Siege vs Fortified) * armorFactor(5)
+  const expected = tower.max - 24 * 4 * damageMultiplier('Siege', 'Fortified') * armorFactor(5)
+  assert.ok(Math.abs(tower.hp - expected) < 0.001)
   assert.ok(g.reach(siege) > g.reach(tower))
 })
 
@@ -196,14 +207,37 @@ test('patrol order swaps between origin and destination; night limits sight', ()
 })
 
 test('army crosses bridges, destroys keep, and replays deterministically', () => {
+  const setup = (target) => {
+    target.gold = 1200
+    target.wood = 600
+    target.spawn('farm', 0, 260, 620)
+    target.spawn('farm', 0, 340, 620)
+  }
   const g = new Game(0, true)
+  setup(g)
   const barracks = byKind(g, 'barracks')
+  assert.ok(barracks)
   let crossing = false
   for (let i = 0; i < 6500 && !g.result; i++) {
-    if (i === 50) g.issue({ type: 'order', order: 'gather', ids: [g.units.find((u) => u.team === 0 && u.kind === 'worker').id], p: { x: 145, y: 313 }, target: byKind(g, 'mine')?.id })
-    if (i % 150 === 0 && i < 1200) g.issue({ type: 'train', id: barracks.id, kind: i % 300 ? 'guard' : 'archer' })
+    if (i === 1) g.issue({ type: 'research' })
+    if (i === 50)
+      g.issue({
+        type: 'order',
+        order: 'gather',
+        ids: [g.units.find((u) => u.team === 0 && u.kind === 'worker').id],
+        p: { x: 145, y: 313 },
+        target: byKind(g, 'mine')?.id,
+      })
+    if (i === 450) g.issue({ type: 'train', id: barracks.id, kind: 'ballista' })
+    else if (i % 150 === 0 && i < 1200)
+      g.issue({ type: 'train', id: barracks.id, kind: i % 300 ? 'guard' : 'archer' })
     if (i === 1300)
-      g.issue({ type: 'order', order: 'march', ids: g.army.map((u) => u.id), p: { x: 1218, y: 444 } })
+      g.issue({
+        type: 'order',
+        order: 'march',
+        ids: g.army.map((u) => u.id),
+        p: { x: 1218, y: 444 },
+      })
     if (i === 1650) g.issue({ type: 'cast', skill: 'haste', p: { x: 0, y: 0 } })
     if (i === 1790) g.issue({ type: 'cast', skill: 'heal', p: { x: 0, y: 0 } })
     g.step()
@@ -216,6 +250,7 @@ test('army crosses bridges, destroys keep, and replays deterministically', () =>
   assert.ok(crossing)
   assert.equal(g.result, 'win')
   const copy = new Game(0, true)
+  setup(copy)
   const log = JSON.parse(JSON.stringify(g.history))
   let cursor = 0
   while (copy.tick < log.length && !copy.result) {
@@ -224,4 +259,176 @@ test('army crosses bridges, destroys keep, and replays deterministically', () =>
   }
   assert.equal(copy.result, 'win')
   assert.deepEqual(copy.units, g.units)
+})
+
+test('WC3 Human tech tree: Town Hall -> Keep -> Castle & building prerequisites', () => {
+  const g = new Game()
+  g.gold = 9999
+  g.wood = 9999
+  const keep = byKind(g, 'keep')
+  assert.equal(g.maxTier, 1)
+  assert.ok(g.buildingReq('sanctum'))
+  assert.ok(g.buildingReq('workshop'))
+  assert.ok(g.buildingReq('aviary'))
+
+  // Upgrade to Keep (Tier 2)
+  assert.equal(g.issue({ type: 'upgradeBuilding', id: keep.id, to: 'keep2' }), '')
+  run(g, 22 * 20 + 5)
+  assert.equal(keep.tier, 2)
+  assert.equal(g.maxTier, 2)
+  assert.equal(g.buildingReq('sanctum'), '')
+  assert.ok(g.buildingReq('workshop')) // Still needs Blacksmith
+
+  g.spawn('blacksmith', 0, 280, 560)
+  assert.equal(g.buildingReq('workshop'), '')
+  assert.ok(g.buildingReq('aviary')) // Still needs Tier 3 + Lumber Mill
+
+  // Upgrade to Castle (Tier 3)
+  assert.equal(g.issue({ type: 'upgradeBuilding', id: keep.id, to: 'keep3' }), '')
+  run(g, 25 * 20 + 5)
+  assert.equal(keep.tier, 3)
+  assert.equal(g.maxTier, 3)
+  assert.ok(g.buildingReq('aviary'))
+  g.spawn('mill', 0, 200, 520)
+  assert.equal(g.buildingReq('aviary'), '')
+  assert.equal(g.recruitReq('knight'), '')
+})
+
+test('all 4 Human Heroes summonable at Castle with unique spells', () => {
+  const g = new Game()
+  g.gold = 9999
+  g.wood = 9999
+  const keep = byKind(g, 'keep')
+  keep.tier = 3
+  g.spawn('farm', 0, 220, 620)
+  g.spawn('farm', 0, 300, 620)
+  g.spawn('farm', 0, 380, 620)
+  const altar = g.spawn('altar', 0, 455, 530)
+
+  for (const hc of HERO_CLASSES.slice(0, 3)) {
+    assert.equal(g.issue({ type: 'summonHero', id: altar.id, heroClass: hc }), '')
+  }
+  run(g, 1100)
+  assert.equal(g.heroes.length, 3)
+  assert.deepEqual(
+    g.heroes.map((h) => h.heroClass).sort(),
+    ['archmage', 'mountain_king', 'paladin'],
+  )
+
+  // Test Archmage Water Elemental, Mountain King Thunder Clap, Paladin Divine Shield
+  const am = g.heroes.find((h) => h.heroClass === 'archmage')
+  const mk = g.heroes.find((h) => h.heroClass === 'mountain_king')
+  const pal = g.heroes.find((h) => h.heroClass === 'paladin')
+  am.points = 1
+  mk.points = 1
+  pal.points = 1
+  assert.equal(g.issue({ type: 'learnSkill', heroId: am.id, slot: 1 }), '')
+  assert.equal(g.issue({ type: 'heroSpell', heroId: am.id, slot: 1, p: { x: am.x, y: am.y } }), '')
+  assert.ok(g.units.some((u) => u.team === 0 && u.kind === 'elemental'))
+
+  assert.equal(g.issue({ type: 'learnSkill', heroId: pal.id, slot: 1 }), '')
+  assert.equal(g.issue({ type: 'heroSpell', heroId: pal.id, slot: 1, p: { x: pal.x, y: pal.y } }), '')
+  assert.ok(pal.divineTimer > 0)
+  const hpBefore = pal.hp
+  g.damage(pal, 200)
+  assert.equal(pal.hp, hpBefore) // Invulnerable under Divine Shield!
+
+  assert.equal(g.issue({ type: 'learnSkill', heroId: mk.id, slot: 1 }), '')
+  const enemy = g.spawn('guard', 1, mk.x + 20, mk.y)
+  assert.equal(g.issue({ type: 'heroSpell', heroId: mk.id, slot: 1, p: { x: mk.x, y: mk.y } }), '')
+  assert.ok(enemy.slowTimer > 0)
+
+  // Blood Mage Flame Strike zone + Phoenix summon
+  const bm = g.spawn('hero', 0, 420, 420)
+  bm.heroClass = 'blood_mage'
+  bm.maxMana = HERO_DEFS.blood_mage.mana
+  bm.mana = bm.maxMana
+  bm.level = 6
+  bm.points = 2
+  assert.equal(g.issue({ type: 'learnSkill', heroId: bm.id, slot: 0 }), '')
+  assert.equal(g.issue({ type: 'learnSkill', heroId: bm.id, slot: 3 }), '')
+  assert.equal(g.issue({ type: 'heroSpell', heroId: bm.id, slot: 0, p: { x: bm.x + 50, y: bm.y } }), '')
+  assert.ok(g.zones.some((z) => z.kind === 'flame_strike'))
+  bm.mana = bm.maxMana
+  assert.equal(g.issue({ type: 'heroSpell', heroId: bm.id, slot: 3, p: { x: bm.x, y: bm.y } }), '')
+  assert.ok(g.units.some((u) => u.team === 0 && u.kind === 'phoenix'))
+})
+
+test('Peasant Call to Arms, Scout Tower upgrades, Blacksmith & Vault shop items', () => {
+  const g = new Game()
+  g.gold = 9999
+  g.wood = 9999
+  const w = g.units.find((u) => u.team === 0 && u.kind === 'worker')
+  assert.equal(g.issue({ type: 'unitAbility', ids: [w.id], ability: 'call_to_arms' }), '')
+  assert.equal(w.kind, 'militia')
+  assert.equal(g.issue({ type: 'unitAbility', ids: [w.id], ability: 'back_to_work' }), '')
+  assert.equal(w.kind, 'worker')
+
+  // Scout Tower -> Cannon Tower requires Workshop
+  const scout = g.spawn('scout_tower', 0, 260, 430)
+  assert.equal(g.issue({ type: 'upgradeBuilding', id: scout.id, to: 'cannon_tower' }), 'tech')
+  g.spawn('workshop', 0, 220, 520)
+  assert.equal(g.issue({ type: 'upgradeBuilding', id: scout.id, to: 'cannon_tower' }), '')
+  run(g, 10 * 20 + 5)
+  assert.equal(scout.kind, 'cannon_tower')
+
+  // Blacksmith weapon upgrade & Lumber Mill Masonry
+  const bs = g.spawn('blacksmith', 0, 300, 580)
+  assert.equal(g.issue({ type: 'startUpgrade', id: bs.id, upgrade: 'meleeAtk' }), '')
+  run(g, UPGRADE_DEFS.meleeAtk.time * 20 + 5)
+  assert.equal(g.upgrades.meleeAtk, 1)
+
+  // Arcane Vault item purchase (Scroll of Town Portal & Orb of Fire)
+  const keep = byKind(g, 'keep')
+  keep.tier = 3
+  const vault = g.spawn('vault', 0, 360, 580)
+  const hero = g.spawn('hero', 0, 500, 500)
+  hero.heroClass = 'paladin'
+  assert.equal(g.issue({ type: 'buyItem', shopId: vault.id, heroId: hero.id, item: 'orb_fire' }), '')
+  assert.equal(g.issue({ type: 'buyItem', shopId: vault.id, heroId: hero.id, item: 'scroll_tp' }), '')
+  assert.equal(hero.items[0].id, 'orb_fire')
+  assert.equal(hero.items[1].id, 'scroll_tp')
+  assert.equal(g.issue({ type: 'useItem', slot: 1, heroId: hero.id }), '')
+  assert.ok(Math.hypot(hero.x - keep.x, hero.y - keep.y) < 120)
+  assert.equal(ITEM_DEFS.orb_fire.gold, 275)
+})
+
+test('Sanctum/Workshop/Aviary abilities, air units fly over river, and WC3 armor math', () => {
+  const g = new Game()
+  g.gold = 9999
+  g.wood = 9999
+  // Air unit can cross river freely
+  const gryphon = g.spawn('gryphon', 0, 620, 460)
+  assert.ok(gryphon.flying)
+  g.issue({ type: 'order', order: 'walk', ids: [gryphon.id], p: { x: 880, y: 460 } })
+  run(g, 120)
+  assert.ok(gryphon.x > 790)
+
+  // Mortar Flare reveals fog zone; Dragonhawk Cloud blinds towers
+  const mortar = g.spawn('mortar', 0, 380, 420)
+  const dh = g.spawn('dragonhawk', 0, 420, 420)
+  assert.equal(g.issue({ type: 'unitAbility', ids: [mortar.id], ability: 'flare', p: { x: 900, y: 450 } }), '')
+  assert.ok(g.zones.some((z) => z.kind === 'flare'))
+  assert.equal(g.issue({ type: 'unitAbility', ids: [dh.id], ability: 'cloud', p: { x: 1071, y: 410 } }), '')
+  assert.ok(g.zones.some((z) => z.kind === 'cloud'))
+
+  // Priest Heal / Sorceress Slow / Footman Defend vs Piercing
+  const guard = g.spawn('guard', 0, 400, 450)
+  g.upgrades.defend = 1
+  assert.equal(g.issue({ type: 'unitAbility', ids: [guard.id], ability: 'defend' }), '')
+  assert.equal(guard.defending, true)
+  const hp0 = guard.hp
+  g.damage(guard, 100, 'Piercing')
+  const dmgDefend = hp0 - guard.hp
+  guard.defending = false
+  guard.hp = hp0
+  g.damage(guard, 100, 'Piercing')
+  const dmgNormal = hp0 - guard.hp
+  assert.ok(Math.abs(dmgDefend - dmgNormal * 0.5) < 0.01)
+
+  // Verify WC3 attack-vs-armor multipliers
+  assert.equal(damageMultiplier('Magic', 'Heavy'), 2.0)
+  assert.equal(damageMultiplier('Piercing', 'Light'), 2.0)
+  assert.equal(damageMultiplier('Siege', 'Fortified'), 1.5)
+  assert.equal(damageMultiplier('Piercing', 'Fortified'), 0.35)
 })
