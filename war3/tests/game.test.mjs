@@ -515,3 +515,54 @@ test('rally points: workers auto-gather/build, troops follow moving Hero/attack 
   }
   assert.equal(copy.tick, g.tick)
 })
+
+test('Peasant reaches and builds unfinished Altar even from blocked/quantized East/West grid edge', () => {
+  const g = new Game()
+  const altar = g.spawn('altar', 0, 500, 500)
+  altar.progress = stats.altar[6]
+  altar.hp = altar.max * 0.2
+  // Surround north/south slightly to force east-side approach near Navigation.block boundary
+  g.spawn('farm', 0, 500, 420)
+  g.spawn('farm', 0, 500, 580)
+  const w = g.units.find((u) => u.team === 0 && u.kind === 'worker')
+  w.x = altar.x + altar.r + 16
+  w.y = altar.y + 4
+  assert.equal(
+    g.issue({ type: 'order', order: 'build', ids: [w.id], p: { x: altar.x, y: altar.y }, target: altar.id }),
+    '',
+  )
+  // Verify Navigation.route returns a valid waypoint when already at best cell
+  const route = g.nav.route({ x: altar.x + altar.r + 11, y: altar.y }, altar, altar.r + 13)
+  assert.ok(Array.isArray(route))
+  const startProg = altar.progress
+  run(g, 380)
+  assert.ok(altar.progress < startProg, 'expected Peasant on edge to make progress building Altar')
+  assert.equal(altar.progress, 0)
+})
+
+test('melee combat and hold-position units do not drift from nearby unit separation', () => {
+  const g = new Game()
+  g.nextRaid = Infinity
+  // Test in open ground south of base (away from starting idle Peasants)
+  const a1 = g.spawn('guard', 0, 320, 690)
+  const a2 = g.spawn('guard', 0, 320, 712)
+  const foe = g.spawn('guard', 1, 342, 700)
+  a1.hp = a1.max = a2.hp = a2.max = foe.hp = foe.max = 2000
+  g.step()
+  const a1Start = { x: a1.x, y: a1.y }
+  run(g, 120)
+  assert.ok(
+    Math.hypot(a1.x - a1Start.x, a1.y - a1Start.y) < 12,
+    `expected melee guard not to drift during combat (moved ${Math.hypot(a1.x - a1Start.x, a1.y - a1Start.y).toFixed(1)})`,
+  )
+
+  // Hold-position unit must not be shoved aside by a passing ally
+  const holder = g.spawn('guard', 0, 480, 690)
+  const passer = g.spawn('guard', 0, 430, 690)
+  g.issue({ type: 'order', order: 'hold', ids: [holder.id], p: { x: holder.x, y: holder.y } })
+  g.issue({ type: 'order', order: 'walk', ids: [passer.id], p: { x: 530, y: 690 } })
+  const hStart = { x: holder.x, y: holder.y }
+  run(g, 80)
+  assert.equal(holder.x, hStart.x)
+  assert.equal(holder.y, hStart.y)
+})

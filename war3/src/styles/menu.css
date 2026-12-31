@@ -1,0 +1,359 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  color: #fff4d1;
+  background: #0b0d16;
+  font-family: Georgia, 'Songti SC', 'STSong', serif;
+  user-select: none;
+  --gold: #edcf82;
+  --gold-bright: #ffe8a6;
+  --gold-dark: #7a5522;
+  --hud: clamp(154px, 21.5vh, 198px);
+}
+body {
+  margin: 0;
+  overflow: hidden;
+}
+[hidden] {
+  display: none !important;
+}
+#world,
+#shade,
+#overlay,
+#loading {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+#shade {
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #060912ec, #0b1127ab 17%, transparent 42%),
+    linear-gradient(0deg, #0c122866, transparent 26%),
+    radial-gradient(ellipse at 60% 48%, transparent 55%, #08091850);
+}
+#menu {
+  width: 356px;
+  position: absolute;
+  left: 4.8vw;
+  top: 50%;
+  transform-origin: left center;
+  transform: translateY(-50%) scale(var(--scale));
+  font-weight: bold;
+}
+header {
+  padding-left: 7px;
+  margin-bottom: 22px;
+  width: max-content;
+  text-align: center;
+  filter: drop-shadow(0 3px 2px #180700);
+}
+h1 {
+  margin: 0;
+  line-height: 1.13;
+  font-size: 92px;
+  font-weight: 900;
+  letter-spacing: 12px;
+  background: linear-gradient(#fff8ca 8%, #ffe98b 40%, #e29c39 60%, #9b3017 81%, #ffe386 99%);
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1px #ffd17970;
+}
+#subtitle {
+  font-size: 17px;
+  letter-spacing: 6px;
+  color: #fff1cb;
+}
+html[lang='en'] h1 {
+  font-size: 54px;
+  letter-spacing: -1px;
+  font-variant: small-caps;
+}
+html[lang='en'] #subtitle {
+  font-size: 14px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.frame,
+.metal,
+.console-wing,
+.console-arch,
+.console-inv {
+  background:
+    linear-gradient(180deg, #2b2d3bf2, #191b27f7 48%, #0e101afa),
+    url('/art/valley.png') center/cover;
+  border: 3px ridge #dfbd6e;
+  outline: 1px solid #4d3213;
+  box-shadow:
+    0 5px 20px #060409d4,
+    inset 0 0 0 2px #2c1e10,
+    inset 0 0 0 3px #efd38c66,
+    inset 0 0 20px #05040b;
+}
+.frame {
+  position: relative;
+  padding: 18px 17px 15px;
+}
+.frame:before,
+.frame:after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 9px 9px, #6c431b 2px, #fff4b6 3px, #ad6b20 5px, transparent 6px),
+    radial-gradient(circle at 17px 17px, transparent 8px, #e9be69 9px, transparent 10px) 0 0/28px 28px
+      no-repeat,
+    linear-gradient(135deg, transparent 15px, #e5c07e 16px, transparent 17px) 0 0/29px 29px no-repeat,
+    radial-gradient(circle at calc(100% - 9px) 9px, #6c431b 2px, #fff4b6 3px, #ad6b20 5px, transparent 6px),
+    radial-gradient(circle at 11px 17px, transparent 8px, #e9be69 9px, transparent 10px) 100% 0/28px 28px
+      no-repeat,
+    linear-gradient(225deg, transparent 15px, #e5c07e 16px, transparent 17px) 100% 0/29px 29px no-repeat;
+}
+.frame:after {
+  transform: rotate(180deg);
+}
+button {
+  font: inherit;
+  color: #fff6db;
+  text-shadow: 0 1px 3px black;
+  background: linear-gradient(#393a44, #20212d 49%, #161724 51%, #10131e);
+  border: 1px solid #d4b97c;
+  border-radius: 3px;
+  box-shadow:
+    inset 0 0 4px #af8e4f66,
+    0 2px 2px #0008;
+  cursor: pointer;
+  font-weight: bold;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+button:hover,
+button:focus-visible,
+button.active {
+  color: white;
+  border-color: #fff4ba;
+  box-shadow:
+    inset 0 0 11px #ffda6888,
+    0 0 6px #ffc14a8a;
+  filter: brightness(1.16);
+}
+button:focus-visible {
+  outline: 2px solid #ffe49c;
+  outline-offset: 1px;
+}
+button:active {
+  transform: translateY(1px);
+}
+button.primary {
+  width: 100%;
+  height: 46px;
+  background: linear-gradient(#cb935a, #9f4832 47%, #76271b 51%, #3e1011);
+  font-size: 18px;
+  letter-spacing: 1px;
+  border: 2px ridge #ffe4a1;
+}
+#lords {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+}
+#lords button {
+  height: 72px;
+  border-radius: 6px;
+  border-width: 2px;
+}
+#lords button:not(.active) {
+  filter: saturate(0.78) brightness(0.89);
+}
+.rule {
+  height: 3px;
+  margin: 12px 0;
+  background: linear-gradient(90deg, transparent, #9f8248 40%, #ebd281 90%, #926f37);
+  position: relative;
+}
+.rule:after {
+  content: '◆';
+  color: #ffedaa;
+  font-size: 12px;
+  position: absolute;
+  right: 10%;
+  top: -7px;
+}
+.pairs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin: 8px 0;
+}
+.pairs button {
+  height: 36px;
+  font-size: 15px;
+}
+#settings,
+.options {
+  font-size: 13px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+}
+.row label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.row button {
+  font-size: 13px;
+  flex: 1;
+  padding: 2px 5px;
+  border-color: #827552;
+}
+.row button.active {
+  border-color: #ffdf8e;
+  background: #605333;
+}
+.row span {
+  min-width: 62px;
+}
+.row .val {
+  min-width: 38px;
+  text-align: right;
+  font-size: 12px;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+.row.small {
+  margin-top: 7px;
+  font-size: 12px;
+  gap: 13px;
+}
+.row.small span {
+  flex: 2;
+}
+.desc {
+  font-size: 11px;
+  color: #d3cebc;
+  padding: 4px 0;
+}
+input {
+  margin: 0;
+  accent-color: #ffe593;
+}
+
+/* Native range sliders styled per Modern Web Guidance */
+input[type='range'] {
+  --slider-track-size: 5px;
+  --slider-thumb-size: 11px;
+  --slider-track-radius: 3px;
+  --slider-track-color: #3a342a;
+  --slider-fill-color: #e6bf64;
+  --slider-thumb-color: #fff2be;
+  --attr-min: attr(min type(<number>), 0);
+  --attr-max: attr(max type(<number>), 100);
+  --control-value: attr(value type(<number>), 50);
+  --slider-progress: calc(progress(var(--control-value), var(--attr-min), var(--attr-max)) * 100%);
+  appearance: none;
+  flex: 1;
+  min-inline-size: 0;
+  block-size: 22px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+@supports not (opacity: progress(1, 0, 100)) {
+  input[type='range'] {
+    --slider-progress: calc(
+      (var(--control-value) - var(--attr-min)) / (var(--attr-max) - var(--attr-min)) * 100%
+    );
+  }
+}
+input[type='range']::-webkit-slider-runnable-track {
+  block-size: var(--slider-track-size);
+  border: 1px solid #6b532b;
+  border-radius: var(--slider-track-radius);
+  background: linear-gradient(
+    to right,
+    var(--slider-fill-color) var(--slider-progress),
+    var(--slider-track-color) var(--slider-progress)
+  );
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2 - 1px);
+  border: 1px solid #754e16;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  background: var(--slider-thumb-color);
+  box-shadow: 0 0 6px #ffc01d99;
+}
+input[type='range']::-moz-range-track {
+  block-size: var(--slider-track-size);
+  border: 1px solid #6b532b;
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-track-color);
+}
+input[type='range']::-moz-range-progress {
+  block-size: var(--slider-track-size);
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-fill-color);
+}
+input[type='range']::-moz-range-thumb {
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  border: 1px solid #754e16;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  background: var(--slider-thumb-color);
+  box-shadow: 0 0 6px #ffc01d99;
+}
+input[type='range']:focus-visible {
+  outline: 2px solid var(--slider-fill-color);
+  outline-offset: 2px;
+}
+
+#overlay,
+#loading {
+  display: grid;
+  place-items: center;
+  background: #04061288;
+  z-index: 6;
+}
+#loading {
+  background: #101221;
+  color: var(--gold);
+  font-size: 48px;
+  letter-spacing: 8px;
+}
+#dialog {
+  width: min(500px, 95vw);
+  padding: 25px 32px;
+  text-align: center;
+  max-height: 96vh;
+  overflow: auto;
+}
+#dialog h2 {
+  font-size: 24px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  margin: 0;
+}
+#dialog p,
+#dialog .options {
+  text-align: left;
+  line-height: 1.65;
+}
+#dialog > button {
+  margin: 6px 4px;
+  min-width: 104px;
+}

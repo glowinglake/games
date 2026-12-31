@@ -1,3 +1,4 @@
+import { unitsById } from '../factions/roster.ts'
 import * as T from 'three'
 import { W, H } from '../navigation.ts'
 import type { Game } from '../game.ts'
@@ -80,10 +81,10 @@ export class Vision {
     // Green stores the ritual soil tint independently of red visibility.
     c.globalCompositeOperation = 'multiply'
     for (const u of game.units) {
-      if (!u.undead || u.progress || !(u.kind === 'keep' || u.kind === 'farm')) continue
+      if (u.progress || !unitsById[u.unitId].sanctuary) continue
       const x = u.x / 4,
         y = u.y / 4,
-        r = (u.kind === 'keep' ? 180 : 125) / 4
+        r = unitsById[u.unitId].sanctuary / 4
       const g = c.createRadialGradient(x, y, r * 0.35, x, y, r)
       g.addColorStop(0, '#ff00ff')
       g.addColorStop(0.64, '#ff50ff')

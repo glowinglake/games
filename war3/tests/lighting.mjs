@@ -23,10 +23,13 @@ try {
     await loaded
     const { shades } = await import('/src/scene/portraitArt.ts')
     const { court, tombNames } = await import('/src/undead.ts')
+    const { atlases } = await import('/src/scene/portraitArt.ts')
+    const { house } = await import('/src/factions/wild/rosters.ts')
     const view = new View()
     window.capture = (time, quality, x, y, zoom, yaw, spell) => {
-      const roster = spell === 'court'
-      const game = new Game(0, true, roster ? 'undead' : 'human')
+      const faction = spell === 'orc' || spell === 'nightelf' ? spell : spell === 'court' ? 'undead' : 'human'
+      const roster = faction !== 'human'
+      const game = new Game(0, true, faction)
       if (roster) {
         // Keep the entire tech tree on screen, including transformed units and summons.
         game.units = []
@@ -35,10 +38,12 @@ try {
           const b = game.spawn(kind, 0, 130 + (i % 7) * 84, 265 + Math.floor(i / 7) * 110)
           if (kind === 'keep') b.tier = 3
         })
-        shades.forEach((kind, i) => {
+        const heroes = faction === 'undead' ? court : house(faction)
+        const units = faction === 'undead' ? shades : atlases[faction].portraits
+        units.forEach((kind, i) => {
           const x = 149 + (i % 10) * 51
           const y = 469 + Math.floor(i / 10) * 70
-          if (court.includes(kind)) game.spawnHeroEntity(kind, x, y)
+          if (heroes.includes(kind)) game.spawnHeroEntity(kind, x, y)
           else game.spawn(kind, 0, x, y)
         })
       }
@@ -83,6 +88,8 @@ try {
     closeStrike: [1, 3, 419, 462, 1.59, 0.47, true],
     river: [3, 3, 729, 321, 1.4, -0.3],
     court: [15, 3, 382, 410, 0.84, 0, 'court'],
+    orc: [15, 3, 382, 410, 0.84, 0, 'orc'],
+    nightelf: [15, 3, 382, 410, 0.84, 0, 'nightelf'],
     low: [1, 1, 382, 430, 1, 0],
     ultra: [1, 4, 382, 430, 1, 0.7],
     auto: [1, 0],

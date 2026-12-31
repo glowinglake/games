@@ -1,0 +1,294 @@
+/* === STEPPED / ARCHED 4-PART WARCRAFT 3 BOTTOM CONSOLE === */
+#bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--hud);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-rows: minmax(0, 1fr);
+  align-items: end;
+  gap: 4px;
+  padding: 0 4px;
+  background: none;
+  border: none;
+  pointer-events: none;
+  z-index: 2;
+}
+#bottom > * {
+  pointer-events: auto;
+  position: relative;
+  border: 3px ridge #c29a5b;
+  border-bottom: none;
+  box-shadow:
+    0 -3px 10px #05040b99,
+    inset 0 0 0 2px #20170f,
+    inset 0 0 0 3px #a28b62,
+    inset 0 0 15px 5px #040408;
+}
+#bottom > *,
+#top {
+  background:
+    linear-gradient(180deg, #35405688, #161e2bd4 32%, #0a101bcd 85%, #08090be8),
+    url('/art/details.png') right bottom / 210% 240%;
+}
+#bottom .console-wing::before,
+#selected::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  width: min(78%, 210px);
+  height: 34px;
+  top: -21px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: url('/art/hud-crest.svg') center / contain no-repeat;
+  filter: drop-shadow(0 2px 2px #000a);
+  z-index: 1;
+}
+#selected::before {
+  width: min(42%, 164px);
+}
+#bottom .console-wing {
+  padding: 10px 9px 7px;
+}
+#map,
+#commands,
+.minimap-wing {
+  isolation: isolate;
+}
+#bottom .console-wing::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  background: url('/art/hud-clasp.svg') left top / 42px 39px no-repeat;
+  pointer-events: none;
+}
+#bottom #commands::after {
+  transform: scaleX(-1);
+}
+
+/* 1. Left Minimap Tower (Full Height) */
+.minimap-wing {
+  display: flex;
+  gap: 5px;
+  height: 100%;
+  min-height: 0;
+  padding: 6px;
+  border-radius: 6px 10px 0 0;
+  border-bottom: 0;
+  align-items: stretch;
+}
+#map {
+  height: 100%;
+  width: auto;
+  aspect-ratio: 3 / 2;
+  max-width: 24vw;
+  min-height: 0;
+  border: 2px ridge #e6c678;
+  box-shadow:
+    0 0 0 2px #090812,
+    inset 0 0 6px #000;
+  cursor: crosshair;
+  touch-action: none;
+  display: block;
+}
+.mini-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 28px;
+  min-height: 0;
+}
+.mini-tools button {
+  flex: 1 1 0;
+  min-height: 0;
+  padding: 0;
+  font-size: 12px;
+  line-height: 1;
+  border-color: #9c7e47;
+}
+.mini-tools button.active {
+  border-color: #ffe399;
+  background: #4e4226;
+}
+
+/* 2. Center Stepped Info Arch (Lowered ~22px below side towers!) */
+#selected.console-arch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 500px);
+  justify-self: center;
+  min-width: 0;
+  min-height: 0;
+  height: calc(100% - 24px);
+  padding: 6px 12px;
+  border-radius: 13px 13px 0 0;
+  border-bottom: 0;
+  text-shadow: 1px 2px 2px #020206;
+}
+.portrait-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 100%;
+  min-height: 0;
+  flex-shrink: 0;
+}
+.portrait {
+  height: calc(100% - 17px);
+  max-height: 118px;
+  min-height: 46px;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 3px ridge #e5c375;
+  border-radius: 16% 16% 4% 4%;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 2px #0b0b12,
+    0 0 0 3px #8e734c,
+    0 4px 8px #05060b;
+  position: relative;
+  cursor: pointer;
+}
+.portrait-nums {
+  display: flex;
+  gap: 6px;
+  padding: 2px 5px;
+  background: #090d14;
+  border: 1px solid #67502f;
+  font: bold 10px/1 Georgia;
+  font-variant-numeric: tabular-nums;
+}
+.portrait-nums .hp-txt {
+  color: #82f078;
+}
+.portrait-nums .mp-txt {
+  color: #6ab0ff;
+}
+.art {
+  background-color: #1c1d28;
+  background-image: var(--img);
+  background-size: 300% 200%;
+  background-position: var(--x) var(--y);
+}
+.info {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  overflow: hidden;
+}
+.portrait-wrap + .info {
+  padding: 4px clamp(5px, 1.2vw, 22px);
+  margin: 2px 0;
+  height: calc(100% - 6px);
+  background: radial-gradient(ellipse, #1b2639dc, #090d15ec);
+  border: 2px inset #84693f;
+  box-shadow:
+    0 0 0 1px #15130e,
+    inset 0 0 12px #0009;
+  text-align: center;
+}
+.name {
+  font-size: clamp(14px, 1.28vw, 20px);
+  font-weight: bold;
+  color: #ffeab0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bar {
+  position: relative;
+  background: #080910;
+  border: 1px solid #6f6043;
+  height: clamp(13px, 1.85vh, 18px);
+  text-align: center;
+}
+.bar div {
+  height: 100%;
+  background: linear-gradient(#7ed454, #256130);
+}
+.bar.mana div {
+  background: linear-gradient(#559dff, #204ba0);
+}
+.bar.xp {
+  height: 10px;
+}
+.bar.xp div {
+  background: linear-gradient(#b56cff, #5a2b99);
+}
+.bar.xp b {
+  font-size: 9px;
+  line-height: 9px;
+}
+.bar.prog div {
+  background: linear-gradient(#ffd463, #b57b1d);
+}
+.bar b {
+  position: absolute;
+  inset: 0;
+  color: white;
+  text-shadow: 0 1px 2px #000;
+  font: bold 11px/1.35 Georgia;
+}
+.wc3-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 10px;
+  align-items: center;
+  width: 100%;
+  max-width: 420px;
+  align-self: center;
+  font-size: clamp(11px, 1vw, 14px);
+  color: #e4d4ae;
+}
+.wc3-stat {
+  justify-content: center;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wc3-stat:only-child,
+.wc3-stat.attributes {
+  grid-column: 1 / -1;
+}
+.wc3-stat.attributes {
+  font-size: 0.9em;
+}
+.wc3-stat i.attack {
+  --x: 33.3333%;
+  --y: 0%;
+}
+.wc3-stat i.defense {
+  --x: 100%;
+  --y: 0%;
+}
+.wc3-stat i.icon {
+  width: clamp(18px, 2.7vh, 26px);
+  height: clamp(18px, 2.7vh, 26px);
+  box-shadow: 0 0 0 1px #000;
+}
+.wc3-stat b {
+  color: #ffe594;
+}
+.detail:empty {
+  display: none;
+}
+.detail {
+  font-size: clamp(10px, 0.85vw, 12px);
+  color: #dfd0ae;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

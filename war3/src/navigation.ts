@@ -142,6 +142,10 @@ export class Navigation {
     // waypoints escape this call, so orders never alias search storage.
     let length = 0
     for (let i = best; i !== start; i = prev[i]) queue[length++] = i
+    if (length === 0) {
+      const nearest = point(best)
+      return distance(from, nearest) > 1 ? [nearest] : []
+    }
     const candidate = { x: 0, y: 0 }
     const result: Point[] = []
     let p = from
