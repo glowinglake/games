@@ -1,0 +1,98 @@
+/* WC3 7-Slot Production Queue */
+.wc3-queue {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.q-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.q-top .qslot {
+  width: 36px;
+  height: 36px;
+}
+.q-prog {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.q-label {
+  font-size: 12px;
+  color: #ffe4a3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.q-row {
+  display: flex;
+  gap: 4px;
+}
+.qslot {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid #a68548;
+  background-color: #0e1018;
+  flex-shrink: 0;
+}
+.qslot.empty {
+  border: 1px inset #383024;
+  background: #090b12;
+  opacity: 0.6;
+  cursor: default;
+}
+.qslot kbd {
+  font-size: 9px;
+  left: 1px;
+  right: auto;
+  top: 0;
+  bottom: auto;
+}
+
+/* WC3 2x6 (12-Unit) Multi-Selection Grid */
+.sel-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 48px));
+  gap: 4px;
+  height: 100%;
+  max-height: 110px;
+  align-content: start;
+  justify-content: center;
+}
+.sel-card {
+  position: relative;
+  padding: 1px;
+  border: 2px solid #575247;
+  background: #0d0f18;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.sel-card.active-sub {
+  border-color: #ffd95a;
+  box-shadow: 0 0 6px #ffcb4088;
+}
+.sel-card .sel-ico {
+  width: 100%;
+  aspect-ratio: 1;
+}
+.sel-card .sel-hp {
+  height: 4px;
+  background: #08090f;
+  margin-top: 1px;
+}
+.sel-card .sel-hp div {
+  height: 100%;
+  background: #6ee854;
+}
+.sel-card .sel-hp div.mid {
+  background: #f0ca48;
+}
+.sel-card .sel-hp div.low {
+  background: #e64539;
+}

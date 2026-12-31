@@ -1,0 +1,81 @@
+#factions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-bottom: 8px;
+}
+#factions button {
+  font-size: 15px;
+  letter-spacing: 1px;
+  height: 32px;
+}
+#factions [data-faction='undead'].active,
+.undead #start {
+  background: linear-gradient(#60516f, #31263e 47%, #201a31 51%, #132526);
+  border-color: #b4efcf;
+  color: #c1ffec;
+  box-shadow:
+    inset 0 0 10px #72f4d04a,
+    0 1px 5px #000;
+}
+.undead #menu h1 {
+  background-image: linear-gradient(#f3fff9 12%, #95fbde 42%, #429b92 65%, #292041 80%, #8cffe8);
+}
+.undead #lords .active {
+  border-color: #88ffde;
+  box-shadow: 0 0 10px #56f3e388;
+}
+.undead .frame {
+  background-color: #211931;
+}
+.undead #shade {
+  background:
+    linear-gradient(90deg, #0d081ef5, #170d27aa 20%, transparent 52%),
+    radial-gradient(ellipse at 60% 48%, transparent 53%, #24103575);
+}
+#souls {
+  color: #80ffde;
+  font: bold 13px Georgia;
+  white-space: nowrap;
+  text-shadow: 0 0 6px #15c798;
+}
+.undead #commands button:hover {
+  border-color: #aaf9e4;
+}
+
+#factions {
+  grid-template-columns: 1fr 1fr 0.8fr 1.3fr;
+  gap: 4px;
+}
+#factions button {
+  padding: 0 1px;
+  font-size: 14px;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+body[data-faction='orc'] {
+  --hue: #ffb458;
+  --cloth: #773027;
+  --shadow: #281008;
+}
+body[data-faction='nightelf'] {
+  --hue: #94ffdc;
+  --cloth: #275d5b;
+  --shadow: #150e31;
+}
+:is(body[data-faction='orc'], body[data-faction='nightelf']) :is(#factions .active, #start) {
+  background: linear-gradient(var(--cloth), var(--shadow) 90%);
+  border-color: var(--hue);
+  color: var(--hue);
+}
+:is(body[data-faction='orc'], body[data-faction='nightelf']) #menu h1 {
+  background-image: linear-gradient(white, var(--hue) 45%, var(--cloth) 76%, var(--hue));
+}
+:is(body[data-faction='orc'], body[data-faction='nightelf']) #lords .active {
+  border-color: var(--hue);
+  box-shadow: 0 0 9px var(--cloth);
+}
+:is(body[data-faction='orc'], body[data-faction='nightelf']) #souls {
+  color: var(--hue);
+  text-shadow: 0 0 7px var(--cloth);
+}

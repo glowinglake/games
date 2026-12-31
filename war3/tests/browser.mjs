@@ -1,3 +1,5 @@
+import { checkCommandSigns } from './command-signs.mjs'
+import { wildBattle } from './wild-browser.mjs'
 import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
 import { undeadBattle } from './undead-browser.mjs'
@@ -27,10 +29,13 @@ try {
     await p.screenshot({ path: '/tmp/ember-' + name + '.jpg', quality: 89 })
   }
   const artwork = (selector) =>
-    p.locator(selector).first().evaluate((element) => {
-      const style = getComputedStyle(element)
-      return [style.backgroundImage, style.backgroundSize, style.backgroundPosition]
-    })
+    p
+      .locator(selector)
+      .first()
+      .evaluate((element) => {
+        const style = getComputedStyle(element)
+        return [style.backgroundImage, style.backgroundSize, style.backgroundPosition]
+      })
   await shot('menu')
   await p.getByText('English', { exact: true }).click()
   await p.locator('#lords button').nth(2).click()
@@ -134,9 +139,9 @@ try {
   await p.waitForSelector('.sel-card')
   assert.equal(await p.locator('#selected canvas').count(), 0)
   assert.deepEqual(await artwork('.sel-ico'), peasant)
-  const portraits = await p.locator('.sel-ico').evaluateAll((icons) =>
-    icons.map((icon) => icon.getBoundingClientRect().toJSON()),
-  )
+  const portraits = await p
+    .locator('.sel-ico')
+    .evaluateAll((icons) => icons.map((icon) => icon.getBoundingClientRect().toJSON()))
   assert.ok(portraits.length >= 2)
   assert.ok(portraits.every((r) => r.width === r.height && r.width > 0))
   assert.ok(portraits[1].left - portraits[0].right <= 10)
@@ -178,6 +183,7 @@ try {
   assert.equal(await p.locator('#commands canvas, .wc3-queue canvas').count(), 0)
   await p.waitForSelector('#commands [data-slot="9"][data-key="r"]')
   await p.waitForSelector('#commands [data-slot="10"][data-key="g"]')
+  await checkCommandSigns(p, 'worker')
   await p.keyboard.press('b')
   await p.waitForSelector('[data-key="a"]')
   await p.waitForSelector('[data-key="f"]')
@@ -222,6 +228,7 @@ try {
   await p.locator('#dialog').getByText('Main menu', { exact: true }).click()
 
   await undeadBattle(p, shot)
+  await wildBattle(p, shot)
 
   // Compact 1024x600 layout check
   await p.setViewportSize({ width: 1024, height: 600 })

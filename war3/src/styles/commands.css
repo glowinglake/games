@@ -1,0 +1,83 @@
+/* 4. Right 4x3 Command Card Tower (Full Height) */
+#commands.cmd-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  height: 100%;
+  min-height: 0;
+  width: calc((var(--hud) - 6px) * 4 / 3);
+  max-width: 28vw;
+  padding: 10px 9px 7px;
+  border-radius: 10px 6px 0 0;
+  border-bottom: 0;
+}
+#commands .slot.empty {
+  background: #0a0c13;
+  border: 1px inset #2d261d;
+  border-radius: 2px;
+  box-shadow: inset 0 1px 6px #000c;
+}
+#commands button {
+  position: relative;
+  border: 2px ridge #cfa968;
+  padding: 0;
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 5px #000,
+    0 0 0 1px #08080c;
+}
+#commands button[data-sign] {
+  background: #171e2a;
+}
+#commands button[data-sign] svg {
+  position: absolute;
+  /* Leave the lower-right corner clear for the hotkey. */
+  top: 8%;
+  left: 10%;
+  width: 72%;
+  height: 72%;
+  pointer-events: none;
+}
+#commands button[data-sign]:is(:hover, :focus-visible) {
+  background: #28364a;
+  border-color: #fff4ba;
+}
+#commands button[data-sign].glow-pts {
+  background: #44341b;
+  border-color: #ffe27a;
+}
+#commands button.waiting {
+  filter: grayscale(0.55) brightness(0.68);
+}
+#commands button.nomana {
+  filter: saturate(0.75) brightness(0.72) hue-rotate(15deg);
+  box-shadow: inset 0 0 12px #2153c4cc;
+}
+#commands button.waiting::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6, 8, 16, 0.78) var(--cd, 0%), rgba(6, 8, 16, 0.15) var(--cd, 0%));
+  pointer-events: none;
+}
+#commands strong {
+  position: relative;
+  z-index: 1;
+  font-size: 18px;
+  color: #fff4c2;
+  text-shadow:
+    0 1px 4px #000,
+    0 0 6px #000;
+}
+kbd {
+  position: absolute;
+  right: 1px;
+  bottom: 0;
+  color: #ffea9c;
+  background: #0b0e18e6;
+  padding: 0 3px;
+  font: bold 10px/1.25 Georgia;
+  z-index: 2;
+}

@@ -1,0 +1,317 @@
+import type { View } from '../view.ts'
+import { camps, isResource, stats, type Entity, type Game } from '../game.ts'
+import { type Point, W, H, clamp, distance } from '../navigation.ts'
+import { tall } from './picking.ts'
+import { unitsById } from '../factions/roster.ts'
+export function circle(view: View, p: Point, r: number, color: string, weight = 2) {
+  const c = view.ctx
+  c.beginPath()
+  c.strokeStyle = color
+  c.lineWidth = weight
+  for (let i = 0; i <= 48; i++) {
+    const a = (i * Math.PI) / 24,
+      q = view.project({ x: p.x + Math.sin(a) * r, y: p.y + Math.cos(a) * r }, 2)
+    if (!i) c.moveTo(q.x, q.y)
+    else c.lineTo(q.x, q.y)
+  }
+  c.stroke()
+}
+export function text(view: View, p: Point, label: string, color: string) {
+  const c = view.ctx
+  c.font = 'bold 15px Georgia,serif'
+  c.textAlign = 'center'
+  c.strokeStyle = '#151720'
+  c.lineWidth = 3
+  c.strokeText(label, p.x, p.y)
+  c.fillStyle = color
+  c.fillText(label, p.x, p.y)
+}
+export function drawRallyFlag(view: View, game: Game, source: Entity, time: number) {
+  const c = view.ctx,
+    m = view.mini.getContext('2d')!
+  const rallyEnt = source.rallyTarget ? game.find(source.rallyTarget) : undefined
+  const dest = rallyEnt ? (view.actors.get(rallyEnt.id)?.motion.point ?? rallyEnt) : source.rally
+  if (!dest) return
+  const isEnemy = rallyEnt && (rallyEnt.team === 1 || rallyEnt.team === 3)
+  const color =
+    rallyEnt?.kind === 'mine'
+      ? '#ffd452'
+      : rallyEnt?.kind === 'grove'
+        ? '#66e878'
+        : isEnemy
+          ? '#ff5c5c'
+          : source.faction === 'orc'
+            ? '#ff9936'
+            : source.faction === 'nightelf'
+              ? '#a8ffde'
+              : source.undead
+                ? '#6bffe2'
+                : '#ffe078'
+  // Subtle pulsing ground ring around the rally target or point
+  const pulse = 1 + 0.06 * Math.sin(time * 4.5)
+  const ringR = rallyEnt ? rallyEnt.r * 1.18 * pulse : 12 * pulse
+  circle(view, dest, ringR, '#0a0e1488', 4)
+  circle(view, dest, ringR, color, 2)
+  // Project flagpole base above ground, resource/building, or moving unit/Hero
+  const lift = !rallyEnt
+    ? 1
+    : rallyEnt.mobile
+      ? (rallyEnt.flying ? 46 : 0) + tall[rallyEnt.kind] + 14
+      : tall[rallyEnt.kind] * 0.72
+  const base = view.project(dest, lift)
+  const poleH = 28
+  const topY = base.y - poleH
+  const wave = Math.sin(time * 5.2) * 2.5
+  c.save()
+  // Ground contact tick when rallying to terrain
+  if (!rallyEnt) {
+    c.fillStyle = '#070a10aa'
+    c.beginPath()
+    c.ellipse(base.x, base.y, 5, 2.6, 0, 0, Math.PI * 2)
+    c.fill()
+  }
+  // Pole shadow & metallic shaft
+  c.lineCap = 'round'
+  c.strokeStyle = '#090b12bb'
+  c.lineWidth = 4
+  c.beginPath()
+  c.moveTo(base.x, base.y)
+  c.lineTo(base.x, topY)
+  c.stroke()
+  c.strokeStyle = '#d8c38c'
+  c.lineWidth = 2
+  c.beginPath()
+  c.moveTo(base.x, base.y)
+  c.lineTo(base.x, topY)
+  c.stroke()
+  // Fluttering swallowtail pennant banner
+  c.beginPath()
+  c.moveTo(base.x, topY + 1)
+  c.quadraticCurveTo(base.x + 10, topY + 1 + wave * 0.5, base.x + 21, topY + 3 + wave)
+  c.lineTo(base.x + 15, topY + 7.5 + wave * 0.75)
+  c.lineTo(base.x + 21, topY + 12 + wave)
+  c.quadraticCurveTo(base.x + 10, topY + 13 + wave * 0.45, base.x, topY + 13)
+  c.closePath()
+  c.fillStyle = color
+  c.shadowColor = color
+  c.shadowBlur = 6
+  c.fill()
+  c.shadowBlur = 0
+  c.strokeStyle = '#24190e'
+  c.lineWidth = 1.4
+  c.stroke()
+  // Golden finial orb on top of flagpole
+  c.fillStyle = '#fff0b2'
+  c.strokeStyle = '#3d2a0d'
+  c.lineWidth = 1.2
+  c.beginPath()
+  c.arc(base.x, topY, 2.8, 0, Math.PI * 2)
+  c.fill()
+  c.stroke()
+  c.restore()
+  // Mini flag marker on minimap
+  m.save()
+  m.fillStyle = color
+  m.strokeStyle = '#0e1018'
+  m.lineWidth = 4
+  m.beginPath()
+  m.moveTo(dest.x, dest.y + 4)
+  m.lineTo(dest.x, dest.y - 38)
+  m.lineTo(dest.x + 32, dest.y - 26)
+  m.lineTo(dest.x, dest.y - 14)
+  m.closePath()
+  m.stroke()
+  m.fill()
+  m.restore()
+}
+export function hud(view: View, game: Game, elapsed: number, time = game.time) {
+  const c = view.ctx,
+    m = view.mini.getContext('2d')!
+  m.setTransform(1, 0, 0, 1, 0, 0)
+  m.drawImage(view.miniGround, 0, 0)
+  m.setTransform(view.mini.width / W, 0, 0, view.mini.height / H, 0, 0)
+  m.fillStyle = '#10172277'
+  m.fillRect(0, 0, W, H)
+  m.save()
+  m.globalCompositeOperation = 'multiply'
+  m.globalAlpha = view.fogTint ? 0.66 : 0.2
+  m.drawImage(view.vision.field, 0, 0, W, H)
+  m.restore()
+  if (view.pingPoint && view.pingTime > 0) {
+    const pulse = 24 + 38 * ((view.pingTime * 2) % 1)
+    m.beginPath()
+    m.arc(view.pingPoint.x, view.pingPoint.y, pulse, 0, Math.PI * 2)
+    m.strokeStyle = '#ffdf6e'
+    m.lineWidth = 10
+    m.stroke()
+  }
+  camps.forEach((p, i) => {
+    if (!game.units.some((u) => u.camp === i)) return
+    m.beginPath()
+    m.arc(p.x, p.y, 30, 0, Math.PI * 2)
+    m.fillStyle = '#ff9c24'
+    m.fill()
+    m.strokeStyle = '#451d0c'
+    m.lineWidth = 7
+    m.stroke()
+  })
+  const occupied: { x: number; y: number; width: number; h: number }[] = []
+  let boxSet: Set<number> | undefined
+  if (view.box) {
+    const boxUnits = game.units.filter(
+      (u) => !u.team && u.mobile && view.actors.get(u.id)?.model.visible && view.enclosedBox(u, view.box!),
+    )
+    const boxArmy = boxUnits.filter((u) => u.kind !== 'worker')
+    boxSet = new Set((boxArmy.length ? boxArmy : boxUnits).map((u) => u.id))
+  }
+  for (const u of game.units) {
+    const actor = view.actors.get(u.id)
+    if (!actor?.model.visible) continue
+    const display = actor.motion.point
+    const hero = u.kind === 'hero',
+      selected = view.selection.includes(u.id),
+      hover = u === view.hover,
+      preSelected = !!boxSet?.has(u.id)
+    const r = u.kind === 'keep' ? 35 : u.mobile ? 14 : 20
+    const color = !u.team ? '#79fa69' : u.team === 1 ? '#ff5151' : u.team === 3 ? '#ff9e38' : '#ffda68'
+    m.fillStyle = selected ? 'white' : color
+    m.strokeStyle = '#191725'
+    m.lineWidth = 6
+    m.strokeRect(display.x - r, display.y - r, r * 2, r * 2)
+    m.fillRect(display.x - r, display.y - r, r * 2, r * 2)
+    if (selected || hero || hover || preSelected) {
+      const rad = u.r * (u.mobile ? 1.24 : 1.08)
+      circle(view, display, rad, '#1823168c', 4)
+      if (selected && !u.progress && u.faction === 'nightelf' && (u.kind === 'farm' || u.kind === 'keep'))
+        circle(view, display, 156, '#82efdf66', 1.4)
+      const sanctuary = unitsById[u.unitId].sanctuary
+      if (selected && !u.progress && sanctuary) circle(view, display, sanctuary, '#76f5dd77', 1.5)
+      circle(view, display, rad, preSelected ? '#aaff70' : hero ? '#ffdb57' : color)
+      if (hero && selected) circle(view, display, rad + 3, '#fff8b3a1', 1.5)
+    }
+    if (selected && (u.rally || u.rallyTarget)) drawRallyFlag(view, game, u, time)
+    if (!isResource(u) && (selected || hover || u.progress || (view.bars && (u.mobile || u.hp < u.max)))) {
+      const q = view.project(display, tall[u.kind] + 3),
+        w = hero ? 66 : u.mobile ? clamp(16 * view.scale, 24, 38) : 75
+      const h = hero || u.progress ? 13 : 7
+      let obstacle
+      while (
+        (obstacle = occupied.find(
+          (b) => Math.abs(b.x - q.x) < (w + b.width) / 2 + 3 && b.y < q.y + h + 2 && q.y < b.y + b.h + 2,
+        ))
+      ) {
+        q.y = obstacle.y - h - 2
+      }
+      occupied.push({ ...q, width: w, h })
+      c.fillStyle = '#0b0b0e'
+      c.fillRect(q.x - w / 2 - 1, q.y - 1, w + 2, h)
+      c.fillStyle = color
+      c.fillRect(q.x - w / 2, q.y, (w * u.hp) / u.max, 5)
+      if (hero) {
+        c.fillStyle = '#459aff'
+        c.fillRect(q.x - w / 2, q.y + 6, (w * u.mana) / Math.max(1, u.maxMana), 5)
+        text(view, { x: q.x - w / 2 - 9, y: q.y + 10 }, String(u.level), '#ffdf86')
+      }
+      if (u.progress) {
+        c.fillStyle = '#ffc345'
+        c.fillRect(q.x - w / 2, q.y + 6, w * (1 - u.progress / stats[u.kind][6]), 5)
+      }
+    }
+    if (u.cargo) text(view, view.project(display, 22), '♦', '#ffd250')
+  }
+  const bottomEl = document.getElementById('bottom')
+  const bottomTop = bottomEl?.offsetTop || innerHeight
+  const corners = [
+    [0, 49],
+    [innerWidth, 49],
+    [innerWidth, bottomTop],
+    [0, bottomTop],
+  ]
+  m.beginPath()
+  for (const [x, y] of corners) {
+    const p = view.world(x, y)
+    m.lineTo(clamp(p.x, 5, W - 5), clamp(p.y, 5, H - 5))
+  }
+  m.closePath()
+  m.lineWidth = 7
+  m.strokeStyle = 'white'
+  m.stroke()
+  for (const e of game.effects) {
+    const f = 1 - Math.max(0, e.life - elapsed) / e.total,
+      k = e.kind
+    const color =
+      k === 'moon'
+        ? '#8cffda'
+        : k === 'ember'
+          ? '#ff8031'
+          : k === 'frost'
+            ? '#96edff'
+            : k === 'eclipse' || k === 'volley'
+              ? '#c297ff'
+              : k === 'soul'
+                ? '#6bffe2'
+                : k === 'heal'
+                  ? '#74ffa2'
+                  : k === 'haste'
+                    ? '#a7c3ff'
+                    : k === 'red'
+                      ? '#ff5040'
+                      : k === 'point'
+                        ? '#7dff67'
+                        : '#ffdb61'
+    c.save()
+    c.globalAlpha = 1 - f * f
+    if (e.label) text(view, view.project(e, 35 + f * 29), e.label, color)
+    else if (e.end) {
+      const a = view.project(e, e.launch ?? 19),
+        b = view.project(e.end, 16)
+      const x = a.x + (b.x - a.x) * f,
+        y = a.y + (b.y - a.y) * f - Math.sin(Math.PI * f) * 12
+      c.beginPath()
+      c.moveTo(x, y)
+      c.lineTo(x + (a.x - b.x) * 0.12, y + (a.y - b.y) * 0.12)
+      c.shadowColor = color
+      c.shadowBlur = 7
+      c.strokeStyle = k === 'soul' ? color : '#fff5bd'
+      c.lineWidth = 3
+      c.stroke()
+    } else if (k === 'point' || k === 'red') circle(view, e, 25 - 20 * f, color, 3)
+    else {
+      const r = e.radius ?? (k === 'heal' ? 140 : k === 'burst' ? 23 : 76)
+      c.shadowColor = color
+      c.shadowBlur = 12
+      circle(view, e, r * f, color, 2)
+      if (view.quality === 1 && k === 'strike') {
+        const q = view.project(e)
+        c.fillStyle = '#fff5ac'
+        c.fillRect(q.x - 3, q.y - 180, 6, 180)
+      }
+    }
+    c.restore()
+  }
+  if (view.ritual) {
+    const { caster, range, radius } = view.ritual
+    circle(view, view.actors.get(caster.id)?.motion.point ?? caster, range, '#94eed998')
+    circle(view, view.cursor, radius, distance(view.cursor, caster) <= range ? '#86ffdc' : '#ff5656', 2)
+  }
+  if (view.strike && game.hero) {
+    circle(view, view.actors.get(game.hero.id)?.motion.point ?? game.hero, 215, '#ffeaa3a1')
+    circle(view, view.cursor, 76, distance(view.cursor, game.hero) <= 215 ? '#ffdc6a' : '#ff5656')
+  }
+  if (view.placing)
+    circle(
+      view,
+      view.cursor,
+      stats[view.placing][3],
+      game.valid(view.placing, view.cursor) ? '#67ff69' : '#ff4833',
+      4,
+    )
+  if (view.box) {
+    const { x0, y0, x1, y1 } = view.box
+    c.fillStyle = '#7bff882c'
+    c.strokeStyle = '#aaff70'
+    c.lineWidth = 1.5
+    c.fillRect(x0, y0, x1 - x0, y1 - y0)
+    c.strokeRect(x0, y0, x1 - x0, y1 - y0)
+  }
+}

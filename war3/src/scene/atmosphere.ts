@@ -103,8 +103,8 @@ export class Atmosphere {
       if (u.mobile || u.progress || Math.abs(x - center.x) > 550 || Math.abs(z - center.y) > 500)
         continue
       const y = height(x, z)
-      const blue = u.undead
-      const color = blue ? 0x40ebff : 0xff8025
+      const blue = u.undead||u.faction==='nightelf'
+      const color = u.faction==='nightelf'?0x62ffcf:blue ? 0x40ebff : 0xff8025
       if (kind === 'keep') {
         for (const [i, lamp] of this.lamps.entries()) {
           const dx = i ? 17 : -17
@@ -216,7 +216,7 @@ export class Atmosphere {
         const t = 1 - Math.max(0, e.life - T.MathUtils.clamp(time - game.time, 0, dt)) / e.total,
           y = height(x, z) + 4
         const color =
-          kind === 'frost'
+          kind==='moon'?0x66ffde:kind==='ember'?0xff6323:kind === 'frost'
             ? 0x82dbff
             : kind === 'volley' || kind === 'eclipse'
               ? 0xbf76ff
@@ -234,6 +234,12 @@ export class Atmosphere {
           this.magic.intensity = 8900 * (1 - t) ** 2
         }
         this.glow.add(x, y + 9, z, 65 + radius * t, color, 1.6 * (1 - t))
+        if(kind==='moon'||kind==='ember'){
+          for(let j=0;j<32;j++){
+            const phase=(j*.381+t)%1,a=j*2.4+t*2,r=radius*(0.22+0.73*(j%7)/6)
+            this.glow.add(x+Math.cos(a)*r,y+(kind==='moon'?1-phase:phase)*65,z+Math.sin(a)*r,6+3*Math.sin(a),j%3?color:0xfff9ca,1.6*(1-t))
+          }
+        }
         if (kind === 'strike') {
           for (let j = 0; j < 54; j++)
             this.glow.add(x, y + j * 5, z, 16 + j * 0.24, 0xffe680, 1.46 * (1 - t) ** 3)

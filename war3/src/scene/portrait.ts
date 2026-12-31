@@ -1,3 +1,5 @@
+import { atlases } from './portraitArt.ts'
+import { wildSide } from '../factions/wild/rosters.ts'
 import * as T from 'three'
 import type { Entity } from '../game.ts'
 import { shadeIndex, ids, portraitKind, sheet, type Portrait } from './portraitArt.ts'
@@ -145,7 +147,12 @@ const scans = fetch('/art/portrait-depth.bin')
 
 // Decode each shared color atlas once; never block the game's frame loop on I/O.
 const textures = new Map<string, Promise<void>>()
-for (const file of ['undead.webp', ...Object.keys(ids).map((k) => sheet(k as Portrait).file)]) {
+for (const file of [
+  'orc.webp',
+  'nightelf.webp',
+  'undead.webp',
+  ...Object.keys(ids).map((k) => sheet(k as Portrait).file),
+]) {
   if (!textures.has(file))
     textures.set(
       file,
@@ -258,14 +265,12 @@ function relief(i: number) {
     return Math.min(253, 28 + 166 * face + 96 * shoulders)
   })
 }
-function buildRig(kind: Portrait, data: Uint8Array, shade = -1) {
+function buildRig(kind: Portrait, data: Uint8Array, shade = -1, atlas = 'undead.webp') {
   const profile = shade >= 0 ? courtProfile(shade) : anatomy[kind]
   const [nx, ny, nz] = profile.neck
   const [mx, my] = profile.mouth ?? [nx, ny]
   const { file, col, row, cols, rows } =
-    shade >= 0
-      ? { file: 'undead.webp', col: shade % 4, row: Math.floor(shade / 4), cols: 4, rows: 5 }
-      : sheet(kind)
+    shade >= 0 ? { file: atlas, col: shade % 4, row: Math.floor(shade / 4), cols: 4, rows: 5 } : sheet(kind)
   const map = maps.get(file)!
   const scan = shade >= 0 ? relief(shade) : data.subarray(ids[kind] * N * N, (ids[kind] + 1) * N * N)
   const geo = new T.BufferGeometry()
@@ -300,9 +305,7 @@ function buildRig(kind: Portrait, data: Uint8Array, shade = -1) {
       uv[i * 2 + 1] = yUV(y)
 
       const lateral = Math.abs(x - nx)
-      let head = profile.machine
-        ? 0
-        : 1 - smoothstep(y + Math.max(0, lateral - 17) * 0.38, ny - 15, ny + 17)
+      let head = profile.machine ? 0 : 1 - smoothstep(y + Math.max(0, lateral - 17) * 0.38, ny - 15, ny + 17)
       if (kind === 'mortar') head *= smoothstep(x, 46, 77)
       if (kind === 'copter') head *= smoothstep(x, 26, 58) * smoothstep(y, 15, 38)
       if (kind === 'paladin' || kind === 'archmage') head *= smoothstep(x, 25, 53)
@@ -442,11 +445,12 @@ export class LivePortrait {
 
   attach(button: HTMLButtonElement, unit: Entity, champion: number) {
     const kind = portraitKind(unit, champion)
-    const shade = unit.undead ? shadeIndex(kind) : -1
+    const side = unit.faction
+    const shade = wildSide(side) ? atlases[side].portraits.indexOf(kind) : unit.undead ? shadeIndex(kind) : -1
     if (shade < 0 && !Object.hasOwn(ids, kind)) return
     const id = (Object.hasOwn(ids, kind) ? kind : 'guard') as Portrait
-    const key = shade < 0 ? id : 'shade' + shade
-    const file = shade >= 0 ? 'undead.webp' : sheet(id).file
+    const key = shade < 0 ? id : side + shade
+    const file = shade >= 0 ? side + '.webp' : sheet(id).file
     if (!this.geometry || !maps.has(file)) {
       // Leave the matching static card visible on slow or unavailable connections.
       Promise.all([scans, textures.get(file)]).then(() => {
@@ -457,7 +461,7 @@ export class LivePortrait {
     if (!this.renderer) this.init()
     let rig = this.rigs.get(key)
     if (!rig) {
-      rig = buildRig(id, this.geometry, shade)
+      rig = buildRig(id, this.geometry, shade, file)
       this.rigs.set(key, rig)
     }
     if (this.active !== rig || this.subject !== unit) {
@@ -465,7 +469,9 @@ export class LivePortrait {
       this.subject = unit
       this.active = rig
       this.scene.add(rig.root)
-      this.rim.color.setHex(shade >= 0 ? 0x62ebd1 : anatomy[id].tint)
+      this.rim.color.setHex(
+        side === 'orc' ? 0xff9742 : side === 'nightelf' ? 0x83ffd8 : shade >= 0 ? 0x62ebd1 : anatomy[id].tint,
+      )
       this.selectedAt = performance.now()
     }
     button.style.setProperty('--aura', this.rim.color.clone().multiplyScalar(0.34).getStyle())
