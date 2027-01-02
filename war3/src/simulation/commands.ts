@@ -1,6 +1,7 @@
 import { type Command, type Entity } from './entity.ts'
 import { orderSquad } from './movement.ts'
-import { castHeroSpell, learn, legacyCast } from './abilities.ts'
+import { castHeroSpell, learn } from './abilities.ts'
+import { legacyCast } from './legacy.ts'
 import { castUnitAbility } from './unitAbilities.ts'
 import { upgrade, produce } from './production.ts'
 import { purchase, consume, transferItem, sellItem, dropItem } from './inventory.ts'

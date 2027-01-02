@@ -7,8 +7,15 @@ import type { Kind } from '../game.ts'
 // root -> hips -> (torso -> (head, cape, arm-1 -> forearm-1, arm1 -> forearm1, cargo?), leg-1 -> shin-1, leg1 -> shin1)
 export function wildRole(kind: Kind, id?: string) {
   if (kind === 'worker') return 'worker'
-  if (kind === 'priest' || kind === 'sorceress' || id === 'briar' || id === 'tempest') return 'staff'
-  if (kind === 'archer' || id === 'starling' || id === 'packmaster' || kind === 'mortar') return 'bow'
+  if (
+    kind === 'priest' ||
+    kind === 'sorceress' ||
+    id === 'keeper_of_the_grove' ||
+    id === 'far_seer' ||
+    id === 'shadow_hunter'
+  )
+    return 'staff'
+  if (kind === 'archer' || id === 'priestess_of_the_moon' || kind === 'mortar') return 'bow'
   return 'melee'
 }
 export function fighter(
@@ -24,7 +31,7 @@ export function fighter(
   const role = side ? wildRole(kind, id) : undefined
   const hero = kind === 'hero'
   const guard = kind === 'guard'
-  const archer = role === 'bow' || kind === 'archer' || courtRole === 'harrier'
+  const archer = role === 'bow' || kind === 'archer'
   const worker = kind === 'worker'
   const beast = team === 3
   const undead = !!courtRole || team === 1 || (hero && champion === 2)
@@ -33,7 +40,7 @@ export function fighter(
   const crimson = hero && champion === 1 && !courtRole
   const warlock =
     role === 'staff' ||
-    (courtRole ? ['priest', 'sorceress', 'winter', 'sexton'].includes(courtRole) : archer && team === 1)
+    (courtRole ? ['priest', 'sorceress', 'lich'].includes(courtRole) : archer && team === 1)
 
   // Material palettes tuned for realistic contrast under PBR lighting
   const clothCol = orc
@@ -42,9 +49,9 @@ export function fighter(
       ? archer
         ? 0x126944
         : 0x5338a0
-      : courtRole === 'winter' || courtRole === 'sorceress'
+      : courtRole === 'lich' || courtRole === 'sorceress'
         ? 0x1e849b
-        : courtRole === 'sexton' || courtRole === 'priest'
+        : courtRole === 'dreadlord' || courtRole === 'priest'
           ? 0x392860
           : beast
             ? 0x7c4522
@@ -241,7 +248,12 @@ export function fighter(
   }
 
   if (side) {
-    const hair = id === 'tempest' || id === 'briar' || id === 'lunarch' ? 0xe9ddca : orc ? 0x99251a : 0x163c51
+    const hair =
+      id === 'far_seer' || id === 'keeper_of_the_grove' || id === 'demon_hunter'
+        ? 0xe9ddca
+        : orc
+          ? 0x99251a
+          : 0x163c51
     headP.orb(hair, 0, 5.4, -1, 3.5, 3.3, 3.1, 'cloth')
     headP.round(clothCol, 0, 5, 0, 3.45, 3.35, 1.55, 'cloth', 10)
     for (const s of [-1, 1]) {
@@ -253,17 +265,17 @@ export function fighter(
         headP.orb(glowCol, s * 1.2, 4, 2.84, 0.72, 0.32, 0.26, 'light')
         headP.rod(hair, [s * 1.5, 5, -2], [s * 3, -5, -5], 0.4, 2, 'cloth')
       }
-      if (guard || kind === 'breaker' || id === 'tusk' || id === 'briar') {
+      if (guard || kind === 'breaker' || id === 'tauren_chieftain' || id === 'keeper_of_the_grove') {
         headP.rod(trimCol, [s * 2, 5, 0], [s * 6, 10, -1], 0.55, 1.38, 'metal')
         headP.rod(0xffeac5, [s * 6, 10, -1], [s * 5, 13, 0], 0, 0.65, 'bone')
       }
       if (hero || warlock) headP.rod(trimCol, [s * 1.5, 5, 2], [s * 3, 9, 1], 0.2, 0.8, 'metal')
     }
     if (hero) headP.orb(glowCol, 0, 6, 3, 1, 1.5, 1, 'light')
-    if (id === 'vesper' || id === 'anvil') headP.box(plateCol, 0, 2.2, 3.4, 4.5, 2, 1, 'metal')
-    if (id === 'starling' || id === 'packmaster')
-      headP.orb(id === 'starling' ? clothCol : 0x473122, 0, 6, -0.7, 4, 3.35, 4, 'leather')
-  } else if (courtRole && courtRole !== 'regent') {
+    if (id === 'warden' || id === 'blademaster') headP.box(plateCol, 0, 2.2, 3.4, 4.5, 2, 1, 'metal')
+    if (id === 'priestess_of_the_moon' || id === 'shadow_hunter')
+      headP.orb(id === 'priestess_of_the_moon' ? clothCol : 0x473122, 0, 6, -0.7, 4, 3.35, 4, 'leather')
+  } else if (courtRole && courtRole !== 'death_knight') {
     const hood = worker || warlock || archer
     headP.orb(hood ? clothCol : plateCol, 0, 5, -0.6, 3.8, 3.9, 3.55, hood ? 'cloth' : 'metal')
     if (hood) headP.round(clothCol, 0, 7, -1, 0.45, 3.71, 5, 'cloth', 7, [-0.4, 0, 0])
@@ -272,13 +284,13 @@ export function fighter(
     for (const s of [-1, 1]) {
       headP.orb(0x170f1d, 1.12 * s, 4.12, 3.35, 1.07, 1, 0.5, 'cloth')
       headP.orb(glowCol, s * 1.12, 4.12, 3.8, 0.59, 0.47, 0.32, 'light')
-      if (courtRole === 'winter' || courtRole === 'breaker')
+      if (courtRole === 'lich' || courtRole === 'breaker')
         headP.rod(0xffedca, [s * 2, 4, 0], [s * 5, 13, -1], 0.12, 1.4, 'bone')
-      if (courtRole === 'harrier') headP.rod(0x915eb1, [s * 2, 4, -1], [s * 4, 10, -6], 0.08, 1.4, 'cloth')
+      if (courtRole === 'dreadlord') headP.rod(0x915eb1, [s * 2, 4, -1], [s * 4, 10, -6], 0.08, 1.4, 'cloth')
     }
-    if (courtRole === 'sexton')
+    if (courtRole === 'crypt_lord')
       headP.round(0xbebabc, 0, -0.1, 3.2, 1.89, 0.15, 6.6, 'cloth', 8, [-0.36, 0, 0])
-    if (courtRole === 'winter') headP.orb(glowCol, 0, 8.2, 2.6, 1.1, 2.5, 1, 'light')
+    if (courtRole === 'lich') headP.orb(glowCol, 0, 8.2, 2.6, 1.1, 2.5, 1, 'light')
   } else if (paladin) {
     // Swept golden hair & noble short beard
     headP.orb(0xd99b38, 0, 5.5, -0.3, 3.25, 2.1, 3.35, 'cloth')
@@ -358,7 +370,7 @@ export function fighter(
       headP.round(0xefe6d0, s * 1.1, 2.1, 2.7, 0.1, 0.42, 1.4, 'bone', 5, [0.3, 0, -s * 0.25])
     }
   }
-  if (courtRole === 'priest' || courtRole === 'regent')
+  if (courtRole === 'priest' || courtRole === 'death_knight')
     for (let i = -2; i <= 2; i++)
       headP.rod(0xe4bf7d, [i * 1.5, 6, 2], [i * 2.5, 12 - Math.abs(i), 1], 0.13, 0.68, 'gold')
   const head = headP.build()
@@ -423,7 +435,7 @@ export function fighter(
         // Draw hand holding feathered arrow
         foreP.rod(0x8c6338, [0, -5.0, -1.0], [0, -5.0, 9.0], 0.2, 0.2, 'wood', 5)
         foreP.round(0xcfd8e2, 0, -5.0, 9.6, 0.08, 0.55, 1.4, 'metal', 4, [Math.PI / 2, 0, 0])
-      } else if (id === 'anvil') {
+      } else if (id === 'blademaster') {
         foreP.rod(0x6f4428, [0, -5, -3], [0, -5, 14], 0.8, 0.9, 'wood')
         foreP.box(trimCol, 0, -5, 12, 5, 10, 5, 'metal')
         foreP.box(glowCol, 0, -5, 12, 5.2, 3, 5.2, 'light')

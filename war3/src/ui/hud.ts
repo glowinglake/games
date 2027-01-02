@@ -1,19 +1,17 @@
-import { wildSide, resource, reserveCap, techLabel } from '../factions/wild/rosters.ts'
-import { wildInfo } from './wild.ts'
 import { skillsFor } from '../factions/abilities.ts'
-import { subgroup } from './selection.ts'
-import { createControlGroups } from './controlGroups.ts'
-import { soulCap, tombInfo, tombTech } from '../factions/undead/index.ts'
-import { HERO_DEFS, UPGRADE_DEFS, stats, unitMeta, cost } from '../game.ts'
-
-import { staticPortrait } from '../scene/portraitArt.ts'
-import { $, options as o, t, sound } from '../preferences.ts'
-import { type Session } from '../session.ts'
-import { setText } from './common.ts'
-import type { createLabels } from './labels.ts'
+import { getFaction, getKindCopy, getKindInfoCopy, getUpgradeNameCopy } from '../factions/index.ts'
+import { HERO_DEFS, UPGRADE_DEFS, stats, unitMeta } from '../game.ts'
 import type { createOrders } from '../input/targeting.ts'
+import { $, options as o, sound, t } from '../preferences.ts'
+import { staticPortrait } from '../scene/portraitArt.ts'
+import { type Session } from '../session.ts'
 import { isAutoCastAbility, isAutoCastOn, type createCard } from './commandCard.ts'
+import { setText } from './common.ts'
+import { createControlGroups } from './controlGroups.ts'
 import type { createInventory } from './inventory.ts'
+import type { createLabels } from './labels.ts'
+import { subgroup } from './selection.ts'
+
 export function createHud(
   app: Session,
   labels: ReturnType<typeof createLabels>,
@@ -28,15 +26,20 @@ export function createHud(
   const { commands } = card
   const { renderInventory } = inventory
   const groups = createControlGroups(app, labels, select)
+
   function hud() {
     view.selection = view.selection.filter((id) => app.game.find(id))
     groups.render()
     const u = selected(),
       n = view.selection.length
     const side = app.game.faction
-    if (wildSide(side))
-      setText($('souls'), t(...resource[side]) + ' ' + app.game.reserve[0] + ' / ' + reserveCap)
-    if (app.game.undead) setText($('souls'), '✦ ' + app.game.souls[0] + ' / ' + soulCap)
+    const faction = getFaction(side)
+    if (faction.resource.id === 'souls') {
+      const sym = faction.resource.symbol ? faction.resource.symbol + ' ' : ''
+      setText($('souls'), sym + app.game.souls[0] + ' / ' + faction.resource.cap)
+    } else if (faction.resource.cap > 0) {
+      setText($('souls'), t(...faction.resource.label) + ' ' + app.game.reserve[0] + ' / ' + faction.resource.cap)
+    }
     setText($('gold'), String(app.game.gold))
     setText($('wood'), String(app.game.wood))
     setText($('food'), app.game.supply + ' / ' + app.game.capacity)
@@ -72,6 +75,7 @@ export function createHud(
     if (!h) setText($('hero-revive'), app.game.revive > 0 ? Math.ceil(app.game.revive) + 's' : '✝')
     $('hero-hp').style.width = h ? Math.min(100, (100 * h.hp) / h.max) + '%' : '0%'
     $('hero-mp').style.width = h ? Math.min(100, (100 * h.mana) / Math.max(1, h.maxMana)) + '%' : '0%'
+
     // Render additional summoned heroes (2nd and 3rd heroes) in the rail
     const extraRail = $('hero-extra')
     if (extraRail) {
@@ -153,7 +157,7 @@ export function createHud(
       u?.autoCast?.heal,
       u?.autoCast?.slow,
       u?.autoCast?.inner_fire,
-      app.game.undead ? app.game.souls[0] : 0,
+      faction.resource.id === 'souls' ? app.game.souls[0] : 0,
       app.game.maxTier,
       app.game.hasFinished('workshop'),
       app.game.hasFinished('mill'),
@@ -189,8 +193,8 @@ export function createHud(
         for (const id of view.selection) {
           const unit = app.game.find(id)
           if (!unit) continue
-          const card = document.createElement('button')
-          card.className = 'sel-card' + (subgroup(u) === subgroup(unit) ? ' active-sub' : '')
+          const cardEl = document.createElement('button')
+          cardEl.className = 'sel-card' + (subgroup(u) === subgroup(unit) ? ' active-sub' : '')
           const ico = document.createElement('div')
           ico.className = 'sel-ico'
           if (unit.heroClass) staticPortrait(ico, unit.heroClass)
@@ -199,20 +203,22 @@ export function createHud(
           hp.className = 'sel-hp'
           const fill = document.createElement('div')
           hp.append(fill)
-          card.append(ico, hp)
-          card.title =
+          cardEl.append(ico, hp)
+          cardEl.title =
             kindName(unit.kind, unit.tier, unit.heroClass) + ' (' + Math.ceil(unit.hp) + '/' + unit.max + ')'
-          card.onclick = (ev) => {
+          cardEl.onclick = (ev) => {
             sound('click')
             if (ev.ctrlKey || ev.altKey)
-              select(view.selection.filter((id) => {
-                const other = app.game.find(id)
-                return other && (subgroup(other) === subgroup(unit)) !== ev.shiftKey
-              }))
+              select(
+                view.selection.filter((otherId) => {
+                  const other = app.game.find(otherId)
+                  return other && (subgroup(other) === subgroup(unit)) !== ev.shiftKey
+                }),
+              )
             else if (ev.shiftKey) select(view.selection.filter((x) => x !== unit.id))
             else select([unit.id])
           }
-          sg.append(card)
+          sg.append(cardEl)
         }
       } else {
         // Single-unit / building portrait + Info Panel
@@ -309,33 +315,34 @@ export function createHud(
             heroAttrs +
             '</div><div class="detail"></div>'
         }
-        if (isHero && !o.gridKeys && !u.heroClass) app.bindings.r = () => issue({ type: 'potion' })
       }
     }
 
     // Health can change without a structural selection change.
     if (n > 1) {
       const cards = $('selected').querySelectorAll<HTMLElement>('.sel-card')
-      cards.forEach((card, index) => {
+      cards.forEach((cardEl, index) => {
         const unit = app.game.find(view.selection[index])
-        const bar = card.querySelector<HTMLElement>('.sel-hp > div')
+        const bar = cardEl.querySelector<HTMLElement>('.sel-hp > div')
         if (!unit || !bar) return
         const fraction = unit.hp / unit.max
         bar.style.width = Math.min(100, fraction * 100) + '%'
         bar.className = fraction < 0.35 ? 'low' : fraction < 0.7 ? 'mid' : ''
-        card.title =
+        cardEl.title =
           kindName(unit.kind, unit.tier, unit.heroClass) + ' (' + Math.ceil(unit.hp) + '/' + unit.max + ')'
       })
     }
+
     // Live numeric & progress updates
     if (u && n === 1) {
       const isHero = u.kind === 'hero'
       const nameEl = document.querySelector('.name')
       setText(nameEl, kindName(u.kind, u.tier, u.heroClass) + (isHero ? ' · Lv ' + u.level : ''))
-      const hpTxt = document.querySelector('.hp-txt')
-      const mpTxt = document.querySelector('.mp-txt')
-      setText(hpTxt, Math.ceil(u.hp) + '/' + u.max)
-      setText(mpTxt, isHero || u.maxMana > 0 ? Math.floor(u.mana) + '/' + u.maxMana : '')
+      setText(document.querySelector('.hp-txt'), Math.ceil(u.hp) + '/' + u.max)
+      setText(
+        document.querySelector('.mp-txt'),
+        isHero || u.maxMana > 0 ? Math.floor(u.mana) + '/' + u.maxMana : '',
+      )
       const pbar = document.querySelector<HTMLElement>('.pbar')
       const ptxt = document.querySelector<HTMLElement>('.ptxt')
       if (u.progress > 0 && pbar && ptxt) {
@@ -344,16 +351,13 @@ export function createHud(
         pbar.style.width = pct + '%'
         setText(ptxt, pct + '%')
         const det = document.querySelector('.detail')
-        setText(
-          det,
-          wildSide(side)
-            ? t('建造中 · 可增派工人加速', 'Building · Add workers to speed up')
-            : u.undead
-              ? u.manifesting
-                ? t('仪式进行中 · 工人已释放', 'Ritual active · Worker released')
-                : t('等待守墓人', 'Awaiting Gravetender')
-              : t('建造中 · 可增派农民加速', 'Constructing · Add Peasants to power-build'),
-        )
+        const status =
+          faction.constructionStyle === 'ritual'
+            ? u.manifesting
+              ? faction.abilities.ritualActive
+              : faction.abilities.ritualWaiting
+            : faction.abilities.buildProgress
+        setText(det, status ? t(...status) : t(...faction.abilities.buildProgress))
       } else if (u.upgradingTo && pbar && ptxt) {
         const total =
           u.upgradingTo === 'keep2'
@@ -366,28 +370,25 @@ export function createHud(
         const pct = Math.min(100, Math.round((1 - u.researchLeft / total) * 100))
         pbar.style.width = pct + '%'
         setText(ptxt, pct + '%')
-        const det = document.querySelector('.detail')
         const targetName =
           u.upgradingTo === 'keep2'
             ? kindName('keep', 2)
             : u.upgradingTo === 'keep3'
               ? kindName('keep', 3)
               : kindName(u.upgradingTo)
-        setText(det, t('升级为 ', 'Upgrading to ') + targetName + ' · ' + Math.ceil(u.researchLeft) + 's')
+        setText(
+          document.querySelector('.detail'),
+          t('升级为 ', 'Upgrading to ') + targetName + ' · ' + Math.ceil(u.researchLeft) + 's',
+        )
       } else if (u.researching && pbar && ptxt) {
         const def = UPGRADE_DEFS[u.researching]
         const pct = Math.min(100, Math.round((1 - u.researchLeft / def.time) * 100))
         pbar.style.width = pct + '%'
         setText(ptxt, pct + '%')
-        const det = document.querySelector('.detail')
         setText(
-          det,
+          document.querySelector('.detail'),
           t('研究中: ', 'Researching: ') +
-            (wildSide(side)
-              ? t(...techLabel(side, u.researching))
-              : app.game.undead
-                ? t(...tombTech[u.researching])
-                : t(def.zh, def.en)) +
+            t(...getUpgradeNameCopy(side, u.researching)) +
             ' · ' +
             Math.ceil(u.researchLeft) +
             's',
@@ -399,8 +400,7 @@ export function createHud(
         const pct = Math.min(100, Math.round((u.work / needed) * 100))
         pbar.style.width = pct + '%'
         setText(ptxt, pct + '%')
-        const ql = document.querySelector('.q-label')
-        setText(ql, t('正在训练 ', 'Training ') + kindName(qk, 1, qh))
+        setText(document.querySelector('.q-label'), t('正在训练 ', 'Training ') + kindName(qk, 1, qh))
       } else {
         const xpbar = document.querySelector<HTMLElement>('.xpbar')
         const xptxt = document.querySelector<HTMLElement>('.xptxt')
@@ -410,39 +410,39 @@ export function createHud(
         }
         const det = document.querySelector('.detail')
         if (det) {
+          const infoCopy = getKindInfoCopy(side, u.kind)
           setText(
             det,
             isHero
               ? (u.points ? '★ ' + t('可升级技能 [O]: ', 'Skill pts [O]: ') + u.points + ' ' : '') +
                   (app.game.haste > 0 ? '⚡ ' + Math.ceil(app.game.haste) + 's' : '')
-              : wildSide(side) && wildInfo(side, u.kind)
-                ? wildInfo(side, u.kind)
-                : app.game.undead && tombInfo[u.kind]
-                  ? t(...tombInfo[u.kind]!)
-                  : u.kind === 'keep' && app.game.research !== 0
-                    ? app.game.research > 0
-                      ? t('攻城术研究中 ', 'Siegecraft ') + Math.ceil(app.game.research) + 's'
-                      : t('已解锁弩炮', 'Ballistas unlocked')
-                    : u.kind === 'worker'
-                      ? t('按 B 建造建筑 · 右键采集/维修', 'Press B to build · Right-click gather/repair')
-                      : u.kind === 'farm'
-                        ? t('提供 6 点人口上限', 'Provides +6 Food')
-                        : u.kind === 'mill'
-                          ? t('木材交回处 · 可升级伐木/石工', 'Lumber drop-off · Lumber & Masonry upgrades')
-                          : u.kind === 'blacksmith'
-                            ? t('研究近战/远程武器与护甲', 'Weapon & armor upgrades')
-                            : u.kind === 'vault'
-                              ? t('选择英雄后点击物品购买', 'Buy items for your Hero')
-                              : u.kind === 'altar'
-                                ? t('可召唤/复活 4 位人族英雄', 'Summon or revive 4 Human Heroes')
-                                : !u.mobile &&
-                                    !['tower', 'cannon_tower', 'arcane_tower', 'scout_tower'].includes(u.kind)
-                                  ? t('右键设置集结点', 'Right-click to set rally point')
-                                  : t('射程 ', 'Range ') + app.game.reach(u),
+              : side !== 'human' && infoCopy
+                ? t(...infoCopy)
+                : u.kind === 'keep' && app.game.research !== 0
+                  ? app.game.research > 0
+                    ? t('攻城术研究中 ', 'Siegecraft ') + Math.ceil(app.game.research) + 's'
+                    : t('已解锁弩炮', 'Ballistas unlocked')
+                  : u.kind === 'worker'
+                    ? t('按 B 建造建筑 · 右键采集/维修', 'Press B to build · Right-click gather/repair')
+                    : u.kind === 'farm'
+                      ? t('提供 6 点人口上限', 'Provides +6 Food')
+                      : u.kind === 'mill'
+                        ? t('木材交回处 · 可升级伐木/石工', 'Lumber drop-off · Lumber & Masonry upgrades')
+                        : u.kind === 'blacksmith'
+                          ? t('研究近战/远程武器与护甲', 'Weapon & armor upgrades')
+                          : u.kind === 'vault'
+                            ? t('选择英雄后点击物品购买', 'Buy items for your Hero')
+                            : u.kind === 'altar'
+                              ? t('可召唤/复活 4 位人族英雄', 'Summon or revive 4 Human Heroes')
+                              : !u.mobile &&
+                                  !['tower', 'cannon_tower', 'arcane_tower', 'scout_tower'].includes(u.kind)
+                                ? t('右键设置集结点', 'Right-click to set rally point')
+                                : t('射程 ', 'Range ') + app.game.reach(u),
           )
         }
       }
     }
+
     if (u && !app.replay && !u.progress && app.cardMenu === 'main') {
       for (const [ability, spec] of skillsFor(u)) {
         const { slot, cd: maxCd, mana, souls, index, research } = spec
@@ -463,78 +463,24 @@ export function createHud(
         setText(b.querySelector('strong'), cd > 0 ? String(Math.ceil(cd)) : '')
       }
     }
-    if (u?.mobile && u.kind === 'hero' && app.cardMenu === 'main') {
-      if (u.heroClass) {
-        const hDef = HERO_DEFS[u.heroClass]
-        hDef.spells.forEach((sp, i) => {
-          const b = document.querySelector<HTMLButtonElement>('#commands [data-slot="' + (8 + i) + '"]')
-          if (!b) return
-          const rank = u.skillRanks[i]
-          const cd = u.skillCds[i]
-          const noMana = !sp.passive && rank > 0 && u.mana < sp.mana && cd <= 0
-          b.classList.toggle('waiting', rank <= 0 || cd > 0)
-          b.classList.toggle('nomana', noMana)
-          b.style.setProperty('--cd', cd > 0 ? Math.min(100, (cd / Math.max(1, sp.cd)) * 100) + '%' : '0%')
-          setText(b.querySelector('strong'), cd > 0 ? String(Math.ceil(cd)) : '')
-        })
-      } else {
-        const maxCd = { strike: 7, heal: 15, haste: 21 }
-        for (const [i, s] of (['strike', 'heal', 'haste'] as const).entries()) {
-          const b = document.querySelector<HTMLButtonElement>('#commands [data-slot="' + (8 + i) + '"]')
-          if (b && view.selection.includes(app.game.hero?.id ?? -1)) {
-            const cd = app.game.cds[s]
-            const noMana = app.game.mana < cost[s] && cd <= 0
-            b.classList.toggle('waiting', cd > 0)
-            b.classList.toggle('nomana', noMana)
-            b.style.setProperty('--cd', cd > 0 ? Math.min(100, (cd / maxCd[s]) * 100) + '%' : '0%')
-            setText(b.querySelector('strong'), cd > 0 ? String(Math.ceil(cd)) : '')
-          }
-        }
-      }
+
+    if (u?.mobile && u.kind === 'hero' && u.heroClass && app.cardMenu === 'main') {
+      const hDef = HERO_DEFS[u.heroClass]
+      hDef.spells.forEach((sp, i) => {
+        const b = document.querySelector<HTMLButtonElement>('#commands [data-slot="' + (8 + i) + '"]')
+        if (!b) return
+        const rank = u.skillRanks[i]
+        const cd = u.skillCds[i]
+        const noMana = !sp.passive && rank > 0 && u.mana < sp.mana && cd <= 0
+        b.classList.toggle('waiting', rank <= 0 || cd > 0)
+        b.classList.toggle('nomana', noMana)
+        b.style.setProperty('--cd', cd > 0 ? Math.min(100, (cd / Math.max(1, sp.cd)) * 100) + '%' : '0%')
+        setText(b.querySelector('strong'), cd > 0 ? String(Math.ceil(cd)) : '')
+      })
     }
 
     if (app.tutorial === 5 && app.game.time > app.tutorialEnd) app.tutorial = 0
-    const steps = wildSide(side)
-      ? [
-          '',
-          t('① F8 选择工人，右键金矿或林场', '① F8 selects a worker. Right-click a mine or grove.'),
-          '② B → A · ' + kindName('altar'),
-          '③ B → B · ' + kindName('barracks'),
-          t('④ 在祭坛免费召唤第一位英雄', '④ Select your altar and summon a free hero.'),
-          '⑤ ' + wildInfo(side, 'keep'),
-        ]
-      : app.game.undead
-        ? [
-            '',
-            t('① F8 选守墓人，右键金矿驻守采金', '① F8 selects a Gravetender. Right-click a mine.'),
-            t(
-              '② 按 B → A 建回魂祭坛，仪式启动后可离开',
-              '② B → A builds an Altar. Leave once the rite starts.',
-            ),
-            t('③ 按 B → B 建白骨地宫', '③ B → B builds an Ossuary.'),
-            t(
-              '④ 选中祭坛，点击第一位英雄免费召唤',
-              '④ At the Altar click the first hero to summon for free.',
-            ),
-            t(
-              '⑤ 附近地面部队死亡留下灵魂。主城按 V 唤起游魂',
-              '⑤ Nearby deaths give souls. Press V at your Court to raise Shades.',
-            ),
-          ]
-        : [
-            '',
-            t(
-              '① 按 F8 选中农民，右键金矿或林场采集',
-              '① Press F8 for a Peasant, right-click Gold Mine or Grove',
-            ),
-            t('② 选中农民按 B → A 建造国王祭坛', '② Select a Peasant, press B → A to build Altar of Kings'),
-            t('③ 选中农民按 B → B 建造兵营', '③ Select a Peasant, press B → B to build Barracks'),
-            t('④ 祭坛建成后按 H 免费召唤英雄', '④ Select Altar and press H to summon your Hero free'),
-            t(
-              '利用小地图进攻橙色营地获取经验与药水！',
-              'Attack-move (A) to an orange camp for XP & potions!',
-            ),
-          ]
+    const steps = faction.tutorialSteps((k) => getKindCopy(side, k))
     setText(
       $('hint'),
       app.replay
@@ -542,7 +488,7 @@ export function createHud(
         : app.mode
           ? t('左键确定 · 右键取消', 'Left-click to confirm · Right-click to cancel')
           : app.tutorial
-            ? steps[app.tutorial]
+            ? t(...steps[app.tutorial - 1])
             : '',
     )
   }

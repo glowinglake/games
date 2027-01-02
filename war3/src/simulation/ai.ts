@@ -456,7 +456,7 @@ function handleHeroRetreat(game: Game, u: Entity): boolean {
     castHeroSpell(game, u, 1, u)
   } else if (
     u.faction === 'nightelf' &&
-    u.heroClass === 'vesper' &&
+    u.heroClass === 'warden' &&
     u.skillRanks[1] > 0 &&
     u.skillCds[1] <= 0
   ) {
@@ -559,11 +559,18 @@ export function updateRivalHero(game: Game, u: Entity) {
   }
 
   if (u.undead) {
-    const def0 = HERO_DEFS[u.heroClass ?? 'regent'].spells[0]
-    const searchRange = def0.range > 0 ? def0.range : u.heroClass === 'sexton' ? 160 : 80
-    const foe = game.units.find(
-      (v) => v.team === 0 && v.mobile && v.hp > 0 && distance(v, u) < searchRange,
-    )
+    const def0 = HERO_DEFS[u.heroClass ?? 'death_knight'].spells[0]
+    const searchRange = def0.range > 0 ? def0.range : u.heroClass === 'dreadlord' ? 160 : 80
+    let foe: Entity | undefined
+    let bestD = Infinity
+    for (const v of game.units) {
+      if (v.team !== 0 || !v.mobile || v.hp <= 0) continue
+      const d = distance(v, u)
+      if (d < searchRange && d < bestD) {
+        bestD = d
+        foe = v
+      }
+    }
     if (foe && u.skillCds[0] <= 0 && u.mana >= def0.mana) {
       castHeroSpell(game, u, 0, def0.targeted === 'none' ? u : foe)
       return

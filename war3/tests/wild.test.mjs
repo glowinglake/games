@@ -92,8 +92,10 @@ for (const side of ['orc', 'nightelf']) {
         assert.equal(cast(slot), 'cooldown')
       }
       run(g, 5)
-      if ((i === 1 && !orc) || (i === 3 && orc))
+      if (i === 3 && !orc)
         assert.ok(g.army.some((v) => v.kind === 'phoenix' && !v.flying))
+      if (i === 1 && orc)
+        assert.ok(g.zones.some((z) => z.kind === 'flame_strike'))
     }
   })
   test(side + ' reserve is capped and cannot pay twice, overspend or use enemy abilities', () => {
@@ -177,7 +179,7 @@ test('Only the correct faction can buy and consume its shop special', () => {
     assert.equal(orc ? h.frenzy : h.mana, orc ? 5 : 80)
   }
 })
-test('Cinderjaw attacks plunder enemy buildings and Wolf Totem calls temporary ground troops', () => {
+test('Orc attacks plunder enemy buildings and Wolf Totem calls temporary Spirit Wolves', () => {
   const g = new Game(0, false, 'orc')
   const u = g.spawn('guard', 0, 415, 455)
   const b = g.spawn('farm', 1, u.x + 40, u.y)
@@ -188,7 +190,7 @@ test('Cinderjaw attacks plunder enemy buildings and Wolf Totem calls temporary g
   const a = g.spawn('altar', 0, 490, 365)
   g.reserve[0] = 3
   assert.equal(ability(g, a, 'totem'), '')
-  assert.equal(g.units.filter((v) => v.unitId === 'ember_wolf' && !v.flying && v.timedLife === 22).length, 2)
+  assert.equal(g.units.filter((v) => v.unitId === 'spirit_wolf' && !v.flying && v.timedLife === 22).length, 2)
 })
 test('Night recovery, increased vision and Briar Net range checks', () => {
   const g = new Game(0, false, 'nightelf')

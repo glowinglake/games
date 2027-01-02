@@ -145,9 +145,9 @@ export function wildArt(el: HTMLElement, side: WildSide, key: string) {
     war_horn: 'reserve',
     dew_vial: 'reserve',
     drums: 'reserve',
-    totem: 'howl',
+    totem: 'feral_spirit',
     dew: 'reserve',
-    thorns: 'snare',
+    thorns: 'entangling_roots',
     call_to_arms: 'militia',
     back_to_work: 'worker',
   }

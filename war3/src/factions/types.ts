@@ -1,6 +1,6 @@
 import type { WildHero, WildSide } from './wild/rosters.ts'
 export type Faction = 'human' | 'undead' | WildSide
-export type Lord = 'regent' | 'winter' | 'sexton' | 'harrier'
+export type Lord = 'death_knight' | 'lich' | 'dreadlord' | 'crypt_lord'
 export type AttackType = 'Normal' | 'Piercing' | 'Siege' | 'Magic' | 'Hero' | ''
 export type ArmorType = 'Unarmored' | 'Light' | 'Medium' | 'Heavy' | 'Fortified' | 'Hero' | 'Divine'
 export type HumanHero = 'paladin' | 'archmage' | 'mountain_king' | 'blood_mage'

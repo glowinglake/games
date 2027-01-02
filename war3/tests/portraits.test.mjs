@@ -3,7 +3,7 @@ import { statSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { Game, HERO_CLASSES, HERO_DEFS, stats } from '../src/game.ts'
 import { humanSpellIcons, ids, portraitKind, shades, sheet } from '../src/scene/portraitArt.ts'
-import { court, riteIcons } from '../src/undead.ts'
+import { court, riteIcons } from '../src/factions/undead/index.ts'
 
 test('all mobile units and hero classes have distinct portraits and mesh data', () => {
   const game = new Game()

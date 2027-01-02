@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { Game, HERO_DEFS, stats } from '../src/game.ts'
-import { court, tombNames, tombTech, tombUpgrades, riteIcons } from '../src/undead.ts'
+import { court, tombNames, tombTech, tombUpgrades, riteIcons } from '../src/factions/undead/index.ts'
 import { shades } from '../src/scene/portraitArt.ts'
 
 const fresh = (i = 0) => new Game(i, false, 'undead')
@@ -53,7 +53,7 @@ test('Gravetenders channel gold, haul lumber, release a building and replay the 
   assert.equal(g.issue({ type: 'summonHero', heroClass: 'archmage', id: altar.id }), 'invalid')
   assert.equal(g.issue({ type: 'train', kind: 'hero', id: altar.id }), '')
   run(g, 210)
-  assert.equal(g.hero.heroClass, 'sexton')
+  assert.equal(g.hero.heroClass, 'dreadlord')
   assert.equal(cast(g, 0), '')
   run(g, 15)
   const copy = restore(g.history)
@@ -134,20 +134,18 @@ test('All four lords have distinct spell kits, range validation, ultimate locks 
     assert.equal(cast(g, 1, foe), '')
     h.mana = h.maxMana
     assert.equal(cast(g, 3, foe), '')
-    if (id === 'regent') {
+    if (id === 'death_knight') {
       assert.ok(h.hp > h.max - 100 && h.innerFireTimer > 0)
-      assert.equal(g.units.filter((u) => u.kind === 'elemental').length, 5)
-    } else if (id === 'winter') {
+      assert.equal(g.units.filter((u) => u.kind === 'elemental').length, 6)
+    } else if (id === 'lich') {
       assert.ok(foe.stunTimer > 0 && foe.slowTimer > 0)
       assert.equal(g.zones[0].kind, 'blizzard')
-    } else if (id === 'sexton') {
-      assert.equal(own(g, 'elemental').timedLife, 30)
+    } else if (id === 'dreadlord') {
+      assert.ok(foe.stunTimer > 0)
       assert.equal(own(g, 'phoenix').flying, false)
-      assert.equal(h.hp, h.max - 15)
     } else {
       assert.ok(foe.hp <= 0)
-      assert.equal(g.reach(h), 170)
-      assert.equal(g.zones[0].kind, 'flare')
+      assert.equal(own(g, 'elemental').timedLife, 35)
     }
     g.damage(h, 9999)
     g.step()
@@ -171,7 +169,7 @@ test('Night Market, Wail, tier gates, all production lines and research', () => 
     run(g, 510)
   }
   for (let i = 0; i < 10; i++) g.spawn('farm', 0, 120, 80 + i * 60)
-  const hero = g.spawnHeroEntity('winter', 460, 500)
+  const hero = g.spawnHeroEntity('lich', 460, 500)
   const shops = {}
   for (const [i, k] of ['vault', 'barracks', 'sanctum', 'workshop', 'aviary', 'blacksmith', 'mill'].entries())
     shops[k] = g.spawn(k, 0, 110 + i * 80, 580)
@@ -225,7 +223,7 @@ test('Army and AI swap sides, use soul reserves and keep rival hero deaths separ
   }
 })
 
-test('A five-worker Night Court opening wins across the river and replays to the same result', () => {
+test('A five-worker Necropolis opening wins across the river and replays to the same result', () => {
   const g = fresh(2)
   const workers = g.units.filter((u) => !u.team && u.kind === 'worker')
   const gather = (i, k) => {
@@ -276,16 +274,16 @@ test('Lord slots include fallen heroes and refund the second queued summon', () 
   hall.tier = 2
   g.spawn('farm', 0, 270, 590)
   const summon = (heroClass) => g.issue({ type: 'summonHero', heroClass, id: altar.id })
-  assert.equal(summon('winter'), '')
-  assert.equal(summon('harrier'), '')
+  assert.equal(summon('lich'), '')
+  assert.equal(summon('crypt_lord'), '')
   assert.equal(g.gold, 75)
   assert.equal(g.issue({ type: 'cancel', id: altar.id }), '')
   assert.equal(g.gold, 500)
   assert.equal(g.wood, 150)
   run(g, 210)
   g.damage(g.hero, 2000)
-  assert.equal(summon('sexton'), '')
-  assert.equal(summon('regent'), 'tech')
+  assert.equal(summon('dreadlord'), '')
+  assert.equal(summon('death_knight'), 'tech')
   assert.equal(g.heroCountAll(), 2)
 })
 
@@ -321,7 +319,7 @@ test('Undead siege and air abilities respect cooldowns and range, and Watchstone
   assert.equal(g.issue({ type: 'research' }), 'invalid')
 })
 
-test('Night Court rallied to Gold Mine sends new Gravetenders straight to channel gold', () => {
+test('Necropolis rallied to Gold Mine sends new Acolytes straight to channel gold', () => {
   const g = fresh()
   const courtHall = own(g, 'keep')
   const mine = g.units.find((u) => u.kind === 'mine')

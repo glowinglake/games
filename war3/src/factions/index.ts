@@ -9,6 +9,7 @@ export type * from './types.ts'
 export { HERO_CLASSES } from './human/heroes.ts'
 export * from './damage.ts'
 export * from './technology.ts'
+export * from './registry.ts'
 export const HERO_DEFS: Record<HeroClass, HeroDef> = { ...humanHeroes, ...lords, ...wildHeroes }
 
 export const championsBySide: Record<Faction, readonly HeroClass[]> = {

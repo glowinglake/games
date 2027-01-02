@@ -1,13 +1,14 @@
-import { wildSide } from './factions/wild/rosters.ts'
+import { getFaction, getKindCopy } from './factions/index.ts'
 import { Game, dt, isResource } from './game.ts'
+import type { bindPointer } from './input/pointer.ts'
 import { clamp } from './navigation.ts'
-import { $, options as o, t, sound } from './preferences.ts'
+import { $, options as o, sound, t } from './preferences.ts'
 import { type Session } from './session.ts'
 import { modal, setText } from './ui/common.ts'
-import type { createLabels } from './ui/labels.ts'
 import type { createHud } from './ui/hud.ts'
+import type { createLabels } from './ui/labels.ts'
 import type { createMenus } from './ui/menu.ts'
-import type { bindPointer } from './input/pointer.ts'
+
 export function startLoop(
   app: Session,
   labels: ReturnType<typeof createLabels>,
@@ -31,6 +32,41 @@ export function startLoop(
     'position:fixed;left:0;top:0;background:#080a15ac;padding:5px;color:white;font:12px monospace;pointer-events:none;z-index:5'
   document.body.append(fps)
   let pausedGame: Game | undefined
+
+  function frameMessage(msg: string) {
+    const side = app.game.faction
+    const msgs = getFaction(side).loopMessages
+    switch (msg) {
+      case 'underAttack':
+        return t('我方部队正在遭受攻击！[Space]', 'Our forces are under attack! [Space]')
+      case 'mineLow':
+        return t('金矿储量不足！[Space]', 'Gold mine running low! [Space]')
+      case 'mineCollapsed':
+        return t('金矿已枯竭！[Space]', 'Gold mine collapsed! [Space]')
+      case 'research':
+        return t(...msgs.research)
+      case 'tier2':
+        return t(...msgs.tier2(getKindCopy(side, 'keep', app.game.maxTier)))
+      case 'tier3':
+        return t(...msgs.tier3(getKindCopy(side, 'keep', app.game.maxTier)))
+      case 'upgradeDone':
+        return t('科技研究完成！', 'Upgrade complete!')
+      case 'camp':
+        return t(
+          '营地已清除 · 获得 120 金币、生命药水与法力药水',
+          'Camp cleared · +120 gold, HP & Mana potions',
+        )
+      case 'defend':
+        return t('敌方援军抵达', 'Enemy reinforcements have arrived')
+      case 'raid':
+        return t(...msgs.raid)
+      case 'heroDead':
+        return t(...msgs.heroDead(getKindCopy(side, 'altar')))
+      default:
+        return t('英雄已降临战场！', 'Your Hero has entered the battlefield!')
+    }
+  }
+
   function frame(now: number) {
     const delta = clamp((now - last) / 1000, 0, 0.2)
     last = now
@@ -104,66 +140,7 @@ export function startLoop(
             sound('alert')
             if (app.game.lastAlert) view.alertAt(app.game.lastAlert)
           }
-          notice(
-            msg === 'underAttack'
-              ? t('我方部队正在遭受攻击！[Space]', 'Our forces are under attack! [Space]')
-              : msg === 'mineLow'
-                ? t('金矿储量不足！[Space]', 'Gold mine running low! [Space]')
-                : msg === 'mineCollapsed'
-                  ? t('金矿已枯竭！[Space]', 'Gold mine collapsed! [Space]')
-                  : wildSide(app.game.faction) && msg === 'heroDead'
-                    ? t('英雄阵亡 · 复活地点 ', 'Revive your hero at ') + kindName('altar')
-                    : wildSide(app.game.faction) && ['tier2', 'tier3'].includes(msg)
-                      ? kindName('keep', app.game.maxTier) + t(' · 升级完成', ' · Upgrade complete')
-                      : msg === 'research'
-                        ? app.game.undead
-                          ? t('白骨地宫已解锁骨刺弩', 'Spine Throwers unlocked at the Ossuary')
-                          : t('研究完成 · 兵营可训练弩炮', 'Siegecraft complete · train Ballistas at Barracks')
-                        : msg === 'tier2'
-                          ? app.game.undead
-                            ? t(
-                                '永夜堡建成 · 解锁哀歌教堂和缝骨工坊',
-                                'Night Fortress · Chapel and Boneworks unlocked',
-                              )
-                            : t(
-                                '王城已升级为要塞 · 解锁圣地与车间',
-                                'Town Hall upgraded to Keep · Sanctum & Workshop unlocked',
-                              )
-                          : msg === 'tier3'
-                            ? app.game.undead
-                              ? t(
-                                  '冥界帝宫建成 · 解锁龙墓、冥骑士与甲冢虫',
-                                  'Death Palace · Tomb, Riders and Beetles unlocked',
-                                )
-                              : t(
-                                  '要塞已升级为城堡 · 解锁狮鹫笼、骑士与坦克',
-                                  'Keep upgraded to Castle · Aviary, Knights & Tanks unlocked',
-                                )
-                            : msg === 'upgradeDone'
-                              ? t('科技研究完成！', 'Upgrade complete!')
-                              : msg === 'camp'
-                                ? t(
-                                    '营地已清除 · 获得 120 金币、生命药水与法力药水',
-                                    'Camp cleared · +120 gold, HP & Mana potions',
-                                  )
-                                : msg === 'defend'
-                                  ? t('敌方援军抵达', 'Enemy reinforcements have arrived')
-                                  : msg === 'raid'
-                                    ? app.game.undead
-                                      ? t('敌军正向王庭进发！', 'A raiding party approaches!')
-                                      : t('敌军正向王城进发！', 'A raiding party approaches!')
-                                    : msg === 'heroDead'
-                                      ? app.game.undead
-                                        ? t(
-                                            '英雄已阵亡 · 可在回魂祭坛复活',
-                                            'Revive your lord at the Altar of Echoes',
-                                          )
-                                        : t(
-                                            '英雄已阵亡！可在国王祭坛复活',
-                                            'Your Hero fell! Revive at Altar of Kings',
-                                          )
-                                      : t('英雄已降临战场！', 'Your Hero has entered the battlefield!'),
-          )
+          notice(frameMessage(msg))
           app.game.message = ''
         }
       }
@@ -224,6 +201,7 @@ export function startLoop(
     }
     requestAnimationFrame(frame)
   }
+
   function fit() {
     view.frameBudget.reset()
     pausedGame = undefined

@@ -4,7 +4,7 @@ import { unitsById } from '../factions/roster.ts'
 import { distance, type Point } from '../navigation.ts'
 import { ritualRadius } from '../factions/undead/index.ts'
 import { HERO_DEFS } from '../factions/index.ts'
-import { dt, type Command, type Entity, cost, enemies, pos } from './entity.ts'
+import { dt, type Command, type Entity, enemies, pos } from './entity.ts'
 import { sendToRally } from './movement.ts'
 import { type Game } from './game.ts'
 export function castHeroSpell(
@@ -60,28 +60,33 @@ export function castHeroSpell(
       (v) => v.team === h.team && v.hp > 0 && v.mobile && distance(v, center) < radius,
     )
     switch (def.id) {
-      case 'reap':
-        for (const v of foes) {
-          game.damage(v, 25 + 35 * rank, 'Magic', true)
-          if (v.mobile && !v.spellImmune && !v.divineTimer) h.hp = Math.min(h.max, h.hp + rank * 18)
-        }
+      case 'death_coil':
+        for (const v of allies) v.hp = Math.min(v.max, v.hp + 30 + 65 * rank)
+        for (const v of foes) game.damage(v, 30 + 60 * rank, 'Magic', true)
         break
-      case 'ribcage':
+      case 'death_pact':
+        h.hp = Math.min(h.max, h.hp + 60 + 65 * rank)
         for (const v of allies) v.innerFireTimer = Math.max(v.innerFireTimer, 2 + rank * 3)
         break
-      case 'legion':
-        callShades(game, h, 5, 40)
+      case 'animate_dead':
+        callShades(game, h, 6, 40)
         break
-      case 'rime':
+      case 'frost_nova':
         for (const v of foes) {
-          game.damage(v, 30 + rank * 35, 'Magic', true)
+          game.damage(v, 40 + rank * 45, 'Magic', true)
           if (!v.spellImmune && v.mobile) v.slowTimer = Math.max(v.slowTimer, 4)
         }
         break
-      case 'fetters':
-        for (const v of foes) if (v.mobile && !v.spellImmune) v.stunTimer = Math.max(v.stunTimer, rank)
+      case 'frost_armor':
+        for (const v of allies) v.innerFireTimer = Math.max(v.innerFireTimer, 4 + rank * 3)
+        for (const v of foes) {
+          if (v.mobile && !v.spellImmune) {
+            v.slowTimer = Math.max(v.slowTimer, 3)
+            v.stunTimer = Math.max(v.stunTimer, rank)
+          }
+        }
         break
-      case 'longnight':
+      case 'death_and_decay':
         game.zones.push({
           ...pos(p),
           kind: 'blizzard',
@@ -93,43 +98,44 @@ export function castHeroSpell(
           tickAcc: 0,
         })
         break
-      case 'kindle':
-        callShades(game, h, rank, 24 + h.skillRanks[2] * 6)
+      case 'carrion_swarm':
+        for (const v of foes) game.damage(v, 40 + rank * 45, 'Magic', true)
         break
-      case 'lantern':
-        for (const v of allies) v.hp = Math.min(v.max, v.hp + 30 + 55 * rank)
+      case 'sleep':
+        for (const v of foes) {
+          if (v.mobile && !v.spellImmune) v.stunTimer = Math.max(v.stunTimer, 1 + rank * 1.5)
+        }
         break
-      case 'titan':
-        callShades(game, h, 1, 60 + h.skillRanks[2] * 6, true)
+      case 'inferno':
+        for (const v of foes) {
+          game.damage(v, 100, 'Magic', true)
+          if (v.mobile && !v.spellImmune) v.stunTimer = Math.max(v.stunTimer, 2)
+        }
+        callShades(game, h, 1, 60, true)
         break
-      case 'volley':
-        for (const v of foes) game.damage(v, 25 + 30 * rank, 'Hero', true)
+      case 'impale':
+        for (const v of foes) {
+          game.damage(v, 30 + rank * 35, 'Hero', true)
+          if (v.mobile && !v.spellImmune) v.stunTimer = Math.max(v.stunTimer, 0.5 + rank)
+        }
         break
-      case 'raven':
-        game.zones.push({
-          ...pos(p),
-          kind: 'flare',
-          team: h.team,
-          r: radius,
-          life: 6 + 6 * rank,
-          total: 6 + 6 * rank,
-          dmg: 0,
-          tickAcc: 0,
-        })
+      case 'carrion_beetles':
+        callShades(game, h, rank, 35)
         break
-      case 'eclipse':
+      case 'locust_swarm':
         for (const v of foes) {
           game.damage(v, 180, 'Magic', true)
           if (!v.mobile) v.cloudTimer = 14
         }
+        h.hp = Math.min(h.max, h.hp + 120)
         break
     }
     const kind =
-      h.heroClass === 'winter'
+      h.heroClass === 'lich'
         ? 'frost'
-        : def.id === 'volley'
+        : def.id === 'carrion_swarm' || def.id === 'impale'
           ? 'volley'
-          : h.heroClass === 'harrier'
+          : h.heroClass === 'crypt_lord'
             ? 'eclipse'
             : 'soul'
     game.effects.push({ ...pos(center), kind, life: 0.95, total: 0.95, radius })
@@ -281,7 +287,7 @@ export function callShades(game: Game, source: Entity, count: number, duration: 
     const a = (2 * Math.PI * i) / count + 0.6
     const r = source.r + 28
     const v = game.spawn(
-      unitsById[titan ? 'bone_titan' : 'shade'].kind,
+      unitsById[titan ? 'infernal' : 'skeleton_warrior'].kind,
       source.team,
       source.x + Math.cos(a) * r,
       source.y + Math.sin(a) * r,
@@ -334,26 +340,6 @@ export function learn(game: Game, a: Extract<Command, { type: 'talent' | 'learnS
     h.skillRanks[a.slot]++
     h.points--
     game.effect(h, 'heal', 0.85, '★')
-  }
-  return ''
-}
-
-export function legacyCast(game: Game, a: Extract<Command, { type: 'cast' }>): string {
-  const h = game.hero,
-    s = a.skill
-  if (!h || game.cds[s] > 0 || h.mana < cost[s]) return 'cooldown'
-  if (s === 'strike' && distance(h, a.p) > 215) return 'range'
-  h.mana -= cost[s]
-  const idx = s === 'strike' ? 0 : s === 'heal' ? 1 : 2
-  h.skillCds[idx] = { strike: 7, heal: 15, haste: 21 }[s]
-  game.effect(s === 'strike' ? a.p : h, s, 0.85)
-  game.sound(s)
-  if (s === 'haste') game.haste = 10 + 4 * (h.skillRanks[2] - 1)
-  for (const u of game.units) {
-    if (s === 'strike' && enemies(h, u) && distance(u, a.p) < 76 + u.r)
-      game.damage(u, 80 + h.level * 12 + 40 * (h.skillRanks[0] - 1), 'Hero', true)
-    if (s === 'heal' && u.team === 0 && u.mobile && distance(u, h) < 145)
-      u.hp = Math.min(u.max, u.hp + 115 + 55 * (h.skillRanks[1] - 1))
   }
   return ''
 }

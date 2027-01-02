@@ -9,7 +9,7 @@ export function earn(game: Game, team: number, amount = 1) {
 }
 
 export function forestTick(game: Game, team: number) {
-  // Each pool and the starting tree collect dew, even while an army is away.
+  // Each Moon Well and the Tree of Life collect Dew, even while an army is away.
   const night = game.daylight < 0.5
   const refill = game.tick % (night ? 160 : 360) === 0
   for (const u of game.units) {
@@ -67,7 +67,7 @@ function summon(game: Game, u: Entity, kind: 'elemental' | 'phoenix', count: num
 export function castWild(game: Game, h: Entity, id: string, p: Point, rank: number) {
   const radius = radii[id]
   const orc = h.faction === 'orc'
-  if (id === 'lunge') {
+  if (id === 'blink') {
     const to = game.nav.nearest(p)
     h.x = to.x
     h.y = to.y
@@ -76,23 +76,57 @@ export function castWild(game: Game, h: Entity, id: string, p: Point, rank: numb
   }
   pulse(game, p, radius, orc)
   switch (id) {
-    case 'howl':
+    case 'feral_spirit':
+      return summon(game, h, 'elemental', rank, 30)
+    case 'mirror_image':
       return summon(game, h, 'elemental', rank, 25)
-    case 'pride':
-      return summon(game, h, 'elemental', 4, 40)
-    case 'stampede':
-      return summon(game, h, 'elemental', 5, 40)
-    case 'colossus':
-    case 'herald':
+    case 'force_of_nature':
+      return summon(game, h, 'elemental', rank + 1, 30)
+    case 'vengeance':
       return summon(game, h, 'phoenix', 1, 45)
-    case 'veil':
-      h.invisTimer = 4 + rank * 3
+    case 'wind_walk':
+      h.invisTimer = 2 + rank * 4
       h.divineTimer = 1 + rank
+      h.frenzy = Math.max(h.frenzy, 4 + rank * 2)
       game.assign(h, 'idle')
       return
-    case 'meteor':
-    case 'caldera': {
-      const life = orc ? 6.05 : 7.05
+    case 'reincarnation':
+      h.hp = h.max
+      h.divineTimer = Math.max(h.divineTimer, 3)
+      break
+    case 'metamorphosis':
+      if (h.avatarTimer <= 0) {
+        h.max += 300
+        h.hp += 300
+      }
+      h.avatarTimer = 25
+      h.spellImmune = true
+      break
+    case 'bladestorm':
+      h.divineTimer = Math.max(h.divineTimer, 2.5)
+      break
+    case 'big_bad_voodoo':
+      for (const v of troops(game, h, p, radius)) {
+        v.divineTimer = Math.max(v.divineTimer, 5)
+        v.hp = Math.min(v.max, v.hp + 140)
+      }
+      return
+    case 'scout':
+      game.zones.push({
+        ...pos(p),
+        kind: 'flare',
+        team: h.team,
+        r: radius,
+        life: 6 + 6 * rank,
+        total: 6 + 6 * rank,
+        dmg: 0,
+        tickAcc: 0,
+      })
+      for (const v of troops(game, h, h, 145)) v.frenzy = Math.max(v.frenzy, 4 + rank * 2)
+      return
+    case 'earthquake':
+    case 'starfall': {
+      const life = 7.05
       game.zones.push({
         ...pos(p),
         kind: orc ? 'flame_strike' : 'blizzard',
@@ -101,63 +135,73 @@ export function castWild(game: Game, h: Entity, id: string, p: Point, rank: numb
         life,
         total: life,
         tickAcc: 0,
-        dmg: orc ? 57 : 45,
+        dmg: orc ? 55 : 48,
       })
       return
     }
-    case 'blooming':
-    case 'rain':
-    case 'tailwind':
-    case 'warcry':
-    case 'temper':
-    case 'halo':
+    case 'healing_wave':
+    case 'tranquility':
       for (const v of troops(game, h, p, radius)) {
-        if (id === 'blooming' || id === 'rain')
-          v.hp = Math.min(v.max, v.hp + (id === 'rain' ? 65 : 90) * rank + 40)
-        if (id === 'rain' || id === 'tailwind') v.slowTimer = 0
-        if (id === 'tailwind' || id === 'warcry') v.frenzy = Math.max(v.frenzy, 4 + rank * 2)
-        if (id === 'temper') v.innerFireTimer = Math.max(v.innerFireTimer, 7 + rank * 5)
-        if (id === 'halo') v.divineTimer = Math.max(v.divineTimer, 0.6 + rank * 0.75)
+        v.hp = Math.min(v.max, v.hp + (id === 'tranquility' ? 220 : 40 + 65 * rank))
+        v.slowTimer = 0
       }
       return
   }
   for (const v of game.units) {
     if (v.hp <= 0 || !enemies(h, v) || v.divineTimer || v.spellImmune || distance(v, p) > radius + v.r)
       continue
-    let damage = 38 + 40 * rank
+    let damage = 35 + 45 * rank
     switch (id) {
-      case 'cleave':
-        if (v.mobile) v.stunTimer = Math.max(v.stunTimer, 1)
+      case 'shockwave':
+        damage = 35 + 45 * rank
         break
-      case 'fork':
-        v.mana = Math.max(0, v.mana - rank * 30)
-        break
-      case 'twister':
-        damage = 165
-        if (v.mobile) v.stunTimer = Math.max(v.stunTimer, 4)
-        break
-      case 'fang':
-        v.slowTimer = Math.max(v.slowTimer, 3 + rank * 2)
-        break
-      case 'slag':
-        if (!v.mobile) damage *= 2
-        break
-      case 'snare':
-        damage = 35 * rank
+      case 'war_stomp':
+        damage = 25 + 35 * rank
         if (v.mobile) v.stunTimer = Math.max(v.stunTimer, 1 + rank)
         break
-      case 'salvo':
-        damage += 18
+      case 'reincarnation':
+        damage = 160
+        if (v.mobile) v.stunTimer = Math.max(v.stunTimer, 2)
         break
-      case 'crescent':
+      case 'chain_lightning':
+        damage = 40 + 45 * rank
+        v.mana = Math.max(0, v.mana - rank * 30)
+        break
+      case 'hex':
+        damage = 25 + 25 * rank
+        if (v.mobile) {
+          v.polyTimer = Math.max(v.polyTimer, 0.5 + rank * 1.5)
+          v.stunTimer = Math.max(v.stunTimer, 0.5 + rank * 1.5)
+        }
+        break
+      case 'bladestorm':
+        damage = 190
+        break
+      case 'searing_arrows':
+        damage = 35 + 45 * rank
+        break
+      case 'entangling_roots':
+        damage = 15 + 30 * rank
+        if (v.mobile) v.stunTimer = Math.max(v.stunTimer, 1 + rank)
+        break
+      case 'mana_burn': {
+        const burned = 10 + 50 * rank
+        v.mana = Math.max(0, v.mana - burned)
+        damage = burned
+        break
+      }
+      case 'immolation':
+        damage = 25 + 35 * rank
         h.hp = Math.min(h.max, h.hp + 18 * rank)
         break
-      case 'solstice':
-        damage = 190
-        if (!v.mobile) v.cloudTimer = 12
+      case 'metamorphosis':
+        damage = 120
         break
-      case 'lunge':
-        damage += 10
+      case 'fan_of_knives':
+        damage = 35 + 45 * rank
+        break
+      case 'blink':
+        damage = 48 + 40 * rank
         break
     }
     game.damage(v, damage, 'Magic', true)

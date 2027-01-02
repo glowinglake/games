@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { Game } from '../src/game.ts'
 
 export function opening(side) {
-  const game = new Game(side === 'orc' ? 2 : 0, false, side)
+  const game = new Game(side === 'orc' ? 1 : 0, false, side)
   const workers = game.units.filter((u) => u.team === 0 && u.kind === 'worker')
   const own = (k) => game.units.find((u) => !u.team && u.kind === k)
   const issue = (cmd) => assert.equal(game.issue(cmd), '', JSON.stringify(cmd))

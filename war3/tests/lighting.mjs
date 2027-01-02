@@ -22,7 +22,7 @@ try {
     const { Game, dt } = await import('/src/game.ts')
     await loaded
     const { shades } = await import('/src/scene/portraitArt.ts')
-    const { court, tombNames } = await import('/src/undead.ts')
+    const { court, tombNames } = await import('/src/factions/undead/index.ts')
     const { atlases } = await import('/src/scene/portraitArt.ts')
     const { house } = await import('/src/factions/wild/rosters.ts')
     const view = new View()

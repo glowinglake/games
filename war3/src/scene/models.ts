@@ -146,11 +146,9 @@ export function updateActor(
       angle,
       role: wildSide(u.faction)
         ? wildRole(u.kind, u.heroClass)
-        : u.undead && ['priest', 'sorceress', 'winter', 'sexton'].includes(u.heroClass ?? u.kind)
+        : u.undead && ['priest', 'sorceress', 'lich'].includes(u.heroClass ?? u.kind)
           ? 'staff'
-          : u.heroClass === 'harrier'
-            ? 'bow'
-            : actorRole(u.kind, u.team === 3 ? 3 : 0, champion),
+          : actorRole(u.kind, u.team === 3 ? 3 : 0, champion),
       prevSwing: 0,
       attackCount: 0,
       castAnim: 0,

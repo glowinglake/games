@@ -14,9 +14,9 @@ export function canAttack(u: Entity, v: Entity) {
 }
 export function reach(game: Game, u: Entity) {
   if (u.kind === 'hero') {
-    if (u.heroClass === 'starling') return HERO_DEFS.starling.reach + 20 * u.skillRanks[2]
-    if (u.heroClass)
-      return HERO_DEFS[u.heroClass].reach + (u.heroClass === 'harrier' ? 15 * u.skillRanks[2] : 0)
+    if (u.heroClass === 'priestess_of_the_moon')
+      return HERO_DEFS.priestess_of_the_moon.reach + 20 * u.skillRanks[2]
+    if (u.heroClass) return HERO_DEFS[u.heroClass].reach
     return game.history.champion === 3 ? 115 : stats.hero[2]
   }
   if (u.kind === 'archer' && u.team === 0 && game.upgrades.longRifles > 0)
@@ -39,10 +39,25 @@ export function power(game: Game, u: Entity): number {
     if (u.kind === 'elemental') base += (u.level - 1) * 8
   }
   if (u.undead && !game.legacy) {
-    if (u.unitId === 'shade') base = unitsById[u.unitId].damage + Math.min(7, u.level)
+    if (u.unitId === 'skeleton_warrior') base = unitsById[u.unitId].damage + Math.min(7, u.level)
     if (u.kind === 'breaker' && !u.team) base += game.upgrades.controlMagic * 7
   }
-  if (u.heroClass === 'packmaster') base += 6 * u.skillRanks[2]
+  if (u.heroClass === 'shadow_hunter') base += 6 * u.skillRanks[2]
+  // Trueshot Aura from nearby allied Priestess of the Moon
+  if (u.mobile && unitsById[u.unitId].reach > 45) {
+    for (const h of game.units) {
+      if (
+        h.team === u.team &&
+        h.hp > 0 &&
+        h.heroClass === 'priestess_of_the_moon' &&
+        h.skillRanks[2] > 0 &&
+        distance(h, u) < 200
+      ) {
+        base += h.skillRanks[2] * 3
+        break
+      }
+    }
+  }
   if (u.innerFireTimer > 0) base = Math.round(base * 1.1)
   return base
 }
@@ -59,7 +74,9 @@ export function armorOf(game: Game, u: Entity) {
     else if (['archer', 'mortar', 'gryphon', 'dragonhawk'].includes(u.kind))
       a += game.upgrades.leatherArmor * 2
   }
-  if (u.heroClass === 'anvil' || u.heroClass === 'lunarch') a += 2 * u.skillRanks[2]
+  if (u.heroClass === 'crypt_lord' || u.heroClass === 'demon_hunter') {
+    if (u.skillRanks[2] > 0) a += 2 * u.skillRanks[2] + 1
+  }
   if (u.innerFireTimer > 0) a += 5
   // Devotion Aura from nearby allied Paladins
   if (u.team === 0 && u.mobile) {
@@ -180,7 +197,15 @@ export function engage(game: Game, u: Entity) {
         u.swing = 0.3
         u.invisTimer = 0
         const atkType = unitMeta[u.kind].attackType
-        const dmg = game.power(u) * (u.kind === 'ballista' && !t.mobile ? 4 : 1)
+        let dmg = game.power(u) * (u.kind === 'ballista' && !t.mobile ? 4 : 1)
+        if (
+          u.heroClass === 'blademaster' &&
+          u.skillRanks[2] > 0 &&
+          (game.tick * 13 + u.id * 29) % 100 < 20
+        ) {
+          dmg *= 1 + u.skillRanks[2]
+          game.effect(t, 'strike', 0.45, 'CRIT!')
+        }
         game.effect(
           u,
           u.undead && reach > 80 ? 'soul' : reach > 80 ? 'bolt' : 'hit',
@@ -194,13 +219,35 @@ export function engage(game: Game, u: Entity) {
           else game.gold += 2
           earn(game, u.team)
         }
-        if (u.heroClass === 'tusk' && t.mobile && !t.divineTimer)
+        if (u.heroClass === 'tauren_chieftain' && t.mobile && !t.divineTimer)
           u.hp = Math.min(u.max, u.hp + 6 * u.skillRanks[2])
-        if (u.heroClass === 'vesper' && t.mobile && !t.divineTimer && !t.spellImmune)
-          t.slowTimer = Math.max(t.slowTimer, u.skillRanks[2])
+        if (u.heroClass === 'warden' && t.mobile && !t.divineTimer && !t.spellImmune)
+          t.slowTimer = Math.max(t.slowTimer, 1.5 * u.skillRanks[2])
         game.damage(t, dmg, atkType)
+        // Spiked Carapace / Thorns Aura melee damage reflection
+        if (
+          u.mobile &&
+          reach <= 45 &&
+          t.mobile &&
+          (t.heroClass === 'crypt_lord' || t.heroClass === 'keeper_of_the_grove') &&
+          t.skillRanks[2] > 0
+        ) {
+          game.damage(u, 8 * t.skillRanks[2], 'Magic', true)
+        }
         if (u.undead && !game.legacy && t.mobile && !t.divineTimer) {
-          if (u.heroClass === 'regent') u.hp = Math.min(u.max, u.hp + 6 * u.skillRanks[2])
+          if (u.heroClass === 'dreadlord' && u.skillRanks[2] > 0) {
+            u.hp = Math.min(u.max, u.hp + 6 * u.skillRanks[2])
+          } else if (u.mobile && reach <= 45) {
+            const aura = game.units.find(
+              (h) =>
+                h.team === u.team &&
+                h.hp > 0 &&
+                h.heroClass === 'dreadlord' &&
+                h.skillRanks[2] > 0 &&
+                distance(h, u) < 200,
+            )
+            if (aura) u.hp = Math.min(u.max, u.hp + 6 * aura.skillRanks[2])
+          }
           const { drain, frost } = unitsById[u.unitId]
           if (drain) u.hp = Math.min(u.max, u.hp + drain)
           if (frost && !t.spellImmune) t.slowTimer = Math.max(t.slowTimer, frost)

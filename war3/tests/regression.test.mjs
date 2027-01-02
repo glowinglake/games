@@ -40,7 +40,7 @@ test('Cancel refunds the paid price even when the first hero is still training',
     g.units[0].tier = 2
     g.spawn('farm', 0, 300, 550)
     const a = g.spawn('altar', 0, 510, 530)
-    const heroes = g.undead ? ['winter', 'regent'] : ['paladin', 'archmage']
+    const heroes = g.undead ? ['lich', 'death_knight'] : ['paladin', 'archmage']
     for (const heroClass of heroes) assert.equal(g.issue({ type: 'summonHero', id: a.id, heroClass }), '')
     assert.equal(g.issue({ type: 'cancel', id: a.id, index: 1 }), '')
     assert.deepEqual([g.gold, g.wood], [500, 150])
@@ -81,24 +81,24 @@ test('Faction identities and combat traits follow the unit, including rival unit
     const gryphon = g.spawn('gryphon', 1 - team, 520, 450)
     assert.deepEqual(
       [titan.unitId, titan.max, g.power(titan), g.reach(titan), titan.flying],
-      ['bone_titan', 820, 48, 30, false],
+      ['infernal', 820, 48, 30, false],
     )
     assert.equal(g.canAttack(titan, phoenix), false)
     assert.deepEqual(
       [phoenix.unitId, phoenix.flying, drake.unitId, gryphon.unitId],
-      ['phoenix', true, 'bone_drake', 'gryphon'],
+      ['phoenix', true, 'frost_wyrm', 'gryphon'],
     )
     const worker = g.units.find((u) => u.team === 0 && u.kind === 'worker')
     const cast = (ability) => g.issue({ type: 'unitAbility', ids: [worker.id], ability })
     for (const manual of [true, false]) {
       assert.equal(cast('call_to_arms'), '')
-      assert.equal(worker.unitId, g.undead ? 'reaper' : 'militia')
+      assert.equal(worker.unitId, g.undead ? 'shade' : 'militia')
       if (manual) assert.equal(cast('back_to_work'), '')
       else {
         worker.timedLife = 0.01
         g.step()
       }
-      assert.equal(worker.unitId, g.undead ? 'gravetender' : 'worker')
+      assert.equal(worker.unitId, g.undead ? 'acolyte' : 'worker')
     }
   }
 })

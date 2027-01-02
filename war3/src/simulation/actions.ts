@@ -10,7 +10,22 @@ export function act(game: Game, u: Entity) {
   u.moving = false
   u.cooldown -= dt
   u.frenzy = Math.max(0, u.frenzy - dt)
-  if (u.hp > 0 && u.heroClass === 'briar') u.hp = Math.min(u.max, u.hp + 3 * dt * u.skillRanks[2])
+  if (u.hp > 0 && u.heroClass === 'keeper_of_the_grove')
+    u.hp = Math.min(u.max, u.hp + 3 * dt * u.skillRanks[2])
+  if (u.hp > 0 && u.undead && u.mobile) {
+    for (const h of game.units) {
+      if (
+        h.team === u.team &&
+        h.hp > 0 &&
+        h.heroClass === 'death_knight' &&
+        h.skillRanks[2] > 0 &&
+        distance(h, u) < 200
+      ) {
+        u.hp = Math.min(u.max, u.hp + 2 * dt * h.skillRanks[2])
+        break
+      }
+    }
+  }
   u.flash -= dt
   u.swing -= dt
   for (let i = 0; i < 4; i++) u.skillCds[i] = Math.max(0, u.skillCds[i] - dt)
@@ -49,7 +64,7 @@ export function act(game: Game, u: Entity) {
         }
       }
     }
-    if (u.heroClass === 'winter' || u.heroClass === 'tempest') regen += u.skillRanks[2]
+    if (u.heroClass === 'lich' || u.heroClass === 'far_seer') regen += 1.5 * u.skillRanks[2]
     u.mana = Math.min(u.maxMana, u.mana + dt * regen)
   }
   if (u.hp <= 0) return

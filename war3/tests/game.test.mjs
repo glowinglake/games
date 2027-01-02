@@ -9,7 +9,7 @@ import {
   stats,
   foodCost,
 } from '../src/game.ts'
-import { armorFactor, damageMultiplier } from '../src/human.ts'
+import { armorFactor, damageMultiplier } from '../src/factions/index.ts'
 import { land } from '../src/navigation.ts'
 
 const run = (game, n) => {

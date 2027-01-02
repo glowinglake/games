@@ -1,16 +1,19 @@
-import { wildSide } from '../factions/wild/rosters.ts'
 import { skillsFor } from '../factions/abilities.ts'
-import { sortSelection, nextSubgroup } from '../ui/selection.ts'
-import { isResource, type Command, type Entity, type Structure, type Order } from '../game.ts'
+import { getFaction, getKindCopy } from '../factions/index.ts'
+import { isResource, type Command, type Entity, type Order, type Structure } from '../game.ts'
 import { distance, type Point } from '../navigation.ts'
-import { $, t, sound } from '../preferences.ts'
+import { $, sound, t } from '../preferences.ts'
 import type { Session, TargetMode } from '../session.ts'
 import type { createLabels } from '../ui/labels.ts'
+import { nextSubgroup, sortSelection } from '../ui/selection.ts'
+
 const PRODUCTION_KINDS = ['keep', 'barracks', 'altar', 'sanctum', 'workshop', 'aviary']
+
 export function createOrders(app: Session, labels: ReturnType<typeof createLabels>, refresh: () => void) {
   const { view } = app
   const { notice } = labels
   let idleCursor = 0
+
   function resetMode() {
     app.mode = ''
     view.strike = false
@@ -21,6 +24,7 @@ export function createOrders(app: Session, labels: ReturnType<typeof createLabel
     view.canvas.style.cursor = 'default'
     $('tip').hidden = true
   }
+
   function aim(which: TargetMode, building?: Structure) {
     resetMode()
     app.mode = which
@@ -33,6 +37,7 @@ export function createOrders(app: Session, labels: ReturnType<typeof createLabel
     }
     view.canvas.style.cursor = 'crosshair'
   }
+
   function select(ids: number[]) {
     resetMode()
     app.cardMenu = 'main'
@@ -40,7 +45,9 @@ export function createOrders(app: Session, labels: ReturnType<typeof createLabel
     app.hudKey = ''
     if (!$('play').hidden) refresh()
   }
+
   const selected = () => app.game.find(view.selection[0])
+
   function issue(cmd: Command) {
     if (app.replay) return
     // Expand building groups into normal single-building orders so recordings
@@ -64,29 +71,19 @@ export function createOrders(app: Session, labels: ReturnType<typeof createLabel
     const error = app.game.issue(cmd)
     if (error) {
       sound('error')
+      const errs = getFaction(app.game.faction).errorMessages
       const messages: Record<string, string> = {
         reserve: t('战意或月露不足', 'Not enough Fury or Dew'),
-        research: wildSide(app.game.faction)
-          ? t('请先完成相关研究', 'Research the required upgrade first')
-          : app.game.undead
-            ? t('请先研究相应科技', 'Research the required technology first')
-            : t('请先在王城研究攻城术', 'Research siegecraft at your Town Hall first'),
+        research: t(...errs.research),
         potion: t('无法使用该物品', 'Cannot use that item right now'),
         range: t('超出施法距离', 'Out of range'),
         funds: t('黄金或木材不足', 'Not enough gold or lumber'),
         souls: t('灵魂不足 · 击杀附近部队或使用封魂瓶', 'Not enough souls. Fight nearby or use a Soul Jar.'),
-        supply: wildSide(app.game.faction)
-          ? t('需要更多人口建筑', 'Increase food capacity')
-          : app.game.undead
-            ? t('建造墓园增加人口', 'Build a Graveyard for more food')
-            : t('人口不足，请建造农舍', 'Build a Farm for more food'),
+        supply: t(...errs.supply),
         queue: t('队列已满（最多 7 个）', 'Queue full (max 7)'),
         site: t('请选择开阔空地（不可建在桥面）', 'Choose open ground (not on a bridge)'),
         cooldown: t('冷却中或法力不足', 'Recharging or low mana'),
-        tech:
-          app.game.faction !== 'human'
-            ? t('需要前置建筑或主城升级', 'Requires another structure or a higher Court tier')
-            : t('前置建筑或主城等级未满足', 'Prerequisite building or Town Hall tier required'),
+        tech: t(...errs.tech),
         level: t('需要英雄达到 6 级', 'Requires Hero Level 6'),
       }
       notice(
@@ -110,9 +107,11 @@ export function createOrders(app: Session, labels: ReturnType<typeof createLabel
     if (cmd.type === 'place') app.cardMenu = 'main'
     app.hudKey = ''
   }
+
   function army() {
     select(app.game.army.map((u) => u.id))
   }
+
   function idleWorker() {
     const workers = app.game.units.filter((u) => u.team === 0 && u.kind === 'worker' && u.order === 'idle')
     if (!workers.length) return notice(t('没有闲置工人', 'No idle workers'))
@@ -120,6 +119,7 @@ export function createOrders(app: Session, labels: ReturnType<typeof createLabel
     select([w.id])
     view.panTo(w)
   }
+
   function cycleSubgroup(reverse = false) {
     resetMode()
     view.selection = nextSubgroup(app.game, view.selection, reverse)
@@ -127,6 +127,7 @@ export function createOrders(app: Session, labels: ReturnType<typeof createLabel
     app.hudKey = ''
     if (!$('play').hidden) refresh()
   }
+
   function order(p: Point, context = false, enqueue = false) {
     const u = selected()
     if (!u) return
@@ -207,13 +208,8 @@ export function createOrders(app: Session, labels: ReturnType<typeof createLabel
     } else if (app.game.revive > 0) {
       notice(t('英雄召唤/复活中 ', 'Hero ready in ') + Math.ceil(app.game.revive) + 's')
     } else {
-      notice(
-        wildSide(app.game.faction)
-          ? t('请建造', 'Build ') + labels.kindName('altar')
-          : app.game.undead
-            ? t('请在回魂祭坛召唤或复活英雄', 'Summon or revive a lord at the Altar of Echoes.')
-            : t('请建造国王祭坛以召唤/复活英雄', 'Build an Altar of Kings to summon/revive your Hero'),
-      )
+      const side = app.game.faction
+      notice(t(...getFaction(side).errorMessages.missingAltar(getKindCopy(side, 'altar'))))
     }
   }
 

@@ -1,4 +1,5 @@
 import { forestTick } from './wild.ts'
+import { LegacyHeroState } from './legacy.ts'
 import { Separation } from './separation.ts'
 import { unitsById } from '../factions/roster.ts'
 import { getMap, type MapId, type MapSpec } from '../maps.ts'
@@ -93,13 +94,7 @@ export class Game {
     }
   >()
   // Fallback legacy items/stats for primary hero when not yet summoned
-  private _items: (ItemSlot | null)[] = [null, null, null, null, null, null]
-  private _fallbackLevel = 1
-  private _fallbackXp = 0
-  private _fallbackMana = 150
-  private _fallbackPoints = 1
-  private _fallbackRanks: [number, number, number, number] = [1, 1, 1, 0]
-  private _fallbackCds: [number, number, number, number] = [0, 0, 0, 0]
+  private fallback = new LegacyHeroState()
   kills = 0
   enemyGold = 60
   enemyWood = 30
@@ -120,43 +115,43 @@ export class Game {
     return this.heroes[0]
   }
   get level() {
-    return this.hero?.level ?? this._fallbackLevel
+    return this.hero?.level ?? this.fallback.level
   }
   set level(v: number) {
     if (this.hero) this.hero.level = v
-    this._fallbackLevel = v
+    this.fallback.level = v
   }
   get xp() {
-    return this.hero?.xp ?? this._fallbackXp
+    return this.hero?.xp ?? this.fallback.xp
   }
   set xp(v: number) {
     if (this.hero) this.hero.xp = v
-    this._fallbackXp = v
+    this.fallback.xp = v
   }
   get mana() {
-    return this.hero?.mana ?? this._fallbackMana
+    return this.hero?.mana ?? this.fallback.mana
   }
   set mana(v: number) {
     if (this.hero) this.hero.mana = clamp(v, 0, this.hero.maxMana)
-    this._fallbackMana = clamp(v, 0, 285)
+    this.fallback.mana = v
   }
   get points() {
-    return this.hero?.points ?? this._fallbackPoints
+    return this.hero?.points ?? this.fallback.points
   }
   set points(v: number) {
     if (this.hero) this.hero.points = v
-    this._fallbackPoints = v
+    this.fallback.points = v
   }
   get ranks() {
-    const r = this.hero?.skillRanks ?? this._fallbackRanks
+    const r = this.hero?.skillRanks ?? this.fallback.ranks
     return { strike: r[0], heal: r[1], haste: r[2] }
   }
   get cds() {
-    const c = this.hero?.skillCds ?? this._fallbackCds
+    const c = this.hero?.skillCds ?? this.fallback.cds
     return { strike: c[0], heal: c[1], haste: c[2] }
   }
   get items(): (ItemSlot | null)[] {
-    return this.hero?.items ?? this._items
+    return this.hero?.items ?? this.fallback.items
   }
   get potions(): number {
     return this.items.reduce((n, s) => n + (s?.id === 'hp_potion' ? s.charges : 0), 0)
@@ -184,9 +179,10 @@ export class Game {
             : u.mobile
               ? 223
               : 252
-    if (u.faction === 'nightelf') return base * (1.2 - 0.2 * this.daylight)
-    if (u.undead && !this.legacy) return base * (1.08 - 0.08 * this.daylight)
-    return base * (0.74 + 0.26 * this.daylight)
+    const sightBonus = u.heroClass === 'far_seer' && u.skillRanks[2] > 0 ? 35 * u.skillRanks[2] : 0
+    if (u.faction === 'nightelf') return base * (1.2 - 0.2 * this.daylight) + sightBonus
+    if (u.undead && !this.legacy) return base * (1.08 - 0.08 * this.daylight) + sightBonus
+    return base * (0.74 + 0.26 * this.daylight) + sightBonus
   }
 
   readonly faction: Faction
@@ -297,7 +293,7 @@ export class Game {
   }
 
   addItem(id: ItemId, count = 1, targetHero?: Entity) {
-    const inv = targetHero?.items ?? this.hero?.items ?? this._items
+    const inv = targetHero?.items ?? this.hero?.items ?? this.fallback.items
     const existing = inv.find((s) => s?.id === id)
     if (existing && id !== 'orb_fire') {
       existing.charges += count
@@ -437,12 +433,7 @@ export class Game {
   awardXp(gain: number) {
     const alive = this.heroes
     if (!alive.length) {
-      this._fallbackXp += gain
-      if (this._fallbackXp >= 100) {
-        this._fallbackXp -= 100
-        this._fallbackLevel++
-        if (this._fallbackLevel < 10) this._fallbackPoints++
-      }
+      this.fallback.awardXp(gain)
       return
     }
     const share = Math.max(10, Math.round(gain / alive.length))
@@ -482,7 +473,7 @@ export class Game {
     this.tick++
     this.history.length = this.tick
     this.effects = this.effects.filter((e) => (e.life -= dt) > 0)
-    for (let i = 0; i < 4; i++) this._fallbackCds[i] = Math.max(0, this._fallbackCds[i] - dt)
+    this.fallback.tickCds(dt)
     this.haste = Math.max(0, this.haste - dt)
     if (this.research > 0 && (this.research -= dt) <= 0.00001) {
       this.research = -1
