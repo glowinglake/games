@@ -9,7 +9,7 @@ import { bridgeFor } from './movement.ts'
 import { type Game } from './game.ts'
 export function canAttack(u: Entity, v: Entity) {
   if (!v.flying) return true
-  if (u.faction !== 'human' && u.heroClass && HERO_DEFS[u.heroClass].ranged) return true
+  if (u.heroClass && HERO_DEFS[u.heroClass].ranged) return true
   return unitsById[u.unitId].hitsAir || (u.kind === 'hero' && u.items.some((s) => s?.id === 'orb_fire'))
 }
 export function reach(game: Game, u: Entity) {
@@ -49,7 +49,7 @@ export function power(game: Game, u: Entity): number {
 export function armorOf(game: Game, u: Entity) {
   let a = unitMeta[u.kind].armor
   if (u.kind === 'hero') {
-    if (u.faction !== 'human' && u.heroClass) a = HERO_DEFS[u.heroClass].armor
+    if (u.heroClass) a = HERO_DEFS[u.heroClass].armor
     a += Math.floor((u.level - 1) * 0.5)
     if (u.avatarTimer > 0) a += 5
   } else if (u.team === 0) {
@@ -84,6 +84,10 @@ export function damage(game: Game, u: Entity, n: number, attackType: AttackType 
   const dealt = Math.max(1, n * mult)
   u.hp -= dealt
   u.flash = 0.15
+  if (u.team === 0 && (!game.lastAlert || game.tick - game.lastAlert.tick >= 160)) {
+    game.lastAlert = { x: u.x, y: u.y, tick: game.tick, kind: 'attack' }
+    game.message = 'underAttack'
+  }
   if (u.hp > 0) return
   game.effect(u, 'burst', 0.65)
   if (
@@ -242,7 +246,7 @@ export function engage(game: Game, u: Entity) {
   } else if (u.order === 'march') {
     if (u.target) {
       const ally = game.find(u.target)
-      if (ally && ally.team === u.team) {
+      if (ally && ally.team === u.team && ally.mobile && ally.id !== u.id) {
         u.goal = pos(ally)
         if (distance(u, ally) <= u.r + ally.r + 36) game.assign(u, 'idle')
         else {

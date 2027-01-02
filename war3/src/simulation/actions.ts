@@ -3,6 +3,7 @@ import { distance } from '../navigation.ts'
 import { stats } from '../factions/shared.ts'
 import { dt, type Entity, enemies, isResource, pos } from './entity.ts'
 import { engage } from './combat.ts'
+import { bridgeFor } from './movement.ts'
 import { tickBuildingProgress, tickQueue } from './production.ts'
 import { type Game } from './game.ts'
 export function act(game: Game, u: Entity) {
@@ -66,25 +67,51 @@ export function act(game: Game, u: Entity) {
   if (!u.mobile) tickBuildingProgress(game, u)
   if (u.queue.length) tickQueue(game, u)
   if (u.stunTimer > 0 || u.cloudTimer > 0) return
-  // Priest auto-Heal & Sorceress auto-Slow
-  if (
-    (u.team === 0 || (!game.legacy && u.team === 1)) &&
-    u.kind === 'priest' &&
-    u.mana >= 5 &&
-    u.cooldown <= 0
-  ) {
-    const injured = game.units.find(
-      (v) => v.team === u.team && v.mobile && v.hp > 0 && v.hp < v.max && distance(v, u) < 155,
-    )
-    if (injured) {
-      u.mana -= 5
-      u.cooldown = 1.25
-      injured.hp = Math.min(injured.max, injured.hp + 25)
-      game.effect(injured, 'heal', 0.45, '+25')
-      return
+  // Priest auto-Heal / auto-Inner-Fire & Sorceress auto-Slow
+  if ((u.team === 0 || (!game.legacy && u.team === 1)) && u.kind === 'priest' && u.cooldown <= 0) {
+    if ((u.autoCast?.heal ?? true) && u.mana >= 5) {
+      const injured = game.units.find(
+        (v) => v.team === u.team && v.mobile && v.hp > 0 && v.hp < v.max && distance(v, u) < 155,
+      )
+      if (injured) {
+        u.mana -= 5
+        u.cooldown = 1.25
+        injured.hp = Math.min(injured.max, injured.hp + 25)
+        game.effect(injured, 'heal', 0.45, '+25')
+        return
+      }
+    }
+    if (
+      (u.autoCast?.inner_fire ?? false) &&
+      u.mana >= 35 &&
+      (u.team !== 0 || game.upgrades.priestTrain >= 2)
+    ) {
+      const isValidTarget = (v: Entity) =>
+        v.team === u.team &&
+        v.mobile &&
+        v.hp > 0 &&
+        v.kind !== 'worker' &&
+        v.innerFireTimer <= 0 &&
+        distance(v, u) < 165
+      const ally =
+        game.units.find((v) => isValidTarget(v) && v.kind !== 'priest' && v.kind !== 'sorceress') ??
+        game.units.find(isValidTarget)
+      if (ally) {
+        u.mana -= 35
+        u.cooldown = 1.25
+        ally.innerFireTimer = 60
+        game.effect(ally, 'strike', 0.45, 'INNER FIRE')
+        return
+      }
     }
   }
-  if (u.team === 0 && u.kind === 'sorceress' && u.mana >= 50 && u.cooldown <= 0) {
+  if (
+    (u.team === 0 || (!game.legacy && u.team === 1)) &&
+    u.kind === 'sorceress' &&
+    (u.autoCast?.slow ?? true) &&
+    u.mana >= 50 &&
+    u.cooldown <= 0
+  ) {
     const foe = game.units.find(
       (v) => enemies(u, v) && v.mobile && !v.spellImmune && v.slowTimer <= 0 && distance(v, u) < 160,
     )
@@ -112,6 +139,18 @@ export function act(game: Game, u: Entity) {
     u.dest = undefined
   }
   if (u.order === 'walk') {
+    if (u.target) {
+      const ally = game.find(u.target)
+      if (ally && ally.team === u.team && ally.mobile && ally.id !== u.id) {
+        u.goal = pos(ally)
+        if (distance(u, ally) > u.r + ally.r + 36) {
+          if (!u.bridge) u.bridge = bridgeFor(u, ally)
+          game.move(u, u.bridge ?? ally, u.r + ally.r + 28)
+        }
+        return
+      }
+      u.target = undefined
+    }
     if (game.move(u, u.bridge ?? u.goal!, 7) && !u.bridge) game.assign(u, 'idle')
     return
   }

@@ -1,11 +1,12 @@
 import { wildSide } from '../factions/wild/rosters.ts'
 import { skillsFor } from '../factions/abilities.ts'
 import { sortSelection, nextSubgroup } from '../ui/selection.ts'
-import { isResource, type Command, type Structure, type Order } from '../game.ts'
+import { isResource, type Command, type Entity, type Structure, type Order } from '../game.ts'
 import { distance, type Point } from '../navigation.ts'
 import { $, t, sound } from '../preferences.ts'
 import type { Session, TargetMode } from '../session.ts'
 import type { createLabels } from '../ui/labels.ts'
+const PRODUCTION_KINDS = ['keep', 'barracks', 'altar', 'sanctum', 'workshop', 'aviary']
 export function createOrders(app: Session, labels: ReturnType<typeof createLabels>, refresh: () => void) {
   const { view } = app
   const { notice } = labels
@@ -42,8 +43,27 @@ export function createOrders(app: Session, labels: ReturnType<typeof createLabel
   const selected = () => app.game.find(view.selection[0])
   function issue(cmd: Command) {
     if (app.replay) return
+    // Expand building groups into normal single-building orders so recordings
+    // don't depend on the player's current selection or hotkeys.
+    if (view.selection.length > 1 && (cmd.type === 'train' || cmd.type === 'rally' || cmd.type === 'summonHero')) {
+      const source = app.game.find(cmd.id)
+      const selectedEntities = view.selection
+        .map((id) => app.game.find(id))
+        .filter((u): u is Entity => !!u && !u.mobile && !u.progress)
+      if (cmd.type === 'rally') {
+        const producers = selectedEntities.filter((u) => PRODUCTION_KINDS.includes(u.kind))
+        for (const b of producers) if (b.id !== cmd.id) app.game.issue({ ...cmd, id: b.id })
+      } else {
+        const buildings = selectedEntities.filter((u) => u.kind === source?.kind)
+        if (buildings.length) {
+          const producer = buildings.reduce((a, b) => (b.queue.length < a.queue.length ? b : a))
+          cmd = { ...cmd, id: producer.id }
+        }
+      }
+    }
     const error = app.game.issue(cmd)
     if (error) {
+      sound('error')
       const messages: Record<string, string> = {
         reserve: t('战意或月露不足', 'Not enough Fury or Dew'),
         research: wildSide(app.game.faction)
@@ -61,7 +81,7 @@ export function createOrders(app: Session, labels: ReturnType<typeof createLabel
             ? t('建造墓园增加人口', 'Build a Graveyard for more food')
             : t('人口不足，请建造农舍', 'Build a Farm for more food'),
         queue: t('队列已满（最多 7 个）', 'Queue full (max 7)'),
-        site: t('请选择西岸的空地', 'Choose open ground west of the river'),
+        site: t('请选择开阔空地（不可建在桥面）', 'Choose open ground (not on a bridge)'),
         cooldown: t('冷却中或法力不足', 'Recharging or low mana'),
         tech:
           app.game.faction !== 'human'
@@ -100,9 +120,9 @@ export function createOrders(app: Session, labels: ReturnType<typeof createLabel
     select([w.id])
     view.panTo(w)
   }
-  function cycleSubgroup() {
+  function cycleSubgroup(reverse = false) {
     resetMode()
-    view.selection = nextSubgroup(app.game, view.selection)
+    view.selection = nextSubgroup(app.game, view.selection, reverse)
     app.cardMenu = 'main'
     app.hudKey = ''
     if (!$('play').hidden) refresh()
@@ -147,8 +167,10 @@ export function createOrders(app: Session, labels: ReturnType<typeof createLabel
       })
     }
     if (!u.mobile) {
-      if (['keep', 'barracks', 'altar', 'sanctum', 'workshop', 'aviary'].includes(u.kind))
-        issue({ type: 'rally', id: u.id, p, target: hit?.id })
+      const producers = view.selection
+        .map((id) => app.game.find(id))
+        .filter((e): e is Entity => !!e && !e.mobile && !e.progress && PRODUCTION_KINDS.includes(e.kind))
+      if (producers.length) issue({ type: 'rally', id: producers[0].id, p, target: hit?.id })
       return
     }
     let action: Order = app.mode === 'march' ? 'march' : app.mode === 'patrol' ? 'patrol' : 'walk',
@@ -195,5 +217,17 @@ export function createOrders(app: Session, labels: ReturnType<typeof createLabel
     }
   }
 
-  return { aim, resetMode, issue, selected, select, cycleSubgroup, order, idleWorker, army, hero }
+  function rallyToHero(h?: Entity): boolean {
+    if (app.replay || !h || h.hp <= 0) return false
+    const producers = view.selection
+      .map((id) => app.game.find(id))
+      .filter((e): e is Entity => !!e && !e.mobile && !e.progress && PRODUCTION_KINDS.includes(e.kind))
+    if (!producers.length) return false
+    issue({ type: 'rally', id: producers[0].id, p: { x: h.x, y: h.y }, target: h.id })
+    if (producers.some((b) => b.rallyTarget === h.id))
+      notice(t('集结点已设为 ', 'Rally point set to ') + labels.kindName('hero', 1, h.heroClass))
+    return true
+  }
+
+  return { aim, resetMode, issue, selected, select, cycleSubgroup, order, rallyToHero, idleWorker, army, hero }
 }

@@ -25,6 +25,16 @@ import {
   type ActorRole,
 } from './actors.ts'
 
+const BATCHED_KINDS = new Set<Kind>([
+  'worker',
+  'guard',
+  'archer',
+  'militia',
+  'priest',
+  'sorceress',
+  'breaker',
+])
+
 export type Actor = {
   entity: Entity
   motion: Motion
@@ -105,10 +115,7 @@ export function createModel(
     }
     view.models.set(key, g)
   }
-  const clone = view.models.get(key)!.clone()
-  const banner = clone.getObjectByName('banner') as T.Mesh | undefined
-  if (banner) banner.geometry = banner.geometry.clone()
-  return clone
+  return view.models.get(key)!.clone()
 }
 
 export function updateActor(
@@ -125,14 +132,10 @@ export function updateActor(
   if (!a || a.modelKey !== modelKey) {
     if (a) {
       view.scene.remove(a.model, a.shadow)
-      if (a.entity.kind === 'keep') {
-        const flag = a.model.getObjectByName('banner') as T.Mesh | undefined
-        flag?.geometry.dispose()
-      }
     }
     const model = createModel(view, u.kind, u.team, champion, u.tier, u.heroClass, u.faction)
     const angle = u.team === 1 ? -0.85 : 0.56
-    const batched = u.kind === 'worker' || u.kind === 'guard' || u.kind === 'archer'
+    const batched = BATCHED_KINDS.has(u.kind)
     a = {
       model,
       entity: u,
@@ -224,10 +227,9 @@ export function updateActor(
     if (u.kind === 'keep') {
       const flag = model.getObjectByName('banner') as T.Mesh | undefined
       if (flag) {
-        const v = flag.geometry.attributes.position
-        for (let i = 0; i < v.count; i++) v.setZ(i, 0.21 * v.getX(i) * Math.sin(t * 4 + v.getX(i) * 0.33))
-        v.needsUpdate = true
-        flag.geometry.computeVertexNormals()
+        flag.rotation.y = Math.sin(t * 2.4) * 0.22
+        flag.rotation.z = Math.sin(t * 3.8 + 0.7) * 0.045
+        flag.scale.x = 0.96 + Math.sin(t * 5.2) * 0.05
       }
     }
     if (u.kind === 'mill') {

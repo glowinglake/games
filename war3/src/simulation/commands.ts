@@ -1,9 +1,9 @@
-import { type Command } from './entity.ts'
+import { type Command, type Entity } from './entity.ts'
 import { orderSquad } from './movement.ts'
 import { castHeroSpell, learn, legacyCast } from './abilities.ts'
 import { castUnitAbility } from './unitAbilities.ts'
 import { upgrade, produce } from './production.ts'
-import { purchase, consume } from './inventory.ts'
+import { purchase, consume, transferItem, sellItem, dropItem } from './inventory.ts'
 import { type Game } from './game.ts'
 export function issue(game: Game, a: Command, record = true): string {
   if (game.result) return 'ended'
@@ -35,6 +35,26 @@ function dispatch(game: Game, a: Exclude<Command, { type: 'summonHero' | 'potion
       return learn(game, a)
     case 'useItem':
       return consume(game, a)
+    case 'transferItem':
+      return transferItem(game, a)
+    case 'sellItem':
+      return sellItem(game, a)
+    case 'dropItem':
+      return dropItem(game, a)
+    case 'toggleAutocast': {
+      const role = a.ability === 'slow' ? 'sorceress' : 'priest'
+      const matching = [...new Set(a.ids)]
+        .map((id) => game.find(id))
+        .filter((u): u is Entity => !!u && u.team === 0 && u.kind === role)
+      if (!matching.length) return 'invalid'
+      const fallback = a.ability !== 'inner_fire'
+      const next = !matching.every((u) => u.autoCast?.[a.ability] ?? fallback)
+      for (const u of matching) {
+        u.autoCast ??= {}
+        u.autoCast[a.ability] = next
+      }
+      return ''
+    }
     case 'cast':
       return legacyCast(game, a)
     case 'order':

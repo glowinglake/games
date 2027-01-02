@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>烬落 · Emberfall</title>
+    <link rel="icon" href="data:," />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        display: grid;
+        place-items: center;
+        height: 100dvh;
+        color: #dcc492;
+        background: radial-gradient(ellipse at 50% 30%, #28314a, #090d18 83%);
+        font:
+          14px Georgia,
+          'Songti SC',
+          serif;
+      }
+      main {
+        width: min(90vw, 1440px);
+        height: min(88dvh, 928px);
+        min-width: min(900px, 100vw);
+        min-height: min(568px, 100dvh);
+        max-width: 100vw;
+        max-height: 100dvh;
+        resize: both;
+        overflow: hidden;
+        display: grid;
+        grid-template-rows: minmax(0, 1fr) 30px;
+        border: 1px solid #bb945b;
+        box-shadow:
+          0 0 0 3px #100f14,
+          0 18px 55px #000a;
+        background: #101522;
+      }
+      iframe {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px 0 12px;
+        border-top: 1px solid #53442e;
+      }
+      b {
+        font-variant: small-caps;
+        letter-spacing: 2px;
+        color: #ffe79e;
+      }
+      main::-webkit-resizer {
+        background: repeating-linear-gradient(135deg, transparent 0 3px, #caa567 3px 4px);
+        clip-path: polygon(100% 0, 100% 100%, 0 100%);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <iframe id="emberfall-frame" src="./" title="Emberfall" allowfullscreen></iframe>
+      <footer><b>Emberfall</b><span>Esc 释放鼠标 · 拖动右下角调整大小</span></footer>
+    </main>
+    <script>
+      const game = document.querySelector('iframe')
+      game.addEventListener('load', () => {
+        const root = game.contentDocument.documentElement
+        function update() {
+          document.documentElement.lang = root.lang
+          document.querySelector('span').textContent =
+            root.lang === 'en'
+              ? 'Esc to release the cursor · Drag the corner to resize'
+              : 'Esc 释放鼠标 · 拖动右下角调整大小'
+        }
+        new MutationObserver(update).observe(root, { attributes: true, attributeFilter: ['lang'] })
+        update()
+      })
+    </script>
+  </body>
+</html>

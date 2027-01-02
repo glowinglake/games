@@ -20,6 +20,7 @@ export function castHeroSpell(
   if (rank <= 0) return 'invalid'
   if (h.skillCds[slot] > 0 || h.mana < def.mana) return 'cooldown'
   const target = targetId ? game.find(targetId) : undefined
+  if (!game.legacy && (h.stunTimer > 0 || h.polyTimer > 0)) return 'invalid'
   if (
     h.faction === 'human' &&
     def.range > 0 &&
@@ -27,7 +28,6 @@ export function castHeroSpell(
     distance(h, target ?? p) > def.range + (target?.r ?? 0)
   )
     return 'range'
-  if (h.faction !== 'human' && (h.stunTimer > 0 || h.polyTimer > 0)) return 'invalid'
   if (h.faction !== 'human' && def.targeted === 'point' && distance(h, p) > def.range) return 'range'
   // Resolve fallbacks and all rejection paths before paying the cast cost.
   const lightTarget =

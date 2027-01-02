@@ -14,6 +14,7 @@ import {
 import { stats, type Kind, foodCost, type Recruit, type Structure } from '../factions/shared.ts'
 import {
   dt,
+  type Difficulty,
   type Order,
   type Zone,
   type Command,
@@ -29,7 +30,7 @@ import { assign, move } from './movement.ts'
 import { labor, valid, pay, rebuildNav } from './economy.ts'
 import { canAttack, reach, power, armorOf, damage } from './combat.ts'
 import { tickZones } from './abilities.ts'
-import { raid, updateRivalHero } from './ai.ts'
+import { raid, stepRival, updateRivalHero } from './ai.ts'
 import { act } from './actions.ts'
 import { issue } from './commands.ts'
 
@@ -37,6 +38,12 @@ export class Game {
   tick = 0
   serial = 0
   units: Entity[] = []
+  private byId = new Map<number, Entity>()
+  private visTick = -1
+  private visCache = new Map<number, boolean>()
+  private visAllies: { u: Entity; sight: number }[] = []
+  private visArcanes: Entity[] = []
+  private visFlares: Zone[] = []
   private separation = new Separation()
   nav = new Navigation()
   effects: Effect[] = []
@@ -96,6 +103,7 @@ export class Game {
   result = '' as '' | 'win' | 'loss'
   history: RecordData
   message = ''
+  lastAlert?: { x: number; y: number; tick: number; kind: 'attack' | 'mine' }
   sound = (_name: string) => {}
 
   // Compatibility getters forwarding to primary player Hero
@@ -177,10 +185,12 @@ export class Game {
 
   readonly faction: Faction
   readonly legacy: boolean
+  readonly difficulty: Difficulty
+  private rivalSide?: Faction
   souls = [0, 0]
   reserve = [0, 0]
-  get rival() {
-    return rivals[this.faction]
+  get rival(): Faction {
+    return this.rivalSide ?? rivals[this.faction]
   }
   get undead() {
     return this.faction === 'undead'
@@ -189,13 +199,23 @@ export class Game {
     const roster = championsBySide[this.faction]
     return roster[this.history.champion] ?? roster[0]
   }
-  constructor(champion = 0, showcase = false, faction: Faction | 'legacy' = 'human') {
+  constructor(
+    champion = 0,
+    showcase = false,
+    faction: Faction | 'legacy' = 'human',
+    rival?: Faction,
+    difficulty: Difficulty = 'normal',
+  ) {
     this.legacy = faction === 'legacy'
     this.faction = faction === 'legacy' ? 'human' : faction
+    this.rivalSide = rival
+    this.difficulty = difficulty
     this.history = {
       version: RULESET_VERSION,
       champion,
       faction: this.legacy ? undefined : this.faction,
+      ...(this.rivalSide ? { rival: this.rivalSide } : {}),
+      ...(this.difficulty !== 'normal' ? { difficulty: this.difficulty } : {}),
       commands: [],
       length: 0,
     }
@@ -222,8 +242,8 @@ export class Game {
   }
 
   heroCountAll(): number {
-    if (this.faction !== 'human') {
-      // Dead lords retain their slot. Queuing a revival must not count it twice.
+    if (!this.legacy) {
+      // Dead heroes retain their slot. Queuing a revival must not count it twice.
       const lords = new Set(this.heroRecords.keys())
       for (const u of this.units)
         if (!u.team && u.kind === 'altar') for (const { heroClass: id } of u.queue) if (id) lords.add(id)
@@ -278,15 +298,31 @@ export class Game {
 
   visible(u: Entity) {
     if (u.team === 0 || !u.mobile) return true
-    // Invisible enemies require Arcane Tower true sight nearby
-    if (u.invisTimer > 0) {
-      const revealed = this.units.some(
-        (v) => v.team === 0 && v.kind === 'arcane_tower' && !v.progress && distance(v, u) < 220,
-      )
-      if (!revealed) return false
+    if (this.visTick !== this.tick) {
+      this.visTick = this.tick
+      this.visCache.clear()
+      this.visAllies = []
+      this.visArcanes = []
+      for (const v of this.units) {
+        if (v.team !== 0 || v.hp <= 0) continue
+        this.visAllies.push({ u: v, sight: this.sight(v) })
+        if (v.kind === 'arcane_tower' && !v.progress) this.visArcanes.push(v)
+      }
+      this.visFlares = this.zones.filter((z) => z.kind === 'flare' && z.team === 0)
     }
-    if (this.units.some((v) => v.team === 0 && distance(v, u) < this.sight(v))) return true
-    return this.zones.some((z) => z.kind === 'flare' && z.team === 0 && distance(z, u) < z.r)
+    const cached = this.visCache.get(u.id)
+    if (cached !== undefined) return cached
+    let res = false
+    // Invisible enemies require Arcane Tower true sight nearby
+    if (u.invisTimer > 0 && !this.visArcanes.some((v) => distance(v, u) < 220)) {
+      res = false
+    } else if (this.visAllies.some((a) => distance(a.u, u) < a.sight)) {
+      res = true
+    } else {
+      res = this.visFlares.some((z) => distance(z, u) < z.r)
+    }
+    this.visCache.set(u.id, res)
+    return res
   }
 
   get army() {
@@ -317,8 +353,20 @@ export class Game {
     return this.tick * dt
   }
 
+  indexEntity(u: Entity) {
+    this.byId.set(u.id, u)
+    this.visTick = -1
+  }
+
+  removeEntity(id: number) {
+    this.byId.delete(id)
+    this.visTick = -1
+  }
+
   find(id?: number) {
-    return this.units.find((u) => u.id === id && u.hp > 0)
+    if (id === undefined) return undefined
+    const u = this.byId.get(id)
+    return u && u.hp > 0 ? u : undefined
   }
 
   spawn(kind: Kind, team: number, x: number, y: number) {
@@ -426,6 +474,7 @@ export class Game {
       this.sound('ready')
     }
     if (!this.legacy && this.tick % 20 === 0) {
+      stepRival(this)
       if (this.faction === 'nightelf' || this.rival === 'nightelf')
         forestTick(this, this.faction === 'nightelf' ? 0 : 1)
       const side = this.undead ? 0 : 1
@@ -448,11 +497,19 @@ export class Game {
     if (this.tick >= this.nextRaid) this.raid()
     for (const u of this.units) this.act(u)
     this.separation.resolve(this.units, this.nav)
-    if (this.units.some((u) => !u.mobile && u.hp <= 0)) {
-      this.units = this.units.filter((u) => u.hp > 0)
-      rebuildNav(this)
-    } else {
-      this.units = this.units.filter((u) => u.hp > 0)
+    let hasDead = false
+    let removedStatic = false
+    for (const u of this.units) {
+      if (u.hp <= 0) {
+        hasDead = true
+        if (!u.mobile) removedStatic = true
+        this.byId.delete(u.id)
+      }
     }
+    if (hasDead) {
+      this.units = this.units.filter((u) => u.hp > 0)
+      if (removedStatic) rebuildNav(this)
+    }
+    this.visTick = -1
   }
 }

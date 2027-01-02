@@ -72,32 +72,43 @@ export function enclosed(view: View, u: Entity, a: Point, b: Point) {
     r = view.project(b)
   return view.enclosedBox(u, { x0: p.x, y0: p.y, x1: r.x, y1: r.y })
 }
+const pickNdc = new T.Vector2()
+
 export function hit(view: View, game: Game, p: Point, screen?: Point) {
   const q = screen ?? view.project(p)
-  view.ray.setFromCamera(new T.Vector2((q.x / innerWidth) * 2 - 1, 1 - (q.y / innerHeight) * 2), view.camera)
+  let rayReady = false
   let near = Infinity,
-    hit: Entity | undefined
+    best: Entity | undefined
   for (const u of game.units) {
     const a = view.actors.get(u.id)
     if (!a?.model.visible) continue
     const b = view.unitScreenBounds(u)
     const segDist = pointToSegDist(q.x, q.y, b.head.x, b.head.y, b.feet.x, b.feet.y)
-    const onFoundation = !u.mobile && u.progress > 0 && distance(p, u) <= u.r + 8
+    if (u.mobile) {
+      const hitR = Math.max(16, view.scale * Math.max(u.r * 1.15, 14))
+      if (segDist > hitR) continue
+      const d = view.camera.position.distanceTo(a.model.position) + segDist * 0.5
+      if (d < near) {
+        near = d
+        best = u
+      }
+      continue
+    }
+    const onFoundation = u.progress > 0 && distance(p, u) <= u.r + 8
     if (!onFoundation && segDist > Math.max(26, view.scale * (u.r + tall[u.kind] * 0.65))) continue
+    if (!rayReady) {
+      pickNdc.set((q.x / innerWidth) * 2 - 1, 1 - (q.y / innerHeight) * 2)
+      view.ray.setFromCamera(pickNdc, view.camera)
+      rayReady = true
+    }
     if (!a.batched) a.model.updateMatrixWorld()
     const inter = view.ray.intersectObject(a.model, true)[0]
-    const fallbackR = Math.max(16, view.scale * Math.max(u.r * 1.15, 14))
-    const fallbackDist =
-      u.mobile && segDist <= fallbackR
-        ? view.camera.position.distanceTo(a.model.position) + segDist * 0.5
-        : onFoundation
-          ? view.camera.position.distanceTo(a.model.position) + 5
-          : Infinity
+    const fallbackDist = onFoundation ? view.camera.position.distanceTo(a.model.position) + 5 : Infinity
     const d = inter?.distance ?? fallbackDist
     if (d < near) {
       near = d
-      hit = u
+      best = u
     }
   }
-  return hit
+  return best
 }
