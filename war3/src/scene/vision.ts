@@ -1,6 +1,6 @@
 import { unitsById } from '../factions/roster.ts'
 import * as T from 'three'
-import { W, H } from '../navigation.ts'
+import { MAPS, type MapSpec } from '../maps.ts'
 import type { Game } from '../game.ts'
 
 // Full brightness within allied sight, a dim memory of explored ground elsewhere.
@@ -12,14 +12,23 @@ export class Vision {
   last = -1
   menu = true
   private lastSig = ''
-  constructor(land: T.Mesh) {
-    this.memory.width = this.field.width = W / 4
-    this.memory.height = this.field.height = H / 4
+  private map: MapSpec
+  constructor(land: T.Mesh, map: MapSpec = MAPS.valley) {
+    this.map = map
+    this.resize(map)
+    this.attachMaterial(land)
+  }
+  private resize(map: MapSpec) {
+    this.memory.width = this.field.width = Math.max(1, Math.round(map.w / 4))
+    this.memory.height = this.field.height = Math.max(1, Math.round(map.h / 4))
+  }
+  private attachMaterial(land: T.Mesh) {
     const mat = land.material as T.MeshStandardMaterial
     const prevCompile = mat.onBeforeCompile
+    const tex = this.texture
     mat.onBeforeCompile = (shader, renderer) => {
       prevCompile.call(mat, shader, renderer)
-      shader.uniforms.visionMap = { value: this.texture }
+      shader.uniforms.visionMap = { value: tex }
       shader.fragmentShader =
         'uniform sampler2D visionMap;\n' +
         shader.fragmentShader.replace(
@@ -34,13 +43,23 @@ export class Vision {
         #include <opaque_fragment>`,
         )
     }
-    mat.customProgramCacheKey = () => 'terrain-vision-detail'
+    mat.customProgramCacheKey = () => `terrain-vision-detail-${this.map.id}`
+  }
+  setMap(map: MapSpec, land: T.Mesh) {
+    this.map = map
+    this.texture.dispose()
+    this.resize(map)
+    this.texture = new T.CanvasTexture(this.field)
+    this.previous = undefined
+    this.last = -1
+    this.lastSig = ''
+    this.attachMaterial(land)
   }
   update(game: Game, menu: boolean) {
     const sameGame = game === this.previous
     const sameMenu = menu === this.menu
     if (sameGame && sameMenu && (menu || game.tick - this.last < 3)) return
-    let sig = menu ? 'M' : 'G'
+    let sig = menu ? `M:${this.map.id}` : `G:${this.map.id}`
     if (!menu) {
       for (const u of game.units) {
         if (u.team === 0) sig += `|u${u.id}:${u.x | 0},${u.y | 0},${game.sight(u) | 0}`
@@ -58,18 +77,20 @@ export class Vision {
       return
     }
     this.lastSig = sig
+    const fw = this.field.width,
+      fh = this.field.height
     const c = this.field.getContext('2d')!,
       m = this.memory.getContext('2d')!
     if (!sameGame) {
       m.fillStyle = '#171717'
-      m.fillRect(0, 0, W, H)
+      m.fillRect(0, 0, fw, fh)
     }
     this.previous = game
     this.last = game.tick
     this.menu = menu
     if (menu) {
       c.fillStyle = 'white'
-      c.fillRect(0, 0, W, H)
+      c.fillRect(0, 0, fw, fh)
     } else {
       const discs = (ctx: CanvasRenderingContext2D, color: string) => {
         for (const u of game.units)

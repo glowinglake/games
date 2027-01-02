@@ -127,6 +127,22 @@ try {
     invBoxes.every((r) => r.width >= 40 && Math.abs(r.width - r.height) <= 10),
     'expected roughly square inventory slots: ' + JSON.stringify(invBoxes),
   )
+  const panelBoxes = await p
+    .locator('#bottom > *')
+    .evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON()))
+  assert.equal(panelBoxes.length, 4)
+  for (let i = 1; i < panelBoxes.length; i++) {
+    assert.ok(
+      panelBoxes[i].left - panelBoxes[i - 1].right <= 8,
+      `expected packed HUD panels (${i - 1} -> ${i}): ${JSON.stringify(panelBoxes)}`,
+    )
+  }
+  assert.ok(panelBoxes[0].left >= 40, `expected left edge margin: ${panelBoxes[0].left}`)
+  assert.ok(1440 - panelBoxes[3].right >= 40, `expected right edge margin: ${1440 - panelBoxes[3].right}`)
+  assert.ok(
+    Math.abs(panelBoxes[0].left - (1440 - panelBoxes[3].right)) <= 4,
+    `expected centered HUD panels: left=${panelBoxes[0].left}, right=${1440 - panelBoxes[3].right}`,
+  )
   await shot('game')
 
   // Verify mouse screen-edge auto-scrolling shifts the camera rectangle on the minimap
@@ -304,6 +320,11 @@ try {
   await p.setViewportSize({ width: 1024, height: 600 })
   await p.locator('#start').click()
   await p.waitForSelector('#map')
+  const compactPanels = await p
+    .locator('#bottom > *')
+    .evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON()))
+  assert.ok(compactPanels[0].left >= 0, `compact left overflow: ${compactPanels[0].left}`)
+  assert.ok(compactPanels[3].right <= 1024, `compact right overflow: ${compactPanels[3].right}`)
   await shot('compact')
 
   await checkCursor(p, camX)

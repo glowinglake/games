@@ -1,7 +1,10 @@
 import { createAudio } from './audio/playback.ts'
 import type { Faction } from './factions/types.ts'
+import { MAP_IDS, type MapId } from './maps.ts'
 import type { Difficulty } from './simulation/entity.ts'
 export const $ = (id: string) => document.getElementById(id)!
+const saved = JSON.parse(localStorage.getItem('ember.settings') || '{}')
+const savedMap: MapId = saved && MAP_IDS.includes(saved.map) ? saved.map : 'valley'
 export const options = {
   english: false,
   quality: 3,
@@ -17,7 +20,8 @@ export const options = {
   rival: 'auto',
   difficulty: 'normal',
   champion: 0,
-  ...JSON.parse(localStorage.getItem('ember.settings') || '{}'),
+  ...saved,
+  map: savedMap,
 } as {
   english: boolean
   quality: number
@@ -32,6 +36,7 @@ export const options = {
   faction: Faction
   rival: Faction | 'auto'
   difficulty: Difficulty
+  map: MapId
   champion: number
 }
 export const t = (zh: string, en: string) => (options.english ? en : zh)

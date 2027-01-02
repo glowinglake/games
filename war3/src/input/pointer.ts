@@ -1,4 +1,4 @@
-import { clamp, distance, W, H } from '../navigation.ts'
+import { clamp, distance } from '../navigation.ts'
 import { $, options as o, sound } from '../preferences.ts'
 import { type Session } from '../session.ts'
 import { modal } from '../ui/common.ts'
@@ -11,7 +11,10 @@ export function bindPointer(app: Session, orders: ReturnType<typeof createOrders
     lastClickUnitId = -1
   function miniPoint(e: PointerEvent | MouseEvent) {
     const r = view.mini.getBoundingClientRect()
-    return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H }
+    return {
+      x: ((e.clientX - r.left) / r.width) * app.game.map.w,
+      y: ((e.clientY - r.top) / r.height) * app.game.map.h,
+    }
   }
   view.mini.onpointerdown = (e) => {
     if (e.button === 2 && app.mode) {

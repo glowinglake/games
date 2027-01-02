@@ -99,7 +99,7 @@ export function bindKeyboard(
         view.panTo(alert)
       } else {
         const keep = app.game.units.find((u) => u.team === 0 && u.kind === 'keep' && u.hp > 0)
-        view.panTo(keep ?? { x: 361, y: 424 })
+        view.panTo(keep ?? app.game.map.playerBase)
       }
     } else if (e.code in NUMPAD_SLOT && selected()?.kind === 'hero') {
       if (!app.replay) issue({ type: 'useItem', slot: NUMPAD_SLOT[e.code], heroId: selected()!.id })

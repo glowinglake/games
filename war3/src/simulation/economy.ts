@@ -1,5 +1,5 @@
 import { earn } from './wild.ts'
-import { Navigation, distance, land, type Point } from '../navigation.ts'
+import { Navigation, distance, type Point } from '../navigation.ts'
 import { stats, type Kind, type Structure } from '../factions/shared.ts'
 import { dt, type Entity, isDropoff } from './entity.ts'
 
@@ -119,17 +119,8 @@ export function labor(game: Game, u: Entity) {
 }
 export function valid(game: Game, kind: Structure, p: Point) {
   const r = stats[kind][3]
-  const onBridge = (pt: Point) =>
-    Math.abs(pt.x - 746) < 105 && (Math.abs(pt.y - 277) < 35 || Math.abs(pt.y - 697) < 35)
   return (
-    p.x >= 96 &&
-    p.x <= 1440 &&
-    !onBridge(p) &&
-    land(p) &&
-    [0, 1, 2, 3, 4, 5, 6, 7].every((i) => {
-      const pt = { x: p.x + Math.cos((i * Math.PI) / 4) * r, y: p.y + Math.sin((i * Math.PI) / 4) * r }
-      return land(pt) && !onBridge(pt)
-    }) &&
+    game.map.canBuild(p, r) &&
     game.units.every((u) => distance(p, u) > r + u.r + (u.mobile ? 0 : 18))
   )
 }
@@ -141,6 +132,6 @@ export function pay(game: Game, k: Kind) {
   return true
 }
 export function rebuildNav(game: Game) {
-  game.nav = new Navigation()
+  game.nav = new Navigation(game.map)
   for (const u of game.units) if (!u.mobile && u.hp > 0) game.nav.block(u, u.r)
 }

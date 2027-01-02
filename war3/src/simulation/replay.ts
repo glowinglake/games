@@ -1,4 +1,5 @@
 import { factionNames } from '../factions/wild/rosters.ts'
+import { MAP_IDS, type MapId } from '../maps.ts'
 import { Game, RULESET_VERSION, type RecordData } from '../game.ts'
 
 export function parseRecord(raw: string): RecordData {
@@ -10,6 +11,7 @@ export function parseRecord(raw: string): RecordData {
     (data.rival !== undefined &&
       (typeof data.rival !== 'string' || !Object.hasOwn(factionNames, data.rival))) ||
     (data.difficulty !== undefined && !['relaxed', 'normal', 'hard'].includes(data.difficulty)) ||
+    (data.map !== undefined && (typeof data.map !== 'string' || !MAP_IDS.includes(data.map as MapId))) ||
     ![0, 1, 2, 3].includes(data.champion) ||
     !Number.isSafeInteger(data.length) ||
     data.length < 0 ||
@@ -57,7 +59,14 @@ export class Playback {
 
 export function restoreGame(record: RecordData) {
   const cursor = new Playback(record)
-  const game = new Game(record.champion, false, record.faction, record.rival, record.difficulty)
+  const game = new Game(
+    record.champion,
+    false,
+    record.faction,
+    record.rival,
+    record.difficulty,
+    record.map ?? 'valley',
+  )
   while (game.tick < record.length && !game.result) {
     cursor.apply(game)
     game.step()

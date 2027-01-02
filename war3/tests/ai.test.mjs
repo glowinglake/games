@@ -253,3 +253,19 @@ test('base defense rallies idle enemy defenders when player crosses x > 880', ()
   stepRival(gr)
   assert.equal(defR.order, 'idle')
 })
+
+test('initial first-raid timing scales by difficulty and hard AI builds extra towers', () => {
+  const gr = new Game(0, false, 'human', 'orc', 'relaxed')
+  const gn = new Game(0, false, 'human', 'orc', 'normal')
+  const gh = new Game(0, false, 'human', 'orc', 'hard')
+  assert.equal(gh.nextRaid, 2200)
+  assert.equal(gn.nextRaid, 3000)
+  assert.equal(gr.nextRaid, 3600)
+
+  gh.enemyGold = 700
+  gh.enemyWood = 300
+  const towersBefore = gh.units.filter((u) => u.team === 1 && u.kind === 'tower').length
+  stepRival(gh)
+  const towersAfter = gh.units.filter((u) => u.team === 1 && u.kind === 'tower').length
+  assert.ok(towersAfter > towersBefore, 'expected hard AI to spend surplus on extra tower')
+})

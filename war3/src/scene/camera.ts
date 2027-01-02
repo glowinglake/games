@@ -1,7 +1,7 @@
 import * as T from 'three'
 import type { View } from '../view.ts'
 import { height } from './landscape.ts'
-import { type Point, clamp, W, H } from '../navigation.ts'
+import { type Point, clamp } from '../navigation.ts'
 export const vec = (p: Point, h = 0) => new T.Vector3(p.x, height(p.x, p.y) + h, p.y)
 
 const sunOffset = new T.Vector3(-575, 680, -385)
@@ -57,13 +57,18 @@ export function setupCamera(view: View, time: number) {
   const pitch = view.menu ? 0.71 + Math.sin(time * 0.17) * 0.08 : clamp(0.95 - (zoom - 1) * 0.41, 0.54, 1.15)
   view.angle = view.menu ? 0.28 * Math.cos(time * 0.22) - 0.48 : view.yaw
   if (view.menu) {
+    const focus = east ? view.map.rivalBase : view.map.playerBase
+    const yOff = view.map.id === 'valley' ? (east ? 18 : 11) : 0
     view.center = {
-      x: (east ? 1218 : 361) - Math.cos(view.angle) * 77 + Math.sin(time * 0.27) * 26,
-      y: (east ? 462 : 435) + Math.sin(view.angle) * 77,
+      x: focus.x - Math.cos(view.angle) * 77 + Math.sin(time * 0.27) * 26,
+      y: focus.y + yOff + Math.sin(view.angle) * 77,
     }
   } else {
-    view.center.x = clamp(view.center.x, 175, W - 175)
-    view.center.y = clamp(view.center.y, 205, H - 192)
+    const padX = view.map.id === 'valley' ? 175 : 240
+    const padTop = view.map.id === 'valley' ? 205 : 245
+    const padBot = view.map.id === 'valley' ? 192 : 245
+    view.center.x = clamp(view.center.x, padX, view.map.w - padX)
+    view.center.y = clamp(view.center.y, padTop, view.map.h - padBot)
   }
   const radius = Math.max(638, (955 * h) / w) / zoom
   view.scale = h / (2 * Math.tan((view.camera.fov * Math.PI) / 360) * radius)

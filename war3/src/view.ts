@@ -13,8 +13,9 @@ import { createEnvironment, materials } from './scene/mesh.ts'
 import { Vision } from './scene/vision.ts'
 import { Game, dt, type Entity, type Kind, type Recruit, type Structure } from './game.ts'
 import { clamp, H, W, type Point, river } from './navigation.ts'
+import { MAPS, type MapSpec } from './maps.ts'
 
-import { landscape } from './scene/landscape.ts'
+import { landscape, setActiveMap } from './scene/landscape.ts'
 export { loaded } from './scene/mesh.ts'
 
 // These crops are for command cards only. The world is rendered entirely as meshes.
@@ -60,8 +61,9 @@ export class View {
   atmosphere = new Atmosphere(this.scene)
   camera = new T.PerspectiveCamera(37, 1, 8, 2450)
   sun = new T.DirectionalLight(0xffe6bd, 2.25)
-  landscape = landscape(this.scene)
-  vision = new Vision(this.landscape.land)
+  map: MapSpec = MAPS.valley
+  landscape = landscape(this.scene, this.map)
+  vision = new Vision(this.landscape.land, this.map)
   ambient = new T.HemisphereLight(0xeef4ff, 0x7d8078, 1.05)
   shadow = contact()
   miniGround = document.createElement('canvas')
@@ -123,16 +125,110 @@ export class View {
     this.sun.shadow.camera.updateProjectionMatrix()
     this.sun.shadow.normalBias = 0.62
     this.sun.shadow.bias = -0.0003
-    this.miniGround.width = 420
-    this.miniGround.height = 280
+    this.buildMiniGround()
+  }
+  private buildMiniGround() {
+    const map = this.map
+    const maxDim = 420
+    const scale = maxDim / Math.max(map.w, map.h)
+    const gw = Math.round(map.w * scale)
+    const gh = Math.round(map.h * scale)
+    this.miniGround.width = gw
+    this.miniGround.height = gh
+    this.mini.width = gw
+    this.mini.height = gh
+    this.mini.style.aspectRatio = `${map.w} / ${map.h}`
     const m = this.miniGround.getContext('2d')!
-    m.scale(420 / W, 280 / H)
-    m.drawImage(this.landscape.canvas, 0, 0, W, H)
-    for (let z = 0; z < H; z++) {
-      const [a, b] = river(z)
-      m.fillStyle = Math.min(Math.abs(z - 277), Math.abs(z - 697)) < 21 ? '#a87d52' : '#266c8a'
-      m.fillRect(a, z, b - a, 4)
+    if (map.id === 'valley') {
+      m.scale(gw / W, gh / H)
+      m.drawImage(this.landscape.canvas, 0, 0, W, H)
+      for (let z = 0; z < H; z++) {
+        const [a, b] = river(z)
+        m.fillStyle = Math.min(Math.abs(z - 277), Math.abs(z - 697)) < 21 ? '#a87d52' : '#266c8a'
+        m.fillRect(a, z, b - a, 4)
+      }
+      return
     }
+    m.drawImage(this.landscape.canvas, 0, 0, gw, gh)
+    // Crisp water overlay matching shallow/deep gradients for readability
+    const img = m.getImageData(0, 0, gw, gh)
+    const data = img.data
+    const deep: [number, number, number] =
+      map.theme === 'coastal'
+        ? [18, 92, 134]
+        : map.theme === 'summer'
+          ? [22, 88, 120]
+          : map.theme === 'ruins'
+            ? [18, 66, 82]
+            : [26, 86, 122]
+    const shallow: [number, number, number] =
+      map.theme === 'coastal'
+        ? [52, 168, 174]
+        : map.theme === 'summer'
+          ? [44, 146, 148]
+          : map.theme === 'ruins'
+            ? [36, 110, 108]
+            : [46, 134, 148]
+    for (let j = 0; j < gh; j++) {
+      const wy = ((j + 0.5) / gh) * map.h
+      for (let i = 0; i < gw; i++) {
+        const wx = ((i + 0.5) / gw) * map.w
+        const wd = map.waterDepth({ x: wx, y: wy })
+        if (wd > 0) {
+          const t = clamp(wd / 38, 0, 1)
+          const idx = (j * gw + i) * 4
+          data[idx] = Math.round(shallow[0] + (deep[0] - shallow[0]) * t)
+          data[idx + 1] = Math.round(shallow[1] + (deep[1] - shallow[1]) * t)
+          data[idx + 2] = Math.round(shallow[2] + (deep[2] - shallow[2]) * t)
+        }
+      }
+    }
+    m.putImageData(img, 0, 0)
+    // Crisp bridge decks on top of water
+    m.save()
+    m.scale(gw / map.w, gh / map.h)
+    for (const b of map.bridges) {
+      const bw = b.orientation === 'h' ? b.length : b.width
+      const bh = b.orientation === 'h' ? b.width : b.length
+      m.fillStyle = map.theme === 'ruins' ? '#9c9580' : '#a87d52'
+      m.fillRect(b.cx - bw / 2, b.cy - bh / 2, bw, bh)
+      m.strokeStyle = '#382a1a'
+      m.lineWidth = 6
+      m.strokeRect(b.cx - bw / 2, b.cy - bh / 2, bw, bh)
+    }
+    for (const lm of map.landmarks) {
+      m.fillStyle =
+        lm.kind === 'temple'
+          ? '#6ee7d8aa'
+          : lm.kind === 'turtle_rock'
+            ? '#7f986caa'
+            : lm.kind === 'tavern'
+              ? '#e6a856bb'
+              : '#e85d52bb'
+      m.beginPath()
+      m.arc(lm.x, lm.y, Math.min(lm.r * 0.42, 42), 0, Math.PI * 2)
+      m.fill()
+    }
+    m.restore()
+  }
+  setMap(map: MapSpec) {
+    if (map.id === this.map.id) return
+    this.landscape.dispose()
+    this.map = map
+    setActiveMap(map)
+    this.landscape = landscape(this.scene, map)
+    this.vision.setMap(map, this.landscape.land)
+    for (const a of this.actors.values()) this.scene.remove(a.model, a.shadow)
+    this.actors.clear()
+    if (this.preview) {
+      this.scene.remove(this.preview)
+      this.preview = undefined
+    }
+    this.lastPick.tick = -1
+    this.camera.far = map.w > 1600 || map.h > 1600 ? 3200 : 2450
+    this.camera.updateProjectionMatrix()
+    this.buildMiniGround()
+    this.center = { x: map.playerBase.x, y: map.playerBase.y }
   }
   panTo(p: Point) {
     this.center = { x: p.x, y: p.y }
@@ -175,6 +271,7 @@ export class View {
 
   private lastPick = { x: NaN, y: NaN, tick: -1 }
   render(game: Game, time: number, pointer?: Point) {
+    if (game.map && game.map.id !== this.map.id) this.setMap(game.map)
     const delta = clamp(time - this.lastTime, 0, 0.2)
     this.lastTime = time
     if (this.pingTime > 0) this.pingTime = Math.max(0, this.pingTime - delta)

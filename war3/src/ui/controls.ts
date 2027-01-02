@@ -1,4 +1,3 @@
-import { camps } from '../game.ts'
 import { $, options as o, t, persist, sound } from '../preferences.ts'
 import { type Session } from '../session.ts'
 import type { createMenus } from './menu.ts'
@@ -38,11 +37,13 @@ export function bindControls(
     view.yaw = 0
     app.targetZoom = view.zoom = 1
     const keep = app.game.units.find((u) => u.team === 0 && u.kind === 'keep' && u.hp > 0)
-    view.panTo(keep ?? { x: 361, y: 424 })
+    view.panTo(keep ?? app.game.map.playerBase)
   }
   $('btn-ping').onclick = () => {
     sound('click')
-    const p = camps[campPingIdx++ % camps.length]
+    const mapCamps = app.game.map.camps
+    if (!mapCamps.length) return
+    const p = mapCamps[campPingIdx++ % mapCamps.length]
     view.pingAt(p)
     notice(t('已在小地图标记中立营地', 'Neutral camp pinged on minimap'))
   }

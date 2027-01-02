@@ -1,6 +1,7 @@
 import { forestTick } from './wild.ts'
 import { Separation } from './separation.ts'
 import { unitsById } from '../factions/roster.ts'
+import { getMap, type MapId, type MapSpec } from '../maps.ts'
 import { clamp, Navigation, distance, type Point } from '../navigation.ts'
 import { type Faction, championsBySide } from '../factions/index.ts'
 import { rivals } from '../factions/wild/rosters.ts'
@@ -26,7 +27,7 @@ import {
 } from './entity.ts'
 import { setup } from './setup.ts'
 import { spawn, spawnHeroEntity } from './units.ts'
-import { assign, move } from './movement.ts'
+import { assign, move, registerEntityMap } from './movement.ts'
 import { labor, valid, pay, rebuildNav } from './economy.ts'
 import { canAttack, reach, power, armorOf, damage } from './combat.ts'
 import { tickZones } from './abilities.ts'
@@ -45,7 +46,12 @@ export class Game {
   private visArcanes: Entity[] = []
   private visFlares: Zone[] = []
   private separation = new Separation()
-  nav = new Navigation()
+  readonly mapId: MapId
+  readonly map: MapSpec
+  nav: Navigation
+  get camps() {
+    return this.map.camps
+  }
   effects: Effect[] = []
   zones: Zone[] = []
   deadAllies: { kind: Kind; x: number; y: number }[] = []
@@ -187,6 +193,7 @@ export class Game {
   readonly legacy: boolean
   readonly difficulty: Difficulty
   private rivalSide?: Faction
+  private exploredBuildings = new Set<number>()
   souls = [0, 0]
   reserve = [0, 0]
   get rival(): Faction {
@@ -205,17 +212,23 @@ export class Game {
     faction: Faction | 'legacy' = 'human',
     rival?: Faction,
     difficulty: Difficulty = 'normal',
+    mapId: MapId = 'valley',
   ) {
+    this.map = getMap(mapId)
+    this.mapId = this.map.id
+    this.nav = new Navigation(this.map)
     this.legacy = faction === 'legacy'
     this.faction = faction === 'legacy' ? 'human' : faction
     this.rivalSide = rival
     this.difficulty = difficulty
+    this.nextRaid = this.legacy ? 3000 : difficulty === 'hard' ? 2200 : difficulty === 'relaxed' ? 3600 : 3000
     this.history = {
       version: RULESET_VERSION,
       champion,
       faction: this.legacy ? undefined : this.faction,
       ...(this.rivalSide ? { rival: this.rivalSide } : {}),
       ...(this.difficulty !== 'normal' ? { difficulty: this.difficulty } : {}),
+      ...(this.mapId !== 'valley' ? { map: this.mapId } : {}),
       commands: [],
       length: 0,
     }
@@ -297,7 +310,8 @@ export class Game {
   }
 
   visible(u: Entity) {
-    if (u.team === 0 || !u.mobile) return true
+    if (u.team === 0 || u.team === 2) return true
+    if (u.team === 1 && !u.mobile && this.exploredBuildings.has(u.id)) return true
     if (this.visTick !== this.tick) {
       this.visTick = this.tick
       this.visCache.clear()
@@ -313,14 +327,16 @@ export class Game {
     const cached = this.visCache.get(u.id)
     if (cached !== undefined) return cached
     let res = false
+    const pad = !u.mobile ? u.r : 0
     // Invisible enemies require Arcane Tower true sight nearby
     if (u.invisTimer > 0 && !this.visArcanes.some((v) => distance(v, u) < 220)) {
       res = false
-    } else if (this.visAllies.some((a) => distance(a.u, u) < a.sight)) {
+    } else if (this.visAllies.some((a) => distance(a.u, u) < a.sight + pad)) {
       res = true
     } else {
-      res = this.visFlares.some((z) => distance(z, u) < z.r)
+      res = this.visFlares.some((z) => distance(z, u) < z.r + pad)
     }
+    if (res && u.team === 1 && !u.mobile) this.exploredBuildings.add(u.id)
     this.visCache.set(u.id, res)
     return res
   }
@@ -355,6 +371,7 @@ export class Game {
 
   indexEntity(u: Entity) {
     this.byId.set(u.id, u)
+    registerEntityMap(u, this.mapId)
     this.visTick = -1
   }
 

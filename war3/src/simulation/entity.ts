@@ -1,6 +1,7 @@
 import type { AbilityId } from '../factions/abilities.ts'
 import { type UnitId } from '../factions/roster.ts'
 import { type Point } from '../navigation.ts'
+import { type MapId } from '../maps.ts'
 import { type Faction } from '../factions/undead/index.ts'
 import { type HeroClass, type ItemId, type ItemSlot, type UpgradeId } from '../factions/index.ts'
 import { type Kind, type Recruit, type Structure } from '../factions/shared.ts'
@@ -51,6 +52,7 @@ export type RecordData = {
   faction?: Faction
   rival?: Faction
   difficulty?: Difficulty
+  map?: MapId
   commands: { tick: number; action: Command }[]
   length: number
 }

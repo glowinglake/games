@@ -1,9 +1,16 @@
 import { unitsById } from '../factions/roster.ts'
+import { type MapId } from '../maps.ts'
 import { clamp, distance, type Point } from '../navigation.ts'
 import { HERO_DEFS } from '../factions/index.ts'
 import { dt, type Order, type Command, type Entity, isResource, pos } from './entity.ts'
 
 import { type Game } from './game.ts'
+
+const nonValleyUnits = new WeakSet<Entity>()
+export function registerEntityMap(u: Entity, mapId: MapId) {
+  if (mapId !== 'valley') nonValleyUnits.add(u)
+  else nonValleyUnits.delete(u)
+}
 export function assign(u: Entity, order: Order, p?: Point, target?: number) {
   u.order = order
   u.bridge = undefined
@@ -29,8 +36,8 @@ export function move(game: Game, u: Entity, to: Point, reach: number) {
     const d = distance(u, to)
     u.moving = true
     if (Math.abs(to.x - u.x) > 1) u.facing = Math.sign(to.x - u.x)
-    u.x = clamp(u.x + ((to.x - u.x) / d) * Math.min(d, step), 48, 1488)
-    u.y = clamp(u.y + ((to.y - u.y) / d) * Math.min(d, step), 48, 976)
+    u.x = clamp(u.x + ((to.x - u.x) / d) * Math.min(d, step), 48, game.map.w - 48)
+    u.y = clamp(u.y + ((to.y - u.y) / d) * Math.min(d, step), 48, game.map.h - 48)
     return false
   }
   if (!u.dest || distance(to, u.dest) > 9 || !u.route.length) {
@@ -50,8 +57,9 @@ export function move(game: Game, u: Entity, to: Point, reach: number) {
   if (d <= step) u.route.shift()
   return false
 }
-export function bridgeFor(u: Entity, to: Point): Point | undefined {
+export function bridgeFor(u: Entity, to: Point, game?: Game): Point | undefined {
   if (u.flying) return undefined
+  if (game ? game.mapId !== 'valley' : nonValleyUnits.has(u)) return undefined
   if ((u.x < 650 && to.x > 860) || (u.x > 860 && to.x < 650))
     return { x: 746, y: (u.y + to.y) / 2 < 487 ? 277 : 697 }
   return undefined
@@ -67,26 +75,26 @@ export function sendToRally(game: Game, source: Entity, recruit: Entity) {
       game.assign(recruit, target.progress ? 'build' : 'repair', pos(target), target.id)
     } else if (target) {
       game.assign(recruit, 'walk', pos(target))
-      recruit.bridge = bridgeFor(recruit, target)
+      recruit.bridge = bridgeFor(recruit, target, game)
     } else if (source.rally) {
       game.assign(recruit, 'walk', source.rally)
-      recruit.bridge = bridgeFor(recruit, source.rally)
+      recruit.bridge = bridgeFor(recruit, source.rally, game)
     }
   } else {
     if (target) {
       if (target.team === 1 || target.team === 3) {
         game.assign(recruit, 'attack', pos(target), target.id)
-        recruit.bridge = bridgeFor(recruit, target)
+        recruit.bridge = bridgeFor(recruit, target, game)
       } else if (target.team === 0 && target.mobile) {
         game.assign(recruit, 'march', pos(target), target.id)
-        recruit.bridge = bridgeFor(recruit, target)
+        recruit.bridge = bridgeFor(recruit, target, game)
       } else {
         game.assign(recruit, 'march', pos(target))
-        recruit.bridge = bridgeFor(recruit, target)
+        recruit.bridge = bridgeFor(recruit, target, game)
       }
     } else if (source.rally) {
       game.assign(recruit, 'march', source.rally)
-      recruit.bridge = bridgeFor(recruit, source.rally)
+      recruit.bridge = bridgeFor(recruit, source.rally, game)
     } else {
       game.assign(recruit, 'march', { x: source.x + 64, y: source.y + 54 })
     }
@@ -111,7 +119,7 @@ export function orderSquad(game: Game, a: Extract<Command, { type: 'order' }>): 
     (a.order === 'walk' || a.order === 'march') && a.target ? game.find(a.target) : undefined
   const isAllyFollow = !!followTarget && followTarget.team === 0 && followTarget.mobile
   const bridge =
-    lead && ((lead.x < 650 && a.p.x > 860) || (lead.x > 860 && a.p.x < 650))
+    game.mapId === 'valley' && lead && ((lead.x < 650 && a.p.x > 860) || (lead.x > 860 && a.p.x < 650))
       ? { x: 746, y: (lead.y + a.p.y) / 2 < 487 ? 277 : 697 }
       : undefined
   squad.forEach((u, i) => {
@@ -124,10 +132,10 @@ export function orderSquad(game: Game, a: Extract<Command, { type: 'order' }>): 
         ? a.target
           ? a.p
           : u.flying
-            ? { x: clamp(a.p.x, 48, 1488), y: clamp(a.p.y, 48, 976) }
+            ? { x: clamp(a.p.x, 48, game.map.w - 48), y: clamp(a.p.y, 48, game.map.h - 48) }
             : game.nav.nearest(a.p)
         : u.flying
-          ? { x: clamp(spread.x, 48, 1488), y: clamp(spread.y, 48, 976) }
+          ? { x: clamp(spread.x, 48, game.map.w - 48), y: clamp(spread.y, 48, game.map.h - 48) }
           : game.nav.nearest(spread)
     const target = isAllyFollow && followTarget!.id === u.id ? undefined : a.target
     const crossing =

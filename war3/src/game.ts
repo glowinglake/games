@@ -3,6 +3,13 @@ export { Game } from './simulation/game.ts'
 export * from './simulation/entity.ts'
 export * from './factions/shared.ts'
 export {
+  MAPS,
+  MAP_IDS,
+  getMap,
+  type MapId,
+  type MapSpec,
+} from './maps.ts'
+export {
   HERO_CLASSES,
   HERO_DEFS,
   ITEM_DEFS,

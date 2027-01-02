@@ -1,6 +1,8 @@
 import { wildSide, factionNames } from '../factions/wild/rosters.ts'
 import type { Faction } from '../factions/types.ts'
+import { MAP_IDS, MAPS, getMap, type MapId } from '../maps.ts'
 import { guide, wildInfo } from './wild.ts'
+import { createExplore } from './explore.ts'
 import { parseRecord, Playback, restoreGame } from '../simulation/replay.ts'
 import { Game, dt, type Difficulty, type RecordData } from '../game.ts'
 import { $, options as o, t, persist, sound } from '../preferences.ts'
@@ -171,6 +173,8 @@ export function createMenus(
     app.drag = app.pan = view.box = undefined
     $('overlay').hidden = false
     const el = $('dialog')
+    el.classList.remove('explore-dialog')
+    delete el.dataset.exploreFaction
     el.innerHTML = '<h2>' + title + '</h2><div class="rule"></div>' + body
     for (const [text, fn] of actions) button(el, text, fn)
     button(el, t('返回', 'Back'), closeDialog)
@@ -180,8 +184,12 @@ export function createMenus(
       home()
       return
     }
+    const el = $('dialog')
+    el.classList.remove('explore-dialog')
+    delete el.dataset.exploreFaction
     $('overlay').hidden = true
   }
+  const explore = createExplore(labels, closeDialog)
   function preferences() {
     dialog(t('设置', 'Settings'), '<div class="options"></div>')
     settings(document.querySelector('.options')!, preferences)
@@ -222,21 +230,33 @@ export function createMenus(
           : r === 'orc'
             ? t('兽人', 'Orc')
             : t('暗夜', 'Elf')
+  const mapButtonLabel = (id: MapId) =>
+    id === 'valley'
+      ? t('河谷', 'Valley')
+      : id === 'lost_temple'
+        ? t('失落神庙', 'Lost Temple')
+        : id === 'turtle_rock'
+          ? t('龟岩岛', 'Turtle Rock')
+          : id === 'echo_isles'
+            ? t('回音岛', 'Echo Isles')
+            : t('扭曲草地', 'Twisted Meadows')
+  const mapBadge = (id?: MapId) => {
+    const spec = getMap(id)
+    return t(spec.zh, spec.en) + ' · ' + spec.wc3Size + ' · ' + spec.players
+  }
   const resolvedRival = (): Faction | undefined => (o.rival === 'auto' ? undefined : o.rival)
   function allies() {
     dialog(
       t('盟友与情报 (F11)', 'Allies & Intel (F11)'),
       '<p>' +
-        (wildSide(app.game.faction)
-          ? t(...factionNames[app.game.faction]) + ' vs ' + t(...factionNames[app.game.rival])
-          : app.game.undead
-            ? t('西岸亡灵王庭 对抗 东岸人族', 'Undead Court (West) vs Human Alliance (East)')
-            : t(
-                '阵营：人族远征军（西岸） vs 幽冥军团（东岸）',
-                'Factions: Human Alliance (West) vs Undead Court (East)',
-              )) +
+        t(...factionNames[app.game.faction]) +
+        ' vs ' +
+        t(...factionNames[app.game.rival]) +
         ' · ' +
         difficultyLabel(app.game.difficulty) +
+        '</p><p>' +
+        t('地图：', 'Map: ') +
+        mapBadge(app.game.map.id) +
         '</p><p>' +
         t('当前维护费：', 'Upkeep: ') +
         (app.game.upkeep === 'none'
@@ -269,11 +289,7 @@ export function createMenus(
       'Nearby fallen ground troops yield souls. Spend two to summon Shades.',
     )
     if (wildSide(side)) $('souls').title = wildInfo(side, 'worker') + ' · ' + wildInfo(side, 'farm')
-    $('objective').textContent = wildSide(side)
-      ? t('⚔ 摧毁', '⚔ Destroy ') + labels.kindName('keep', 1, undefined, app.game.rival)
-      : app.game.undead
-        ? t('⚔ 摧毁东岸王城', '⚔ Destroy the eastern hall')
-        : t('⚔ 摧毁幽冥主城', '⚔ Destroy the eastern keep')
+    $('objective').textContent = t('⚔ 摧毁', '⚔ Destroy ') + labels.kindName('keep', 1, undefined, app.game.rival)
     portrait($('idle-art'), 'worker')
   }
   function menu() {
@@ -304,6 +320,33 @@ export function createMenus(
       factionsEl.after(optsEl)
     }
     optsEl.replaceChildren()
+    const mRow = document.createElement('div')
+    mRow.className = 'row compact'
+    mRow.id = 'map-row'
+    const mLabel = document.createElement('span')
+    mLabel.textContent = t('地图', 'Map')
+    const mGrid = document.createElement('div')
+    mGrid.className = 'map-grid'
+    for (const id of MAP_IDS) {
+      const spec = MAPS[id]
+      const mb = button(
+        mGrid,
+        mapButtonLabel(id),
+        () => {
+          if (o.map === id) return
+          o.map = id
+          persist()
+          home()
+        },
+        o.map === id,
+      )
+      mb.dataset.map = id
+      mb.title = t(spec.zh, spec.en) + ' · ' + spec.wc3Size + ' · ' + spec.players
+      mb.setAttribute('aria-label', mb.title)
+      mb.setAttribute('aria-pressed', String(o.map === id))
+    }
+    mRow.append(mLabel, mGrid)
+    optsEl.append(mRow)
     const rRow = document.createElement('div')
     rRow.className = 'row compact'
     rRow.id = 'rival-row'
@@ -318,7 +361,7 @@ export function createMenus(
           if (o.rival === rv) return
           o.rival = rv
           persist()
-          app.game = new Game(o.champion, true, o.faction, resolvedRival(), o.difficulty)
+          app.game = new Game(o.champion, true, o.faction, resolvedRival(), o.difficulty, o.map)
           menu()
         },
         o.rival === rv,
@@ -343,7 +386,7 @@ export function createMenus(
           if (o.difficulty === diff) return
           o.difficulty = diff
           persist()
-          app.game = new Game(o.champion, true, o.faction, resolvedRival(), o.difficulty)
+          app.game = new Game(o.champion, true, o.faction, resolvedRival(), o.difficulty, o.map)
           menu()
         },
         o.difficulty === diff,
@@ -369,7 +412,7 @@ export function createMenus(
           o.champion = i
           persist()
           menu()
-          app.game = new Game(i, true, o.faction, resolvedRival(), o.difficulty)
+          app.game = new Game(i, true, o.faction, resolvedRival(), o.difficulty, o.map)
           app.menuTime = app.game.faction !== 'human' ? 2 + i * 2 : i < 2 ? 3 : 21
           notice(name + ' · ' + traits()[i])
         },
@@ -383,6 +426,8 @@ export function createMenus(
     $('start').onclick = () => begin()
     const el = $('choices')
     el.replaceChildren()
+    const exBtn = button(el, t('📖 探索阵营', '📖 Explore Factions'), () => explore.open(o.faction))
+    exBtn.id = 'explore-btn'
     button(el, t('新手教程', 'Tutorial'), () => begin(true))
     button(el, t('读取游戏', 'Load game'), () => load(false))
     button(el, t('录像', 'Replays'), () => load(true))
@@ -426,7 +471,7 @@ export function createMenus(
   }
   function home() {
     view.menu = true
-    app.game = new Game(o.champion, true, o.faction, resolvedRival(), o.difficulty)
+    app.game = new Game(o.champion, true, o.faction, resolvedRival(), o.difficulty, o.map)
     app.cursorLog = undefined
     app.replay = undefined
     $('overlay').hidden = $('play').hidden = true
@@ -468,6 +513,8 @@ export function createMenus(
         (rec.difficulty ? ' · ' + difficultyLabel(rec.difficulty) : '') +
         ' · ' +
         fmt(rec.length * dt) +
+        '<br>' +
+        mapBadge(rec.map) +
         '</p>',
       [[watch ? t('播放', 'Play') : t('继续', 'Continue'), () => {
         const { groups, ...history } = rec
@@ -485,10 +532,18 @@ export function createMenus(
     try {
       const rival = rec?.rival ?? resolvedRival()
       const difficulty = rec?.difficulty ?? o.difficulty
+      const mapId: MapId = rec ? (rec.map ?? 'valley') : o.map
       app.game =
         rec && !watch
           ? restoreGame(rec)
-          : new Game(rec?.champion ?? o.champion, false, rec?.faction ?? o.faction, rival, difficulty)
+          : new Game(
+              rec?.champion ?? o.champion,
+              false,
+              rec?.faction ?? o.faction,
+              rival,
+              difficulty,
+              mapId,
+            )
     } catch (error) {
       return recordError(error)
     }
@@ -502,7 +557,7 @@ export function createMenus(
     view.menu = false
     view.yaw = 0
     app.targetZoom = view.zoom = 1
-    view.panTo({ x: 361, y: 424 })
+    view.panTo(app.game.map.playerBase)
     $('menu').hidden = $('shade').hidden = $('overlay').hidden = $('toast').hidden = true
     $('play').hidden = false
     app.tutorial = teach ? 1 : 0

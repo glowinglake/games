@@ -1,3 +1,5 @@
+import { MAPS, type MapId, type MapSpec } from './maps.ts'
+
 export type Point = { x: number; y: number }
 export const W = 1536,
   H = 1024
@@ -31,46 +33,108 @@ export function river(y: number) {
   return [a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]
 }
 
-const cell = 10,
-  cols = 154,
-  rows = 103,
-  size = cols * rows
-const xs = Uint16Array.from({ length: size }, (_, i) => (i % cols) * cell + 5)
-const ys = Uint16Array.from({ length: size }, (_, i) => Math.floor(i / cols) * cell + 5)
-const point = (i: number) => ({ x: xs[i], y: ys[i] })
-const index = (p: Point) =>
-  clamp(Math.floor(p.y / cell), 0, rows - 1) * cols + clamp(Math.floor(p.x / cell), 0, cols - 1)
-const terrain = Uint8Array.from({ length: size }, (_, i) => Number(land(point(i))))
-const steps = [1, -1, cols, -cols, cols + 1, cols - 1, -cols + 1, -cols - 1]
+const cell = 10
+
+interface TerrainCache {
+  cols: number
+  rows: number
+  size: number
+  xs: Uint16Array
+  ys: Uint16Array
+  terrain: Uint8Array
+  terrainExits: Uint8Array
+  steps: Int32Array
+}
 
 // A bit per legal exit, in replay tie-break order. Diagonals require both side cells.
-function exits(grid: Uint8Array, i: number) {
+function exits(grid: Uint8Array, cols: number, rows: number, i: number) {
   if (!grid[i]) return 0
-  const e = grid[i + 1],
-    w = grid[i - 1],
-    s = grid[i + cols],
-    n = grid[i - cols]
+  const x = i % cols
+  const y = (i - x) / cols
+  const e = x < cols - 1 ? grid[i + 1] : 0
+  const w = x > 0 ? grid[i - 1] : 0
+  const s = y < rows - 1 ? grid[i + cols] : 0
+  const n = y > 0 ? grid[i - cols] : 0
+  const se = s && e ? grid[i + cols + 1] : 0
+  const sw = s && w ? grid[i + cols - 1] : 0
+  const ne = n && e ? grid[i - cols + 1] : 0
+  const nw = n && w ? grid[i - cols - 1] : 0
   return (
     e |
     (w << 1) |
     (s << 2) |
     (n << 3) |
-    ((s & e & grid[i + cols + 1]) << 4) |
-    ((s & w & grid[i + cols - 1]) << 5) |
-    ((n & e & grid[i - cols + 1]) << 6) |
-    ((n & w & grid[i - cols - 1]) << 7)
+    (se << 4) |
+    (sw << 5) |
+    (ne << 6) |
+    (nw << 7)
   )
 }
-const terrainExits = terrain.map((_, i) => exits(terrain, i))
+
+const terrainCache = new Map<MapId, TerrainCache>()
+
+function getTerrain(map: MapSpec): TerrainCache {
+  const existing = terrainCache.get(map.id)
+  if (existing) return existing
+  const cols = Math.ceil(map.w / cell)
+  const rows = Math.ceil(map.h / cell)
+  const size = cols * rows
+  const xs = Uint16Array.from({ length: size }, (_, i) => (i % cols) * cell + 5)
+  const ys = Uint16Array.from({ length: size }, (_, i) => Math.floor(i / cols) * cell + 5)
+  const landFn = map.id === 'valley' ? land : (p: Point) => map.land(p)
+  const terrain = Uint8Array.from({ length: size }, (_, i) => Number(landFn({ x: xs[i], y: ys[i] })))
+  const terrainExits = Uint8Array.from({ length: size }, (_, i) => exits(terrain, cols, rows, i))
+  const steps = new Int32Array([1, -1, cols, -cols, cols + 1, cols - 1, -cols + 1, -cols - 1])
+  const entry: TerrainCache = { cols, rows, size, xs, ys, terrain, terrainExits, steps }
+  terrainCache.set(map.id, entry)
+  return entry
+}
 
 export class Navigation {
-  grid = terrain.slice()
-  private links = terrainExits.slice()
-  private queue = new Uint16Array(size)
-  private prev = new Int16Array(size)
+  readonly map: MapSpec
+  readonly w: number
+  readonly h: number
+  private readonly cols: number
+  private readonly rows: number
+  private readonly size: number
+  private readonly xs: Uint16Array
+  private readonly ys: Uint16Array
+  private readonly steps: Int32Array
+  grid: Uint8Array
+  private links: Uint8Array
+  private queue: Uint32Array
+  private prev: Int32Array
+
+  constructor(map: MapSpec = MAPS.valley) {
+    this.map = map
+    this.w = map.w
+    this.h = map.h
+    const base = getTerrain(map)
+    this.cols = base.cols
+    this.rows = base.rows
+    this.size = base.size
+    this.xs = base.xs
+    this.ys = base.ys
+    this.steps = base.steps
+    this.grid = base.terrain.slice()
+    this.links = base.terrainExits.slice()
+    this.queue = new Uint32Array(base.size)
+    this.prev = new Int32Array(base.size)
+  }
+
+  private point(i: number): Point {
+    return { x: this.xs[i], y: this.ys[i] }
+  }
+  private index(p: Point): number {
+    return (
+      clamp(Math.floor(p.y / cell), 0, this.rows - 1) * this.cols +
+      clamp(Math.floor(p.x / cell), 0, this.cols - 1)
+    )
+  }
 
   block(p: Point, r: number) {
     // Only the footprint and its immediate neighbours can change connectivity.
+    const { cols, rows, xs, ys } = this
     const d = r + 5
     const left = Math.max(0, Math.floor((p.x - d) / cell)),
       right = Math.min(cols - 1, Math.floor((p.x + d) / cell))
@@ -84,14 +148,15 @@ export class Navigation {
     for (let y = Math.max(0, top - 1); y <= Math.min(rows - 1, bottom + 1); y++)
       for (let x = Math.max(0, left - 1); x <= Math.min(cols - 1, right + 1); x++) {
         const i = y * cols + x
-        this.links[i] = exits(this.grid, i)
+        this.links[i] = exits(this.grid, cols, rows, i)
       }
   }
   free(p: Point) {
-    return !!this.grid[index(p)]
+    return !!this.grid[this.index(p)]
   }
   nearest(p: Point) {
     if (this.free(p)) return { x: p.x, y: p.y }
+    const { size, xs, ys } = this
     let best = Infinity,
       result = 0
     for (let i = 0; i < size; i++)
@@ -102,7 +167,7 @@ export class Navigation {
           result = i
         }
       }
-    return point(result)
+    return this.point(result)
   }
   clear(a: Point, b: Point) {
     const n = Math.ceil(distance(a, b) / 4)
@@ -114,8 +179,8 @@ export class Navigation {
   route(from: Point, to: Point, reach: number) {
     // Stop at the nearest accessible edge of a target, even if its center is blocked.
     if (this.clear(from, to)) return [{ x: to.x, y: to.y }]
-    const start = index(this.nearest(from))
-    const { queue, prev, links } = this
+    const start = this.index(this.nearest(from))
+    const { queue, prev, links, xs, ys, steps } = this
     prev.fill(0)
     let head = 0,
       tail = 1,
@@ -143,7 +208,7 @@ export class Navigation {
     let length = 0
     for (let i = best; i !== start; i = prev[i]) queue[length++] = i
     if (length === 0) {
-      const nearest = point(best)
+      const nearest = this.point(best)
       return distance(from, nearest) > 1 ? [nearest] : []
     }
     const candidate = { x: 0, y: 0 }
@@ -158,7 +223,7 @@ export class Navigation {
         if (!this.clear(p, candidate)) break
         j--
       }
-      p = point(queue[j])
+      p = this.point(queue[j])
       result.push(p)
       i = j - 1
     }

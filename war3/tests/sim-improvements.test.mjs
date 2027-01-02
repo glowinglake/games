@@ -359,3 +359,22 @@ test('Under-attack alerts throttle to 160 ticks and O(1) find / visible cache st
   g.step()
   assert.equal(g.find(farEnemy.id), undefined)
 })
+
+test('Un-scouted enemy buildings stay hidden under fog until spotted, then stay remembered', () => {
+  const g = new Game(0, false, 'human', 'orc', 'normal', 'echo_isles')
+  const enemyKeep = g.units.find((u) => u.team === 1 && u.kind === 'keep')
+  const farMine = g.units.find((u) => u.team === 2 && u.kind === 'mine' && u.x > 900)
+  assert.equal(g.visible(farMine), true) // neutral resource nodes stay visible
+  assert.equal(g.visible(enemyKeep), false) // un-scouted rival building hidden
+
+  // Spot with a scouting unit
+  const scout = g.spawn('copter', 0, enemyKeep.x - 100, enemyKeep.y)
+  g.tick++
+  assert.equal(g.visible(enemyKeep), true)
+
+  // Move scout away; discovered building stays remembered
+  scout.x = 120
+  scout.y = 120
+  g.tick++
+  assert.equal(g.visible(enemyKeep), true)
+})

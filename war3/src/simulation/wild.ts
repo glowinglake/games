@@ -60,7 +60,7 @@ function summon(game: Game, u: Entity, kind: 'elemental' | 'phoenix', count: num
     v.level = u.level
     v.timedLife = life
     if (count === 5) v.frenzy = life
-    if (u.team === 1) game.assign(v, 'march', { x: 361, y: 424 })
+    if (u.team === 1) game.assign(v, 'march', game.map.playerBase)
     else if (u.rally) game.assign(v, 'march', u.rally)
   }
 }

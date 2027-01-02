@@ -102,6 +102,7 @@ export class Atmosphere {
       const { x, y: z, kind } = u
       if (u.mobile || u.progress || Math.abs(x - center.x) > 550 || Math.abs(z - center.y) > 500)
         continue
+      if (!menu && !game.visible(u)) continue
       const y = height(x, z)
       const blue = u.undead||u.faction==='nightelf'
       const color = u.faction==='nightelf'?0x62ffcf:blue ? 0x40ebff : 0xff8025

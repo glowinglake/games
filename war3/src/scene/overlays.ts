@@ -1,6 +1,6 @@
 import type { View } from '../view.ts'
-import { camps, isResource, stats, type Entity, type Game } from '../game.ts'
-import { type Point, W, H, clamp, distance } from '../navigation.ts'
+import { isResource, stats, type Entity, type Game } from '../game.ts'
+import { type Point, clamp, distance } from '../navigation.ts'
 import { tall } from './picking.ts'
 import { unitsById } from '../factions/roster.ts'
 
@@ -245,15 +245,18 @@ export function drawRallyFlag(view: View, game: Game, source: Entity, time: numb
 export function hud(view: View, game: Game, elapsed: number, time = game.time) {
   const c = view.ctx,
     m = view.mini.getContext('2d')!
+  const mw = game.map.w,
+    mh = game.map.h
+  const ms = Math.max(mw, mh) / 1536
   m.setTransform(1, 0, 0, 1, 0, 0)
   m.drawImage(view.miniGround, 0, 0)
-  m.setTransform(view.mini.width / W, 0, 0, view.mini.height / H, 0, 0)
+  m.setTransform(view.mini.width / mw, 0, 0, view.mini.height / mh, 0, 0)
   m.fillStyle = '#10172277'
-  m.fillRect(0, 0, W, H)
+  m.fillRect(0, 0, mw, mh)
   m.save()
   m.globalCompositeOperation = 'multiply'
   m.globalAlpha = view.fogTint ? 0.66 : 0.2
-  m.drawImage(view.vision.field, 0, 0, W, H)
+  m.drawImage(view.vision.field, 0, 0, mw, mh)
   m.restore()
   if (view.pingPoint && view.pingTime > 0) {
     const pulse = 24 + 38 * ((view.pingTime * 2) % 1)
@@ -279,14 +282,18 @@ export function hud(view: View, game: Game, elapsed: number, time = game.time) {
     m.stroke()
     m.restore()
   }
-  camps.forEach((p, i) => {
+  game.map.camps.forEach((p, i) => {
     if (!game.units.some((u) => u.camp === i)) return
+    const tier = p.tier
+    const rad = (tier === 'green' ? 24 : tier === 'red' ? 34 : 30) * ms
+    const fill = tier === 'green' ? '#4be06b' : tier === 'red' ? '#ff4d3b' : '#ff9c24'
+    const stroke = tier === 'green' ? '#143218' : tier === 'red' ? '#3d0e0a' : '#451d0c'
     m.beginPath()
-    m.arc(p.x, p.y, 30, 0, Math.PI * 2)
-    m.fillStyle = '#ff9c24'
+    m.arc(p.x, p.y, rad, 0, Math.PI * 2)
+    m.fillStyle = fill
     m.fill()
-    m.strokeStyle = '#451d0c'
-    m.lineWidth = 7
+    m.strokeStyle = stroke
+    m.lineWidth = 7 * ms
     m.stroke()
   })
   const occupied: HealthBar[] = []
@@ -357,7 +364,7 @@ export function hud(view: View, game: Game, elapsed: number, time = game.time) {
   m.beginPath()
   for (const [x, y] of corners) {
     const p = view.world(x, y)
-    m.lineTo(clamp(p.x, 5, W - 5), clamp(p.y, 5, H - 5))
+    m.lineTo(clamp(p.x, 5, mw - 5), clamp(p.y, 5, mh - 5))
   }
   m.closePath()
   m.lineWidth = 7

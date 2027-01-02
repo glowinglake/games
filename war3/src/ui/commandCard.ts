@@ -138,6 +138,8 @@ export function createCard(
       if (typeof icon === 'object') appendSign(b, icon.sign)
       else if (typeof icon === 'number') tile(b, 'icons', icon)
       else if (icon in stats) portrait(b, icon as Kind)
+      else if (!wildSide(side) && !app.game.undead && (icon === 'call_to_arms' || icon === 'back_to_work'))
+        staticPortrait(b, icon === 'call_to_arms' ? 'militia' : 'worker')
       else if (
         !(wildSide(side) && wildArt(b, side, icon)) &&
         !(app.game.undead && courtArt(b, icon)) &&

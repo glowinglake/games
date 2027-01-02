@@ -8,7 +8,6 @@ import { callShades, castHeroSpell } from './abilities.ts'
 import { type Game } from './game.ts'
 
 const UNIT_COST = 45
-const BASE_KEEP_POS: Point = { x: 1218, y: 444 }
 const ORIGINAL_BARRACKS_POS: Point = { x: 1170, y: 578 }
 
 const retreatingHeroes = new WeakSet<Entity>()
@@ -28,6 +27,7 @@ interface DifficultyProfile {
   heroXpPerSec: number
   heroXpPerRaid: number
   defenseX: number
+  defenseRadius: number
   rebuildBarracks: boolean
   maxRepairers: number
   castSlot1: boolean
@@ -49,6 +49,7 @@ const PROFILES: Record<Difficulty, DifficultyProfile> = {
     heroXpPerSec: 0,
     heroXpPerRaid: 0,
     defenseX: 960,
+    defenseRadius: 480,
     rebuildBarracks: false,
     maxRepairers: 1,
     castSlot1: false,
@@ -68,6 +69,7 @@ const PROFILES: Record<Difficulty, DifficultyProfile> = {
     heroXpPerSec: 2,
     heroXpPerRaid: 20,
     defenseX: 880,
+    defenseRadius: 560,
     rebuildBarracks: true,
     maxRepairers: 2,
     castSlot1: true,
@@ -87,6 +89,7 @@ const PROFILES: Record<Difficulty, DifficultyProfile> = {
     heroXpPerSec: 4,
     heroXpPerRaid: 35,
     defenseX: 880,
+    defenseRadius: 600,
     rebuildBarracks: true,
     maxRepairers: 2,
     castSlot1: true,
@@ -185,12 +188,22 @@ export function raid(game: Game) {
     : Math.min(2, budget)
   game.enemyGold -= n * UNIT_COST
 
-  const keepPos = keep ? pos(keep) : BASE_KEEP_POS
-  const intruders = game.army.filter((u) => u.x > 910)
+  const isValley = game.map.id === 'valley'
+  const keepPos = keep ? pos(keep) : pos(game.map.rivalBase)
+  const playerBase = pos(game.map.playerBase)
+  const intruders = game.army.filter((u) =>
+    isValley ? u.x > 910 : distance(u, keepPos) < 560,
+  )
   const threat = intruders.sort((a, b) => distance(a, keepPos) - distance(b, keepPos))[0]
 
-  const baseX = origin.x - (origin.r + 22)
-  const baseY = origin.y + (origin.kind === 'barracks' ? -10 : 42)
+  const center = { x: game.map.w / 2, y: game.map.h / 2 }
+  const cd = distance(origin, center) || 1
+  const dirX = (center.x - origin.x) / cd
+  const dirY = (center.y - origin.y) / cd
+  const baseX = isValley ? origin.x - (origin.r + 22) : origin.x + dirX * (origin.r + 26)
+  const baseY = isValley
+    ? origin.y + (origin.kind === 'barracks' ? -10 : 42)
+    : origin.y + dirY * (origin.r + 26)
   let hasHero = game.units.some((v) => v.team === 1 && v.kind === 'hero' && v.hp > 0)
 
   for (let i = 0; i < n; i++) {
@@ -209,11 +222,11 @@ export function raid(game: Game) {
     }
     if (u.undead && !game.legacy && i === 0 && game.souls[1] >= 2) {
       game.souls[1] -= 2
-      u.rally = threat ? pos(threat) : { x: 361, y: 424 }
+      u.rally = threat ? pos(threat) : playerBase
       callShades(game, u, 2, 30)
       u.rally = undefined
     }
-    game.assign(u, 'march', threat ?? { x: 361, y: 424 })
+    game.assign(u, 'march', threat ?? playerBase)
   }
 
   // Surviving rival hero earns modest XP per raid on normal/hard
@@ -223,10 +236,35 @@ export function raid(game: Game) {
   }
 
   game.message = threat ? 'defend' : 'raid'
-  game.nextRaid = game.tick + profile.raidInterval
+  const speedUp = game.difficulty === 'hard' && game.enemyGold >= 500 ? 0.82 : 1
+  game.nextRaid = game.tick + Math.round(profile.raidInterval * speedUp)
 }
 
 function findBarracksSite(game: Game, keep: Entity): Point | undefined {
+  if (game.map.id !== 'valley') {
+    const center = { x: game.map.w / 2, y: game.map.h / 2 }
+    const base = pos(keep)
+    const cd = distance(base, center) || 1
+    const dirX = (center.x - base.x) / cd
+    const dirY = (center.y - base.y) / cd
+    const candidates: { p: Point; score: number }[] = []
+    for (const dist of [120, 150, 185, 220]) {
+      for (let i = 0; i < 12; i++) {
+        const a = (i * Math.PI) / 6
+        const dx = Math.cos(a)
+        const dy = Math.sin(a)
+        candidates.push({
+          p: { x: Math.round(base.x + dx * dist), y: Math.round(base.y + dy * dist) },
+          score: (dx * dirX + dy * dirY) * 60 - dist * 0.15,
+        })
+      }
+    }
+    candidates.sort((a, b) => b.score - a.score)
+    for (const c of candidates) {
+      if (game.valid('barracks', c.p)) return c.p
+    }
+    return undefined
+  }
   const r = stats.barracks[3]
   const candidates: Point[] = [ORIGINAL_BARRACKS_POS]
   for (const dist of [125, 155, 185]) {
@@ -308,6 +346,43 @@ function manageEnemyWorkers(game: Game, profile: DifficultyProfile) {
     }
   }
 
+  // 3b. Hard AI spends surplus resources on extra defensive towers near keep (up to 4)
+  if (
+    game.difficulty === 'hard' &&
+    keep &&
+    !keep.progress &&
+    game.enemyGold >= 420 &&
+    game.enemyWood >= 160 &&
+    game.units.filter((u) => u.team === 1 && (u.kind === 'tower' || u.kind === 'scout_tower') && u.hp > 0).length < 4
+  ) {
+    const center = { x: game.map.w / 2, y: game.map.h / 2 }
+    const d = distance(keep, center) || 1
+    const baseAngle = Math.atan2((center.y - keep.y) / d, (center.x - keep.x) / d)
+    let site: Point | undefined
+    for (const dist of [100, 130, 165, 200]) {
+      for (const off of [0, -0.6, 0.6, -1.2, 1.2, 2.0, -2.0]) {
+        const p = {
+          x: Math.round(keep.x + Math.cos(baseAngle + off) * dist),
+          y: Math.round(keep.y + Math.sin(baseAngle + off) * dist),
+        }
+        if (game.valid('tower', p)) {
+          site = p
+          break
+        }
+      }
+      if (site) break
+    }
+    const builder = site ? pickAvailableWorker(workers, true) : undefined
+    if (site && builder) {
+      game.enemyGold -= stats.tower[4]
+      game.enemyWood -= stats.tower[5]
+      const t = game.spawn('tower', 1, site.x, site.y)
+      t.progress = stats.tower[6]
+      t.hp = Math.max(1, Math.round(t.max * 0.2))
+      game.assign(builder, 'build', t, t.id)
+    }
+  }
+
   // 4. Repair damaged enemy buildings (hp < max * 0.95)
   const damaged = game.units
     .filter(
@@ -334,10 +409,16 @@ function manageEnemyWorkers(game: Game, profile: DifficultyProfile) {
 }
 
 function rallyDefenders(game: Game, profile: DifficultyProfile) {
+  const isValley = game.map.id === 'valley'
   const keep = enemyKeep(game)
-  const keepPos = keep ? pos(keep) : BASE_KEEP_POS
+  const keepPos = keep ? pos(keep) : pos(game.map.rivalBase)
   const intruders = game.units
-    .filter((u) => u.team === 0 && u.hp > 0 && u.x > profile.defenseX)
+    .filter(
+      (u) =>
+        u.team === 0 &&
+        u.hp > 0 &&
+        (isValley ? u.x > profile.defenseX : distance(u, keepPos) < profile.defenseRadius),
+    )
     .sort((a, b) => distance(a, keepPos) - distance(b, keepPos))
   const threat = intruders[0]
   if (!threat) return
@@ -347,10 +428,11 @@ function rallyDefenders(game: Game, profile: DifficultyProfile) {
     // Never pull retreating rival hero off retreat
     if (u.kind === 'hero' && (retreatingHeroes.has(u) || u.hp < u.max * 0.28)) continue
     if (u.focus && game.find(u.focus)) continue
+    const nearBase = isValley ? u.x > 880 : distance(u, keepPos) < profile.defenseRadius
     const shouldRally =
       u.order === 'idle' ||
       u.order === 'patrol' ||
-      (u.order === 'march' && u.x > 880 && (!u.goal || distance(u.goal, threat) > 55))
+      (u.order === 'march' && nearBase && (!u.goal || distance(u.goal, threat) > 55))
     if (shouldRally && distance(u, threat) > 45) {
       game.assign(u, 'march', threat)
     }
@@ -382,7 +464,18 @@ function handleHeroRetreat(game: Game, u: Entity): boolean {
   }
 
   const keep = enemyKeep(game)
-  const retreatPos = keep ? { x: keep.x + 20, y: keep.y + 30 } : BASE_KEEP_POS
+  let retreatPos: Point
+  if (game.map.id === 'valley') {
+    retreatPos = keep ? { x: keep.x + 20, y: keep.y + 30 } : pos(game.map.rivalBase)
+  } else {
+    const base = keep ? pos(keep) : pos(game.map.rivalBase)
+    const center = { x: game.map.w / 2, y: game.map.h / 2 }
+    const d = distance(base, center) || 1
+    retreatPos = game.nav.nearest({
+      x: base.x - ((center.x - base.x) / d) * 32,
+      y: base.y - ((center.y - base.y) / d) * 32,
+    })
+  }
   if (distance(u, retreatPos) > 75) {
     game.assign(u, 'walk', retreatPos)
   }

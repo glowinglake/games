@@ -46,15 +46,15 @@ body {
 }
 header {
   padding-left: 7px;
-  margin-bottom: 14px;
+  margin-bottom: 8px;
   width: max-content;
   text-align: center;
   filter: drop-shadow(0 3px 2px #180700);
 }
 h1 {
   margin: 0;
-  line-height: 1.13;
-  font-size: 92px;
+  line-height: 1.1;
+  font-size: 82px;
   font-weight: 900;
   letter-spacing: 12px;
   background: linear-gradient(#fff8ca 8%, #ffe98b 40%, #e29c39 60%, #9b3017 81%, #ffe386 99%);
@@ -95,7 +95,7 @@ html[lang='en'] #subtitle {
 }
 .frame {
   position: relative;
-  padding: 14px 16px 12px;
+  padding: 10px 14px 10px;
 }
 .frame:before,
 .frame:after {
@@ -151,25 +151,25 @@ button:active {
 }
 button.primary {
   width: 100%;
-  height: 46px;
+  height: 40px;
   background: linear-gradient(#cb935a, #9f4832 47%, #76271b 51%, #3e1011);
-  font-size: 18px;
+  font-size: 17px;
   letter-spacing: 1px;
   border: 2px ridge #ffe4a1;
 }
 #lords {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 7px;
+  gap: 6px;
 }
 #skirmish-opts {
   display: flex;
   flex-direction: column;
   gap: 3px;
-  margin: -2px 0 7px;
+  margin: -2px 0 6px;
 }
 .row.compact {
-  min-height: 22px;
+  min-height: 20px;
   gap: 3px;
   font-size: 11px;
 }
@@ -181,13 +181,38 @@ button.primary {
 .row.compact button {
   font-size: 11px;
   padding: 1px 3px;
-  height: 22px;
+  height: 20px;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
 }
+#map-row {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  align-items: start;
+  gap: 3px;
+}
+#map-row > span {
+  line-height: 20px;
+}
+#map-row .map-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 2px;
+  min-width: 0;
+}
+#map-row .map-grid button {
+  grid-column: span 2;
+  height: 20px;
+  font-size: 10px;
+  padding: 0 3px;
+  line-height: 18px;
+}
+#map-row .map-grid button:nth-child(n + 4) {
+  grid-column: span 3;
+}
 #lords button {
-  height: 66px;
+  height: 58px;
   border-radius: 6px;
   border-width: 2px;
 }
@@ -196,7 +221,7 @@ button.primary {
 }
 .rule {
   height: 3px;
-  margin: 12px 0;
+  margin: 8px 0;
   background: linear-gradient(90deg, transparent, #9f8248 40%, #ebd281 90%, #926f37);
   position: relative;
 }
@@ -211,12 +236,19 @@ button.primary {
 .pairs {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 7px;
-  margin: 8px 0;
+  gap: 5px;
+  margin: 6px 0;
 }
 .pairs button {
-  height: 36px;
-  font-size: 15px;
+  height: 29px;
+  font-size: 13px;
+}
+#explore-btn {
+  grid-column: 1 / -1;
+  height: 28px;
+  border-color: #ecd084;
+  color: #fff3c7;
+  background: linear-gradient(#384257, #1f2636 49%, #141926 51%, #0e121e);
 }
 #settings,
 .options {
@@ -226,7 +258,7 @@ button.primary {
   display: flex;
   align-items: center;
   gap: 6px;
-  min-height: 24px;
+  min-height: 22px;
 }
 .row label {
   display: flex;
@@ -286,7 +318,7 @@ input[type='range'] {
   appearance: none;
   flex: 1;
   min-inline-size: 0;
-  block-size: 22px;
+  block-size: 19px;
   margin: 0;
   padding: 0;
   border: 0;
