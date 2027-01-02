@@ -11,6 +11,7 @@ export class Vision {
   previous?: Game
   last = -1
   menu = true
+  private lastSig = ''
   constructor(land: T.Mesh) {
     this.memory.width = this.field.width = W / 4
     this.memory.height = this.field.height = H / 4
@@ -36,10 +37,30 @@ export class Vision {
     mat.customProgramCacheKey = () => 'terrain-vision-detail'
   }
   update(game: Game, menu: boolean) {
-    if (game === this.previous && menu === this.menu && (menu || game.tick - this.last < 3)) return
+    const sameGame = game === this.previous
+    const sameMenu = menu === this.menu
+    if (sameGame && sameMenu && (menu || game.tick - this.last < 3)) return
+    let sig = menu ? 'M' : 'G'
+    if (!menu) {
+      for (const u of game.units) {
+        if (u.team === 0) sig += `|u${u.id}:${u.x | 0},${u.y | 0},${game.sight(u) | 0}`
+      }
+      for (const z of game.zones) {
+        if (z.kind === 'flare' && z.team === 0) sig += `|z${z.x | 0},${z.y | 0},${z.r | 0}`
+      }
+    }
+    for (const u of game.units) {
+      const sanctuary = !u.progress ? unitsById[u.unitId].sanctuary : 0
+      if (sanctuary) sig += `|s${u.id}:${u.x | 0},${u.y | 0},${sanctuary | 0}`
+    }
+    if (sameGame && sameMenu && sig === this.lastSig) {
+      this.last = game.tick
+      return
+    }
+    this.lastSig = sig
     const c = this.field.getContext('2d')!,
       m = this.memory.getContext('2d')!
-    if (this.previous !== game) {
+    if (!sameGame) {
       m.fillStyle = '#171717'
       m.fillRect(0, 0, W, H)
     }

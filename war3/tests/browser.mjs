@@ -1,8 +1,70 @@
+import { checkCursor } from './cursor-browser.mjs'
 import { checkCommandSigns } from './command-signs.mjs'
 import { wildBattle } from './wild-browser.mjs'
 import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
 import { undeadBattle } from './undead-browser.mjs'
+import { parseRecord, restoreGame } from '../src/simulation/replay.ts'
+
+async function humanHeroCheck(p, shot) {
+  await p.locator('button[data-faction=human]').click()
+  await p.locator('#lords button').nth(2).click()
+  await p.locator('#start').click()
+  await p.waitForSelector('#map')
+  await p.keyboard.press('F10')
+  await p.locator('#dialog').getByText('Save game', { exact: true }).click()
+  await p.locator('#dialog').getByText('Main menu', { exact: true }).click()
+  const saved = await p.evaluate(() => localStorage.getItem('ember3.save'))
+  const game = restoreGame(parseRecord(saved))
+  const worker = game.units.find((u) => !u.team && u.kind === 'worker')
+  assert.equal(game.issue({ type: 'place', kind: 'altar', id: worker.id, p: { x: 488, y: 362 } }), '')
+  for (let i = 0; i < 420; i++) game.step()
+  const altar = game.units.find((u) => !u.team && u.kind === 'altar')
+  assert.ok(altar && !altar.progress, 'expected altar built')
+  assert.equal(game.issue({ type: 'summonHero', id: altar.id, heroClass: 'paladin' }), '')
+  for (let i = 0; i < 300; i++) game.step()
+  assert.ok(game.hero, 'expected hero summoned')
+  await p.evaluate((rec) => localStorage.setItem('ember3.save', JSON.stringify(rec)), game.history)
+  await p.getByText('Load game', { exact: true }).click()
+  await p.getByText('Continue', { exact: true }).click()
+  await p.waitForSelector('#hero-rail:not([hidden])')
+  await p.keyboard.press('F1')
+  await p.waitForSelector('#commands [data-slot="8"]')
+  const heroSpells = await p.locator('#commands button[data-slot="8"], #commands button[data-slot="9"], #commands button[data-slot="10"], #commands button[data-slot="11"]').evaluateAll((btns) =>
+    btns.map((b) => {
+      const s = getComputedStyle(b)
+      return [s.backgroundImage, s.backgroundSize, s.backgroundPosition]
+    }),
+  )
+  assert.equal(heroSpells.length, 4)
+  assert.ok(heroSpells.every(([img, size]) => img.includes('human-spells.webp') && size === '400% 400%'))
+  assert.equal(new Set(heroSpells.map((x) => x[2])).size, 4)
+  await shot('human-hero')
+  // Check [O] skills submenu also uses human-spells.webp
+  await p.keyboard.press('o')
+  await p.waitForSelector('#commands [data-slot="0"]')
+  const skillBtns = await p.locator('#commands button[data-slot="0"], #commands button[data-slot="1"], #commands button[data-slot="2"], #commands button[data-slot="3"]').evaluateAll((btns) =>
+    btns.map((b) => {
+      const s = getComputedStyle(b)
+      return [s.backgroundImage, s.backgroundPosition]
+    }),
+  )
+  assert.equal(skillBtns.length, 4)
+  assert.ok(skillBtns.every(([img]) => img.includes('human-spells.webp')))
+  assert.equal(new Set(skillBtns.map((x) => x[1])).size, 4)
+  await p.keyboard.press('Escape')
+  // Select Town Hall and right-click top-left Hero portrait to set rally point to Hero
+  await p.keyboard.press('Space')
+  await p.waitForTimeout(150)
+  await p.mouse.click(720, 450)
+  await p.waitForSelector('#selected .name:text("Town Hall")')
+  await p.locator('#hero-btn').click({ button: 'right' })
+  await p.waitForSelector('#toast:text("Rally point set to")')
+  assert.match(await p.locator('#selected .name').innerText(), /Town Hall/)
+  await shot('hero-rally')
+  await p.keyboard.press('F10')
+  await p.locator('#dialog').getByText('Main menu', { exact: true }).click()
+}
 
 const browser = await chromium.launch({ channel: 'chrome', headless: true })
 try {
@@ -58,11 +120,18 @@ try {
   assert.equal(await p.locator('#idle-count').innerText(), '5')
   assert.equal(await p.locator('#hero-rail').isHidden(), true)
   assert.equal(await p.locator('#inventory .inv-slot').count(), 6)
+  const invBoxes = await p
+    .locator('#inventory .inv-slot')
+    .evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON()))
+  assert.ok(
+    invBoxes.every((r) => r.width >= 40 && Math.abs(r.width - r.height) <= 10),
+    'expected roughly square inventory slots: ' + JSON.stringify(invBoxes),
+  )
   await shot('game')
 
   // Verify mouse screen-edge auto-scrolling shifts the camera rectangle on the minimap
-  const camX = () =>
-    p.locator('#map').evaluate((c) => {
+  const camX = (context = p) =>
+    context.locator('#map').evaluate((c) => {
       const ctx = c.getContext('2d')
       const d = ctx.getImageData(0, 0, c.width, c.height).data
       let sum = 0,
@@ -229,6 +298,7 @@ try {
 
   await undeadBattle(p, shot)
   await wildBattle(p, shot)
+  await humanHeroCheck(p, shot)
 
   // Compact 1024x600 layout check
   await p.setViewportSize({ width: 1024, height: 600 })
@@ -236,6 +306,7 @@ try {
   await p.waitForSelector('#map')
   await shot('compact')
 
+  await checkCursor(p, camX)
   console.log('Browser errors', errors)
   assert.deepEqual(errors, [])
 } finally {

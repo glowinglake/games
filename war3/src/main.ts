@@ -1,3 +1,4 @@
+import { bindLockedPointer } from './input/lockedPointer.ts'
 import { View, loaded } from './view.ts'
 import { LivePortrait } from './scene/portrait.ts'
 import { $ } from './preferences.ts'
@@ -32,4 +33,8 @@ const menus = createMenus(app, labels, orders, display)
 const mouse = bindPointer(app, orders)
 bindKeyboard(app, menus, orders, display)
 bindControls(app, menus, labels, orders)
-startLoop(app, labels, display, menus, mouse)
+const cursor = bindLockedPointer(app, menus.pause, labels.notice)
+document.addEventListener('fullscreenchange', () => {
+  if (app.view.menu) menus.menu()
+})
+startLoop(app, labels, display, menus, mouse, cursor)

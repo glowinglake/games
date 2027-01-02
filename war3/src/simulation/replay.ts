@@ -7,6 +7,9 @@ export function parseRecord(raw: string): RecordData {
   if (
     typeof data.faction !== 'string' ||
     !Object.hasOwn(factionNames, data.faction) ||
+    (data.rival !== undefined &&
+      (typeof data.rival !== 'string' || !Object.hasOwn(factionNames, data.rival))) ||
+    (data.difficulty !== undefined && !['relaxed', 'normal', 'hard'].includes(data.difficulty)) ||
     ![0, 1, 2, 3].includes(data.champion) ||
     !Number.isSafeInteger(data.length) ||
     data.length < 0 ||
@@ -54,7 +57,7 @@ export class Playback {
 
 export function restoreGame(record: RecordData) {
   const cursor = new Playback(record)
-  const game = new Game(record.champion, false, record.faction)
+  const game = new Game(record.champion, false, record.faction, record.rival, record.difficulty)
   while (game.tick < record.length && !game.result) {
     cursor.apply(game)
     game.step()

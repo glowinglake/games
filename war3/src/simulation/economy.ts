@@ -4,6 +4,29 @@ import { stats, type Kind, type Structure } from '../factions/shared.ts'
 import { dt, type Entity, isDropoff } from './entity.ts'
 
 import { type Game } from './game.ts'
+function depleteMine(game: Game, b: Entity, amount: number, team: number): number {
+  if (b.kind !== 'mine' || b.goldLeft === undefined) return amount
+  const mined = Math.min(amount, Math.max(0, b.goldLeft))
+  b.goldLeft -= mined
+  if (!b.mineWarned && b.goldLeft > 0 && b.goldLeft <= 1500) {
+    b.mineWarned = true
+    if (team === 0) {
+      game.message = 'mineLow'
+      game.lastAlert = { x: b.x, y: b.y, tick: game.tick, kind: 'mine' }
+    }
+  }
+  if (b.goldLeft <= 0) {
+    b.hp = 0
+    if (team === 0) {
+      game.message = 'mineCollapsed'
+      game.lastAlert = { x: b.x, y: b.y, tick: game.tick, kind: 'mine' }
+    }
+    for (const w of game.units) {
+      if (w.order === 'gather' && w.target === b.id) game.assign(w, 'idle')
+    }
+  }
+  return mined
+}
 export function labor(game: Game, u: Entity) {
   const b = game.find(u.target)
   if (!b) return game.assign(u, 'idle')
@@ -28,11 +51,12 @@ export function labor(game: Game, u: Entity) {
     if (!game.move(u, b, b.r + 14)) return
     u.swing = 0.22
     if ((u.work += dt) >= 4) {
-      const amount = u.team ? 11 : game.upkeep === 'high' ? 4 : game.upkeep === 'low' ? 7 : 10
+      const raw = u.team ? 11 : game.upkeep === 'high' ? 4 : game.upkeep === 'low' ? 7 : 10
+      const amount = depleteMine(game, b, raw, u.team)
       if (u.team) game.enemyGold += amount
       else game.gold += amount
       u.work = 0
-      if (!u.team) game.effect(u, 'soul', 0.9, '+' + amount)
+      if (!u.team && amount > 0) game.effect(u, 'soul', 0.9, '+' + amount)
     }
     return
   }
@@ -53,15 +77,16 @@ export function labor(game: Game, u: Entity) {
     } else {
       const mining = b.kind === 'mine'
       const upkMult = game.upkeep === 'high' ? 0.4 : game.upkeep === 'low' ? 0.7 : 1.0
-      const amount =
+      const raw =
         u.team === 1 ? (mining ? 23 : 18) : mining ? Math.round(18 * upkMult) : 20 + game.upgrades.lumber * 5
+      const amount = mining ? depleteMine(game, b, raw, u.team) : raw
       if (!mining && u.faction === 'orc') earn(game, u.team)
       if (u.team === 1) {
         if (mining) game.enemyGold += amount
         else game.enemyWood += amount
       } else if (mining) game.gold += amount
       else game.wood += amount
-      game.effect(u, b.kind, 0.95, '+' + amount)
+      if (amount > 0) game.effect(u, b.kind, 0.95, '+' + amount)
       u.cargo = false
     }
     u.work = 0
@@ -94,11 +119,17 @@ export function labor(game: Game, u: Entity) {
 }
 export function valid(game: Game, kind: Structure, p: Point) {
   const r = stats[kind][3]
+  const onBridge = (pt: Point) =>
+    Math.abs(pt.x - 746) < 105 && (Math.abs(pt.y - 277) < 35 || Math.abs(pt.y - 697) < 35)
   return (
-    p.x < 635 &&
-    [0, 1, 2, 3, 4, 5, 6, 7].every((i) =>
-      land({ x: p.x + Math.cos((i * Math.PI) / 4) * r, y: p.y + Math.sin((i * Math.PI) / 4) * r }),
-    ) &&
+    p.x >= 96 &&
+    p.x <= 1440 &&
+    !onBridge(p) &&
+    land(p) &&
+    [0, 1, 2, 3, 4, 5, 6, 7].every((i) => {
+      const pt = { x: p.x + Math.cos((i * Math.PI) / 4) * r, y: p.y + Math.sin((i * Math.PI) / 4) * r }
+      return land(pt) && !onBridge(pt)
+    }) &&
     game.units.every((u) => distance(p, u) > r + u.r + (u.mobile ? 0 : 18))
   )
 }

@@ -108,7 +108,7 @@ export function upgrade(
     const b = game.find(a.id)
     if (!b || b.team !== 0 || b.progress || b.researching || b.upgradingTo) return 'invalid'
     if (
-      game.faction !== 'human' &&
+      !game.legacy &&
       (researchSite[a.upgrade] !== b.kind ||
         game.units.some((v) => v.team === 0 && v.researching === a.upgrade))
     )
@@ -172,6 +172,7 @@ export function produce(
       if (w.team === 0 && w.order === 'build' && w.target === b.id) game.assign(w, 'idle')
     }
     b.hp = 0
+    game.removeEntity(b.id)
     game.units = game.units.filter((u) => u.hp > 0)
     rebuildNav(game)
   } else {

@@ -1,7 +1,7 @@
 import { wildSide } from './factions/wild/rosters.ts'
 import { Game, dt, isResource } from './game.ts'
 import { clamp } from './navigation.ts'
-import { $, options as o, t } from './preferences.ts'
+import { $, options as o, t, sound } from './preferences.ts'
 import { type Session } from './session.ts'
 import { modal, setText } from './ui/common.ts'
 import type { createLabels } from './ui/labels.ts'
@@ -14,6 +14,7 @@ export function startLoop(
   display: ReturnType<typeof createHud>,
   menus: ReturnType<typeof createMenus>,
   mouse: ReturnType<typeof bindPointer>,
+  cursor: { draw(): void; flush(): void },
 ) {
   const { view } = app
   const { livePortrait } = app
@@ -33,8 +34,7 @@ export function startLoop(
   function frame(now: number) {
     const delta = clamp((now - last) / 1000, 0, 0.2)
     last = now
-    if (o.fps) frames++
-    else {
+    if (!o.fps) {
       lastFps = now
       frames = 0
     }
@@ -47,6 +47,7 @@ export function startLoop(
     if (o.fps) fps.style.top = view.menu ? '0' : '46px'
     if (view.menu) app.menuTime += delta
     else if (!modal()) {
+      if (document.pointerLockElement) cursor.flush()
       // Limit camera travel after a slow frame without dropping simulation time.
       const cameraDelta = Math.min(delta, 1 / 24)
       view.zoom += (app.targetZoom - view.zoom) * (1 - Math.exp(-cameraDelta * 17))
@@ -98,59 +99,70 @@ export function startLoop(
           break
         }
         if (app.game.message) {
+          const msg = app.game.message
+          if (msg === 'underAttack' || msg === 'mineLow' || msg === 'mineCollapsed') {
+            sound('alert')
+            if (app.game.lastAlert) view.alertAt(app.game.lastAlert)
+          }
           notice(
-            wildSide(app.game.faction) && app.game.message === 'heroDead'
-              ? t('英雄阵亡 · 复活地点 ', 'Revive your hero at ') + kindName('altar')
-              : wildSide(app.game.faction) && ['tier2', 'tier3'].includes(app.game.message)
-                ? kindName('keep', app.game.maxTier) + t(' · 升级完成', ' · Upgrade complete')
-                : app.game.message === 'research'
-                  ? app.game.undead
-                    ? t('白骨地宫已解锁骨刺弩', 'Spine Throwers unlocked at the Ossuary')
-                    : t('研究完成 · 兵营可训练弩炮', 'Siegecraft complete · train Ballistas at Barracks')
-                  : app.game.message === 'tier2'
-                    ? app.game.undead
-                      ? t(
-                          '永夜堡建成 · 解锁哀歌教堂和缝骨工坊',
-                          'Night Fortress · Chapel and Boneworks unlocked',
-                        )
-                      : t(
-                          '王城已升级为要塞 · 解锁圣地与车间',
-                          'Town Hall upgraded to Keep · Sanctum & Workshop unlocked',
-                        )
-                    : app.game.message === 'tier3'
-                      ? app.game.undead
-                        ? t(
-                            '冥界帝宫建成 · 解锁龙墓、冥骑士与甲冢虫',
-                            'Death Palace · Tomb, Riders and Beetles unlocked',
-                          )
-                        : t(
-                            '要塞已升级为城堡 · 解锁狮鹫笼、骑士与坦克',
-                            'Keep upgraded to Castle · Aviary, Knights & Tanks unlocked',
-                          )
-                      : app.game.message === 'upgradeDone'
-                        ? t('科技研究完成！', 'Upgrade complete!')
-                        : app.game.message === 'camp'
-                          ? t(
-                              '营地已清除 · 获得 120 金币、生命药水与法力药水',
-                              'Camp cleared · +120 gold, HP & Mana potions',
-                            )
-                          : app.game.message === 'defend'
-                            ? t('敌方援军抵达', 'Enemy reinforcements have arrived')
-                            : app.game.message === 'raid'
-                              ? app.game.undead
-                                ? t('敌军正向王庭进发！', 'A raiding party approaches!')
-                                : t('敌军正向王城进发！', 'A raiding party approaches!')
-                              : app.game.message === 'heroDead'
-                                ? app.game.undead
-                                  ? t(
-                                      '英雄已阵亡 · 可在回魂祭坛复活',
-                                      'Revive your lord at the Altar of Echoes',
-                                    )
-                                  : t(
-                                      '英雄已阵亡！可在国王祭坛复活',
-                                      'Your Hero fell! Revive at Altar of Kings',
-                                    )
-                                : t('英雄已降临战场！', 'Your Hero has entered the battlefield!'),
+            msg === 'underAttack'
+              ? t('我方部队正在遭受攻击！[Space]', 'Our forces are under attack! [Space]')
+              : msg === 'mineLow'
+                ? t('金矿储量不足！[Space]', 'Gold mine running low! [Space]')
+                : msg === 'mineCollapsed'
+                  ? t('金矿已枯竭！[Space]', 'Gold mine collapsed! [Space]')
+                  : wildSide(app.game.faction) && msg === 'heroDead'
+                    ? t('英雄阵亡 · 复活地点 ', 'Revive your hero at ') + kindName('altar')
+                    : wildSide(app.game.faction) && ['tier2', 'tier3'].includes(msg)
+                      ? kindName('keep', app.game.maxTier) + t(' · 升级完成', ' · Upgrade complete')
+                      : msg === 'research'
+                        ? app.game.undead
+                          ? t('白骨地宫已解锁骨刺弩', 'Spine Throwers unlocked at the Ossuary')
+                          : t('研究完成 · 兵营可训练弩炮', 'Siegecraft complete · train Ballistas at Barracks')
+                        : msg === 'tier2'
+                          ? app.game.undead
+                            ? t(
+                                '永夜堡建成 · 解锁哀歌教堂和缝骨工坊',
+                                'Night Fortress · Chapel and Boneworks unlocked',
+                              )
+                            : t(
+                                '王城已升级为要塞 · 解锁圣地与车间',
+                                'Town Hall upgraded to Keep · Sanctum & Workshop unlocked',
+                              )
+                          : msg === 'tier3'
+                            ? app.game.undead
+                              ? t(
+                                  '冥界帝宫建成 · 解锁龙墓、冥骑士与甲冢虫',
+                                  'Death Palace · Tomb, Riders and Beetles unlocked',
+                                )
+                              : t(
+                                  '要塞已升级为城堡 · 解锁狮鹫笼、骑士与坦克',
+                                  'Keep upgraded to Castle · Aviary, Knights & Tanks unlocked',
+                                )
+                            : msg === 'upgradeDone'
+                              ? t('科技研究完成！', 'Upgrade complete!')
+                              : msg === 'camp'
+                                ? t(
+                                    '营地已清除 · 获得 120 金币、生命药水与法力药水',
+                                    'Camp cleared · +120 gold, HP & Mana potions',
+                                  )
+                                : msg === 'defend'
+                                  ? t('敌方援军抵达', 'Enemy reinforcements have arrived')
+                                  : msg === 'raid'
+                                    ? app.game.undead
+                                      ? t('敌军正向王庭进发！', 'A raiding party approaches!')
+                                      : t('敌军正向王城进发！', 'A raiding party approaches!')
+                                    : msg === 'heroDead'
+                                      ? app.game.undead
+                                        ? t(
+                                            '英雄已阵亡 · 可在回魂祭坛复活',
+                                            'Revive your lord at the Altar of Echoes',
+                                          )
+                                        : t(
+                                            '英雄已阵亡！可在国王祭坛复活',
+                                            'Your Hero fell! Revive at Altar of Kings',
+                                          )
+                                      : t('英雄已降临战场！', 'Your Hero has entered the battlefield!'),
           )
           app.game.message = ''
         }
@@ -169,15 +181,25 @@ export function startLoop(
       return
     }
     pausedGame = paused ? app.game : undefined
+    const locked = playing && !!document.pointerLockElement
+    const budget = view.frameBudget
+    if (view.menu || !o.lockCursor || view.quality !== o.quality) budget.reset()
     view.quality = o.quality
     view.bars = o.bars
-    view.render(
-      app.game,
-      view.menu ? app.menuTime : app.game.time + app.acc,
-      playing && app.pointerInside ? app.pointer : undefined,
-    )
+    // If the GPU is behind, retain the last complete scene and picking pose.
+    // The simulation, cursor and DOM controls keep running on every callback.
+    if (!locked || budget.begin(delta, view.renderer.getPixelRatio())) {
+      view.render(
+        app.game,
+        view.menu ? app.menuTime : app.game.time + app.acc,
+        playing && app.pointerInside ? app.pointer : undefined,
+      )
+      if (locked) budget.submitted()
+      if (playing) livePortrait.render(now)
+      if (o.fps) frames++
+    }
     if (playing) {
-      livePortrait.render(now)
+      if (locked) cursor.draw()
       if (!app.mode) {
         const cursorStyle = view.hover ? 'pointer' : 'default'
         if (view.canvas.style.cursor !== cursorStyle) view.canvas.style.cursor = cursorStyle
@@ -190,7 +212,9 @@ export function startLoop(
           $('hover'),
           name +
             (isResource(v)
-              ? t(' · 派遣工人采集', ' · Send a worker')
+              ? (v.kind === 'mine' && v.goldLeft !== undefined
+                  ? ' · ' + Math.max(0, Math.ceil(v.goldLeft))
+                  : '') + t(' · 派遣工人采集', ' · Send a worker')
               : ' · ' + Math.ceil(v.hp) + ' / ' + v.max),
         )
         $('hover').style.left = clamp(app.pointer.x, 110, innerWidth - 110) + 'px'
@@ -201,6 +225,7 @@ export function startLoop(
     requestAnimationFrame(frame)
   }
   function fit() {
+    view.frameBudget.reset()
     pausedGame = undefined
     $('menu').style.setProperty('--scale', String(Math.min(innerHeight / 850, innerWidth / 415, 1.55)))
   }

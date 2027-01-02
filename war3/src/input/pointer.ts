@@ -2,6 +2,7 @@ import { clamp, distance, W, H } from '../navigation.ts'
 import { $, options as o, sound } from '../preferences.ts'
 import { type Session } from '../session.ts'
 import { modal } from '../ui/common.ts'
+import { compatible, subgroup } from '../ui/selection.ts'
 import type { createOrders } from './targeting.ts'
 export function bindPointer(app: Session, orders: ReturnType<typeof createOrders>) {
   const { view } = app
@@ -29,13 +30,14 @@ export function bindPointer(app: Session, orders: ReturnType<typeof createOrders
   window.oncontextmenu = (e) => e.preventDefault()
 
   window.addEventListener('pointermove', (e) => {
+    if (document.pointerLockElement && e.isTrusted) return
     app.pointer = { x: e.clientX, y: e.clientY }
     app.pointerInside = true
     const el = e.target as HTMLElement | null
     app.pointerOverControl = !!el?.closest('button, input, #map, #dialog')
   })
   document.addEventListener('mouseleave', () => {
-    app.pointerInside = false
+    if (!document.pointerLockElement) app.pointerInside = false
   })
 
   function cursor(e: PointerEvent) {
@@ -48,7 +50,7 @@ export function bindPointer(app: Session, orders: ReturnType<typeof createOrders
   field.onpointerdown = (e) => {
     if (view.menu || modal()) return
     cursor(e)
-    field.setPointerCapture(e.pointerId)
+    if (e.isTrusted) field.setPointerCapture(e.pointerId)
     if (e.button === 1) {
       app.pan = app.pointer
       return
@@ -101,25 +103,30 @@ export function bindPointer(app: Session, orders: ReturnType<typeof createOrders
         }
       } else {
         const army = units.filter((u) => u.kind !== 'worker')
+        if (!selected()?.mobile) ids = []
         ids = ids.concat((army.length ? army : units).map((u) => u.id))
       }
     } else if (view.hover && !view.hover.team) {
       const u = view.hover
       const now = performance.now()
-      if (u.mobile && u.id === lastClickUnitId && now - lastClickTime < 340) {
-        ids = app.game.units
+      const current = selected()
+      const extend = e.shiftKey && current && compatible(current, u)
+      if (e.ctrlKey || e.altKey || (!e.shiftKey && u.id === lastClickUnitId && now - lastClickTime < 340)) {
+        const bottom = $('bottom').offsetTop
+        const same = app.game.units
           .filter((v) => {
-            if (v.team !== 0 || v.kind !== u.kind) return false
+            if (v.team !== 0 || subgroup(v) !== subgroup(u) || v.id === u.id) return false
             const sp = view.project(v, 14)
-            return sp.x >= 0 && sp.x <= innerWidth && sp.y >= 44 && sp.y <= $('bottom').offsetTop + 20
+            return sp.x >= 0 && sp.x <= innerWidth && sp.y >= 44 && sp.y <= bottom + 20
           })
           .map((v) => v.id)
+        ids = (extend ? ids : []).concat(u.id, same)
         lastClickUnitId = -1
       } else {
-        lastClickUnitId = u.id
+        lastClickUnitId = e.shiftKey ? -1 : u.id
         lastClickTime = now
         ids =
-          u.mobile && e.shiftKey && selected()?.mobile
+          extend
             ? ids.includes(u.id)
               ? ids.filter((id) => id !== u.id)
               : ids.concat(u.id)

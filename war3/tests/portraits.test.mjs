@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { statSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { Game, HERO_CLASSES, HERO_DEFS, stats } from '../src/game.ts'
-import { ids, portraitKind, shades, sheet } from '../src/scene/portraitArt.ts'
+import { humanSpellIcons, ids, portraitKind, shades, sheet } from '../src/scene/portraitArt.ts'
 import { court, riteIcons } from '../src/undead.ts'
 
 test('all mobile units and hero classes have distinct portraits and mesh data', () => {
@@ -65,4 +65,19 @@ test('undead portrait and rite atlases cover all lords, mobile units, spells and
   const buildIcons = buildKinds.map((k) => riteIcons[k])
   assert.ok(buildIcons.every((idx) => Number.isInteger(idx) && idx >= 0 && idx < 32))
   assert.equal(new Set(buildIcons).size, buildKinds.length)
+})
+
+test('human hero spell atlas covers all 16 spells with unique cells', () => {
+  const st = statSync(new URL('../public/art/human-spells.webp', import.meta.url))
+  assert.ok(st.size > 0, 'human-spells.webp')
+  const cells = new Set()
+  for (const hc of HERO_CLASSES) {
+    for (const sp of HERO_DEFS[hc].spells) {
+      const key = sp.id === 'phoenix' ? 'phoenix_spell' : sp.id
+      const idx = humanSpellIcons[key]
+      assert.ok(Number.isInteger(idx) && idx >= 0 && idx < 16, `${key}: ${idx}`)
+      cells.add(idx)
+    }
+  }
+  assert.equal(cells.size, 16)
 })

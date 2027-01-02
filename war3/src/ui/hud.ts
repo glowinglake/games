@@ -2,6 +2,7 @@ import { wildSide, resource, reserveCap, techLabel } from '../factions/wild/rost
 import { wildInfo } from './wild.ts'
 import { skillsFor } from '../factions/abilities.ts'
 import { subgroup } from './selection.ts'
+import { createControlGroups } from './controlGroups.ts'
 import { soulCap, tombInfo, tombTech } from '../factions/undead/index.ts'
 import { HERO_DEFS, UPGRADE_DEFS, stats, unitMeta, cost } from '../game.ts'
 
@@ -11,7 +12,7 @@ import { type Session } from '../session.ts'
 import { setText } from './common.ts'
 import type { createLabels } from './labels.ts'
 import type { createOrders } from '../input/targeting.ts'
-import type { createCard } from './commandCard.ts'
+import { isAutoCastAbility, isAutoCastOn, type createCard } from './commandCard.ts'
 import type { createInventory } from './inventory.ts'
 export function createHud(
   app: Session,
@@ -23,11 +24,13 @@ export function createHud(
   const { view } = app
   const { livePortrait } = app
   const { kindName, fmt, portrait } = labels
-  const { resetMode, issue, selected, select } = orders
+  const { resetMode, issue, selected, select, rallyToHero } = orders
   const { commands } = card
   const { renderInventory } = inventory
+  const groups = createControlGroups(app, labels, select)
   function hud() {
     view.selection = view.selection.filter((id) => app.game.find(id))
+    groups.render()
     const u = selected(),
       n = view.selection.length
     const side = app.game.faction
@@ -101,9 +104,17 @@ export function createHud(
           btn.append(art, lvl, pts, hpBar, mpBar)
           btn.title = kindName('hero', 1, eh.heroClass) + ' [F' + (idx + 3) + ']'
           btn.onclick = () => {
+            const live = app.game.find(eh.id)
+            if (app.mode === 'rally' && rallyToHero(live)) return
             sound('click')
-            select([eh.id])
-            view.panTo(eh)
+            if (live) {
+              select([live.id])
+              view.panTo(live)
+            }
+          }
+          btn.oncontextmenu = (e) => {
+            e.preventDefault()
+            rallyToHero(app.game.find(eh.id))
           }
           extraRail.append(btn)
         })
@@ -139,6 +150,9 @@ export function createHud(
       u?.upgradingTo,
       u?.researching,
       u?.defending,
+      u?.autoCast?.heal,
+      u?.autoCast?.slow,
+      u?.autoCast?.inner_fire,
       app.game.undead ? app.game.souls[0] : 0,
       app.game.maxTier,
       app.game.hasFinished('workshop'),
@@ -163,7 +177,7 @@ export function createHud(
     if (key !== app.hudKey) {
       app.hudKey = key
       commands(u)
-      renderInventory(u)
+      renderInventory(u, app, labels)
       const panel = $('selected')
       if (!u && app.mode) resetMode()
       if (!u) {
@@ -190,7 +204,12 @@ export function createHud(
             kindName(unit.kind, unit.tier, unit.heroClass) + ' (' + Math.ceil(unit.hp) + '/' + unit.max + ')'
           card.onclick = (ev) => {
             sound('click')
-            if (ev.shiftKey) select(view.selection.filter((x) => x !== unit.id))
+            if (ev.ctrlKey || ev.altKey)
+              select(view.selection.filter((id) => {
+                const other = app.game.find(id)
+                return other && (subgroup(other) === subgroup(unit)) !== ev.shiftKey
+              }))
+            else if (ev.shiftKey) select(view.selection.filter((x) => x !== unit.id))
             else select([unit.id])
           }
           sg.append(card)
@@ -425,7 +444,7 @@ export function createHud(
       }
     }
     if (u && !app.replay && !u.progress && app.cardMenu === 'main') {
-      for (const spec of skillsFor(u).values()) {
+      for (const [ability, spec] of skillsFor(u)) {
         const { slot, cd: maxCd, mana, souls, index, research } = spec
         if (!maxCd && !mana && !souls) continue
         const b = document.querySelector<HTMLButtonElement>('#commands [data-slot="' + slot + '"]')
@@ -439,6 +458,7 @@ export function createHud(
             (!!research && app.game.upgrades[research[0]] < research[1]),
         )
         b.classList.toggle('nomana', u.mana < mana && cd <= 0)
+        if (isAutoCastAbility(ability)) b.classList.toggle('autocast', isAutoCastOn(u, ability))
         b.style.setProperty('--cd', cd > 0 ? Math.min(100, (cd / maxCd) * 100) + '%' : '0%')
         setText(b.querySelector('strong'), cd > 0 ? String(Math.ceil(cd)) : '')
       }
@@ -527,5 +547,5 @@ export function createHud(
     )
   }
 
-  return { hud }
+  return { hud, group: groups.group }
 }

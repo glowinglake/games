@@ -11,18 +11,22 @@ export function bindControls(
   orders: ReturnType<typeof createOrders>,
 ) {
   const { view } = app
-  const { help, menu, pause, allies, logDialog } = menus
+  const { help, pause, allies, logDialog } = menus
   const { notice, portrait } = labels
-  const { idleWorker, army, hero } = orders
+  const { idleWorker, army, hero, rallyToHero } = orders
   let campPingIdx = 0
-  document.onfullscreenchange = menu
   $('pause').onclick = pause
   $('help').onclick = help
   $('allies').onclick = allies
   $('log').onclick = logDialog
   $('hero-btn').onclick = () => {
+    if (app.mode === 'rally' && rallyToHero(app.game.hero)) return
     sound('click')
     hero()
+  }
+  $('hero-btn').oncontextmenu = (e) => {
+    e.preventDefault()
+    rallyToHero(app.game.hero)
   }
   portrait($('idle-art'), 'worker')
   $('idle-btn').onclick = () => {
@@ -33,7 +37,8 @@ export function bindControls(
     sound('click')
     view.yaw = 0
     app.targetZoom = view.zoom = 1
-    view.panTo({ x: 361, y: 424 })
+    const keep = app.game.units.find((u) => u.team === 0 && u.kind === 'keep' && u.hp > 0)
+    view.panTo(keep ?? { x: 361, y: 424 })
   }
   $('btn-ping').onclick = () => {
     sound('click')

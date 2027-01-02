@@ -6,6 +6,7 @@ import { type HeroClass, type ItemId, type ItemSlot, type UpgradeId } from '../f
 import { type Kind, type Recruit, type Structure } from '../factions/shared.ts'
 
 export const dt = 0.05
+export type Difficulty = 'relaxed' | 'normal' | 'hard'
 export type Order = 'idle' | 'walk' | 'march' | 'patrol' | 'hold' | 'attack' | 'gather' | 'build' | 'repair'
 export type Spell = 'strike' | 'heal' | 'haste'
 
@@ -25,6 +26,10 @@ export type Command =
   | { type: 'potion' }
   | { type: 'useItem'; slot: number; heroId?: number }
   | { type: 'buyItem'; shopId: number; heroId: number; item: ItemId }
+  | { type: 'transferItem'; fromHeroId: number; toHeroId: number; slot: number }
+  | { type: 'sellItem'; shopId: number; heroId: number; slot: number }
+  | { type: 'dropItem'; heroId: number; slot: number }
+  | { type: 'toggleAutocast'; ids: number[]; ability: 'heal' | 'slow' | 'inner_fire' }
   | { type: 'research' }
   | { type: 'startUpgrade'; id: number; upgrade: UpgradeId }
   | { type: 'upgradeBuilding'; id: number; to: 'keep2' | 'keep3' | 'tower' | 'cannon_tower' | 'arcane_tower' }
@@ -44,6 +49,8 @@ export type RecordData = {
   version: number
   champion: number
   faction?: Faction
+  rival?: Faction
+  difficulty?: Difficulty
   commands: { tick: number; action: Command }[]
   length: number
 }
@@ -108,6 +115,9 @@ export type Entity = Point & {
   home: Point
   camp?: number
   pending: { order: Order; p: Point; target?: number; bridge?: Point }[]
+  goldLeft?: number
+  mineWarned?: boolean
+  autoCast?: { heal?: boolean; slow?: boolean; inner_fire?: boolean }
 }
 
 export type Effect = Point & {

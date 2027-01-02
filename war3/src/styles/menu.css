@@ -46,7 +46,7 @@ body {
 }
 header {
   padding-left: 7px;
-  margin-bottom: 22px;
+  margin-bottom: 14px;
   width: max-content;
   text-align: center;
   filter: drop-shadow(0 3px 2px #180700);
@@ -95,7 +95,7 @@ html[lang='en'] #subtitle {
 }
 .frame {
   position: relative;
-  padding: 18px 17px 15px;
+  padding: 14px 16px 12px;
 }
 .frame:before,
 .frame:after {
@@ -132,6 +132,7 @@ button {
   white-space: nowrap;
 }
 button:hover,
+button.cursor-hover,
 button:focus-visible,
 button.active {
   color: white;
@@ -161,8 +162,32 @@ button.primary {
   grid-template-columns: repeat(4, 1fr);
   gap: 7px;
 }
+#skirmish-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: -2px 0 7px;
+}
+.row.compact {
+  min-height: 22px;
+  gap: 3px;
+  font-size: 11px;
+}
+.row.compact span {
+  min-width: 38px;
+  color: var(--gold);
+  font-size: 11px;
+}
+.row.compact button {
+  font-size: 11px;
+  padding: 1px 3px;
+  height: 22px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 #lords button {
-  height: 72px;
+  height: 66px;
   border-radius: 6px;
   border-width: 2px;
 }

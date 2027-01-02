@@ -105,30 +105,42 @@ export function orderSquad(game: Game, a: Extract<Command, { type: 'order' }>): 
     .filter((u): u is Entity => !!u && u.mobile && !u.team && (!labor || u.kind === 'worker'))
   if (!squad.length) return 'invalid'
   const cols = Math.ceil(Math.sqrt(squad.length))
+  const rows = Math.ceil(squad.length / cols)
   const lead = squad[0]
+  const followTarget =
+    (a.order === 'walk' || a.order === 'march') && a.target ? game.find(a.target) : undefined
+  const isAllyFollow = !!followTarget && followTarget.team === 0 && followTarget.mobile
   const bridge =
     lead && ((lead.x < 650 && a.p.x > 860) || (lead.x > 860 && a.p.x < 650))
       ? { x: 746, y: (lead.y + a.p.y) / 2 < 487 ? 277 : 697 }
       : undefined
   squad.forEach((u, i) => {
+    const spread = {
+      x: a.p.x + 26 * ((i % cols) - (cols - 1) / 2),
+      y: a.p.y + 26 * (Math.floor(i / cols) - (rows - 1) / 2),
+    }
     const p =
-      a.target || u.flying
-        ? a.p
-        : game.nav.nearest({
-            x: a.p.x + 28 * ((i % cols) - (cols - 1) / 2),
-            y: a.p.y + 26 * (Math.floor(i / cols) - (Math.ceil(squad.length / cols) - 1) / 2),
-          })
+      a.target || squad.length === 1
+        ? a.target
+          ? a.p
+          : u.flying
+            ? { x: clamp(a.p.x, 48, 1488), y: clamp(a.p.y, 48, 976) }
+            : game.nav.nearest(a.p)
+        : u.flying
+          ? { x: clamp(spread.x, 48, 1488), y: clamp(spread.y, 48, 976) }
+          : game.nav.nearest(spread)
+    const target = isAllyFollow && followTarget!.id === u.id ? undefined : a.target
     const crossing =
       !u.flying && !a.enqueue && (a.order === 'march' || a.order === 'walk' || a.order === 'patrol')
         ? bridge
         : undefined
     if (a.enqueue && ['walk', 'attack', 'march', 'patrol', 'build', 'repair'].includes(u.order)) {
       if (u.pending.length < 16)
-        u.pending.push({ order: a.order, p: pos(p), target: a.target, bridge: crossing })
+        u.pending.push({ order: a.order, p: pos(p), target, bridge: crossing })
     } else {
       u.pending = []
       if (a.order === 'patrol') u.home = pos(u)
-      game.assign(u, a.order, p, a.target)
+      game.assign(u, a.order, p, target)
       u.bridge = crossing
     }
   })

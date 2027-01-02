@@ -10,6 +10,7 @@
     "e2e": "node tests/browser.mjs",
     "test:lighting": "node tests/lighting.mjs",
     "benchmark:movement": "node tests/separation-benchmark.mjs",
+    "benchmark:cursor": "node tests/cursor-latency.mjs",
     "benchmark": "node tests/performance.mjs"
   },
   "devDependencies": {

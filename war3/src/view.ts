@@ -7,6 +7,7 @@ import * as T from 'three'
 
 import { UnitInstances } from './scene/instances.ts'
 import { Atmosphere } from './scene/atmosphere.ts'
+import { LockedFrameBudget } from './scene/frameBudget.ts'
 import { Optics } from './scene/optics.ts'
 import { createEnvironment, materials } from './scene/mesh.ts'
 import { Vision } from './scene/vision.ts'
@@ -51,6 +52,7 @@ export class View {
     powerPreference: 'high-performance',
   })
   optics = new Optics(this.renderer)
+  frameBudget = new LockedFrameBudget(this.renderer.getContext() as WebGL2RenderingContext)
   scene = new T.Scene()
   instances = new UnitInstances(this.scene)
   skylight = new T.DirectionalLight(0xffdab6, 0.58)
@@ -78,7 +80,15 @@ export class View {
   fogTint = true
   pingTime = 0
   pingPoint?: Point
+  alertPoint?: Point
+  alertTime = 0
   quality = 3
+  private shadowSize = 2048
+  private sunDayColor = new T.Color(0xffdfaa)
+  private skyDayColor = new T.Color(0xffd1a2)
+  private mistDayColor = new T.Color(0x91a9c2)
+  private groundDayColor = new T.Color(0x7c745c)
+  private ambientDayColor = new T.Color(0xbad6ff)
   selection: number[] = []
   hover?: Entity
   cursor: Point = { x: 0, y: 0 }
@@ -131,6 +141,10 @@ export class View {
     this.pingPoint = { x: p.x, y: p.y }
     this.pingTime = 2.6
   }
+  alertAt(p: Point) {
+    this.alertPoint = { x: p.x, y: p.y }
+    this.alertTime = 3.2
+  }
 
   pan(dx: number, dy: number) {
     return pan(this, dx, dy)
@@ -164,17 +178,27 @@ export class View {
     const delta = clamp(time - this.lastTime, 0, 0.2)
     this.lastTime = time
     if (this.pingTime > 0) this.pingTime = Math.max(0, this.pingTime - delta)
+    if (this.alertTime > 0) this.alertTime = Math.max(0, this.alertTime - delta)
+    const targetShadow = this.quality <= 2 ? 1024 : 2048
+    if (targetShadow !== this.shadowSize) {
+      this.shadowSize = targetShadow
+      this.sun.shadow.mapSize.set(targetShadow, targetShadow)
+      if (this.sun.shadow.map) {
+        this.sun.shadow.map.dispose()
+        this.sun.shadow.map = null
+      }
+    }
     this.vision.update(game, this.menu)
     const day = this.menu ? (time % 38 > 19 ? 0.37 : 1) : game.daylight
-    this.sun.color.setHex(0x90bcff).lerp(new T.Color(0xffdfaa), day)
+    this.sun.color.setHex(0x90bcff).lerp(this.sunDayColor, day)
     this.sun.intensity = 1.65 + 2.25 * day
     this.skylight.intensity = 0.24 + day * 0.45
-    this.skylight.color.setHex(0x9488ff).lerp(new T.Color(0xffd1a2), day)
-    this.mist.color.setHex(0x30427a).lerp(new T.Color(0x91a9c2), day)
+    this.skylight.color.setHex(0x9488ff).lerp(this.skyDayColor, day)
+    this.mist.color.setHex(0x30427a).lerp(this.mistDayColor, day)
     this.mist.density = this.menu ? 0.0004 : 0.0003
     this.ambient.intensity = 0.9 + day * 0.28
-    this.ambient.groundColor.setHex(0x4b4368).lerp(new T.Color(0x7c745c), day)
-    this.ambient.color.setHex(0x7b85cc).lerp(new T.Color(0xbad6ff), day)
+    this.ambient.groundColor.setHex(0x4b4368).lerp(this.groundDayColor, day)
+    this.ambient.color.setHex(0x7b85cc).lerp(this.ambientDayColor, day)
     this.scene.environmentIntensity = 0.38 + day * 0.42
     materials.light.emissiveIntensity = 3.5 - 1.6 * day
     setupCamera(this, time)
@@ -197,10 +221,6 @@ export class View {
     for (const [id, a] of this.actors)
       if (!this.live.has(a.entity)) {
         this.scene.remove(a.model, a.shadow)
-        if (a.entity.kind === 'keep') {
-          const flag = a.model.getObjectByName('banner') as T.Mesh | undefined
-          flag?.geometry.dispose()
-        }
         this.actors.delete(id)
       }
     this.instances.begin()

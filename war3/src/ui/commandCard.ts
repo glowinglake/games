@@ -21,7 +21,7 @@ import {
   type Order,
 } from '../game.ts'
 
-import { courtArt, staticPortrait } from '../scene/portraitArt.ts'
+import { courtArt, humanSpellArt, staticPortrait } from '../scene/portraitArt.ts'
 import { applyCustomIcon } from '../icons.ts'
 import { $, options as o, t, sound } from '../preferences.ts'
 import { type Session } from '../session.ts'
@@ -29,6 +29,17 @@ import { appendSign, type CommandSign } from './commandSigns.ts'
 import { tile, showTip, price } from './common.ts'
 import type { createLabels } from './labels.ts'
 import type { createOrders } from '../input/targeting.ts'
+export type AutoCastAbility = 'heal' | 'slow' | 'inner_fire'
+const AUTO_CAST_DEFAULTS: Record<AutoCastAbility, boolean> = {
+  heal: true,
+  slow: true,
+  inner_fire: false,
+}
+export const isAutoCastAbility = (ability: string): ability is AutoCastAbility =>
+  ability === 'heal' || ability === 'slow' || ability === 'inner_fire'
+export const isAutoCastOn = (u: Entity, ability: AutoCastAbility): boolean =>
+  u.autoCast?.[ability] ?? AUTO_CAST_DEFAULTS[ability]
+
 export function createCard(
   app: Session,
   labels: ReturnType<typeof createLabels>,
@@ -130,7 +141,8 @@ export function createCard(
       else if (
         !(wildSide(side) && wildArt(b, side, icon)) &&
         !(app.game.undead && courtArt(b, icon)) &&
-        !staticPortrait(b, icon)
+        !staticPortrait(b, icon) &&
+        !humanSpellArt(b, icon)
       )
         applyCustomIcon(b, icon)
       b.onmouseenter = () => showTip(title, costLine, body)
@@ -138,6 +150,7 @@ export function createCard(
         $('tip').hidden = true
       }
       slots[slot] = b
+      return b
     }
 
     const placeUpgrade = (slot: number, upId: UpgradeId, bld: Entity) => {
@@ -714,12 +727,20 @@ export function createCard(
           )
         }
         const locked = research && app.game.upgrades[research[0]] < research[1]
-        place(
+        const toggleable = isAutoCastAbility(ability)
+        const autoOn = toggleable ? isAutoCastOn(u, ability) : false
+        const helpText = toggleable
+          ? t(...help) +
+            ' · ' +
+            (autoOn ? t('自动施法：开', 'Auto-cast: On') : t('自动施法：关', 'Auto-cast: Off')) +
+            t('（右键开关自动施法）', ' (Right-click to toggle auto-cast)')
+          : t(...help)
+        const btn = place(
           slot,
           key,
           t(...name),
           details.join(' · '),
-          t(...help),
+          helpText,
           ability,
           () => {
             if (spec.target === 'self')
@@ -728,6 +749,14 @@ export function createCard(
           },
           locked ? 'waiting' : ability === 'defend' && u.defending ? 'active' : '',
         )
+        if (toggleable) {
+          btn.classList.toggle('autocast', autoOn)
+          btn.oncontextmenu = (e) => {
+            e.preventDefault()
+            sound('click')
+            issue({ type: 'toggleAutocast', ids: view.selection, ability })
+          }
+        }
       }
     }
     for (let i = 0; i < 12; i++) {

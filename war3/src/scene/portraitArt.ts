@@ -162,3 +162,32 @@ export function wildArt(el: HTMLElement, side: WildSide, key: string) {
   el.style.backgroundPosition = ((i % 4) * 100) / 3 + '% ' + (Math.floor(i / 4) * 100) / (rows - 1) + '%'
   return true
 }
+
+export const humanSpellIcons: Record<string, number> = {
+  holy_light: 0,
+  divine_shield: 1,
+  devotion_aura: 2,
+  resurrection: 3,
+  blizzard: 4,
+  water_elemental: 5,
+  brilliance_aura: 6,
+  mass_teleport: 7,
+  storm_bolt: 8,
+  thunder_clap: 9,
+  bash: 10,
+  avatar: 11,
+  flame_strike: 12,
+  banish: 13,
+  siphon_mana: 14,
+  phoenix_spell: 15,
+}
+export function humanSpellArt(el: HTMLElement, key: string) {
+  const i = humanSpellIcons[key]
+  if (i === undefined) return false
+  if (el.dataset.portrait === 'human-spell-' + key) return true
+  el.dataset.portrait = 'human-spell-' + key
+  el.style.backgroundImage = 'url(/art/human-spells.webp)'
+  el.style.backgroundSize = '400% 400%'
+  el.style.backgroundPosition = ((i % 4) * 100) / 3 + '% ' + (Math.floor(i / 4) * 100) / 3 + '%'
+  return true
+}

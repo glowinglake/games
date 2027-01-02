@@ -67,11 +67,13 @@ export function createEntity(game: Game, kind: Kind, team: number, x: number, y:
     cargo: false,
     queue: [],
     researchLeft: 0,
+    ...(kind === 'mine' ? { goldLeft: 12500, mineWarned: false } : {}),
   }
 }
 export function spawn(game: Game, kind: Kind, team: number, x: number, y: number) {
   const unit = createEntity(game, kind, team, x, y)
   game.units.push(unit)
+  game.indexEntity(unit)
   if (!unit.mobile) game.nav.block(unit, unit.r)
   return unit
 }
@@ -106,5 +108,6 @@ export function spawnHeroEntity(game: Game, heroClass: HeroClass, x: number, y: 
     })
   }
   game.units.push(h)
+  game.indexEntity(h)
   return h
 }

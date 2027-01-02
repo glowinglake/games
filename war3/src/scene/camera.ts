@@ -36,12 +36,17 @@ export function setupCamera(view: View, time: number) {
   const w = innerWidth,
     h = innerHeight
   const pixelRatio = Math.min(devicePixelRatio, [1.35, 0.77, 1, 1.5, 2][view.quality])
+  const worldRatio = Math.min(pixelRatio, view.frameBudget.limit)
+  if (
+    view.renderer.getPixelRatio() !== worldRatio ||
+    view.canvas.width !== Math.floor(w * worldRatio) ||
+    view.canvas.height !== Math.floor(h * worldRatio)
+  )
+    view.renderer.setDrawingBufferSize(w, h, worldRatio)
   if (
     view.overlay.width !== Math.round(w * pixelRatio) ||
     view.overlay.height !== Math.round(h * pixelRatio)
   ) {
-    view.renderer.setPixelRatio(pixelRatio)
-    view.renderer.setSize(w, h, false)
     view.overlay.width = Math.round(w * pixelRatio)
     view.overlay.height = Math.round(h * pixelRatio)
     view.ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)

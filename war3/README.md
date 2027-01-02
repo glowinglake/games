@@ -15,6 +15,14 @@ npm run dev
 
 Open the local URL printed by Vite. Pick one of four portraits and press **遭遇战 / Skirmish**. The browser starts audio on the first interaction. The tutorial uses the same skirmish with on-screen prompts.
 
+### Cursor lock and window size
+
+Enable **锁定鼠标 / Lock cursor** before starting a match, or enable it under **F10 → Settings**. The browser captures the mouse when you start or resume play. Push against an edge to pan continuously, even with another monitor beside the game. **Esc** releases the mouse and pauses play. Click **返回 / Back** to resume and lock again. While locked, use right-click to cancel targeting and the return arrow to leave a command submenu.
+
+For a smaller play area, choose **小窗口 / Play in frame** or open `/frame.html`. Drag the lower-right corner while the mouse is free. The game uses the frame edges for scrolling. Choose **铺满标签页 / Fill tab** on the main menu to return to the full tab. Both sizes share settings, saves and replays. Cursor lock is optional and requires browser support for Pointer Lock.
+
+During locked play, the game limits how many 3D frames can wait on the GPU. If rendering falls behind, it reduces extra 3D rendering resolution on high-density displays. The HUD, labels and cursor retain their resolution. Resizing, changing quality or returning to the menu resets this adjustment. With Vite on port 5173 and Chrome installed, `npm run benchmark:cursor` estimates the delay from a cursor update to the next presented animation frame.
+
 ## Lighting and graphics
 
 **High** is the default. Moving cloud shadows, soft sunlight, contact shading, mist, torchlight and spell flashes follow the 3D scene. The river picks up bridge shadows and moonlight. The camera softens distant scenery more in the menu than in battle. Unit labels, selection markers and commands stay sharp.
@@ -52,8 +60,12 @@ Toggle **Classic** or **Grid (QWER/ASDF/ZXCV)** in Settings.
 | Shift + right click | Queue a waypoint or target |
 | F1 / F3 / F4 / F2 | Select primary / 2nd / 3rd hero / all combat units |
 | F8 / `.` | Cycle idle workers |
-| Tab | Cycle unit subgroups inside a mixed selection |
-| Ctrl + number / number | Assign / recall a control group |
+| Tab / Shift + Tab | Cycle forward / backward through subgroups |
+| Ctrl or Option + click / double-click | Select matching units or buildings on screen |
+| Ctrl or Option + 0–9 | Assign or replace a group of up to 12 troops or matching buildings. Use Option if macOS reserves Ctrl for Spaces. |
+| Shift + number | Add the current selection to a group |
+| Number or group portrait | Recall a group. Press or click twice to center the camera. |
+| Right-click a group portrait | Clear the group without giving orders |
 | M / S / H / A / P | Move / Stop / Hold / Attack-move / Patrol |
 | Worker B / R / G | Build Structure menu (11 buildings) / Repair or Ritual / Gather |
 | Main hall P / U / Y | Train worker / Upgrade hall tier (I → II → III) / Rally point |

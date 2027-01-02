@@ -3,11 +3,31 @@ import { camps, isResource, stats, type Entity, type Game } from '../game.ts'
 import { type Point, W, H, clamp, distance } from '../navigation.ts'
 import { tall } from './picking.ts'
 import { unitsById } from '../factions/roster.ts'
-export function circle(view: View, p: Point, r: number, color: string, weight = 2) {
+
+type HealthBar = Point & { width: number; h: number }
+
+export function placeHealthBar(occupied: HealthBar[], { x, y }: Point, width: number, h: number) {
+  // Visit bars from bottom to top. Moving upward can never hit a bar we
+  // already cleared. Retesting it can loop forever when subpixel rounding
+  // makes (other.y - h - 2) + h + 2 slightly larger than other.y.
+  for (const other of occupied) {
+    if (Math.abs(other.x - x) >= (width + other.width) / 2 + 3 || y >= other.y + other.h + 2) continue
+    y = Math.min(y, other.y - h - 2)
+  }
+  const bar = { x, y, width, h }
+  const index = occupied.findIndex((other) => other.y < y)
+  if (index < 0) occupied.push(bar)
+  else occupied.splice(index, 0, bar)
+  return bar
+}
+
+export function circle(view: View, p: Point, r: number, color: string, weight = 2, dash?: number[]) {
   const c = view.ctx
+  c.save()
   c.beginPath()
   c.strokeStyle = color
   c.lineWidth = weight
+  if (dash) c.setLineDash(dash)
   for (let i = 0; i <= 48; i++) {
     const a = (i * Math.PI) / 24,
       q = view.project({ x: p.x + Math.sin(a) * r, y: p.y + Math.cos(a) * r }, 2)
@@ -15,6 +35,104 @@ export function circle(view: View, p: Point, r: number, color: string, weight = 
     else c.lineTo(q.x, q.y)
   }
   c.stroke()
+  c.restore()
+}
+
+function drawStatusOverlays(view: View, u: Entity, display: Point, time: number) {
+  const c = view.ctx
+  const baseR = u.r * (u.mobile ? 1.28 : 1.08)
+  if (u.kind === 'hero' && u.skillRanks[2] > 0) {
+    if (u.heroClass === 'paladin') {
+      circle(view, display, 200, 'rgba(255, 215, 95, 0.28)', 1.5, [10, 8])
+    } else if (u.heroClass === 'archmage') {
+      circle(view, display, 215, 'rgba(92, 168, 255, 0.30)', 1.5, [10, 8])
+    }
+  }
+  if (u.divineTimer > 0) {
+    const pulse = 1 + 0.05 * Math.sin(time * 7)
+    circle(view, display, (baseR + 5) * pulse, 'rgba(255, 217, 74, 0.92)', 2.4)
+    circle(view, display, (baseR + 9) * pulse, 'rgba(255, 244, 178, 0.5)', 1.4, [14, 10])
+  }
+  if (u.slowTimer > 0) {
+    circle(view, display, baseR + 4, 'rgba(126, 232, 255, 0.85)', 2, [6, 5])
+  }
+  if (u.banishTimer > 0) {
+    circle(view, display, baseR + 3, 'rgba(80, 255, 168, 0.72)', 2.2)
+  }
+  if (u.invisTimer > 0) {
+    circle(view, display, baseR + 2, 'rgba(180, 210, 255, 0.68)', 1.8, [5, 5])
+  }
+  if (u.innerFireTimer > 0) {
+    circle(view, display, baseR + 2, 'rgba(255, 174, 66, 0.76)', 1.8)
+    const apex = view.project(display, tall[u.kind] + 15 + Math.sin(time * 5) * 2)
+    c.save()
+    c.fillStyle = '#ffbc52'
+    c.strokeStyle = '#3b2108'
+    c.lineWidth = 1.2
+    c.beginPath()
+    c.moveTo(apex.x, apex.y - 5)
+    c.lineTo(apex.x + 4, apex.y)
+    c.lineTo(apex.x, apex.y + 5)
+    c.lineTo(apex.x - 4, apex.y)
+    c.closePath()
+    c.fill()
+    c.stroke()
+    c.restore()
+  }
+  if (u.polyTimer > 0) {
+    const top = view.project(display, tall[u.kind] + 20)
+    c.save()
+    c.fillStyle = 'rgba(248, 244, 232, 0.94)'
+    c.strokeStyle = '#2d2922'
+    c.lineWidth = 1.4
+    c.beginPath()
+    c.roundRect(top.x - 22, top.y - 8, 44, 15, 7)
+    c.fill()
+    c.stroke()
+    c.font = 'bold 9px sans-serif'
+    c.textAlign = 'center'
+    c.textBaseline = 'middle'
+    c.fillStyle = '#2d2922'
+    c.fillText('SHEEP', top.x, top.y)
+    c.restore()
+  }
+}
+
+function drawPendingQueue(view: View, game: Game, u: Entity, display: Point) {
+  if (!u.mobile || !u.pending.length) return
+  const c = view.ctx
+  c.save()
+  const start = view.project(u.goal ?? u.route[u.route.length - 1] ?? display, 2)
+  c.strokeStyle = 'rgba(118, 255, 134, 0.52)'
+  c.lineWidth = 1.6
+  c.setLineDash([6, 6])
+  c.beginPath()
+  c.moveTo(start.x, start.y)
+  const pts: { x: number; y: number; n: number }[] = []
+  u.pending.forEach((wp, i) => {
+    const target = wp.target ? game.find(wp.target) : undefined
+    const dest = target ? (view.actors.get(target.id)?.motion.point ?? target) : wp.p
+    const q = view.project(dest, 2)
+    c.lineTo(q.x, q.y)
+    pts.push({ x: q.x, y: q.y, n: i + 1 })
+  })
+  c.stroke()
+  c.setLineDash([])
+  for (const pt of pts) {
+    c.fillStyle = 'rgba(24, 62, 30, 0.85)'
+    c.strokeStyle = '#7dff8e'
+    c.lineWidth = 1.5
+    c.beginPath()
+    c.arc(pt.x, pt.y, 7, 0, Math.PI * 2)
+    c.fill()
+    c.stroke()
+    c.font = 'bold 9px sans-serif'
+    c.textAlign = 'center'
+    c.textBaseline = 'middle'
+    c.fillStyle = '#eaffed'
+    c.fillText(String(pt.n), pt.x, pt.y + 0.5)
+  }
+  c.restore()
 }
 export function text(view: View, p: Point, label: string, color: string) {
   const c = view.ctx
@@ -145,6 +263,22 @@ export function hud(view: View, game: Game, elapsed: number, time = game.time) {
     m.lineWidth = 10
     m.stroke()
   }
+  if (view.alertPoint && view.alertTime > 0) {
+    const phase = (view.alertTime * 2.2) % 1
+    const phase2 = (phase + 0.5) % 1
+    m.save()
+    m.strokeStyle = `rgba(255, 58, 52, ${(1 - phase * 0.72).toFixed(2)})`
+    m.lineWidth = 10
+    m.beginPath()
+    m.arc(view.alertPoint.x, view.alertPoint.y, 22 + 54 * phase, 0, Math.PI * 2)
+    m.stroke()
+    m.strokeStyle = `rgba(255, 102, 74, ${(1 - phase2 * 0.72).toFixed(2)})`
+    m.lineWidth = 7
+    m.beginPath()
+    m.arc(view.alertPoint.x, view.alertPoint.y, 22 + 54 * phase2, 0, Math.PI * 2)
+    m.stroke()
+    m.restore()
+  }
   camps.forEach((p, i) => {
     if (!game.units.some((u) => u.camp === i)) return
     m.beginPath()
@@ -155,7 +289,7 @@ export function hud(view: View, game: Game, elapsed: number, time = game.time) {
     m.lineWidth = 7
     m.stroke()
   })
-  const occupied: { x: number; y: number; width: number; h: number }[] = []
+  const occupied: HealthBar[] = []
   let boxSet: Set<number> | undefined
   if (view.box) {
     const boxUnits = game.units.filter(
@@ -190,19 +324,12 @@ export function hud(view: View, game: Game, elapsed: number, time = game.time) {
       if (hero && selected) circle(view, display, rad + 3, '#fff8b3a1', 1.5)
     }
     if (selected && (u.rally || u.rallyTarget)) drawRallyFlag(view, game, u, time)
+    if (selected && u.pending.length > 0) drawPendingQueue(view, game, u, display)
+    drawStatusOverlays(view, u, display, time)
     if (!isResource(u) && (selected || hover || u.progress || (view.bars && (u.mobile || u.hp < u.max)))) {
-      const q = view.project(display, tall[u.kind] + 3),
-        w = hero ? 66 : u.mobile ? clamp(16 * view.scale, 24, 38) : 75
+      const w = hero ? 66 : u.mobile ? clamp(16 * view.scale, 24, 38) : 75
       const h = hero || u.progress ? 13 : 7
-      let obstacle
-      while (
-        (obstacle = occupied.find(
-          (b) => Math.abs(b.x - q.x) < (w + b.width) / 2 + 3 && b.y < q.y + h + 2 && q.y < b.y + b.h + 2,
-        ))
-      ) {
-        q.y = obstacle.y - h - 2
-      }
-      occupied.push({ ...q, width: w, h })
+      const q = placeHealthBar(occupied, view.project(display, tall[u.kind] + 3), w, h)
       c.fillStyle = '#0b0b0e'
       c.fillRect(q.x - w / 2 - 1, q.y - 1, w + 2, h)
       c.fillStyle = color
